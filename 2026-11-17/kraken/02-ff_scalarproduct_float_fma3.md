@@ -325,3 +325,145 @@ addss xmm0,xmm1 = [a+c+b+d, ?, ?,  ? ]   (2 -> 1 final scalar!)
 ```
 * **64-bit return:** `xmm0` *is* the float return register, so we just run `RET` (`vzeroupper` + `ret`).
 * **32-bit return (`ARCH_X86_64 == 0`):** Old 32-bit C ABI expects floats on the x87 FPU stack (`st(0)`), so it bounces `xm0` through memory (`movss r0m, xm0` → `fld dword r0m`) right before `RET`.
+
+
+Here is how it looks in C — shown two ways:
+
+1. **Plain textbook C** (what the function *means* mathematically — 5 lines).
+2. **1-to-1 C with x86 SIMD intrinsics (`<immintrin.h>`)** — literally the exact same instructions, buckets, `goto` jumps, and bitmasks as the assembly!
+
+---
+
+### 1️⃣ Plain C (What FFmpeg's C fallback looks like)
+
+```c
+float ff_scalarproduct_float_c(const float *v1, const float *v2, int order)
+{
+    float res = 0.0f;
+    for (int i = 0; i < order; i++)
+        res += v1[i] * v2[i];
+    return res;
+}
+```
+*(Note: IEEE-754 floating-point addition isn't strictly associative, so summing in 4 parallel SIMD buckets gives a slightly different rounding order than summing left-to-right in plain C — that's why DSP specs allow tiny ULP tolerance.)*
+
+---
+
+### 2️⃣ Exact 1-to-1 Translation in C + AVX/FMA3/SSE Intrinsics
+
+To mirror the assembly **line-for-line**, `i` counts floats (every `1 float = 4 bytes`, so `128 bytes = 32 floats`, `64 bytes = 16 floats`, `32 bytes = 8 floats`, `16 bytes = 4 floats`):
+
+```c
+#include <immintrin.h>
+#include <stdint.h>
+
+// Helper: folds 4 floats [a, b, c, d] -> a + b + c + d
+static inline float hsum4_sse(__m128 xmm0)
+{
+    __m128 xmm1 = _mm_movehl_ps(xmm0, xmm0); // movhlps xmm1, xmm0 -> [c, d, ?, ?]
+    xmm0 = _mm_add_ps(xmm0, xmm1);           // addps   xmm0, xmm1 -> [a+c, b+d, ?, ?]
+    xmm1 = xmm0;                             // movss   xmm1, xmm0 -> save (a+c)
+    xmm0 = _mm_shuffle_ps(xmm0, xmm0, 1);    // shufps  xmm0, xmm0, 1 -> slide (b+d) to slot 0
+    xmm0 = _mm_add_ss(xmm0, xmm1);           // addss   xmm0, xmm1 -> (a+c) + (b+d)
+    return _mm_cvtss_f32(xmm0);              // scalar return in xmm0[0]
+}
+
+// Helper: folds 8 floats (ymm0) -> 4 floats (xmm0)
+static inline __m128 fold_ymm_to_xmm(__m256 m0)
+{
+    __m128 low  = _mm256_castps256_ps128(m0);      // low 4 floats of ymm0
+    __m128 high = _mm256_extractf128_ps(m0, 1);    // vextractf128 xmm2, m0, 1
+    return _mm_add_ps(low, high);                  // addps xmm0, xmm2
+}
+
+float ff_scalarproduct_float_fma3(const float *v1, const float *v2, int order)
+{
+    // Note: in asm, `order` is multiplied by 4 (`shl sized, 2`) to count bytes.
+    // Here we keep `i`, `rem`, `end` in floats (`*4` = bytes) for readability.
+    uint32_t i = 0;                          // offsetq = 0
+    __m256 m0 = _mm256_setzero_ps();         // xorps m0, m0, m0 (Bucket #0)
+    __m256 m1, m2, m3;
+    __m128 xmm0;
+
+    uint32_t rem = (uint32_t)order;          // lenq = sizeq (total floats)
+    if (rem < 8)  goto l16;                  // < 32 bytes  -> .l16
+    if (rem < 16) goto l32;                  // < 64 bytes  -> .l32
+    m1 = _mm256_setzero_ps();                // xorps m1, m1, m1 (Bucket #1)
+    if (rem < 32) goto l64;                  // < 128 bytes -> .l64
+
+    // ── 🚜 Main Loop: 32 floats (128 bytes) per iteration ───────────────────
+    uint32_t end = rem & ~31u;               // and lenq, ~127 (round down to mult of 32 floats)
+    m2 = _mm256_setzero_ps();                // xorps m2, m2, m2 (Bucket #2)
+    m3 = _mm256_setzero_ps();                // xorps m3, m3, m3 (Bucket #3)
+
+    do {                                     // .loop128:
+        __m256 m4 = _mm256_loadu_ps(v1 + i);      // movups m4, [v1 + offset]
+        __m256 m5 = _mm256_loadu_ps(v1 + i + 8);  // movups m5, [v1 + offset + 32B]
+        __m256 m6 = _mm256_loadu_ps(v1 + i + 16); // movups m6, [v1 + offset + 64B]
+        __m256 m7 = _mm256_loadu_ps(v1 + i + 24); // movups m7, [v1 + offset + 96B]
+
+        m0 = _mm256_fmadd_ps(m4, _mm256_loadu_ps(v2 + i),      m0); // vfmadd231ps
+        m1 = _mm256_fmadd_ps(m5, _mm256_loadu_ps(v2 + i + 8),  m1);
+        m2 = _mm256_fmadd_ps(m6, _mm256_loadu_ps(v2 + i + 16), m2);
+        m3 = _mm256_fmadd_ps(m7, _mm256_loadu_ps(v2 + i + 24), m3);
+
+        i += 32;                             // add offsetq, 128 (or `sub -128`)
+    } while (i < end);
+
+    // Merge 4 buckets -> 2 buckets
+    m0 = _mm256_add_ps(m0, m2);              // addps m0, m0, m2
+    m1 = _mm256_add_ps(m1, m3);              // addps m1, m1, m3
+    rem = (uint32_t)order & 31u;             // and lenq, 127 (remaining floats)
+    if (rem >= 16) goto l64;                 // >= 64B left -> .l64 (keeps m0 & m1)
+    m0 = _mm256_add_ps(m0, m1);              // addps m0, m0, m1
+    if (rem >= 8)  goto l32;                 // >= 32B left -> .l32
+    xmm0 = fold_ymm_to_xmm(m0);              // vextractf128 + addps
+    if (rem >= 4)  goto l16;                 // >= 16B left -> .l16
+    return hsum4_sse(xmm0);                  // squeeze 4->1 & RET (compiler emits vzeroupper)
+
+    // ── 🧹 Tier 1 Tail: 16 floats (64 bytes) ─────────────────────────────────
+l64:
+    end = i + (rem & ~15u);                  // and lenq, ~63; add lenq, offsetq
+    do {                                     // .loop64:
+        __m256 m4 = _mm256_loadu_ps(v1 + i);
+        __m256 m5 = _mm256_loadu_ps(v1 + i + 8);
+        m0 = _mm256_fmadd_ps(m4, _mm256_loadu_ps(v2 + i),     m0);
+        m1 = _mm256_fmadd_ps(m5, _mm256_loadu_ps(v2 + i + 8), m1);
+        i += 16;                             // add offsetq, 64
+    } while (i < end);
+
+    m0 = _mm256_add_ps(m0, m1);              // addps m0, m0, m1
+    rem = (uint32_t)order & 15u;             // and lenq, 63
+    if (rem >= 8) goto l32;
+    xmm0 = fold_ymm_to_xmm(m0);
+    if (rem >= 4) goto l16;
+    return hsum4_sse(xmm0);
+
+    // ── 🧹 Tier 2 Tail: 8 floats (32 bytes) ──────────────────────────────────
+l32:
+    end = i + (rem & ~7u);                   // and lenq, ~31; add lenq, offsetq
+    do {                                     // .loop32:
+        __m256 m4 = _mm256_loadu_ps(v1 + i);
+        m0 = _mm256_fmadd_ps(m4, _mm256_loadu_ps(v2 + i), m0);
+        i += 8;                              // add offsetq, 32
+    } while (i < end);
+
+    xmm0 = fold_ymm_to_xmm(m0);
+    rem = (uint32_t)order & 7u;              // and lenq, 31
+    if (rem >= 4) goto l16;
+    return hsum4_sse(xmm0);
+
+    // ── 🧹 Tier 3 Tail: 4 floats (16 bytes, SSE-width) ───────────────────────
+l16:
+    xmm0 = _mm256_castps256_ps128(m0);       // xmm0 is the low half of ymm0
+    end = i + (rem & ~3u);                   // and lenq, ~15; add lenq, offsetq
+    do {                                     // .loop16: (requires order > 0 && order % 4 == 0)
+        __m128 xmm1 = _mm_load_ps(v1 + i);   // movaps! (requires 16-byte aligned v1)
+        xmm1 = _mm_mul_ps(xmm1, _mm_loadu_ps(v2 + i)); // mulps (mem arg unaligned under AVX)
+        xmm0 = _mm_add_ps(xmm0, xmm1);       // addps
+        i += 4;                              // add offsetq, 16
+    } while (i < end);
+
+    return hsum4_sse(xmm0);
+}
+```
