@@ -2,8 +2,8 @@ https://shnatsel.github.io/state-of-simd-rust-2026/
 
 Https://matklad.github.io/2023/04/09/can-you-trust-a-compiler-to-optimize-your-code.html
 
-How can rewrite 
-```
+How can rewrite
+```rust
 // 80 milliseconds
 fn common_prefix5(xs: &[u8], ys: &[u8]) -> usize {
   let chunk_size = 16;
@@ -18,7 +18,7 @@ fn common_prefix5(xs: &[u8], ys: &[u8]) -> usize {
 ```
 Ising Simd datatype and other std::simd funcs?
 ---
-```
+```rust
 #![feature(portable_simd)]
 
 use std::simd::cmp::SimdPartialEq;
@@ -51,7 +51,7 @@ pub fn common_prefix_simd(xs: &[u8], ys: &[u8]) -> usize {
 }
 ```
 ---
-```
+```rust
 use wide::u8x16;
 
 pub fn common_prefix_wide(xs: &[u8], ys: &[u8]) -> usize {
@@ -82,7 +82,7 @@ pub fn common_prefix_wide(xs: &[u8], ys: &[u8]) -> usize {
 }
 ```
 ---
-```
+```rust
 use pulp::Arch;
 
 pub fn common_prefix_pulp(xs: &[u8], ys: &[u8]) -> usize {
@@ -111,7 +111,7 @@ fn common_prefix_chunked(xs: &[u8], ys: &[u8], chunk_size: usize) -> usize {
 ```
 
 ---
-```
+```rust
 use macerator::{vload_unaligned, AutoArch, Simd, WithSimd};
 
 struct CommonPrefix<'a> {
@@ -158,7 +158,7 @@ pub fn common_prefix_macerator(xs: &[u8], ys: &[u8]) -> usize {
 ```
 
 ---
-```
+```rust
 use fearless_simd::{Bytes, Level, Simd, SimdBase, SimdFrom, SimdMask};
 
 pub fn common_prefix_fearless(xs: &[u8], ys: &[u8]) -> usize {
