@@ -1,0 +1,7 @@
+# Search result caches - regenerable, don't commit
+results/
+__pycache__/
+*.pyc
+
+files/
+trees/
