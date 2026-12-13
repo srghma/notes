@@ -1,0 +1,168 @@
+%% ConLeche Expression Representation
+%% Comparison between Lean.Expr and ConLeche.Expr
+
+graph TB
+    subgraph "Lean Standard Library (Lean.Expr)"
+        LE[bvar: deBruijnIndex]
+        LE2[fvar: FVarId]
+        LE3[mvar: MVarId]
+        LE4[sort: Level]
+        LE5[const: declName + us]
+        LE6[app: fn + arg]
+        LE7[lam: binderName + binderType + body + binderInfo]
+        LE8[forallE: binderName + binderType + body + binderInfo]
+        LE9[letE: declName + type + value + body + nondep]
+        LE10[lit: Literal]
+        LE11[mdata: MData + expr]
+        LE12[proj: typeName + idx + struct]
+    end
+
+    subgraph "ConLeche Kernel (ConLeche.Expr)"
+        CE[bvar: i : Nat<br/>de Bruijn index]
+        CE2[fvar: idx : Nat + type : Expr<br/>de Bruijn level + type]
+        CE4[sort: u : Level]
+        CE5[const: n : Name + us : List Level]
+        CE6[app: f + a : Expr]
+        CE7[lam: type + body : Expr<br/>no binderName/binderInfo]
+        CE8[forallE: type + body : Expr<br/>no binderName/binderInfo]
+        CE9[letE: type + value + body : Expr<br/>no declName/nondep]
+        CE10[lit: l : Literal]
+        CE12[proj: structName + idx + e]
+    end
+
+    LE --> CE
+    LE2 --> CE2
+    LE3 -.->|Removed| CE
+    LE4 --> CE4
+    LE5 --> CE5
+    LE6 --> CE6
+    LE7 --> CE7
+    LE8 --> CE8
+    LE9 --> CE9
+    LE10 --> CE10
+    LE11 -.->|Removed| CE
+    LE12 --> CE12
+
+    style LE3 fill:#ffcccc
+    style LE11 fill:#ffcccc
+    style CE2 fill:#ccffcc
+    style CE7 fill:#ccffcc
+    style CE8 fill:#ccffcc
+
+    subgraph "Key Improvements"
+        I1[Type-safe fvars<br/>carry their type]
+        I2[No mvar/mdata<br/>kernel-only]
+        I3[Simplified binders<br/>no display data]
+        I4[Packed data word<br/>O(1) operations]
+    end
+
+    CE2 -.-> I1
+    CE -.-> I2
+    CE7 -.-> I3
+    CE -.-> I4
+
+%% Detailed Expr Structure
+classDef leanExpr fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+classDef conlecheExpr fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+classDef removed fill:#ffebee,stroke:#c62828,stroke-width:2px,stroke-dasharray: 5 5
+classDef improved fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
+
+class LE,LE2,LE4,LE5,LE6,LE7,LE8,LE9,LE10,LE12 leanExpr
+class CE,CE2,CE4,CE5,CE6,CE7,CE8,CE9,CE10,CE12 conlecheExpr
+class LE3,LE11 removed
+class I1,I2,I3,I4 improved
+
+%% Data Word Layout
+graph LR
+    subgraph "Packed Data Word (UInt64)"
+        DW[63-bit word]
+        DW --> H[Bits 63-32: hash<br/>32-bit cached hash]
+        DW --> R[Bit 31: reserved]
+        DW --> B[Bits 30-16: bvarB<br/>15-bit loose bvar bound]
+        DW --> F[Bits 15-1: fvarB<br/>15-bit fvar range]
+        DW --> L[Bit 0: hasLP<br/>has level params?]
+    end
+
+    style DW fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style H fill:#fff9c4,stroke:#f57f17
+    style R fill:#f5f5f5,stroke:#757575
+    style B fill:#e3f2fd,stroke:#1565c0
+    style F fill:#e8eaf6,stroke:#283593
+    style L fill:#fce4ec,stroke:#c2185b
+
+%% De Bruijn Representation
+graph TB
+    subgraph "De Bruijn Indices (bvar)"
+        DBI[Count UP from innermost binder]
+        DBI --> EX1[fun x => fun y => x]
+        EX1 --> |x is| BVAR1[bvar 1]
+        EX1 --> |y is| BVAR0[bvar 0]
+    end
+
+    subgraph "De Bruijn Levels (fvar)"
+        DBL[Count from outermost binder]
+        DBL --> EX2[Context: x : Nat, y : Bool]
+        EX2 --> |x is| FVAR0[fvar 0 Nat]
+        EX2 --> |y is| FVAR1[fvar 1 Bool]
+    end
+
+    style DBI fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style DBL fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style BVAR1 fill:#bbdefb,stroke:#1976d2
+    style BVAR0 fill:#bbdefb,stroke:#1976d2
+    style FVAR0 fill:#c8e6c9,stroke:#388e3c
+    style FVAR1 fill:#c8e6c9,stroke:#388e3c
+
+%% Conversion Pipeline
+graph LR
+    OLEAN[.olean file] --> FRONTEND[Frontend Parser]
+    FRONTEND --> LEAN_EXPR[Lean.Expr]
+    LEAN_EXPR --> CONVERT[Conversion]
+    CONVERT --> CONLECHE_EXPR[ConLeche.Expr]
+    CONLECHE_EXPR --> KERNEL[Kernel Checker]
+
+    style OLEAN fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style FRONTEND fill:#e1f5fe,stroke:#01579b
+    style LEAN_EXPR fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+    style CONVERT fill:#f3e5f5,stroke:#6a1b9a
+    style CONLECHE_EXPR fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style KERNEL fill:#ffebee,stroke:#c62828
+
+%% Type Safety Comparison
+graph TB
+    subgraph "Lean.Expr: Type in LocalContext"
+        LC[LocalContext]
+        LC --> FVAR_ID1[FVarId 1]
+        LC --> FVAR_ID2[FVarId 2]
+        FVAR_ID1 --> TYPE1[Type: Nat]
+        FVAR_ID2 --> TYPE2[Type: Bool]
+        FVAR[FVar FVarId1] -.->|lookup| LC
+    end
+
+    subgraph "ConLeche.Expr: Type in FVar"
+        FVAR2[fvar idx=0 type=Nat]
+        FVAR3[fvar idx=1 type=Bool]
+        FVAR2 --> TYPE3[Nat]
+        FVAR3 --> TYPE4[Bool]
+    end
+
+    style LC fill:#fff3e0,stroke:#e65100
+    style FVAR fill:#e1f5ff,stroke:#01579b
+    style FVAR2 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style FVAR3 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+
+%% Summary Box
+graph TB
+    SUMMARY["ConLeche.Expr Design Goals"]
+    SUMMARY --> G1[Verification-friendly]
+    SUMMARY --> G2[Type-safe]
+    SUMMARY --> G3[Efficient O(1) ops]
+    SUMMARY --> G4[Kernel-focused]
+    SUMMARY --> G5[nanoda-inspired]
+
+    style SUMMARY fill:#f3e5f5,stroke:#6a1b9a,stroke-width:3px
+    style G1 fill:#e8eaf6,stroke:#283593
+    style G2 fill:#e8eaf6,stroke:#283593
+    style G3 fill:#e8eaf6,stroke:#283593
+    style G4 fill:#e8eaf6,stroke:#283593
+    style G5 fill:#e8eaf6,stroke:#283593
