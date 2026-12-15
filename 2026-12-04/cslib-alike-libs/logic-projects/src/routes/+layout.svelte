@@ -7,6 +7,7 @@
 </script>
 
 <svelte:head>
+	<title>Lean Logic Projects Matrix</title>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 

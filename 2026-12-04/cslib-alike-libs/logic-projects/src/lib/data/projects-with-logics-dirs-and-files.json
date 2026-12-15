@@ -1,0 +1,1197 @@
+{
+	"generatedAt": "2026-12-15T09:30:00.000Z",
+	"sourceRoot": "/home/srghma/projects/lean-projects-that-can-have-linear-logics",
+	"repos": {
+		"CSwL": {
+			"id": "CSwL",
+			"rootPath": "/home/srghma/projects/lean-projects-that-can-have-linear-logics/CSwL",
+			"codeRoot": "CSwL",
+			"remoteUrl": "https://github.com/cslib-community/CSwL",
+			"branch": "main",
+			"commit": "bc1056afcc51",
+			"totalLeanFiles": 27,
+			"logicFileCount": 6,
+			"logicRoots": [
+				{
+					"name": "Logic",
+					"relPath": "CSwL/Logic",
+					"fileCount": 3,
+					"files": [
+						{
+							"name": "FOL.lean",
+							"relPath": "CSwL/Logic/FOL.lean",
+							"lineCount": 1114,
+							"decls": [
+								{ "line": 45, "kind": "structure", "name": "Variable" },
+								{ "line": 50, "kind": "def", "name": "Variable.toText" }
+							]
+						},
+						{
+							"name": "PL.lean",
+							"relPath": "CSwL/Logic/PL.lean",
+							"lineCount": 642,
+							"decls": [{ "line": 53, "kind": "inductive", "name": "Formula" }]
+						},
+						{
+							"name": "Proof.lean",
+							"relPath": "CSwL/Logic/Proof.lean",
+							"lineCount": 420,
+							"decls": [
+								{ "line": 56, "kind": "def", "name": "double" },
+								{ "line": 102, "kind": "def", "name": "exchange" }
+							]
+						}
+					],
+					"dirs": []
+				},
+				{
+					"name": "(root-logic-files)",
+					"relPath": "CSwL",
+					"fileCount": 3,
+					"files": [
+						{
+							"name": "Logic.lean",
+							"relPath": "CSwL/Logic.lean",
+							"lineCount": 20,
+							"decls": []
+						},
+						{
+							"name": "ModelChecking.lean",
+							"relPath": "CSwL/ModelChecking.lean",
+							"lineCount": 1148,
+							"decls": [
+								{ "line": 101, "kind": "inductive", "name": "DET" },
+								{ "line": 109, "kind": "inductive", "name": "CN" },
+								{ "line": 120, "kind": "inductive", "name": "ADJ" },
+								{ "line": 128, "kind": "inductive", "name": "TV" }
+							]
+						},
+						{
+							"name": "SeaBattle.lean",
+							"relPath": "CSwL/SeaBattle.lean",
+							"lineCount": 435,
+							"decls": [
+								{ "line": 61, "kind": "inductive", "name": "Column" },
+								{ "line": 69, "kind": "structure", "name": "Attack" },
+								{ "line": 81, "kind": "structure", "name": "Turn" }
+							]
+						}
+					],
+					"dirs": []
+				}
+			]
+		},
+		"Foundation": {
+			"id": "Foundation",
+			"rootPath": "/home/srghma/projects/lean-projects-that-can-have-linear-logics/Foundation",
+			"codeRoot": "Foundation",
+			"remoteUrl": "https://github.com/FormalizedFormalLogic/Foundation",
+			"branch": "master",
+			"commit": "14119ba5988a",
+			"totalLeanFiles": 322,
+			"logicFileCount": 273,
+			"logicRoots": [
+				{
+					"name": "Logic",
+					"relPath": "Foundation/Logic",
+					"fileCount": 9,
+					"files": [
+						{
+							"name": "Calculus.lean",
+							"relPath": "Foundation/Logic/Calculus.lean",
+							"lineCount": 180,
+							"decls": [
+								{ "line": 22, "kind": "class", "name": "Structural" },
+								{ "line": 28, "kind": "class", "name": "OneSidedLK" },
+								{ "line": 36, "kind": "class", "name": "OneSidedLK.Cut" }
+							]
+						},
+						{
+							"name": "Entailment.lean",
+							"relPath": "Foundation/Logic/Entailment.lean",
+							"lineCount": 160,
+							"decls": [
+								{ "line": 33, "kind": "class", "name": "Entailment" },
+								{ "line": 64, "kind": "class", "name": "WeakerThan" }
+							]
+						}
+					],
+					"dirs": []
+				},
+				{
+					"name": "Propositional",
+					"relPath": "Foundation/Propositional",
+					"fileCount": 13,
+					"files": [],
+					"dirs": [
+						{
+							"name": "Formula",
+							"relPath": "Foundation/Propositional/Formula",
+							"fileCount": 2,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/Propositional/Formula/Basic.lean",
+									"lineCount": 140,
+									"decls": [{ "line": 13, "kind": "inductive", "name": "Formula" }]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Entailment",
+							"relPath": "Foundation/Propositional/Entailment",
+							"fileCount": 3,
+							"files": [
+								{
+									"name": "Minimal.lean",
+									"relPath": "Foundation/Propositional/Entailment/Minimal.lean",
+									"lineCount": 1110,
+									"decls": [{ "line": 13, "kind": "abbrev", "name": "NegEquiv" }]
+								},
+								{
+									"name": "Int.lean",
+									"relPath": "Foundation/Propositional/Entailment/Int.lean",
+									"lineCount": 298,
+									"decls": [
+										{ "line": 11, "kind": "abbrev", "name": "EFQ" },
+										{ "line": 64, "kind": "class", "name": "Int" }
+									]
+								},
+								{
+									"name": "Cl.lean",
+									"relPath": "Foundation/Propositional/Entailment/Cl.lean",
+									"lineCount": 310,
+									"decls": [
+										{ "line": 11, "kind": "abbrev", "name": "DNE" },
+										{ "line": 13, "kind": "abbrev", "name": "LEM" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Hilbert",
+							"relPath": "Foundation/Propositional/Hilbert",
+							"fileCount": 1,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/Propositional/Hilbert/Basic.lean",
+									"lineCount": 120,
+									"decls": [
+										{ "line": 13, "kind": "structure", "name": "Hilbert" },
+										{ "line": 35, "kind": "inductive", "name": "Hilbert.Proof" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "LK",
+							"relPath": "Foundation/Propositional/LK",
+							"fileCount": 1,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/Propositional/LK/Basic.lean",
+									"lineCount": 110,
+									"decls": [
+										{ "line": 10, "kind": "abbrev", "name": "LK.Sequent" },
+										{ "line": 12, "kind": "inductive", "name": "LK.Derivation" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Boolean",
+							"relPath": "Foundation/Propositional/Boolean",
+							"fileCount": 3,
+							"files": [
+								{
+									"name": "Tait.lean",
+									"relPath": "Foundation/Propositional/Boolean/Tait.lean",
+									"lineCount": 220,
+									"decls": [
+										{ "line": 64, "kind": "def", "name": "consistentTheory" },
+										{ "line": 203, "kind": "def", "name": "completeness" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Heyting",
+							"relPath": "Foundation/Propositional/Heyting",
+							"fileCount": 1,
+							"files": [
+								{
+									"name": "Semantics.lean",
+									"relPath": "Foundation/Propositional/Heyting/Semantics.lean",
+									"lineCount": 160,
+									"decls": [
+										{ "line": 43, "kind": "structure", "name": "Heyting.Model" },
+										{ "line": 131, "kind": "def", "name": "lindenbaum" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Dialectica",
+							"relPath": "Foundation/Propositional/Dialectica",
+							"fileCount": 1,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/Propositional/Dialectica/Basic.lean",
+									"lineCount": 90,
+									"decls": [
+										{ "line": 17, "kind": "inductive", "name": "Player" },
+										{ "line": 40, "kind": "abbrev", "name": "Realizable" }
+									]
+								}
+							],
+							"dirs": []
+						}
+					]
+				},
+				{
+					"name": "FirstOrder",
+					"relPath": "Foundation/FirstOrder",
+					"fileCount": 186,
+					"files": [],
+					"dirs": [
+						{
+							"name": "Syntax",
+							"relPath": "Foundation/FirstOrder/Syntax",
+							"fileCount": 13,
+							"files": [
+								{
+									"name": "Formula.lean",
+									"relPath": "Foundation/FirstOrder/Syntax/Classical/Formula.lean",
+									"lineCount": 160,
+									"decls": [
+										{ "line": 28, "kind": "inductive", "name": "Semiformula" },
+										{ "line": 38, "kind": "abbrev", "name": "Formula" }
+									]
+								},
+								{
+									"name": "Formula.lean",
+									"relPath": "Foundation/FirstOrder/Syntax/Intuitionistic/Formula.lean",
+									"lineCount": 140,
+									"decls": [
+										{ "line": 20, "kind": "inductive", "name": "Semiformula" },
+										{ "line": 29, "kind": "abbrev", "name": "Formula" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "LK",
+							"relPath": "Foundation/FirstOrder/LK",
+							"fileCount": 12,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/FirstOrder/LK/Basic.lean",
+									"lineCount": 180,
+									"decls": [
+										{ "line": 20, "kind": "abbrev", "name": "LK.Sequent" },
+										{ "line": 60, "kind": "inductive", "name": "LK.Derivation" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "LJ",
+							"relPath": "Foundation/FirstOrder/LJ",
+							"fileCount": 2,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/FirstOrder/LJ/Basic.lean",
+									"lineCount": 430,
+									"decls": [
+										{ "line": 24, "kind": "abbrev", "name": "Sequent" },
+										{ "line": 46, "kind": "inductive", "name": "Derivation" },
+										{ "line": 415, "kind": "abbrev", "name": "LJ.Proof" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Kripke",
+							"relPath": "Foundation/FirstOrder/Kripke",
+							"fileCount": 3,
+							"files": [
+								{
+									"name": "Classical.lean",
+									"relPath": "Foundation/FirstOrder/Kripke/Classical.lean",
+									"lineCount": 370,
+									"decls": [
+										{ "line": 21, "kind": "def", "name": "WeaklyForces" },
+										{ "line": 338, "kind": "def", "name": "Kripke.ForcingNotion" }
+									]
+								},
+								{
+									"name": "Intuitionistic.lean",
+									"relPath": "Foundation/FirstOrder/Kripke/Intuitionistic.lean",
+									"lineCount": 320,
+									"decls": [
+										{ "line": 18, "kind": "def", "name": "Forces" },
+										{ "line": 295, "kind": "structure", "name": "Kripke.Mod" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Tarski",
+							"relPath": "Foundation/FirstOrder/Tarski",
+							"fileCount": 13,
+							"files": [
+								{
+									"name": "Model.lean",
+									"relPath": "Foundation/FirstOrder/Tarski/Model.lean",
+									"lineCount": 140,
+									"decls": [{ "line": 15, "kind": "structure", "name": "Model" }]
+								}
+							],
+							"dirs": []
+						}
+					]
+				},
+				{
+					"name": "SecondOrder",
+					"relPath": "Foundation/SecondOrder",
+					"fileCount": 8,
+					"files": [],
+					"dirs": [
+						{
+							"name": "Syntax",
+							"relPath": "Foundation/SecondOrder/Syntax",
+							"fileCount": 3,
+							"files": [
+								{
+									"name": "Formula.lean",
+									"relPath": "Foundation/SecondOrder/Syntax/Formula.lean",
+									"lineCount": 120,
+									"decls": [
+										{ "line": 16, "kind": "inductive", "name": "Semiformula" },
+										{ "line": 32, "kind": "abbrev", "name": "Formula" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "LK",
+							"relPath": "Foundation/SecondOrder/LK",
+							"fileCount": 2,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/SecondOrder/LK/Basic.lean",
+									"lineCount": 140,
+									"decls": [
+										{ "line": 18, "kind": "abbrev", "name": "LK.Sequent" },
+										{ "line": 53, "kind": "inductive", "name": "LK.Derivation" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Tarski",
+							"relPath": "Foundation/SecondOrder/Tarski",
+							"fileCount": 1,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/SecondOrder/Tarski/Basic.lean",
+									"lineCount": 80,
+									"decls": [{ "line": 24, "kind": "structure", "name": "Tarski.Struc" }]
+								}
+							],
+							"dirs": []
+						}
+					]
+				},
+				{
+					"name": "ProvabilityLogic",
+					"relPath": "Foundation/ProvabilityLogic",
+					"fileCount": 57,
+					"files": [
+						{
+							"name": "Formula.lean",
+							"relPath": "Foundation/ProvabilityLogic/Formula.lean",
+							"lineCount": 120,
+							"decls": [{ "line": 14, "kind": "inductive", "name": "Formula" }]
+						}
+					],
+					"dirs": [
+						{
+							"name": "GL",
+							"relPath": "Foundation/ProvabilityLogic/GL",
+							"fileCount": 12,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/ProvabilityLogic/GL/Basic.lean",
+									"lineCount": 60,
+									"decls": [{ "line": 17, "kind": "abbrev", "name": "Logic.GL" }]
+								},
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/ProvabilityLogic/GL/Gentzen/Basic.lean",
+									"lineCount": 90,
+									"decls": [{ "line": 22, "kind": "inductive", "name": "Gentzen" }]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Grz",
+							"relPath": "Foundation/ProvabilityLogic/Grz",
+							"fileCount": 6,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/ProvabilityLogic/Grz/Basic.lean",
+									"lineCount": 60,
+									"decls": [{ "line": 16, "kind": "abbrev", "name": "Logic.Grz" }]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "S",
+							"relPath": "Foundation/ProvabilityLogic/S",
+							"fileCount": 7,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/ProvabilityLogic/S/Basic.lean",
+									"lineCount": 70,
+									"decls": [{ "line": 23, "kind": "abbrev", "name": "Logic.S" }]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "D",
+							"relPath": "Foundation/ProvabilityLogic/D",
+							"fileCount": 5,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/ProvabilityLogic/D/Basic.lean",
+									"lineCount": 60,
+									"decls": [{ "line": 20, "kind": "abbrev", "name": "Logic.D" }]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "A",
+							"relPath": "Foundation/ProvabilityLogic/A",
+							"fileCount": 4,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Foundation/ProvabilityLogic/A/Basic.lean",
+									"lineCount": 60,
+									"decls": [{ "line": 27, "kind": "abbrev", "name": "Logic.A" }]
+								}
+							],
+							"dirs": []
+						}
+					]
+				}
+			]
+		},
+		"alc": {
+			"id": "alc",
+			"rootPath": "/home/srghma/projects/lean-projects-that-can-have-linear-logics/alc",
+			"codeRoot": "Alc",
+			"remoteUrl": "https://github.com/cslib-community/alc",
+			"branch": "main",
+			"commit": "2c5c87f1db3d",
+			"totalLeanFiles": 1,
+			"logicFileCount": 1,
+			"logicRoots": [
+				{
+					"name": "Alc",
+					"relPath": "Alc",
+					"fileCount": 1,
+					"files": [
+						{
+							"name": "Basic.lean",
+							"relPath": "Alc/Basic.lean",
+							"lineCount": 160,
+							"decls": [
+								{ "line": 47, "kind": "abbrev", "name": "Concept" },
+								{ "line": 50, "kind": "structure", "name": "Interpretation" },
+								{ "line": 57, "kind": "def", "name": "Interpretation.toModal" },
+								{ "line": 94, "kind": "inductive", "name": "TAxiom" }
+							]
+						}
+					],
+					"dirs": []
+				}
+			]
+		},
+		"cslib": {
+			"id": "cslib",
+			"rootPath": "/home/srghma/projects/lean-projects-that-can-have-linear-logics/cslib",
+			"codeRoot": "Cslib",
+			"remoteUrl": "https://github.com/leanprover/cslib",
+			"branch": "main",
+			"commit": "50a9ef019579",
+			"totalLeanFiles": 341,
+			"logicFileCount": 25,
+			"logicRoots": [
+				{
+					"name": "Logics",
+					"relPath": "Cslib/Logics",
+					"fileCount": 21,
+					"files": [],
+					"dirs": [
+						{
+							"name": "Propositional",
+							"relPath": "Cslib/Logics/Propositional",
+							"fileCount": 3,
+							"files": [
+								{
+									"name": "Defs.lean",
+									"relPath": "Cslib/Logics/Propositional/Defs.lean",
+									"lineCount": 120,
+									"decls": [
+										{ "line": 43, "kind": "inductive", "name": "Proposition" },
+										{ "line": 91, "kind": "abbrev", "name": "IPL" }
+									]
+								},
+								{
+									"name": "Basic.lean",
+									"relPath": "Cslib/Logics/Propositional/NaturalDeduction/Basic.lean",
+									"lineCount": 180,
+									"decls": [
+										{ "line": 86, "kind": "abbrev", "name": "Sequent" },
+										{ "line": 93, "kind": "inductive", "name": "Derivation" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "LinearLogic",
+							"relPath": "Cslib/Logics/LinearLogic",
+							"fileCount": 5,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Cslib/Logics/LinearLogic/CLL/Basic.lean",
+									"lineCount": 280,
+									"decls": [
+										{ "line": 29, "kind": "inductive", "name": "Proposition" },
+										{ "line": 66, "kind": "inductive", "name": "Proposition.Context" },
+										{ "line": 169, "kind": "abbrev", "name": "Sequent" }
+									]
+								},
+								{
+									"name": "MLL.lean",
+									"relPath": "Cslib/Logics/LinearLogic/CLL/MLL.lean",
+									"lineCount": 203,
+									"decls": [
+										{ "line": 37, "kind": "def", "name": "Proposition.IsMLL" },
+										{ "line": 100, "kind": "def", "name": "Proof.IsMLL" }
+									]
+								},
+								{
+									"name": "Basic.lean",
+									"relPath": "Cslib/Logics/LinearLogic/CLL/PhaseSemantics/Basic.lean",
+									"lineCount": 190,
+									"decls": [
+										{ "line": 69, "kind": "class", "name": "PhaseSpace" },
+										{ "line": 108, "kind": "def", "name": "biorthogonalClosure" }
+									]
+								},
+								{
+									"name": "CutElimination.lean",
+									"relPath": "Cslib/Logics/LinearLogic/CLL/CutElimination.lean",
+									"lineCount": 34,
+									"decls": [{ "line": 20, "kind": "abbrev", "name": "CutFreeProof" }]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Modal",
+							"relPath": "Cslib/Logics/Modal",
+							"fileCount": 9,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Cslib/Logics/Modal/Basic.lean",
+									"lineCount": 130,
+									"decls": [{ "line": 42, "kind": "inductive", "name": "Proposition" }]
+								},
+								{
+									"name": "Semantics.lean",
+									"relPath": "Cslib/Logics/Modal/Semantics.lean",
+									"lineCount": 160,
+									"decls": [
+										{ "line": 21, "kind": "structure", "name": "Model" },
+										{ "line": 27, "kind": "def", "name": "Satisfies" }
+									]
+								},
+								{
+									"name": "Basic.lean",
+									"relPath": "Cslib/Logics/Modal/Unimodal/Basic.lean",
+									"lineCount": 340,
+									"decls": [
+										{ "line": 312, "kind": "abbrev", "name": "Model" },
+										{ "line": 315, "kind": "abbrev", "name": "Proposition" }
+									]
+								},
+								{
+									"name": "Cube.lean",
+									"relPath": "Cslib/Logics/Modal/Unimodal/Cube.lean",
+									"lineCount": 155,
+									"decls": [{ "line": 30, "kind": "def", "name": "K" }]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "HML",
+							"relPath": "Cslib/Logics/HML",
+							"fileCount": 1,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Cslib/Logics/HML/Basic.lean",
+									"lineCount": 140,
+									"decls": [
+										{ "line": 59, "kind": "abbrev", "name": "Proposition" },
+										{ "line": 62, "kind": "structure", "name": "Model" },
+										{ "line": 69, "kind": "def", "name": "Model.toModal" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "BTL",
+							"relPath": "Cslib/Logics/BTL",
+							"fileCount": 1,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Cslib/Logics/BTL/Basic.lean",
+									"lineCount": 110,
+									"decls": [
+										{ "line": 35, "kind": "inductive", "name": "Direction" },
+										{ "line": 48, "kind": "abbrev", "name": "Proposition" },
+										{ "line": 64, "kind": "structure", "name": "Model" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Kleene",
+							"relPath": "Cslib/Logics/Kleene",
+							"fileCount": 1,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "Cslib/Logics/Kleene/Basic.lean",
+									"lineCount": 270,
+									"decls": [
+										{ "line": 59, "kind": "inductive", "name": "Value" },
+										{ "line": 173, "kind": "def", "name": "InfoLE" }
+									]
+								}
+							],
+							"dirs": []
+						}
+					]
+				},
+				{
+					"name": "Logic",
+					"relPath": "Cslib/Foundations/Logic",
+					"fileCount": 4,
+					"files": [
+						{
+							"name": "Operators.lean",
+							"relPath": "Cslib/Foundations/Logic/Operators.lean",
+							"lineCount": 100,
+							"decls": [
+								{ "line": 27, "kind": "class", "name": "HasAnd" },
+								{ "line": 65, "kind": "class", "name": "HasImp" }
+							]
+						},
+						{
+							"name": "Defs.lean",
+							"relPath": "Cslib/Foundations/Logic/InferenceSystem/Defs.lean",
+							"lineCount": 80,
+							"decls": [
+								{ "line": 31, "kind": "class", "name": "InferenceSystem" },
+								{ "line": 54, "kind": "def", "name": "DerivableIn" }
+							]
+						}
+					],
+					"dirs": []
+				}
+			]
+		},
+		"cslib-frontier": {
+			"id": "cslib-frontier",
+			"rootPath": "/home/srghma/projects/lean-projects-that-can-have-linear-logics/cslib-frontier",
+			"codeRoot": "CslibFrontier",
+			"remoteUrl": "https://github.com/cslib-community/cslib-frontier",
+			"branch": "main",
+			"commit": "deba4e6e6b6d",
+			"totalLeanFiles": 17582,
+			"logicFileCount": 829,
+			"logicRoots": [
+				{
+					"name": "Logics",
+					"relPath": "CslibFrontier/Logics",
+					"fileCount": 823,
+					"files": [],
+					"dirs": [
+						{
+							"name": "Propositional",
+							"relPath": "CslibFrontier/Logics/Propositional",
+							"fileCount": 573,
+							"files": [
+								{
+									"name": "Semantics.lean",
+									"relPath": "CslibFrontier/Logics/Propositional/Semantics.lean",
+									"lineCount": 120,
+									"decls": [{ "line": 47, "kind": "def", "name": "eval" }]
+								},
+								{
+									"name": "CNF.lean",
+									"relPath": "CslibFrontier/Logics/Propositional/CNF.lean",
+									"lineCount": 140,
+									"decls": [
+										{ "line": 64, "kind": "abbrev", "name": "Clause" },
+										{ "line": 67, "kind": "abbrev", "name": "CNF" }
+									]
+								},
+								{
+									"name": "DNF.lean",
+									"relPath": "CslibFrontier/Logics/Propositional/DNF.lean",
+									"lineCount": 150,
+									"decls": [{ "line": 50, "kind": "abbrev", "name": "DNF" }]
+								},
+								{
+									"name": "Resolution.lean",
+									"relPath": "CslibFrontier/Logics/Propositional/Resolution.lean",
+									"lineCount": 240,
+									"decls": [
+										{ "line": 66, "kind": "def", "name": "Clause.resolvent" },
+										{ "line": 162, "kind": "inductive", "name": "CNF.Derives" }
+									]
+								},
+								{
+									"name": "Frege.lean",
+									"relPath": "CslibFrontier/Logics/Propositional/Frege.lean",
+									"lineCount": 180,
+									"decls": [
+										{ "line": 78, "kind": "abbrev", "name": "Formula" },
+										{ "line": 99, "kind": "inductive", "name": "IsAxiom" }
+									]
+								},
+								{
+									"name": "ExtendedFrege.lean",
+									"relPath": "CslibFrontier/Logics/Propositional/ExtendedFrege.lean",
+									"lineCount": 450,
+									"decls": [{ "line": 95, "kind": "inductive", "name": "IsProof" }]
+								},
+								{
+									"name": "CuttingPlanes.lean",
+									"relPath": "CslibFrontier/Logics/Propositional/CuttingPlanes.lean",
+									"lineCount": 220,
+									"decls": [
+										{ "line": 104, "kind": "structure", "name": "Ineq" },
+										{ "line": 166, "kind": "def", "name": "Holds" }
+									]
+								},
+								{
+									"name": "StabbingPlanes.lean",
+									"relPath": "CslibFrontier/Logics/Propositional/StabbingPlanes.lean",
+									"lineCount": 200,
+									"decls": [
+										{ "line": 109, "kind": "structure", "name": "FarkasCert" },
+										{ "line": 135, "kind": "inductive", "name": "Tree" }
+									]
+								},
+								{
+									"name": "QBF.lean",
+									"relPath": "CslibFrontier/Logics/Propositional/QBF.lean",
+									"lineCount": 280,
+									"decls": [
+										{ "line": 76, "kind": "inductive", "name": "QBF" },
+										{ "line": 104, "kind": "def", "name": "eval" }
+									]
+								}
+							],
+							"dirs": [
+								{
+									"name": "Algebraic",
+									"relPath": "CslibFrontier/Logics/Propositional/Algebraic",
+									"fileCount": 56,
+									"files": [
+										{
+											"name": "Proof.lean",
+											"relPath": "CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/Proof.lean",
+											"lineCount": 160,
+											"decls": [{ "line": 102, "kind": "inductive", "name": "IsProof" }]
+										},
+										{
+											"name": "Proof.lean",
+											"relPath": "CslibFrontier/Logics/Propositional/Algebraic/Nullstellensatz/Proof.lean",
+											"lineCount": 230,
+											"decls": [{ "line": 200, "kind": "def", "name": "IsProof" }]
+										},
+										{
+											"name": "Basic.lean",
+											"relPath": "CslibFrontier/Logics/Propositional/Algebraic/SumOfSquares/Basic.lean",
+											"lineCount": 210,
+											"decls": [
+												{ "line": 93, "kind": "structure", "name": "Refutation" },
+												{ "line": 188, "kind": "structure", "name": "PseudoExpectation" }
+											]
+										},
+										{
+											"name": "PolynomialCalculus.lean",
+											"relPath": "CslibFrontier/Logics/Propositional/Algebraic/IPS/PolynomialCalculus.lean",
+											"lineCount": 260,
+											"decls": [{ "line": 234, "kind": "def", "name": "IsLinearProof" }]
+										}
+									],
+									"dirs": []
+								},
+								{
+									"name": "PseudoBoolean",
+									"relPath": "CslibFrontier/Logics/Propositional/PseudoBoolean",
+									"fileCount": 39,
+									"files": [
+										{
+											"name": "CuttingPlanes.lean",
+											"relPath": "CslibFrontier/Logics/Propositional/PseudoBoolean/CuttingPlanes.lean",
+											"lineCount": 180,
+											"decls": [{ "line": 128, "kind": "def", "name": "PBConstr.termIneq" }]
+										}
+									],
+									"dirs": []
+								}
+							]
+						},
+						{
+							"name": "FirstOrder",
+							"relPath": "CslibFrontier/Logics/FirstOrder",
+							"fileCount": 175,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "CslibFrontier/Logics/FirstOrder/Basic.lean",
+									"lineCount": 140,
+									"decls": [
+										{ "line": 93, "kind": "def", "name": "atVar" },
+										{ "line": 108, "kind": "def", "name": "rel" }
+									]
+								},
+								{
+									"name": "Basic.lean",
+									"relPath": "CslibFrontier/Logics/FirstOrder/EhrenfeuchtFraisse/Basic.lean",
+									"lineCount": 140,
+									"decls": [
+										{ "line": 87, "kind": "structure", "name": "PartialIso" },
+										{ "line": 111, "kind": "def", "name": "DuplicatorWins" }
+									]
+								},
+								{
+									"name": "Gaifman.lean",
+									"relPath": "CslibFrontier/Logics/FirstOrder/Locality/Gaifman.lean",
+									"lineCount": 220,
+									"decls": [
+										{ "line": 83, "kind": "def", "name": "gaifmanGraph" },
+										{ "line": 199, "kind": "structure", "name": "IsNbhdIso" }
+									]
+								},
+								{
+									"name": "Sentence.lean",
+									"relPath": "CslibFrontier/Logics/FirstOrder/Trakhtenbrot/Sentence.lean",
+									"lineCount": 130,
+									"decls": [{ "line": 107, "kind": "def", "name": "singleRel" }]
+								},
+								{
+									"name": "LeastFixedPoint.lean",
+									"relPath": "CslibFrontier/Logics/FirstOrder/Operator/LeastFixedPoint.lean",
+									"lineCount": 110,
+									"decls": [
+										{ "line": 68, "kind": "abbrev", "name": "RawFormula" },
+										{ "line": 72, "kind": "abbrev", "name": "Formula" }
+									]
+								},
+								{
+									"name": "Basic.lean",
+									"relPath": "CslibFrontier/Logics/FirstOrder/FiniteVariable/Basic.lean",
+									"lineCount": 150,
+									"decls": [{ "line": 97, "kind": "inductive", "name": "GenFormula" }]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "SecondOrder",
+							"relPath": "CslibFrontier/Logics/SecondOrder",
+							"fileCount": 38,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "CslibFrontier/Logics/SecondOrder/Basic.lean",
+									"lineCount": 160,
+									"decls": [
+										{ "line": 78, "kind": "inductive", "name": "BoundedFormula" },
+										{ "line": 103, "kind": "def", "name": "Realize" }
+									]
+								},
+								{
+									"name": "Monadic.lean",
+									"relPath": "CslibFrontier/Logics/SecondOrder/Monadic.lean",
+									"lineCount": 180,
+									"decls": [{ "line": 87, "kind": "def", "name": "IsMonadic" }]
+								},
+								{
+									"name": "Basic.lean",
+									"relPath": "CslibFrontier/Logics/SecondOrder/WordMSO/Basic.lean",
+									"lineCount": 130,
+									"decls": [
+										{ "line": 76, "kind": "inductive", "name": "Formula" },
+										{ "line": 99, "kind": "def", "name": "Realize" }
+									]
+								},
+								{
+									"name": "Basic.lean",
+									"relPath": "CslibFrontier/Logics/SecondOrder/TreeMSO/Basic.lean",
+									"lineCount": 140,
+									"decls": [
+										{ "line": 77, "kind": "inductive", "name": "Formula" },
+										{ "line": 101, "kind": "def", "name": "Realize" }
+									]
+								},
+								{
+									"name": "S2S.lean",
+									"relPath": "CslibFrontier/Logics/SecondOrder/S2S.lean",
+									"lineCount": 170,
+									"decls": [
+										{ "line": 99, "kind": "inductive", "name": "Formula" },
+										{ "line": 121, "kind": "def", "name": "Realize" }
+									]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Temporal",
+							"relPath": "CslibFrontier/Logics/Temporal",
+							"fileCount": 1,
+							"files": [
+								{
+									"name": "LTLToBuchiAndSatisfiability.lean",
+									"relPath": "CslibFrontier/Logics/Temporal/LTLToBuchiAndSatisfiability.lean",
+									"lineCount": 180,
+									"decls": [{ "line": 53, "kind": "inductive", "name": "Formula" }]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "Paraconsistent",
+							"relPath": "CslibFrontier/Logics/Paraconsistent",
+							"fileCount": 2,
+							"files": [
+								{
+									"name": "TruthValue.lean",
+									"relPath": "CslibFrontier/Logics/Paraconsistent/TruthValue.lean",
+									"lineCount": 650,
+									"decls": [{ "line": 73, "kind": "inductive", "name": "TruthValue" }]
+								},
+								{
+									"name": "InfiniteValued.lean",
+									"relPath": "CslibFrontier/Logics/Paraconsistent/InfiniteValued.lean",
+									"lineCount": 964,
+									"decls": [{ "line": 135, "kind": "inductive", "name": "Formula" }]
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "BoundedArithmetic",
+							"relPath": "CslibFrontier/Logics/BoundedArithmetic",
+							"fileCount": 5,
+							"files": [
+								{
+									"name": "VPV.lean",
+									"relPath": "CslibFrontier/Logics/BoundedArithmetic/VPV.lean",
+									"lineCount": 1332,
+									"decls": []
+								}
+							],
+							"dirs": []
+						},
+						{
+							"name": "RealArithmetic",
+							"relPath": "CslibFrontier/Logics/RealArithmetic",
+							"fileCount": 12,
+							"files": [
+								{
+									"name": "Basic.lean",
+									"relPath": "CslibFrontier/Logics/RealArithmetic/Basic.lean",
+									"lineCount": 160,
+									"decls": [
+										{ "line": 45, "kind": "inductive", "name": "Term" },
+										{ "line": 63, "kind": "inductive", "name": "Formula" }
+									]
+								}
+							],
+							"dirs": []
+						}
+					]
+				},
+				{
+					"name": "Logic",
+					"relPath": "CslibFrontier/Foundations/Logic",
+					"fileCount": 2,
+					"files": [
+						{
+							"name": "IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean",
+							"relPath": "CslibFrontier/Foundations/Logic/IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean",
+							"lineCount": 420,
+							"decls": [
+								{ "line": 188, "kind": "inductive", "name": "IPCProvable" },
+								{ "line": 216, "kind": "inductive", "name": "HilbertProv" }
+							]
+						},
+						{
+							"name": "StoneDualityUltrafiltersLosAndCompactness.lean",
+							"relPath": "CslibFrontier/Foundations/Logic/StoneDualityUltrafiltersLosAndCompactness.lean",
+							"lineCount": 1327,
+							"decls": []
+						}
+					],
+					"dirs": []
+				},
+				{
+					"name": "(root-logic-files)",
+					"relPath": "CslibFrontier",
+					"fileCount": 4,
+					"files": [
+						{
+							"name": "Hoare.lean",
+							"relPath": "CslibFrontier/DataStructure/StateTransition/Hoare.lean",
+							"lineCount": 150,
+							"decls": [{ "line": 51, "kind": "def", "name": "Hoare" }]
+						},
+						{
+							"name": "CostHoare.lean",
+							"relPath": "CslibFrontier/DataStructure/StateTransition/CostHoare.lean",
+							"lineCount": 210,
+							"decls": [{ "line": 62, "kind": "def", "name": "StateTransitionSpec.CostHoare" }]
+						},
+						{
+							"name": "WP.lean",
+							"relPath": "CslibFrontier/DataStructure/StateTransition/WP.lean",
+							"lineCount": 140,
+							"decls": [{ "line": 55, "kind": "def", "name": "wp" }]
+						},
+						{
+							"name": "WP.lean",
+							"relPath": "CslibFrontier/Computability/Program/WP.lean",
+							"lineCount": 182,
+							"decls": [{ "line": 54, "kind": "def", "name": "WP" }]
+						}
+					],
+					"dirs": []
+				}
+			]
+		},
+		"manyvalued": {
+			"id": "manyvalued",
+			"rootPath": "/home/srghma/projects/lean-projects-that-can-have-linear-logics/manyvalued",
+			"codeRoot": "Manyvalued",
+			"remoteUrl": "https://github.com/cslib-community/manyvalued",
+			"branch": "main",
+			"commit": "aafa5ec2f6ab",
+			"totalLeanFiles": 11,
+			"logicFileCount": 11,
+			"logicRoots": [
+				{
+					"name": "Logics",
+					"relPath": "Manyvalued/Logics",
+					"fileCount": 11,
+					"files": [],
+					"dirs": [
+						{
+							"name": "Kleene",
+							"relPath": "Manyvalued/Logics/Kleene",
+							"fileCount": 11,
+							"files": [
+								{
+									"name": "Semantics.lean",
+									"relPath": "Manyvalued/Logics/Kleene/Semantics.lean",
+									"lineCount": 140,
+									"decls": [
+										{ "line": 55, "kind": "inductive", "name": "Formula" },
+										{ "line": 82, "kind": "def", "name": "Value.not" }
+									]
+								},
+								{
+									"name": "SignedFormula.lean",
+									"relPath": "Manyvalued/Logics/Kleene/SignedFormula.lean",
+									"lineCount": 160,
+									"decls": [
+										{ "line": 74, "kind": "abbrev", "name": "SignedFormula" },
+										{ "line": 84, "kind": "def", "name": "Signed.Satisfies" }
+									]
+								},
+								{
+									"name": "Basic.lean",
+									"relPath": "Manyvalued/Logics/Kleene/SequentCalculus/Basic.lean",
+									"lineCount": 363,
+									"decls": [
+										{ "line": 86, "kind": "abbrev", "name": "Sequent" },
+										{ "line": 201, "kind": "inductive", "name": "Derivation" },
+										{ "line": 284, "kind": "def", "name": "CutFree" }
+									]
+								},
+								{
+									"name": "Basic.lean",
+									"relPath": "Manyvalued/Logics/Kleene/NaturalDeduction/Basic.lean",
+									"lineCount": 275,
+									"decls": [
+										{ "line": 85, "kind": "abbrev", "name": "Ctx" },
+										{ "line": 93, "kind": "inductive", "name": "Derivation" },
+										{ "line": 164, "kind": "abbrev", "name": "Judgement" }
+									]
+								}
+							],
+							"dirs": []
+						}
+					]
+				}
+			]
+		}
+	}
+}
