@@ -66,6 +66,19 @@ def stuckByPropext : Nat :=
 #reduce stuckByPropext         -- stuck: Eq.rec ... not_refl (not `0`)
 #eval stuckByPropext           -- 0 (proofs erased at runtime)
 
+-- >>> HOW LEAN HANDLES IT IN PRACTICE (prove `=` instead of `rfl`):
+-- `rfl` fails because `stuckByPropext` does not reduce to `0`:
+-- example : stuckByPropext = 0 := rfl
+
+theorem eq_rec_const {α : Sort _} {a b : α} {β : Sort _} (x : β) (h : a = b) :
+    @Eq.rec α a (fun _ _ => β) x b h = x := by
+  cases h
+  rfl
+
+theorem stuckByPropext_eq : stuckByPropext = 0 :=
+  eq_rec_const 0 by_propext_not_by_refl
+
+
 -- Canonicity breaks under `#reduce` with `Quot.sound` !!!!
 def r (_ _ : Bool) : Prop := True
 def Q : Type := Quot r
@@ -88,6 +101,29 @@ def stuckByQuot : Nat :=
 #reduce stuckByQuot
 #eval stuckByQuot
 
+-- >>> HOW LEAN HANDLES IT IN PRACTICE:
+-- `rfl` fails because `stuckByQuot` is stuck on `q1_eq_q2`:
+-- example : stuckByQuot = 0 := rfl
+
+-- Way 1: rewrite away the stuck `Eq.rec`, then `qToNat q1` reduces by `rfl`:
+theorem stuckByQuot_eq : stuckByQuot = 0 := by
+  unfold stuckByQuot
+  rw [eq_rec_const]
+  rfl
+
+-- Way 2: quotient induction (`Quot.ind`) proves it for *any* `q : Q`,
+-- ignoring whatever stuck equality proof sits inside `q`:
+theorem qToNat_eq_zero (q : Q) : qToNat q = 0 :=
+  Quot.ind (fun _ => rfl) q
+
+theorem stuckByQuot_eq' : stuckByQuot = 0 :=
+  qToNat_eq_zero _
+
+-- Using those propositional `=` proofs in downstream theorems:
+example : stuckByPropext + stuckByQuot = 0 := by
+  simp [stuckByPropext_eq, stuckByQuot_eq]
+
+
 -- 1c. With `Classical.choice`, even `#eval` refuses to run it
 noncomputable def stuckByChoice : Nat :=
   Classical.choice ⟨0⟩
@@ -95,6 +131,20 @@ noncomputable def stuckByChoice : Nat :=
 #print axioms stuckByChoice
 #reduce stuckByChoice
 -- #eval stuckByChoice
+
+-- >>> HOW LEAN HANDLES IT IN PRACTICE:
+-- You CANNOT prove `stuckByChoice = 0`, because `Nonempty Nat : Prop` is
+-- proof-irrelevant (`⟨0⟩` and `⟨42⟩` are definitionally equal):
+theorem choice_indistinguishable :
+    Classical.choice ⟨(0 : Nat)⟩ = Classical.choice ⟨(42 : Nat)⟩ :=
+  rfl
+
+-- Instead, use `Classical.choose` on an `∃`, and recover its property via `choose_spec`:
+noncomputable def choiceZero : Nat :=
+  Classical.choose (⟨0, rfl⟩ : ∃ n : Nat, n = 0)
+
+theorem choiceZero_eq : choiceZero = 0 :=
+  Classical.choose_spec (⟨0, rfl⟩ : ∃ n : Nat, n = 0)
 ```
 </details>
 
