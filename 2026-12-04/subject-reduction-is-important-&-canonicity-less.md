@@ -2,6 +2,7 @@ https://x.com/thinkingheights/status/2134303431523508358
 
 
 <details>
+
 <summary>cubical tt is better than quot?</summary>
 
 
@@ -35,10 +36,20 @@ If you want to actually program in **Cartesian** cubical type theory, the dedica
 
 </details>
 
-TODO:
-1. https://leanprover-community.github.io/archive/stream/113488-general/topic/What.20is.20the.20subject.20reduction.20debate.3F.html
-2. https://github.com/rocq-prover/rocq/issues/10871#issuecomment-540452626
+---------------
 
+TODO:
+
+1. [zulip on why subject reduction is important](https://leanprover-community.github.io/archive/stream/113488-general/topic/What.20is.20the.20subject.20reduction.20debate.3F.html)
+
+2. [Pierre diss on lean](https://github.com/rocq-prover/rocq/issues/10871#issuecomment-540452626)
+
+-----
+
+
+<details>
+
+<summary>lean - canonicity bug</summary>
 
 ```lean
 -- Canonicity breaks under `#reduce` with `propext` !!!!
@@ -85,14 +96,28 @@ noncomputable def stuckByChoice : Nat :=
 #reduce stuckByChoice
 -- #eval stuckByChoice
 ```
+</details>
+
+<details>
+
+<summary>lean - subject reduction bug</summary>
 
 ```lean
 TODO
 ```
+</details>
 
 ---------
 
-> eli5 canonicity vs subject reduction problem. what is the difference btw too? how to identify when looking on coq or lean code?
+<details>
+<summary>
+
+> eli5 canonicity vs subject reduction problem.
+
+what is the difference btw too?
+
+ how to identify when looking on coq or lean code?
+</summary>
 
 ### 1. ELI5: Canonicity vs. Subject Reduction
 
@@ -117,6 +142,7 @@ TODO
 | **Root cause** | **Axioms** (`Quot.sound`, `propext`, `funext`, `Classical.choice`, Coq `Axiom`) with no reduction rules. | **Kernel definitional equality bugs** (non-transitivity, e.g., proof irrelevance + `Prop` elimination, or Coq's old `cofix` unfolding bug). |
 | **Needs free variables?** | **No** — it is specifically about **closed** terms (no variables). | **Usually yes** — often needs a variable `q : Quot R` or `h : Acc R x` to create a stuck term. |
 | **Why CuTT / HITs matter** | In Cubical Type Theory (CuTT), quotient paths and `transport` have **actual computation rules**, so closed `Nat`s reduce all the way to numerals (**canonicity holds**). | CuTT's definitional equality and reduction rules are designed coherently so reduction preserves types (**subject reduction holds**). |
+</details>
 
 
 ---------------
@@ -126,6 +152,7 @@ TODO
 <summary>
 
 > > In Cubical Type Theory (CuTT), quotient paths and transport have actual computation rules
+
 > how it looks in code? in redtt code ? in cooltt code?
 
 </summary>
