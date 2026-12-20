@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:25:42.588Z',
+	generatedAt: '2026-12-20T15:27:25.581Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -1048,7 +1048,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺0 eq 𝗕𝚺₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺0 eq 𝗕𝚺₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 24
+				}
+			]
 		},
 		{
 			id: 'arith-1',
@@ -1057,7 +1066,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺2 eq 𝗕𝚷1)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺2 eq 𝗕𝚷1)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 30
+				}
+			]
 		},
 		{
 			id: 'arith-2',
@@ -1066,7 +1084,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺2 sub 𝗜𝚺2)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺2 sub 𝗜𝚺2)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 22
+				}
+			]
 		},
 		{
 			id: 'arith-3',
@@ -1075,7 +1102,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺₁ eq 𝗕𝚷0)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺₁ eq 𝗕𝚷0)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 28
+				}
+			]
 		},
 		{
 			id: 'arith-4',
@@ -1084,7 +1120,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺₁ sub 𝗜𝚺₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺₁ sub 𝗜𝚺₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 20
+				}
+			]
 		},
 		{
 			id: 'arith-5',
@@ -1093,7 +1138,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗘𝗔 sub 𝗜𝚺₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗘𝗔 sub 𝗜𝚺₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean',
+					declaration: '',
+					line: 74
+				}
+			]
 		},
 		{
 			id: 'arith-6',
@@ -1102,7 +1156,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗘𝗤 ℒₒᵣ sub 𝗥₀)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗘𝗤 ℒₒᵣ sub 𝗥₀)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/R0/Basic.lean',
+					declaration: '',
+					line: 34
+				}
+			]
 		},
 		{
 			id: 'arith-7',
@@ -1111,7 +1174,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝗢𝗽𝗲𝗻 sub 𝗜𝚺₀)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝗢𝗽𝗲𝗻 sub 𝗜𝚺₀)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+					declaration: '',
+					line: 749
+				}
+			]
 		},
 		{
 			id: 'arith-8',
@@ -1120,7 +1192,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚫 2 sub 𝗕𝚺2)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚫 2 sub 𝗕𝚺2)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 58
+				}
+			]
 		},
 		{
 			id: 'arith-9',
@@ -1129,7 +1210,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚫₀ eq 𝗜𝚺₀)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚫₀ eq 𝗜𝚺₀)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Schema/DeltaInduction.lean',
+					declaration: '',
+					line: 104
+				}
+			]
 		},
 		{
 			id: 'arith-10',
@@ -1138,7 +1228,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚫₁ sub 𝗕𝚺₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚫₁ sub 𝗕𝚺₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 56
+				}
+			]
 		},
 		{
 			id: 'arith-11',
@@ -1147,7 +1246,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺2 eq 𝗜𝚷2)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺2 eq 𝗜𝚷2)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 38
+				}
+			]
 		},
 		{
 			id: 'arith-12',
@@ -1156,7 +1264,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺2 sub 𝗣𝗔)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺2 sub 𝗣𝗔)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 60
+				}
+			]
 		},
 		{
 			id: 'arith-13',
@@ -1165,7 +1282,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ sub 𝗜𝚫₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ sub 𝗜𝚫₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 52
+				}
+			]
 		},
 		{
 			id: 'arith-14',
@@ -1174,7 +1300,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ eq 𝗜𝚺⁺₀)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ eq 𝗜𝚺⁺₀)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 32
+				}
+			]
 		},
 		{
 			id: 'arith-15',
@@ -1183,7 +1318,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ sub 𝗜𝚺₀ ∪ 𝝮₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ sub 𝗜𝚺₀ ∪ 𝝮₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean',
+					declaration: '',
+					line: 153
+				}
+			]
 		},
 		{
 			id: 'arith-16',
@@ -1192,7 +1336,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ ∪ 𝝮₁ sub 𝗘𝗔)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ ∪ 𝝮₁ sub 𝗘𝗔)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean',
+					declaration: '',
+					line: 71
+				}
+			]
 		},
 		{
 			id: 'arith-17',
@@ -1201,7 +1354,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ sub 𝗜𝚫 2)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ sub 𝗜𝚫 2)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 54
+				}
+			]
 		},
 		{
 			id: 'arith-18',
@@ -1210,7 +1372,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ eq 𝗜𝚷₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ eq 𝗜𝚷₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 34
+				}
+			]
 		},
 		{
 			id: 'arith-19',
@@ -1219,7 +1390,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ eq 𝗜𝚺⁺₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ eq 𝗜𝚺⁺₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 36
+				}
+			]
 		},
 		{
 			id: 'arith-20',
@@ -1228,7 +1408,22 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ssub 𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ssub 𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					declaration: '',
+					line: 15
+				},
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Second.lean',
+					declaration: '',
+					line: 35
+				}
+			]
 		},
 		{
 			id: 'arith-21',
@@ -1237,7 +1432,22 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ssub 𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Incon 𝗜𝚺₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ssub 𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Incon 𝗜𝚺₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					declaration: '',
+					line: 19
+				},
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Second.lean',
+					declaration: '',
+					line: 40
+				}
+			]
 		},
 		{
 			id: 'arith-22',
@@ -1246,7 +1456,16 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁ ssub 𝗧𝗔)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁ ssub 𝗧𝗔)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					declaration: '',
+					line: 17
+				}
+			]
 		},
 		{
 			id: 'arith-23',
@@ -1255,7 +1474,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗟𝚷1 eq 𝗜𝚺₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗟𝚷1 eq 𝗜𝚺₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 42
+				}
+			]
 		},
 		{
 			id: 'arith-24',
@@ -1264,7 +1492,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗟𝚺1 eq 𝗜𝚺₁)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗟𝚺1 eq 𝗜𝚺₁)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 40
+				}
+			]
 		},
 		{
 			id: 'arith-25',
@@ -1273,7 +1510,16 @@ export default {
 			type: 'eq',
 			source: 'cross-library',
 			label: 'equivalent',
-			note: 'Foundation/Zoo/arithmetic.json (𝗟𝚺2 eq 𝗜𝚺2)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗟𝚺2 eq 𝗜𝚺2)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					declaration: '',
+					line: 44
+				}
+			]
 		},
 		{
 			id: 'arith-26',
@@ -1282,7 +1528,16 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					declaration: '',
+					line: 21
+				}
+			]
 		},
 		{
 			id: 'arith-27',
@@ -1291,7 +1546,16 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					declaration: '',
+					line: 25
+				}
+			]
 		},
 		{
 			id: 'arith-28',
@@ -1300,7 +1564,16 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔))'
+			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔))',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					declaration: '',
+					line: 27
+				}
+			]
 		},
 		{
 			id: 'arith-29',
@@ -1309,7 +1582,16 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ssub 𝗧𝗔)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ssub 𝗧𝗔)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					declaration: '',
+					line: 23
+				}
+			]
 		},
 		{
 			id: 'arith-30',
@@ -1318,7 +1600,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔⁻ sub 𝗜𝗢𝗽𝗲𝗻)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔⁻ sub 𝗜𝗢𝗽𝗲𝗻)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+					declaration: '',
+					line: 286
+				}
+			]
 		},
 		{
 			id: 'arith-31',
@@ -1327,7 +1618,16 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗤 ssub 𝗣𝗔⁻)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗤 ssub 𝗣𝗔⁻)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/PeanoMinus/Basic.lean',
+					declaration: '',
+					line: 576
+				}
+			]
 		},
 		{
 			id: 'arith-32',
@@ -1336,7 +1636,16 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗥 ssub 𝗤)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗥 ssub 𝗤)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean',
+					declaration: '',
+					line: 111
+				}
+			]
 		},
 		{
 			id: 'arith-33',
@@ -1345,7 +1654,16 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Foundation/Zoo/arithmetic.json (𝗥₀ ssub 𝗥)'
+			note: 'Foundation/Zoo/arithmetic.json (𝗥₀ ssub 𝗥)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean',
+					declaration: '',
+					line: 117
+				}
+			]
 		},
 		{
 			id: 'zoo-0',
@@ -1354,7 +1672,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'IPC extends MPC with ex falso quodlibet (⊥ → A). [DOWNGRADED: only non-strict inclusion proved — audit T3.2]'
+			note: 'IPC extends MPC with ex falso quodlibet (⊥ → A). [DOWNGRADED: only non-strict inclusion proved — audit T3.2]',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/Propositional/Hilbert/Basic.lean',
+					declaration: '',
+					line: 89
+				}
+			]
 		},
 		{
 			id: 'zoo-1',
@@ -1363,7 +1690,22 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'CPC extends IPC with Excluded Middle / Double-Negation Elimination. [DOWNGRADED: only non-strict inclusion proved — audit T3.2]'
+			note: 'CPC extends IPC with Excluded Middle / Double-Negation Elimination. [DOWNGRADED: only non-strict inclusion proved — audit T3.2]',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/Propositional/Hilbert/Basic.lean',
+					declaration: '',
+					line: 89
+				},
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Propositional/Defs.lean',
+					declaration: '',
+					line: 91
+				}
+			]
 		},
 		{
 			id: 'zoo-3',
@@ -1372,7 +1714,16 @@ export default {
 			type: 'translation',
 			source: 'cross-library',
 			label: 'translation',
-			note: 'Conservativity proved only for ι=false. Use translation edge + separate conditional conservativity edge. (audit T3.2 zoo-3)'
+			note: 'Conservativity proved only for ι=false. Use translation edge + separate conditional conservativity edge. (audit T3.2 zoo-3)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					declaration: 'ILL.embed',
+					line: 50
+				}
+			]
 		},
 		{
 			id: 'zoo-13',
@@ -1381,7 +1732,16 @@ export default {
 			type: 'translation',
 			source: 'cross-library',
 			label: 'translation',
-			note: 'Girard embedding of ff-free IL formulas into ILL.'
+			note: 'Girard embedding of ff-free IL formulas into ILL.',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					declaration: 'IL.girard',
+					line: 99
+				}
+			]
 		},
 		{
 			id: 'zoo-14',
@@ -1390,7 +1750,16 @@ export default {
 			type: 'translation',
 			source: 'cross-library',
 			label: 'translation',
-			note: 'ILe.T embeds ILᵉ (INC) into ILLᵉ_ι (ILC_ι): Δ ⊢ Γ ↦ !𝒯(Δ) ⊢ 𝒯(Γ).'
+			note: 'ILe.T embeds ILᵉ (INC) into ILLᵉ_ι (ILC_ι): Δ ⊢ Γ ↦ !𝒯(Δ) ⊢ 𝒯(Γ).',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					declaration: 'ILe.T',
+					line: 75
+				}
+			]
 		},
 		{
 			id: 'zoo-15',
@@ -1399,7 +1768,16 @@ export default {
 			type: 'translation',
 			source: 'cross-library',
 			label: 'translation',
-			note: 'CLLneg.T embeds CLL⁻ (CLC) into ILLᵉ_ι (ILC_ι): Δ ⊢ Γ ↦ 𝒯(Δ) ⊢ ?𝒯(Γ).'
+			note: 'CLLneg.T embeds CLL⁻ (CLC) into ILLᵉ_ι (ILC_ι): Δ ⊢ Γ ↦ 𝒯(Δ) ⊢ ?𝒯(Γ).',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					declaration: 'CLLneg.T',
+					line: 129
+				}
+			]
 		},
 		{
 			id: 'zoo-16',
@@ -1408,7 +1786,16 @@ export default {
 			type: 'translation',
 			source: 'cross-library',
 			label: 'translation',
-			note: 'CL.Twn embeds CPC (LK) into ILᵉ (INC): Δ ⊢ Γ ↦ 𝒯(Δ) ⊢ ?𝒯(Γ).'
+			note: 'CL.Twn embeds CPC (LK) into ILᵉ (INC): Δ ⊢ Γ ↦ 𝒯(Δ) ⊢ ?𝒯(Γ).',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					declaration: 'CL.Twn',
+					line: 142
+				}
+			]
 		},
 		{
 			id: 'zoo-17',
@@ -1417,7 +1804,16 @@ export default {
 			type: 'translation',
 			source: 'cross-library',
 			label: 'translation',
-			note: 'CL.Tbang embeds CPC (LK) into CLL⁻ (CLC): Δ ⊢ Γ ↦ !𝒯(Δ) ⊢ 𝒯(Γ).'
+			note: 'CL.Tbang embeds CPC (LK) into CLL⁻ (CLC): Δ ⊢ Γ ↦ !𝒯(Δ) ⊢ 𝒯(Γ).',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					declaration: 'CL.Tbang',
+					line: 88
+				}
+			]
 		},
 		{
 			id: 'zoo-31',
@@ -1426,7 +1822,16 @@ export default {
 			type: 'translation',
 			source: 'cross-library',
 			label: 'specialization',
-			note: 'ALC is a notational variant reusing cslib Kₘ. Use specialization, not strength. (audit T3.2 zoo-31)'
+			note: 'ALC is a notational variant reusing cslib Kₘ. Use specialization, not strength. (audit T3.2 zoo-31)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'alc',
+					file: 'Alc/Basic.lean',
+					declaration: '',
+					line: 14
+				}
+			]
 		},
 		{
 			id: 'zoo-32',
@@ -1435,7 +1840,16 @@ export default {
 			type: 'translation',
 			source: 'cross-library',
 			label: 'specialization',
-			note: 'HML is action-indexed modal alias. Use specialization, not strength. (audit T3.2 zoo-32)'
+			note: 'HML is action-indexed modal alias. Use specialization, not strength. (audit T3.2 zoo-32)',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/HML/Basic.lean',
+					declaration: '',
+					line: 68
+				}
+			]
 		},
 		{
 			id: 'zoo-42',
@@ -1444,7 +1858,22 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Proven in Foundation/ProvabilityLogic/Example.lean: GL ⪱ GL + □⊥.'
+			note: 'Proven in Foundation/ProvabilityLogic/Example.lean: GL ⪱ GL + □⊥.',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					declaration: '',
+					line: 31
+				},
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/GLPlusBoxBot/Basic.lean',
+					declaration: '',
+					line: 54
+				}
+			]
 		},
 		{
 			id: 'zoo-43',
@@ -1453,7 +1882,16 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Proven in Foundation/ProvabilityLogic/Example.lean: GL ⪱ GLα {0}.'
+			note: 'Proven in Foundation/ProvabilityLogic/Example.lean: GL ⪱ GLα {0}.',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					declaration: '',
+					line: 43
+				}
+			]
 		},
 		{
 			id: 'zoo-44',
@@ -1462,7 +1900,16 @@ export default {
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'Proven in Foundation/ProvabilityLogic/Example.lean: GLα {0} ⪱ A.'
+			note: 'Proven in Foundation/ProvabilityLogic/Example.lean: GLα {0} ⪱ A.',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					declaration: '',
+					line: 51
+				}
+			]
 		},
 		{
 			id: 'zoo-45',
@@ -1471,7 +1918,16 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Proven in Foundation/ProvabilityLogic/A/Basic.lean: A ⪱ D. [DOWNGRADED: only non-strict inclusion proved — audit T3.2]'
+			note: 'Proven in Foundation/ProvabilityLogic/A/Basic.lean: A ⪱ D. [DOWNGRADED: only non-strict inclusion proved — audit T3.2]',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/A/Basic.lean',
+					declaration: '',
+					line: 107
+				}
+			]
 		},
 		{
 			id: 'zoo-46',
@@ -1480,8 +1936,370 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Proven in Foundation/ProvabilityLogic/D/Basic.lean: D ⪱ S. [DOWNGRADED: only non-strict inclusion proved — audit T3.2]'
+			note: 'Proven in Foundation/ProvabilityLogic/D/Basic.lean: D ⪱ S. [DOWNGRADED: only non-strict inclusion proved — audit T3.2]',
+			status: 'verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/D/Basic.lean',
+					declaration: '',
+					line: 38
+				}
+			]
 		}
 	],
-	auditEdges: []
+	auditEdges: [
+		{
+			id: 'zoo-2',
+			from: 'mpc',
+			to: 'ile',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: Proved statement is LJm→INC conservativity, not MPC→ILE. Replace with il-ljm → inc (conservative-extension). (audit: T3.2 zoo-2: wrong source system)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-9',
+			from: 'boolean-clones',
+			to: 'cpc',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'QUARANTINED: Boolean clones are operation algebras, not sublogics of CPC. Use algebraic-classification edge instead. (audit: T3.2 zoo-9: wrong-kind)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-10',
+			from: 'boolean-clones',
+			to: 'polymorphism',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: Strength relation between two frameworks (boolean-clones → polymorphism). Use specialization edge. (audit: T3.2 zoo-10: wrong-kind)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-11',
+			from: 'prop-proof-complexity',
+			to: 'cpc',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'QUARANTINED: Proof systems are not sublogics of CPC. Use per-calculus proof-calculus-for edges. (audit: T3.2 zoo-11: wrong-kind)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-12',
+			from: 'cpc',
+			to: 'qbf',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: QBF is separate inductive. Only CNF embedding found, not general inclusion. (audit: T3.2 zoo-12: unsupported as general inclusion)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-18',
+			from: 'ipc',
+			to: 'ifol',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: No propositional-fragment theorem between IPC and IFOL found. Use fragment-of after adding embedding. (audit: T3.2 zoo-18: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-19',
+			from: 'cpc',
+			to: 'fol-classical',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: No CPC-fragment theorem between CPC and FOL found. (audit: T3.2 zoo-19: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-20',
+			from: 'ifol',
+			to: 'fol-classical',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: Intuitionistic and classical FOL syntax are separate. Use axiomatic-extension only after bridge. (audit: T3.2 zoo-20: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-24',
+			from: 'word-mso',
+			to: 'sol',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: No word-MSO→SOL bridge found. Monadic.lean concerns monadic ESO, not full bridge. (audit: T3.2 zoo-24: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-25',
+			from: 'tree-mso',
+			to: 'sol',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: No SOL embedding for TreeMSO found. (audit: T3.2 zoo-25: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-26',
+			from: 's2s',
+			to: 'sol',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: S2S explicitly distinct from finite TreeMSO. No SOL bridge found. (audit: T3.2 zoo-26: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-27',
+			from: 'word-mso',
+			to: 'tree-mso',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: No unary-chain translation from WordMSO to TreeMSO found. (audit: T3.2 zoo-27: unverified)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-28',
+			from: 'tree-mso',
+			to: 's2s',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: No finite-subtree translation from TreeMSO to S2S found. (audit: T3.2 zoo-28: unverified)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-29',
+			from: 'sol',
+			to: 'hol',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: CSwL HOL is pedagogical. No compiled SOL→HOL bridge found. (audit: T3.2 zoo-29: wrong-kind/unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-30',
+			from: 'cpc',
+			to: 'modal',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: No CPC inclusion theorem for modal logic found. Use K-over-CPC axiomatic-extension after adding one. (audit: T3.2 zoo-30: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-33',
+			from: 'modal',
+			to: 'btl',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: BTL proposition is alias of modal proposition. Direction is reversed: use BTL→modal specialization. (audit: T3.2 zoo-33: wrong direction)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-34',
+			from: 'modal',
+			to: 'fol-classical',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: Only CSwL documentation claim found. No Lean standard translation theorem. (audit: T3.2 zoo-34: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-36',
+			from: 'btl',
+			to: 'fol-classical',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: No standard-translation theorem for BTL found. (audit: T3.2 zoo-36: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-37',
+			from: 'ltl',
+			to: 'word-mso',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: LTL is over ωSequence, WordMSO FO[<] is over finite List words. Different domains. (audit: T3.2 zoo-37: wrong domain)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-38',
+			from: 'ltl',
+			to: 'fol-classical',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: Only documentation claim for Kamp theorem. No Lean translation found. (audit: T3.2 zoo-38: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-39',
+			from: 'sea-battle',
+			to: 'btl',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: SeaBattle is Battleship grammar/game, not future contingents. Not a temporal logic. (audit: T3.2 zoo-39: wrong)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-40',
+			from: 'modal',
+			to: 'prov:GL',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: GL is K4+Löb, not extension of every multimodal Kₘ. Add K4 node first. (audit: T3.2 zoo-40: wrong target)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-41',
+			from: 'modal',
+			to: 'prov:Grz',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: Grz is 4+T+Grz, not generic modal extension. Add S4 node first. (audit: T3.2 zoo-41: wrong target)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-47',
+			from: 'ipc',
+			to: 'prov:Grz',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: Formal GMT result is IPC→S4, not IPC→Grz. Grz GMT theorem not found. (audit: T3.2 zoo-47: wrong target/partial)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-48',
+			from: 'fol-classical',
+			to: 'arith:𝗘𝗤 ℒₒᵣ',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: EQ is a theory in arbitrary FOL language. Use "EQ formulated-in fol-classical", not FOL→EQ translation. (audit: T3.2 zoo-48: wrong direction/kind)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-49',
+			from: 'bounded-arith-vpv',
+			to: 'arith:𝗜𝚺₀ ∪ 𝝮₁',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: No formal relation between VPV and IΣ₀+Ω₁ found. KPT file explicitly disclaims PV/PV₁ connection. (audit: T2.3/T3.2 zoo-49: unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-50',
+			from: 'bounded-arith-vpv',
+			to: 'sol',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'QUARANTINED: VPV is two-sorted bounded arithmetic, not a fragment of SOL. No bridge proved. (audit: T2.3/T3.2 zoo-50: wrong-kind, unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-51',
+			from: 'fol-classical',
+			to: 'real-arithmetic',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: RealArithmetic is polynomial formulas, not full FOL ℝ. No Tarski–Seidenberg theorem found. (audit: T3.2 zoo-51: wrong direction/unsupported)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-54',
+			from: 'prov:GL',
+			to: 'arith:𝗣𝗔',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: Proved relation is PL(PA) ≊ GL, not a plain translation. Use provability-logic-of edge. (audit: T3.2 zoo-54: wrong-kind)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-55',
+			from: 'prov:S',
+			to: 'arith:𝗧𝗔',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: Proved relation is PL(PA,TA) ≊ S, not S→TA translation. Use provability-logic-of edge. (audit: T3.2 zoo-55: wrong-kind)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-56',
+			from: 'prov:GLAlpha0',
+			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: Proved relation is PL(PA,PA+Con) ≊ GLα{0}. Use relative-provability-logic edge. (audit: T3.2 zoo-56: wrong-kind)',
+			status: 'rejected',
+			evidence: []
+		},
+		{
+			id: 'zoo-57',
+			from: 'prov:GLPlusBoxBot1',
+			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'QUARANTINED: Proved relation is PL(PA∪Incon PA) ≊ GL+□⊥1. Use relative-provability-logic edge. (audit: T3.2 zoo-57: wrong-kind)',
+			status: 'rejected',
+			evidence: []
+		}
+	]
 } satisfies LogicZooPayload;

@@ -149,6 +149,10 @@ export interface LogicZooEdge {
 	source: ZooEdgeSource;
 	label?: string;
 	note?: string;
+	/** Verification status of the relation */
+	status?: 'verified' | 'unverified' | 'rejected';
+	/** Evidence references (file:line) for this relation */
+	evidence?: EvidenceRef[];
 }
 
 export interface LogicZooPayload {

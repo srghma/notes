@@ -98,12 +98,15 @@ export function buildZooPayloadFromCatalog(cat: LogicCatalog): LogicZooPayload {
 	const auditEdges: LogicZooEdge[] = [];
 
 	for (const rel of cat.relations) {
-		// Skip rejected relations — their endpoints may reference removed nodes
-		if (rel.status === 'rejected') continue;
 		const from = rel.weaker ?? rel.from;
 		const to = rel.stronger ?? rel.to;
 		if (!from || !to) continue;
-		if (!nodeIds.has(from) || !nodeIds.has(to)) continue;
+		// For rejected relations, endpoints may reference removed nodes —
+		// only include in audit if both endpoints still exist
+		if (!nodeIds.has(from) || !nodeIds.has(to)) {
+			if (rel.status === 'rejected') continue; // can't show audit edge with missing endpoint
+			continue;
+		}
 
 		const edgeType = mapRelationKindToEdgeType(rel.kind);
 		const baseEdge: LogicZooEdge = {
@@ -113,7 +116,9 @@ export function buildZooPayloadFromCatalog(cat: LogicCatalog): LogicZooPayload {
 			type: edgeType,
 			source: 'cross-library',
 			label: rel.kind,
-			note: rel.note
+			note: rel.note,
+			status: rel.status,
+			evidence: rel.evidence
 		};
 
 		if (rel.status === 'verified') {

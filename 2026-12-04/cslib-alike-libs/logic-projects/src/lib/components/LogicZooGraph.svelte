@@ -56,6 +56,7 @@
 	let onlySelectedRepo = $state(false);
 	let showTranslations = $state(true);
 	let showEdgeLabels = $state(false);
+	let showAudit = $state(false);
 	let strongerTop = $state(true);
 	let search = $state('');
 	let selectedNodeId = $state<string | null>(null);
@@ -90,7 +91,8 @@
 	const visibleNodeSet = $derived(new SvelteSet(visibleNodes.map((n) => n.id)));
 
 	const visibleEdges = $derived.by(() => {
-		return zooData.edges.filter((edge) => {
+		const allEdges = showAudit ? [...zooData.edges, ...(zooData.auditEdges ?? [])] : zooData.edges;
+		return allEdges.filter((edge) => {
 			if (!showTranslations && edge.type === 'translation') return false;
 			return visibleNodeSet.has(edge.from) && visibleNodeSet.has(edge.to);
 		});
@@ -139,7 +141,8 @@
 		const equiv: { edge: LogicZooEdge; other: LogicZooNode }[] = [];
 		const translations: { edge: LogicZooEdge; other: LogicZooNode; dir: 'out' | 'in' }[] = [];
 
-		for (const e of zooData.edges) {
+		const allEdges = showAudit ? [...zooData.edges, ...(zooData.auditEdges ?? [])] : zooData.edges;
+		for (const e of allEdges) {
 			if (e.from !== selectedNode.id && e.to !== selectedNode.id) continue;
 			const otherId = e.from === selectedNode.id ? e.to : e.from;
 			const other = nodeLookup.get(otherId);
@@ -161,7 +164,8 @@
 		return { stronger, weaker, equiv, translations };
 	});
 
-	function edgeStroke(type: ZooEdgeType, highlighted: boolean): string {
+	function edgeStroke(type: ZooEdgeType, highlighted: boolean, status?: string): string {
+		if (status === 'rejected') return highlighted ? '#f87171' : '#991b1b';
 		if (type === 'translation') return highlighted ? '#38bdf8' : '#0284c7';
 		if (type === 'eq') return highlighted ? '#f59e0b' : '#d97706';
 		if (type === 'sub') return highlighted ? '#cbd5e1' : '#64748b';
@@ -284,6 +288,10 @@
 				<label class="inline-flex cursor-pointer items-center gap-1.5">
 					<input type="checkbox" bind:checked={showEdgeLabels} class="accent-indigo-500" />
 					<span>Show edge labels</span>
+				</label>
+				<label class="inline-flex cursor-pointer items-center gap-1.5">
+					<input type="checkbox" bind:checked={showAudit} class="accent-red-500" />
+					<span class="text-red-400">Audit mode (rejected)</span>
 				</label>
 				<button
 					type="button"
@@ -443,17 +451,20 @@
 					{#each layout.edges as item (item.edge.id)}
 						{@const hi = isEdgeHighlighted(item.edge)}
 						{@const dim = isEdgeDimmed(item.edge)}
-						<g opacity={dim ? 0.14 : hi ? 1 : 0.72}>
+						{@const rejected = item.edge.status === 'rejected'}
+						<g opacity={dim ? 0.14 : hi ? 1 : rejected ? 0.4 : 0.72}>
 							<path
 								d={item.path}
 								fill="none"
-								stroke={edgeStroke(item.edge.type, hi)}
+								stroke={edgeStroke(item.edge.type, hi, item.edge.status)}
 								stroke-width={hi ? 2.2 : 1.4}
-								stroke-dasharray={item.edge.type === 'sub'
-									? '5 4'
-									: item.edge.type === 'translation'
-										? '2 4'
-										: undefined}
+								stroke-dasharray={rejected
+									? '3 3'
+									: item.edge.type === 'sub'
+										? '5 4'
+										: item.edge.type === 'translation'
+											? '2 4'
+											: undefined}
 								marker-end={item.edge.type === 'eq'
 									? undefined
 									: hi
@@ -748,6 +759,25 @@
 						</div>
 					{/if}
 				</div>
+
+				<!-- Evidence References -->
+				{#if selectedNodeRelations.stronger.some((r) => r.edge.evidence?.length) || selectedNodeRelations.weaker.some((r) => r.edge.evidence?.length) || selectedNodeRelations.equiv.some((r) => r.edge.evidence?.length) || selectedNodeRelations.translations.some((r) => r.edge.evidence?.length)}
+					<div class="mt-4 border-t border-zinc-800 pt-3">
+						<div class="text-[11px] font-semibold tracking-wide text-zinc-400 uppercase">
+							Evidence References
+						</div>
+						<div class="mt-1.5 space-y-1">
+							{#each [...selectedNodeRelations.stronger, ...selectedNodeRelations.weaker, ...selectedNodeRelations.equiv, ...selectedNodeRelations.translations] as rel (rel.edge.id)}
+								{#each rel.edge.evidence ?? [] as ev, evIdx (evIdx)}
+									<div class="rounded bg-zinc-950 px-2 py-1 font-mono text-[10px] text-zinc-500">
+										<span class="text-zinc-400">{rel.edge.id}:</span>
+										{ev.repo}/{ev.file}:{ev.line}
+									</div>
+								{/each}
+							{/each}
+						</div>
+					</div>
+				{/if}
 			</aside>
 		{/if}
 	</div>
