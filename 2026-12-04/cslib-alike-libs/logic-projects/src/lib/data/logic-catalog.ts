@@ -225,8 +225,9 @@ export const catalog: LogicCatalog = {
 				}
 			],
 			essentiallyUndecidable: true,
+			g1Applicable: false,
 			notes:
-				'Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 applicability unverified — needs [T.Δ₁] [R₀ ⪯ T] [T.SoundOnHierarchy Σ 1] hypotheses (audit T2).'
+				'Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 does NOT apply: R₀ is not Δ₁ (beam-verified, Foundation v4.37.0).'
 		},
 		{
 			id: 'arith:𝗜𝗢𝗽𝗲𝗻',

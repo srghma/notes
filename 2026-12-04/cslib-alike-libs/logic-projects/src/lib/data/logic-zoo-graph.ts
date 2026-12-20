@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	"schemaVersion": 2,
-	"generatedAt": "2026-12-20T21:03:41.495Z",
+	"generatedAt": "2026-12-20T21:06:25.802Z",
 	"nodes": [
 		{
 			"id": "arith:𝗕𝚺0",
@@ -126,7 +126,7 @@ export default {
 				"Foundation",
 				"Foundation-pre-855"
 			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 applicability unverified — needs [T.Δ₁] [R₀ ⪯ T] [T.SoundOnHierarchy Σ 1] hypotheses (audit T2).",
+			"sourceNote": "Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 does NOT apply: R₀ is not Δ₁ (beam-verified, Foundation v4.37.0).",
 			"kind": "theory"
 		},
 		{
