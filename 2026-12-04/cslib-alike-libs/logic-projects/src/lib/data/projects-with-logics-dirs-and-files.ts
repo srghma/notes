@@ -2,7 +2,7 @@
 import type { ScannedProjectsPayload } from './types';
 
 export default {
-	generatedAt: '2026-12-20T19:33:52.340Z',
+	generatedAt: '2026-12-20T20:19:22.014Z',
 	sourceRoot: '/home/srghma/projects/lean-projects-that-can-have-linear-logics',
 	repos: {
 		CSwL: {
@@ -12,7 +12,7 @@ export default {
 			remoteUrl: 'https://github.com/cslib-community/CSwL',
 			branch: 'main',
 			commit: 'bc1056afcc51',
-			totalLeanFiles: 29,
+			totalLeanFiles: 167,
 			logicFileCount: 8,
 			logicRoots: [
 				{
@@ -3260,7 +3260,7 @@ export default {
 			remoteUrl: 'https://github.com/FormalizedFormalLogic/Foundation',
 			branch: 'master',
 			commit: '1281c92e36b1',
-			totalLeanFiles: 326,
+			totalLeanFiles: 332,
 			logicFileCount: 277,
 			logicRoots: [
 				{
@@ -3619,6 +3619,26 @@ export default {
 									name: 'uncast'
 								},
 								{
+									line: 346,
+									kind: 'instance',
+									name: 'Pullback.oneSidedLK'
+								},
+								{
+									line: 346,
+									kind: 'instance',
+									name: 'oneSidedLK'
+								},
+								{
+									line: 356,
+									kind: 'instance',
+									name: 'Pullback.cut'
+								},
+								{
+									line: 356,
+									kind: 'instance',
+									name: 'cut'
+								},
+								{
 									line: 368,
 									kind: 'lemma',
 									name: 'Pullback.nonempty_iff'
@@ -3788,6 +3808,16 @@ export default {
 									line: 21,
 									kind: 'lemma',
 									name: 'fun_exists'
+								},
+								{
+									line: 24,
+									kind: 'instance',
+									name: 'FaithfullyEmbeddable.refl'
+								},
+								{
+									line: 24,
+									kind: 'instance',
+									name: 'refl'
 								},
 								{
 									line: 27,
@@ -4105,6 +4135,11 @@ export default {
 									line: 323,
 									kind: 'lemma',
 									name: 'not_incomplete_iff_complete'
+								},
+								{
+									line: 326,
+									kind: 'instance',
+									name: 'consistent_of_incomplete'
 								},
 								{
 									line: 335,
@@ -4864,6 +4899,26 @@ export default {
 									line: 170,
 									kind: 'lemma',
 									name: 'consistent_iff_nontrivial'
+								},
+								{
+									line: 178,
+									kind: 'instance',
+									name: 'LindenbaumAlgebra.nontrivial_of_consistent'
+								},
+								{
+									line: 178,
+									kind: 'instance',
+									name: 'nontrivial_of_consistent'
+								},
+								{
+									line: 191,
+									kind: 'instance',
+									name: 'LindenbaumAlgebra.heyting'
+								},
+								{
+									line: 211,
+									kind: 'instance',
+									name: 'LindenbaumAlgebra.boolean'
 								}
 							]
 						},
@@ -4981,6 +5036,16 @@ export default {
 									line: 87,
 									kind: 'def',
 									name: 'iff'
+								},
+								{
+									line: 97,
+									kind: 'instance',
+									name: 'PropLogicSymbols'
+								},
+								{
+									line: 103,
+									kind: 'instance',
+									name: 'PropLogicalNeutral'
 								},
 								{
 									line: 107,
@@ -6070,6 +6135,16 @@ export default {
 									name: "of_subset'"
 								},
 								{
+									line: 200,
+									kind: 'instance',
+									name: "ModelsSet.empty'"
+								},
+								{
+									line: 200,
+									kind: 'instance',
+									name: "empty'"
+								},
+								{
 									line: 202,
 									kind: 'lemma',
 									name: 'ModelsSet.empty'
@@ -6289,6 +6364,16 @@ export default {
 											line: 18,
 											kind: 'def',
 											name: 'val'
+										},
+										{
+											line: 27,
+											kind: 'instance',
+											name: 'Formula.semantics'
+										},
+										{
+											line: 27,
+											kind: 'instance',
+											name: 'semantics'
 										},
 										{
 											line: 29,
@@ -8169,6 +8254,16 @@ export default {
 											name: "deductInv'"
 										},
 										{
+											line: 490,
+											kind: 'instance',
+											name: 'FiniteContext.deduction'
+										},
+										{
+											line: 490,
+											kind: 'instance',
+											name: 'deduction'
+										},
+										{
 											line: 506,
 											kind: 'structure',
 											name: 'Context'
@@ -8274,6 +8369,16 @@ export default {
 											name: 'deductInv'
 										},
 										{
+											line: 589,
+											kind: 'instance',
+											name: 'Context.deduction'
+										},
+										{
+											line: 589,
+											kind: 'instance',
+											name: 'deduction'
+										},
+										{
 											line: 594,
 											kind: 'lemma',
 											name: 'Context.weakening'
@@ -8342,6 +8447,16 @@ export default {
 											line: 615,
 											kind: 'lemma',
 											name: 'iff_provable_context_provable_finiteContext_toList'
+										},
+										{
+											line: 623,
+											kind: 'instance',
+											name: 'Context.minimal'
+										},
+										{
+											line: 623,
+											kind: 'instance',
+											name: 'minimal'
 										},
 										{
 											line: 656,
@@ -9277,6 +9392,16 @@ export default {
 											line: 341,
 											kind: 'lemma',
 											name: 'mem_imp₂'
+										},
+										{
+											line: 344,
+											kind: 'instance',
+											name: 'FormulaFinset.SubformulaClosed.subformulaClosed_subformulas'
+										},
+										{
+											line: 344,
+											kind: 'instance',
+											name: 'subformulaClosed_subformulas'
 										},
 										{
 											line: 383,
@@ -10296,6 +10421,16 @@ export default {
 											name: 'LK.Proof'
 										},
 										{
+											line: 118,
+											kind: 'instance',
+											name: 'LK.Proof.classical'
+										},
+										{
+											line: 118,
+											kind: 'instance',
+											name: 'classical'
+										},
+										{
 											line: 122,
 											kind: 'abbrev',
 											name: 'NNFormula.IsTautology'
@@ -11062,6 +11197,21 @@ export default {
 											name: 'CollectionOnPrenexHierarchy_subset_CollectionOnHierarchy'
 										},
 										{
+											line: 269,
+											kind: 'instance',
+											name: 'InductionOnPrenexHierarchy_weakerThan_InductionOnHierarchy'
+										},
+										{
+											line: 304,
+											kind: 'instance',
+											name: 'LeastNumberOnPrenexHierarchy_weakerThan_LeastNumberOnHierarchy'
+										},
+										{
+											line: 315,
+											kind: 'instance',
+											name: 'CollectionOnPrenexHierarchy_weakerThan_CollectionOnHierarchy'
+										},
+										{
 											line: 321,
 											kind: 'lemma',
 											name: 'eq_weakerThan_of_BSigma'
@@ -11155,6 +11305,26 @@ export default {
 											line: 493,
 											kind: 'lemma',
 											name: 'order_induction'
+										},
+										{
+											line: 513,
+											kind: 'instance',
+											name: 'InductionOnHierarchy.models_InductionScheme_alt'
+										},
+										{
+											line: 513,
+											kind: 'instance',
+											name: 'models_InductionScheme_alt'
+										},
+										{
+											line: 560,
+											kind: 'instance',
+											name: 'InductionOnHierarchy.models_alt'
+										},
+										{
+											line: 560,
+											kind: 'instance',
+											name: 'models_alt'
 										},
 										{
 											line: 566,
@@ -11270,6 +11440,31 @@ export default {
 											line: 760,
 											kind: 'lemma',
 											name: 'models_succInd'
+										},
+										{
+											line: 770,
+											kind: 'instance',
+											name: 'models_ISigma'
+										},
+										{
+											line: 776,
+											kind: 'instance',
+											name: 'models_IBroadSigma'
+										},
+										{
+											line: 782,
+											kind: 'instance',
+											name: 'models_Peano'
+										},
+										{
+											line: 788,
+											kind: 'instance',
+											name: 'sigmaOneSound_IBroadSigmaOne'
+										},
+										{
+											line: 790,
+											kind: 'instance',
+											name: 'sigmaOneSound_Peano'
 										}
 									]
 								}
@@ -11660,6 +11855,16 @@ export default {
 													name: 'complete_aux'
 												},
 												{
+													line: 26,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.standardModel'
+												},
+												{
+													line: 26,
+													kind: 'instance',
+													name: 'standardModel'
+												},
+												{
 													line: 38,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.Arithmetic.rel_eq_iff'
@@ -11845,6 +12050,26 @@ export default {
 													name: 'ssnum'
 												},
 												{
+													line: 60,
+													kind: 'instance',
+													name: 'Bootstrapping.Arithmetic.substNumeral.defined'
+												},
+												{
+													line: 60,
+													kind: 'instance',
+													name: 'substNumeral.defined'
+												},
+												{
+													line: 63,
+													kind: 'instance',
+													name: 'Bootstrapping.Arithmetic.substNumeral.definable'
+												},
+												{
+													line: 63,
+													kind: 'instance',
+													name: 'substNumeral.definable'
+												},
+												{
 													line: 68,
 													kind: 'def',
 													name: 'Bootstrapping.Arithmetic.ssnums'
@@ -11855,6 +12080,16 @@ export default {
 													name: 'ssnums'
 												},
 												{
+													line: 73,
+													kind: 'instance',
+													name: 'Bootstrapping.Arithmetic.substNumerals.defined'
+												},
+												{
+													line: 73,
+													kind: 'instance',
+													name: 'substNumerals.defined'
+												},
+												{
 													line: 98,
 													kind: 'def',
 													name: 'Bootstrapping.Arithmetic.ssnumParams'
@@ -11863,6 +12098,16 @@ export default {
 													line: 98,
 													kind: 'def',
 													name: 'ssnumParams'
+												},
+												{
+													line: 104,
+													kind: 'instance',
+													name: 'Bootstrapping.Arithmetic.ssnumParams.defined'
+												},
+												{
+													line: 104,
+													kind: 'instance',
+													name: 'ssnumParams.defined'
 												},
 												{
 													line: 133,
@@ -11903,6 +12148,16 @@ export default {
 													line: 157,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.substNumeralItrDef'
+												},
+												{
+													line: 160,
+													kind: 'instance',
+													name: 'substNumeralItr.defined'
+												},
+												{
+													line: 164,
+													kind: 'instance',
+													name: 'substNumeralItr.definable'
 												},
 												{
 													line: 167,
@@ -12645,6 +12900,16 @@ export default {
 															name: 'boundedSatValueGraph'
 														},
 														{
+															line: 133,
+															kind: 'instance',
+															name: 'boundedSatValue.defined'
+														},
+														{
+															line: 137,
+															kind: 'instance',
+															name: 'boundedSatValue.definable'
+														},
+														{
 															line: 144,
 															kind: 'lemma',
 															name: 'boundedSatValue_verum'
@@ -12713,6 +12978,16 @@ export default {
 															line: 275,
 															kind: 'def',
 															name: 'boundedSatisfied'
+														},
+														{
+															line: 279,
+															kind: 'instance',
+															name: 'BoundedSatisfied.defined'
+														},
+														{
+															line: 285,
+															kind: 'instance',
+															name: 'BoundedSatisfied.definable'
 														},
 														{
 															line: 290,
@@ -12820,6 +13095,16 @@ export default {
 															name: 'boundedTrue'
 														},
 														{
+															line: 374,
+															kind: 'instance',
+															name: 'BoundedTrue.defined'
+														},
+														{
+															line: 380,
+															kind: 'instance',
+															name: 'BoundedTrue.definable'
+														},
+														{
 															line: 383,
 															kind: 'theorem',
 															name: 'boundedTrue_quote_iff'
@@ -12893,6 +13178,26 @@ export default {
 															name: 'prenexSatisfied'
 														},
 														{
+															line: 71,
+															kind: 'instance',
+															name: 'PrenexSatisfied.sigma_defined'
+														},
+														{
+															line: 76,
+															kind: 'instance',
+															name: 'PrenexSatisfied.pi_defined'
+														},
+														{
+															line: 83,
+															kind: 'instance',
+															name: 'PrenexSatisfied.sigma_definable'
+														},
+														{
+															line: 87,
+															kind: 'instance',
+															name: 'PrenexSatisfied.pi_definable'
+														},
+														{
 															line: 93,
 															kind: 'def',
 															name: 'PartialTrue'
@@ -12901,6 +13206,26 @@ export default {
 															line: 98,
 															kind: 'def',
 															name: 'partialTrue'
+														},
+														{
+															line: 103,
+															kind: 'instance',
+															name: 'PartialTrue.sigma_defined'
+														},
+														{
+															line: 109,
+															kind: 'instance',
+															name: 'PartialTrue.pi_defined'
+														},
+														{
+															line: 115,
+															kind: 'instance',
+															name: 'PartialTrue.sigma_definable'
+														},
+														{
+															line: 119,
+															kind: 'instance',
+															name: 'PartialTrue.pi_definable'
 														},
 														{
 															line: 123,
@@ -13009,6 +13334,26 @@ export default {
 															line: 79,
 															kind: 'lemma',
 															name: 'termVal_fvar'
+														},
+														{
+															line: 81,
+															kind: 'instance',
+															name: 'termVal.defined'
+														},
+														{
+															line: 85,
+															kind: 'instance',
+															name: 'termVal.definable'
+														},
+														{
+															line: 88,
+															kind: 'instance',
+															name: 'termValVec.defined'
+														},
+														{
+															line: 93,
+															kind: 'instance',
+															name: 'termValVec.definable'
 														},
 														{
 															line: 98,
@@ -13312,6 +13657,11 @@ export default {
 															name: '_root_.FFL.FirstOrder.Theory.craigCh'
 														},
 														{
+															line: 222,
+															kind: 'instance',
+															name: 'Theory.IsCraigAxiom.defined'
+														},
+														{
 															line: 238,
 															kind: 'lemma',
 															name: 'Theory.isCraigAxiom_quote_iff'
@@ -13433,6 +13783,66 @@ export default {
 															line: 51,
 															kind: 'lemma',
 															name: 'eval_rel_iff'
+														},
+														{
+															line: 55,
+															kind: 'instance',
+															name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Language.IsFunc.defined'
+														},
+														{
+															line: 55,
+															kind: 'instance',
+															name: '_root_.FFL.FirstOrder.Language.IsFunc.defined'
+														},
+														{
+															line: 58,
+															kind: 'instance',
+															name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Language.IsRel.defined'
+														},
+														{
+															line: 58,
+															kind: 'instance',
+															name: '_root_.FFL.FirstOrder.Language.IsRel.defined'
+														},
+														{
+															line: 61,
+															kind: 'instance',
+															name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Language.IsFunc.definable'
+														},
+														{
+															line: 61,
+															kind: 'instance',
+															name: '_root_.FFL.FirstOrder.Language.IsFunc.definable'
+														},
+														{
+															line: 64,
+															kind: 'instance',
+															name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Language.IsRel.definable'
+														},
+														{
+															line: 64,
+															kind: 'instance',
+															name: '_root_.FFL.FirstOrder.Language.IsRel.definable'
+														},
+														{
+															line: 83,
+															kind: 'instance',
+															name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.g'
+														},
+														{
+															line: 83,
+															kind: 'instance',
+															name: 'g'
+														},
+														{
+															line: 85,
+															kind: 'instance',
+															name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.g'
+														},
+														{
+															line: 85,
+															kind: 'instance',
+															name: 'g'
 														},
 														{
 															line: 88,
@@ -13755,6 +14165,26 @@ export default {
 															name: 'coe_mulIndex_eq'
 														},
 														{
+															line: 226,
+															kind: 'instance',
+															name: 'Arithmetic.g'
+														},
+														{
+															line: 226,
+															kind: 'instance',
+															name: 'g'
+														},
+														{
+															line: 228,
+															kind: 'instance',
+															name: 'Arithmetic.g'
+														},
+														{
+															line: 228,
+															kind: 'instance',
+															name: 'g'
+														},
+														{
 															line: 230,
 															kind: 'lemma',
 															name: 'Arithmetic.quote_func_zero'
@@ -13903,6 +14333,16 @@ export default {
 															name: 'ofEq'
 														},
 														{
+															line: 138,
+															kind: 'instance',
+															name: 'FFL.FirstOrder.Theory.empty'
+														},
+														{
+															line: 138,
+															kind: 'instance',
+															name: 'empty'
+														},
+														{
 															line: 145,
 															kind: 'abbrev',
 															name: 'FFL.FirstOrder.Theory.singleton'
@@ -13941,6 +14381,16 @@ export default {
 															line: 161,
 															kind: 'abbrev',
 															name: 'ofFinite'
+														},
+														{
+															line: 166,
+															kind: 'instance',
+															name: 'FFL.FirstOrder.Theory.insert'
+														},
+														{
+															line: 166,
+															kind: 'instance',
+															name: 'insert'
 														}
 													]
 												}
@@ -14118,6 +14568,86 @@ export default {
 																	name: '_root_.FFL.FirstOrder.Arithmetic.qqExsDef'
 																},
 																{
+																	line: 76,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqRel_defined'
+																},
+																{
+																	line: 76,
+																	kind: 'instance',
+																	name: 'qqRel_defined'
+																},
+																{
+																	line: 79,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqNRel_defined'
+																},
+																{
+																	line: 79,
+																	kind: 'instance',
+																	name: 'qqNRel_defined'
+																},
+																{
+																	line: 82,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqVerum_defined'
+																},
+																{
+																	line: 82,
+																	kind: 'instance',
+																	name: 'qqVerum_defined'
+																},
+																{
+																	line: 85,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqFalsum_defined'
+																},
+																{
+																	line: 85,
+																	kind: 'instance',
+																	name: 'qqFalsum_defined'
+																},
+																{
+																	line: 88,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqAnd_defined'
+																},
+																{
+																	line: 88,
+																	kind: 'instance',
+																	name: 'qqAnd_defined'
+																},
+																{
+																	line: 91,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqOr_defined'
+																},
+																{
+																	line: 91,
+																	kind: 'instance',
+																	name: 'qqOr_defined'
+																},
+																{
+																	line: 94,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqForall_defined'
+																},
+																{
+																	line: 94,
+																	kind: 'instance',
+																	name: 'qqForall_defined'
+																},
+																{
+																	line: 97,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqExsists_defined'
+																},
+																{
+																	line: 97,
+																	kind: 'instance',
+																	name: 'qqExsists_defined'
+																},
+																{
 																	line: 126,
 																	kind: 'lemma',
 																	name: 'qqRel_inj'
@@ -14276,6 +14806,36 @@ export default {
 																	line: 286,
 																	kind: 'def',
 																	name: 'isUFormula'
+																},
+																{
+																	line: 296,
+																	kind: 'instance',
+																	name: 'IsUFormula.defined'
+																},
+																{
+																	line: 296,
+																	kind: 'instance',
+																	name: 'defined'
+																},
+																{
+																	line: 299,
+																	kind: 'instance',
+																	name: 'IsUFormula.definable'
+																},
+																{
+																	line: 299,
+																	kind: 'instance',
+																	name: 'definable'
+																},
+																{
+																	line: 301,
+																	kind: 'instance',
+																	name: "IsUFormula.definable'"
+																},
+																{
+																	line: 301,
+																	kind: 'instance',
+																	name: "definable'"
 																},
 																{
 																	line: 306,
@@ -14526,6 +15086,16 @@ export default {
 																	line: 863,
 																	kind: 'lemma',
 																	name: 'eval_graphDef'
+																},
+																{
+																	line: 866,
+																	kind: 'instance',
+																	name: 'Construction.graph_definable'
+																},
+																{
+																	line: 866,
+																	kind: 'instance',
+																	name: 'graph_definable'
 																},
 																{
 																	line: 870,
@@ -14868,6 +15438,16 @@ export default {
 																	name: 'result_defined'
 																},
 																{
+																	line: 1172,
+																	kind: 'instance',
+																	name: 'Construction.result_definable'
+																},
+																{
+																	line: 1172,
+																	kind: 'instance',
+																	name: 'result_definable'
+																},
+																{
 																	line: 1176,
 																	kind: 'lemma',
 																	name: 'uformula_result_induction'
@@ -14901,6 +15481,21 @@ export default {
 																	line: 1284,
 																	kind: 'def',
 																	name: 'bvGraph'
+																},
+																{
+																	line: 1291,
+																	kind: 'instance',
+																	name: 'bv.defined'
+																},
+																{
+																	line: 1295,
+																	kind: 'instance',
+																	name: 'bv.definable'
+																},
+																{
+																	line: 1297,
+																	kind: 'instance',
+																	name: "bv.definable'"
 																},
 																{
 																	line: 1301,
@@ -14966,6 +15561,21 @@ export default {
 																	line: 1344,
 																	kind: 'lemma',
 																	name: 'isSemiformula_iff'
+																},
+																{
+																	line: 1350,
+																	kind: 'instance',
+																	name: 'IsSemiformula.defined'
+																},
+																{
+																	line: 1357,
+																	kind: 'instance',
+																	name: 'IsSemiformula.definable'
+																},
+																{
+																	line: 1360,
+																	kind: 'instance',
+																	name: "IsSemiformula.definable'"
 																},
 																{
 																	line: 1365,
@@ -15106,6 +15716,26 @@ export default {
 																	name: '_root_.FFL.FirstOrder.Arithmetic.qqBexDef'
 																},
 																{
+																	line: 39,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqBex_defined'
+																},
+																{
+																	line: 39,
+																	kind: 'instance',
+																	name: 'qqBex_defined'
+																},
+																{
+																	line: 42,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqBex_definable'
+																},
+																{
+																	line: 42,
+																	kind: 'instance',
+																	name: 'qqBex_definable'
+																},
+																{
 																	line: 48,
 																	kind: 'lemma',
 																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.neg_qqBall'
@@ -15194,6 +15824,16 @@ export default {
 																	line: 162,
 																	kind: 'def',
 																	name: 'isBounded'
+																},
+																{
+																	line: 164,
+																	kind: 'instance',
+																	name: 'IsBounded.defined'
+																},
+																{
+																	line: 167,
+																	kind: 'instance',
+																	name: 'IsBounded.definable'
 																},
 																{
 																	line: 170,
@@ -16240,6 +16880,21 @@ export default {
 																	name: 'negGraph'
 																},
 																{
+																	line: 65,
+																	kind: 'instance',
+																	name: 'neg.defined'
+																},
+																{
+																	line: 69,
+																	kind: 'instance',
+																	name: 'neg.definable'
+																},
+																{
+																	line: 71,
+																	kind: 'instance',
+																	name: "neg.definable'"
+																},
+																{
 																	line: 75,
 																	kind: 'lemma',
 																	name: 'neg_rel'
@@ -16345,6 +17000,21 @@ export default {
 																	name: 'IsSemiformula.imp'
 																},
 																{
+																	line: 177,
+																	kind: 'instance',
+																	name: 'imp.defined'
+																},
+																{
+																	line: 180,
+																	kind: 'instance',
+																	name: 'imp.definable'
+																},
+																{
+																	line: 182,
+																	kind: 'instance',
+																	name: "imp.definable'"
+																},
+																{
 																	line: 190,
 																	kind: 'lemma',
 																	name: 'IsUFormula.iff'
@@ -16363,6 +17033,21 @@ export default {
 																	line: 202,
 																	kind: 'lemma',
 																	name: 'lt_iff_right'
+																},
+																{
+																	line: 206,
+																	kind: 'instance',
+																	name: 'iff.defined'
+																},
+																{
+																	line: 209,
+																	kind: 'instance',
+																	name: 'iff.definable'
+																},
+																{
+																	line: 211,
+																	kind: 'instance',
+																	name: "iff_definable'"
 																},
 																{
 																	line: 225,
@@ -16393,6 +17078,21 @@ export default {
 																	line: 261,
 																	kind: 'def',
 																	name: 'shiftGraph'
+																},
+																{
+																	line: 268,
+																	kind: 'instance',
+																	name: 'shift.defined'
+																},
+																{
+																	line: 272,
+																	kind: 'instance',
+																	name: 'shift.definable'
+																},
+																{
+																	line: 274,
+																	kind: 'instance',
+																	name: "shift.definable'"
 																},
 																{
 																	line: 278,
@@ -16500,6 +17200,21 @@ export default {
 																	name: 'substsGraph'
 																},
 																{
+																	line: 423,
+																	kind: 'instance',
+																	name: 'subst.defined'
+																},
+																{
+																	line: 426,
+																	kind: 'instance',
+																	name: 'subst.definable'
+																},
+																{
+																	line: 428,
+																	kind: 'instance',
+																	name: "subst.definable'"
+																},
+																{
 																	line: 436,
 																	kind: 'lemma',
 																	name: 'substs_rel'
@@ -16595,6 +17310,21 @@ export default {
 																	name: 'substs1Graph'
 																},
 																{
+																	line: 790,
+																	kind: 'instance',
+																	name: 'substs1.defined'
+																},
+																{
+																	line: 793,
+																	kind: 'instance',
+																	name: 'substs1.definable'
+																},
+																{
+																	line: 795,
+																	kind: 'instance',
+																	name: "substs1.definable'"
+																},
+																{
 																	line: 800,
 																	kind: 'lemma',
 																	name: 'IsSemiformula.substs1'
@@ -16608,6 +17338,21 @@ export default {
 																	line: 810,
 																	kind: 'def',
 																	name: 'freeGraph'
+																},
+																{
+																	line: 821,
+																	kind: 'instance',
+																	name: 'free.defined'
+																},
+																{
+																	line: 824,
+																	kind: 'instance',
+																	name: 'free.definable'
+																},
+																{
+																	line: 826,
+																	kind: 'instance',
+																	name: "free.definable'"
 																},
 																{
 																	line: 830,
@@ -16653,6 +17398,21 @@ export default {
 																	line: 892,
 																	kind: 'def',
 																	name: 'formulaComplexityGraph'
+																},
+																{
+																	line: 899,
+																	kind: 'instance',
+																	name: 'formulaComplexity.defined'
+																},
+																{
+																	line: 904,
+																	kind: 'instance',
+																	name: 'formulaComplexity.definable'
+																},
+																{
+																	line: 907,
+																	kind: 'instance',
+																	name: "formulaComplexity.definable'"
 																},
 																{
 																	line: 912,
@@ -16965,6 +17725,46 @@ export default {
 																	name: '_root_.FFL.FirstOrder.Arithmetic.qqNLTDef'
 																},
 																{
+																	line: 1328,
+																	kind: 'instance',
+																	name: 'Arithmetic.qqEQ_defined'
+																},
+																{
+																	line: 1328,
+																	kind: 'instance',
+																	name: 'qqEQ_defined'
+																},
+																{
+																	line: 1331,
+																	kind: 'instance',
+																	name: 'Arithmetic.qqNEQ_defined'
+																},
+																{
+																	line: 1331,
+																	kind: 'instance',
+																	name: 'qqNEQ_defined'
+																},
+																{
+																	line: 1334,
+																	kind: 'instance',
+																	name: 'Arithmetic.qqLT_defined'
+																},
+																{
+																	line: 1334,
+																	kind: 'instance',
+																	name: 'qqLT_defined'
+																},
+																{
+																	line: 1337,
+																	kind: 'instance',
+																	name: 'Arithmetic.qqNLT_defined'
+																},
+																{
+																	line: 1337,
+																	kind: 'instance',
+																	name: 'qqNLT_defined'
+																},
+																{
 																	line: 1348,
 																	kind: 'lemma',
 																	name: 'Arithmetic.neg_eq'
@@ -17033,6 +17833,16 @@ export default {
 																	line: 1385,
 																	kind: 'def',
 																	name: '_root_.FFL.FirstOrder.Arithmetic.qqBallDef'
+																},
+																{
+																	line: 1388,
+																	kind: 'instance',
+																	name: 'qqBall_defined'
+																},
+																{
+																	line: 1392,
+																	kind: 'instance',
+																	name: 'qqBall_definable'
 																}
 															]
 														},
@@ -17081,6 +17891,16 @@ export default {
 																	line: 37,
 																	kind: 'def',
 																	name: '_root_.FFL.FirstOrder.Arithmetic.qqQuantDef'
+																},
+																{
+																	line: 41,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqQuant_defined'
+																},
+																{
+																	line: 41,
+																	kind: 'instance',
+																	name: 'qqQuant_defined'
 																},
 																{
 																	line: 47,
@@ -17153,6 +17973,11 @@ export default {
 																	name: 'le_qqToPrenex'
 																},
 																{
+																	line: 89,
+																	kind: 'instance',
+																	name: 'qqToPrenex_defined'
+																},
+																{
 																	line: 103,
 																	kind: 'def',
 																	name: 'IsHierarchyF.Phi'
@@ -17221,6 +18046,16 @@ export default {
 																	line: 215,
 																	kind: 'abbrev',
 																	name: 'isPi'
+																},
+																{
+																	line: 217,
+																	kind: 'instance',
+																	name: 'IsHierarchy.defined'
+																},
+																{
+																	line: 221,
+																	kind: 'instance',
+																	name: 'IsHierarchy.definable'
 																},
 																{
 																	line: 227,
@@ -17351,6 +18186,16 @@ export default {
 																	line: 440,
 																	kind: 'def',
 																	name: 'isPrenexHierarchy'
+																},
+																{
+																	line: 446,
+																	kind: 'instance',
+																	name: 'IsPrenexHierarchy.defined'
+																},
+																{
+																	line: 458,
+																	kind: 'instance',
+																	name: 'IsPrenexHierarchy.definable'
 																},
 																{
 																	line: 464,
@@ -17536,6 +18381,21 @@ export default {
 																	name: 'qqConj_cons'
 																},
 																{
+																	line: 62,
+																	kind: 'instance',
+																	name: 'qqConj.defined'
+																},
+																{
+																	line: 64,
+																	kind: 'instance',
+																	name: 'qqConj.definable'
+																},
+																{
+																	line: 66,
+																	kind: 'instance',
+																	name: "qqConj.definable'"
+																},
+																{
 																	line: 71,
 																	kind: 'lemma',
 																	name: 'qqConj_semiformula'
@@ -17586,6 +18446,21 @@ export default {
 																	name: 'qqDisj_cons'
 																},
 																{
+																	line: 128,
+																	kind: 'instance',
+																	name: 'qqDisj.defined'
+																},
+																{
+																	line: 130,
+																	kind: 'instance',
+																	name: 'qqDisj.definable'
+																},
+																{
+																	line: 132,
+																	kind: 'instance',
+																	name: "qqDisj.definable'"
+																},
+																{
 																	line: 137,
 																	kind: 'lemma',
 																	name: 'qqDisj_semiformula'
@@ -17629,6 +18504,21 @@ export default {
 																	line: 200,
 																	kind: 'def',
 																	name: 'disjSeqSubstGraph'
+																},
+																{
+																	line: 205,
+																	kind: 'instance',
+																	name: 'disjSeqSubst.defined'
+																},
+																{
+																	line: 209,
+																	kind: 'instance',
+																	name: 'disjSeqSubst.definable'
+																},
+																{
+																	line: 211,
+																	kind: 'instance',
+																	name: "disjSeqSubst.definable'"
 																},
 																{
 																	line: 216,
@@ -17679,6 +18569,21 @@ export default {
 																	line: 273,
 																	kind: 'def',
 																	name: 'substItrGraph'
+																},
+																{
+																	line: 276,
+																	kind: 'instance',
+																	name: 'substItr.defined'
+																},
+																{
+																	line: 279,
+																	kind: 'instance',
+																	name: 'substItr.definable'
+																},
+																{
+																	line: 282,
+																	kind: 'instance',
+																	name: "substItr.definable'"
 																},
 																{
 																	line: 287,
@@ -17746,6 +18651,21 @@ export default {
 																	name: 'le_qqVerums'
 																},
 																{
+																	line: 430,
+																	kind: 'instance',
+																	name: 'qqVerums.defined'
+																},
+																{
+																	line: 433,
+																	kind: 'instance',
+																	name: 'qqVerums.definable'
+																},
+																{
+																	line: 435,
+																	kind: 'instance',
+																	name: "qqVerums.definable'"
+																},
+																{
 																	line: 439,
 																	kind: 'lemma',
 																	name: 'IsSemiformula.qqVerums'
@@ -17789,6 +18709,21 @@ export default {
 																	line: 471,
 																	kind: 'def',
 																	name: '_root_.FFL.FirstOrder.Arithmetic.qqAllsDef'
+																},
+																{
+																	line: 474,
+																	kind: 'instance',
+																	name: 'qqAlls_defined'
+																},
+																{
+																	line: 477,
+																	kind: 'instance',
+																	name: 'qqAlls_definable'
+																},
+																{
+																	line: 480,
+																	kind: 'instance',
+																	name: "qqAlls_definable'"
 																},
 																{
 																	line: 483,
@@ -19265,6 +20200,36 @@ export default {
 																	name: 'isFormulaSet'
 																},
 																{
+																	line: 35,
+																	kind: 'instance',
+																	name: 'IsFormulaSet.defined'
+																},
+																{
+																	line: 35,
+																	kind: 'instance',
+																	name: 'defined'
+																},
+																{
+																	line: 38,
+																	kind: 'instance',
+																	name: 'IsFormulaSet.definable'
+																},
+																{
+																	line: 38,
+																	kind: 'instance',
+																	name: 'definable'
+																},
+																{
+																	line: 40,
+																	kind: 'instance',
+																	name: "IsFormulaSet.definable'"
+																},
+																{
+																	line: 40,
+																	kind: 'instance',
+																	name: "definable'"
+																},
+																{
 																	line: 45,
 																	kind: 'lemma',
 																	name: 'empty'
@@ -19340,6 +20305,16 @@ export default {
 																	name: 'setShift_graph'
 																},
 																{
+																	line: 134,
+																	kind: 'instance',
+																	name: 'setShift.defined'
+																},
+																{
+																	line: 137,
+																	kind: 'instance',
+																	name: 'setShift.definable'
+																},
+																{
 																	line: 143,
 																	kind: 'def',
 																	name: 'axL'
@@ -19395,9 +20370,19 @@ export default {
 																	name: 'axLGraph'
 																},
 																{
+																	line: 168,
+																	kind: 'instance',
+																	name: 'axL.defined'
+																},
+																{
 																	line: 170,
 																	kind: 'def',
 																	name: 'verumIntroGraph'
+																},
+																{
+																	line: 173,
+																	kind: 'instance',
+																	name: 'verumIntro.defined'
 																},
 																{
 																	line: 176,
@@ -19405,9 +20390,19 @@ export default {
 																	name: 'andIntroGraph'
 																},
 																{
+																	line: 179,
+																	kind: 'instance',
+																	name: 'andIntro.defined'
+																},
+																{
 																	line: 183,
 																	kind: 'def',
 																	name: 'orIntroGraph'
+																},
+																{
+																	line: 186,
+																	kind: 'instance',
+																	name: 'orIntro.defined'
 																},
 																{
 																	line: 189,
@@ -19415,9 +20410,19 @@ export default {
 																	name: 'allIntroGraph'
 																},
 																{
+																	line: 192,
+																	kind: 'instance',
+																	name: 'allIntro.defined'
+																},
+																{
 																	line: 195,
 																	kind: 'def',
 																	name: 'exsIntroGraph'
+																},
+																{
+																	line: 198,
+																	kind: 'instance',
+																	name: 'exsIntro.defined'
 																},
 																{
 																	line: 201,
@@ -19425,9 +20430,19 @@ export default {
 																	name: 'wkRuleGraph'
 																},
 																{
+																	line: 204,
+																	kind: 'instance',
+																	name: 'wkRule.defined'
+																},
+																{
 																	line: 207,
 																	kind: 'def',
 																	name: 'shiftRuleGraph'
+																},
+																{
+																	line: 210,
+																	kind: 'instance',
+																	name: 'shiftRule.defined'
 																},
 																{
 																	line: 213,
@@ -19435,9 +20450,19 @@ export default {
 																	name: 'cutRuleGraph'
 																},
 																{
+																	line: 216,
+																	kind: 'instance',
+																	name: 'cutRule_defined'
+																},
+																{
 																	line: 219,
 																	kind: 'def',
 																	name: 'axmGraph'
+																},
+																{
+																	line: 222,
+																	kind: 'instance',
+																	name: 'axm_defined'
 																},
 																{
 																	line: 233,
@@ -19823,6 +20848,156 @@ export default {
 																	line: 565,
 																	kind: 'lemma',
 																	name: "provabilityPred'_val"
+																},
+																{
+																	line: 574,
+																	kind: 'instance',
+																	name: 'FirstOrder.Arithmetic.Bootstrapping.Derivation.defined'
+																},
+																{
+																	line: 574,
+																	kind: 'instance',
+																	name: 'Derivation.defined'
+																},
+																{
+																	line: 577,
+																	kind: 'instance',
+																	name: 'FirstOrder.Arithmetic.Bootstrapping.Derivation.definable'
+																},
+																{
+																	line: 577,
+																	kind: 'instance',
+																	name: 'Derivation.definable'
+																},
+																{
+																	line: 579,
+																	kind: 'instance',
+																	name: "FirstOrder.Arithmetic.Bootstrapping.Derivation.definable'"
+																},
+																{
+																	line: 579,
+																	kind: 'instance',
+																	name: "Derivation.definable'"
+																},
+																{
+																	line: 582,
+																	kind: 'instance',
+																	name: 'FirstOrder.Arithmetic.Bootstrapping.DerivationOf.defined'
+																},
+																{
+																	line: 582,
+																	kind: 'instance',
+																	name: 'DerivationOf.defined'
+																},
+																{
+																	line: 586,
+																	kind: 'instance',
+																	name: 'FirstOrder.Arithmetic.Bootstrapping.DerivationOf.definable'
+																},
+																{
+																	line: 586,
+																	kind: 'instance',
+																	name: 'DerivationOf.definable'
+																},
+																{
+																	line: 589,
+																	kind: 'instance',
+																	name: "FirstOrder.Arithmetic.Bootstrapping.DerivationOf.definable'"
+																},
+																{
+																	line: 589,
+																	kind: 'instance',
+																	name: "DerivationOf.definable'"
+																},
+																{
+																	line: 592,
+																	kind: 'instance',
+																	name: 'FirstOrder.Arithmetic.Bootstrapping.Derivable.defined'
+																},
+																{
+																	line: 592,
+																	kind: 'instance',
+																	name: 'Derivable.defined'
+																},
+																{
+																	line: 595,
+																	kind: 'instance',
+																	name: 'FirstOrder.Arithmetic.Bootstrapping.Derivable.definable'
+																},
+																{
+																	line: 595,
+																	kind: 'instance',
+																	name: 'Derivable.definable'
+																},
+																{
+																	line: 598,
+																	kind: 'instance',
+																	name: "FirstOrder.Arithmetic.Bootstrapping.Derivable.definable'"
+																},
+																{
+																	line: 598,
+																	kind: 'instance',
+																	name: "Derivable.definable'"
+																},
+																{
+																	line: 600,
+																	kind: 'instance',
+																	name: 'FirstOrder.Arithmetic.Bootstrapping.Proof.defined'
+																},
+																{
+																	line: 600,
+																	kind: 'instance',
+																	name: 'Proof.defined'
+																},
+																{
+																	line: 603,
+																	kind: 'instance',
+																	name: 'FirstOrder.Arithmetic.Bootstrapping.Proof.definable'
+																},
+																{
+																	line: 603,
+																	kind: 'instance',
+																	name: 'Proof.definable'
+																},
+																{
+																	line: 605,
+																	kind: 'instance',
+																	name: "FirstOrder.Arithmetic.Bootstrapping.Proof.definable'"
+																},
+																{
+																	line: 605,
+																	kind: 'instance',
+																	name: "Proof.definable'"
+																},
+																{
+																	line: 608,
+																	kind: 'instance',
+																	name: 'FirstOrder.Arithmetic.Bootstrapping.Provable.defined'
+																},
+																{
+																	line: 608,
+																	kind: 'instance',
+																	name: 'Provable.defined'
+																},
+																{
+																	line: 611,
+																	kind: 'instance',
+																	name: 'FirstOrder.Arithmetic.Bootstrapping.Provable.definable'
+																},
+																{
+																	line: 611,
+																	kind: 'instance',
+																	name: 'Provable.definable'
+																},
+																{
+																	line: 614,
+																	kind: 'instance',
+																	name: "FirstOrder.Arithmetic.Bootstrapping.Provable.definable'"
+																},
+																{
+																	line: 614,
+																	kind: 'instance',
+																	name: "Provable.definable'"
 																},
 																{
 																	line: 620,
@@ -21792,6 +22967,16 @@ export default {
 																	name: '_root_.FFL.FirstOrder.Arithmetic.qqBvarDef'
 																},
 																{
+																	line: 62,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqBvar_defined'
+																},
+																{
+																	line: 62,
+																	kind: 'instance',
+																	name: 'qqBvar_defined'
+																},
+																{
 																	line: 65,
 																	kind: 'def',
 																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Arithmetic.qqFvarDef'
@@ -21800,6 +22985,16 @@ export default {
 																	line: 65,
 																	kind: 'def',
 																	name: '_root_.FFL.FirstOrder.Arithmetic.qqFvarDef'
+																},
+																{
+																	line: 68,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqFvar_defined'
+																},
+																{
+																	line: 68,
+																	kind: 'instance',
+																	name: 'qqFvar_defined'
 																},
 																{
 																	line: 71,
@@ -21820,6 +23015,16 @@ export default {
 																	line: 80,
 																	kind: 'def',
 																	name: '_root_.FFL.FirstOrder.Arithmetic.qqFuncDef'
+																},
+																{
+																	line: 84,
+																	kind: 'instance',
+																	name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.qqFunc_defined'
+																},
+																{
+																	line: 84,
+																	kind: 'instance',
+																	name: 'qqFunc_defined'
 																},
 																{
 																	line: 91,
@@ -21870,6 +23075,36 @@ export default {
 																	line: 155,
 																	kind: 'def',
 																	name: 'isUTerm'
+																},
+																{
+																	line: 163,
+																	kind: 'instance',
+																	name: 'IsUTerm.defined'
+																},
+																{
+																	line: 163,
+																	kind: 'instance',
+																	name: 'defined'
+																},
+																{
+																	line: 166,
+																	kind: 'instance',
+																	name: 'IsUTerm.definable'
+																},
+																{
+																	line: 166,
+																	kind: 'instance',
+																	name: 'definable'
+																},
+																{
+																	line: 168,
+																	kind: 'instance',
+																	name: "IsUTerm.definable'"
+																},
+																{
+																	line: 168,
+																	kind: 'instance',
+																	name: "definable'"
 																},
 																{
 																	line: 174,
@@ -21960,6 +23195,36 @@ export default {
 																	line: 221,
 																	kind: 'lemma',
 																	name: 'mkSeq₂_iff'
+																},
+																{
+																	line: 231,
+																	kind: 'instance',
+																	name: 'IsUTermVec.defined'
+																},
+																{
+																	line: 231,
+																	kind: 'instance',
+																	name: 'defined'
+																},
+																{
+																	line: 236,
+																	kind: 'instance',
+																	name: 'IsUTermVec.definable'
+																},
+																{
+																	line: 236,
+																	kind: 'instance',
+																	name: 'definable'
+																},
+																{
+																	line: 238,
+																	kind: 'instance',
+																	name: "IsUTermVec.definable'"
+																},
+																{
+																	line: 238,
+																	kind: 'instance',
+																	name: "definable'"
 																},
 																{
 																	line: 247,
@@ -22185,6 +23450,26 @@ export default {
 																	line: 459,
 																	kind: 'lemma',
 																	name: 'eval_graphDef'
+																},
+																{
+																	line: 462,
+																	kind: 'instance',
+																	name: 'Construction.graph_definable'
+																},
+																{
+																	line: 462,
+																	kind: 'instance',
+																	name: 'graph_definable'
+																},
+																{
+																	line: 465,
+																	kind: 'instance',
+																	name: 'Construction.graph_definable₂'
+																},
+																{
+																	line: 465,
+																	kind: 'instance',
+																	name: 'graph_definable₂'
 																},
 																{
 																	line: 469,
@@ -22542,6 +23827,36 @@ export default {
 																	name: 'termBVVec_cons'
 																},
 																{
+																	line: 732,
+																	kind: 'instance',
+																	name: 'termBV.defined'
+																},
+																{
+																	line: 735,
+																	kind: 'instance',
+																	name: 'termBV.definable'
+																},
+																{
+																	line: 737,
+																	kind: 'instance',
+																	name: "termBV.definable'"
+																},
+																{
+																	line: 740,
+																	kind: 'instance',
+																	name: 'termBVVec.defined'
+																},
+																{
+																	line: 743,
+																	kind: 'instance',
+																	name: 'termBVVec.definable'
+																},
+																{
+																	line: 746,
+																	kind: 'instance',
+																	name: "termBVVec.definable'"
+																},
+																{
 																	line: 758,
 																	kind: 'class',
 																	name: 'IsSemiterm'
@@ -22655,6 +23970,36 @@ export default {
 																	line: 862,
 																	kind: 'lemma',
 																	name: 'IsSemitermVec.doubleton'
+																},
+																{
+																	line: 868,
+																	kind: 'instance',
+																	name: 'IsSemiterm.defined'
+																},
+																{
+																	line: 875,
+																	kind: 'instance',
+																	name: 'IsSemiterm.definable'
+																},
+																{
+																	line: 878,
+																	kind: 'instance',
+																	name: "IsSemiterm.definable'"
+																},
+																{
+																	line: 881,
+																	kind: 'instance',
+																	name: 'IsSemitermVec.defined'
+																},
+																{
+																	line: 889,
+																	kind: 'instance',
+																	name: 'IsSemitermVec.definable'
+																},
+																{
+																	line: 892,
+																	kind: 'instance',
+																	name: "IsSemitermVec.definable'"
 																},
 																{
 																	line: 897,
@@ -23178,6 +24523,36 @@ export default {
 																	name: 'termSubst_func'
 																},
 																{
+																	line: 65,
+																	kind: 'instance',
+																	name: 'termSubst.defined'
+																},
+																{
+																	line: 70,
+																	kind: 'instance',
+																	name: 'termSubst.definable'
+																},
+																{
+																	line: 72,
+																	kind: 'instance',
+																	name: "termSubst.definable'"
+																},
+																{
+																	line: 75,
+																	kind: 'instance',
+																	name: 'termSubstVec.defined'
+																},
+																{
+																	line: 80,
+																	kind: 'instance',
+																	name: 'termSubstVec.definable'
+																},
+																{
+																	line: 83,
+																	kind: 'instance',
+																	name: "termSubstVec.definable'"
+																},
+																{
 																	line: 88,
 																	kind: 'lemma',
 																	name: 'len_termSubstVec'
@@ -23293,6 +24668,36 @@ export default {
 																	name: 'termShift_func'
 																},
 																{
+																	line: 220,
+																	kind: 'instance',
+																	name: 'termShift.defined'
+																},
+																{
+																	line: 223,
+																	kind: 'instance',
+																	name: 'termShift.definable'
+																},
+																{
+																	line: 225,
+																	kind: 'instance',
+																	name: "termShift.definable'"
+																},
+																{
+																	line: 228,
+																	kind: 'instance',
+																	name: 'termShiftVec.defined'
+																},
+																{
+																	line: 232,
+																	kind: 'instance',
+																	name: 'termShiftVec.definable'
+																},
+																{
+																	line: 235,
+																	kind: 'instance',
+																	name: "termShiftVec.definable'"
+																},
+																{
 																	line: 240,
 																	kind: 'lemma',
 																	name: 'len_termShiftVec'
@@ -23406,6 +24811,36 @@ export default {
 																	line: 352,
 																	kind: 'lemma',
 																	name: 'termBShift_func'
+																},
+																{
+																	line: 358,
+																	kind: 'instance',
+																	name: 'termBShift.defined'
+																},
+																{
+																	line: 361,
+																	kind: 'instance',
+																	name: 'termBShift.definable'
+																},
+																{
+																	line: 364,
+																	kind: 'instance',
+																	name: "termBShift.definable'"
+																},
+																{
+																	line: 367,
+																	kind: 'instance',
+																	name: 'termBShiftVec.defined'
+																},
+																{
+																	line: 370,
+																	kind: 'instance',
+																	name: 'termBShiftVec.definable'
+																},
+																{
+																	line: 373,
+																	kind: 'instance',
+																	name: "termBShiftVec.definable'"
 																},
 																{
 																	line: 378,
@@ -23543,6 +24978,21 @@ export default {
 																	name: 'qVecGraph'
 																},
 																{
+																	line: 558,
+																	kind: 'instance',
+																	name: 'qVec.defined'
+																},
+																{
+																	line: 561,
+																	kind: 'instance',
+																	name: 'qVec.definable'
+																},
+																{
+																	line: 563,
+																	kind: 'instance',
+																	name: "qVec.definable'"
+																},
+																{
 																	line: 567,
 																	kind: 'lemma',
 																	name: 'len_qVec'
@@ -23656,6 +25106,26 @@ export default {
 																	line: 730,
 																	kind: 'def',
 																	name: 'qqMulGraph'
+																},
+																{
+																	line: 733,
+																	kind: 'instance',
+																	name: 'Arithmetic.qqAdd_defined'
+																},
+																{
+																	line: 733,
+																	kind: 'instance',
+																	name: 'qqAdd_defined'
+																},
+																{
+																	line: 736,
+																	kind: 'instance',
+																	name: 'Arithmetic.qqMul_defined'
+																},
+																{
+																	line: 736,
+																	kind: 'instance',
+																	name: 'qqMul_defined'
 																},
 																{
 																	line: 745,
@@ -23773,6 +25243,26 @@ export default {
 																	name: 'numeralAuxGraph'
 																},
 																{
+																	line: 802,
+																	kind: 'instance',
+																	name: 'Numeral.numeralAux.defined'
+																},
+																{
+																	line: 802,
+																	kind: 'instance',
+																	name: 'numeralAux.defined'
+																},
+																{
+																	line: 805,
+																	kind: 'instance',
+																	name: 'Numeral.numeralAux.definable'
+																},
+																{
+																	line: 805,
+																	kind: 'instance',
+																	name: 'numeralAux.definable'
+																},
+																{
 																	line: 810,
 																	kind: 'lemma',
 																	name: 'lt_numeralAux_self'
@@ -23826,6 +25316,21 @@ export default {
 																	line: 853,
 																	kind: 'lemma',
 																	name: 'le_numeral_self'
+																},
+																{
+																	line: 860,
+																	kind: 'instance',
+																	name: 'numeral_defined'
+																},
+																{
+																	line: 864,
+																	kind: 'instance',
+																	name: 'numeral_definable'
+																},
+																{
+																	line: 866,
+																	kind: 'instance',
+																	name: "numeral_definable'"
 																},
 																{
 																	line: 871,
@@ -24601,6 +26106,21 @@ export default {
 																	name: '_root_.FFL.FirstOrder.Arithmetic.fvarVecDef'
 																},
 																{
+																	line: 307,
+																	kind: 'instance',
+																	name: 'fvarVec_defined'
+																},
+																{
+																	line: 310,
+																	kind: 'instance',
+																	name: 'fvarVec_definable'
+																},
+																{
+																	line: 313,
+																	kind: 'instance',
+																	name: "fvarVec_definable'"
+																},
+																{
 																	line: 316,
 																	kind: 'lemma',
 																	name: 'len_fvarVec'
@@ -24960,6 +26480,16 @@ export default {
 													name: 'CollectionScheme.models_of_collection'
 												},
 												{
+													line: 65,
+													kind: 'instance',
+													name: 'CollectionOnPrenexHierarchy.models_CollectionScheme'
+												},
+												{
+													line: 65,
+													kind: 'instance',
+													name: 'models_CollectionScheme'
+												},
+												{
 													line: 68,
 													kind: 'lemma',
 													name: 'CollectionOnPrenexHierarchy.collection'
@@ -24970,9 +26500,19 @@ export default {
 													name: 'collection'
 												},
 												{
+													line: 79,
+													kind: 'instance',
+													name: 'models_CollectionOnPrenexHierarchy'
+												},
+												{
 													line: 103,
 													kind: 'lemma',
 													name: 'IBroadSigma.collection'
+												},
+												{
+													line: 132,
+													kind: 'instance',
+													name: 'IBroadSigma.models_BSigma_succ'
 												},
 												{
 													line: 141,
@@ -25007,6 +26547,16 @@ export default {
 													name: 'CollectionOnPrenexHierarchy.collection_of_definable'
 												},
 												{
+													line: 38,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.CollectionOnPrenexHierarchy.models_CollectionOnHierarchy'
+												},
+												{
+													line: 38,
+													kind: 'instance',
+													name: 'CollectionOnPrenexHierarchy.models_CollectionOnHierarchy'
+												},
+												{
 													line: 46,
 													kind: 'theorem',
 													name: 'FFL.FirstOrder.Arithmetic.CollectionOnHierarchy_equiv_CollectionOnPrenexHierarchy'
@@ -25035,6 +26585,11 @@ export default {
 													line: 194,
 													kind: 'lemma',
 													name: 'BPi.collection_sigma_succ'
+												},
+												{
+													line: 219,
+													kind: 'instance',
+													name: 'BPi.models_BSigma_succ'
 												},
 												{
 													line: 226,
@@ -25343,6 +26898,46 @@ export default {
 													line: 81,
 													kind: 'lemma',
 													name: 'Bounded₃.comp'
+												},
+												{
+													line: 96,
+													kind: 'instance',
+													name: 'Bounded.add'
+												},
+												{
+													line: 96,
+													kind: 'instance',
+													name: 'add'
+												},
+												{
+													line: 99,
+													kind: 'instance',
+													name: 'Bounded.mul'
+												},
+												{
+													line: 99,
+													kind: 'instance',
+													name: 'mul'
+												},
+												{
+													line: 102,
+													kind: 'instance',
+													name: 'Bounded.hAdd'
+												},
+												{
+													line: 102,
+													kind: 'instance',
+													name: 'hAdd'
+												},
+												{
+													line: 105,
+													kind: 'instance',
+													name: 'Bounded.hMul'
+												},
+												{
+													line: 105,
+													kind: 'instance',
+													name: 'hMul'
 												},
 												{
 													line: 110,
@@ -25772,6 +27367,86 @@ export default {
 											lineCount: 171,
 											decls: [
 												{
+													line: 23,
+													kind: 'instance',
+													name: 'DefinableRel.arithmetic_le'
+												},
+												{
+													line: 23,
+													kind: 'instance',
+													name: 'arithmetic_le'
+												},
+												{
+													line: 33,
+													kind: 'instance',
+													name: 'DefinableFunction.arithmetic_add'
+												},
+												{
+													line: 33,
+													kind: 'instance',
+													name: 'arithmetic_add'
+												},
+												{
+													line: 38,
+													kind: 'instance',
+													name: 'DefinableFunction.arithmetic_mul'
+												},
+												{
+													line: 38,
+													kind: 'instance',
+													name: 'arithmetic_mul'
+												},
+												{
+													line: 43,
+													kind: 'instance',
+													name: 'DefinableFunction.arithmetic_hAdd'
+												},
+												{
+													line: 43,
+													kind: 'instance',
+													name: 'arithmetic_hAdd'
+												},
+												{
+													line: 46,
+													kind: 'instance',
+													name: 'DefinableFunction.arithmetic_hMul'
+												},
+												{
+													line: 46,
+													kind: 'instance',
+													name: 'arithmetic_hMul'
+												},
+												{
+													line: 53,
+													kind: 'instance',
+													name: 'DefinableFunction.arithmetic_sq'
+												},
+												{
+													line: 53,
+													kind: 'instance',
+													name: 'arithmetic_sq'
+												},
+												{
+													line: 59,
+													kind: 'instance',
+													name: 'DefinableFunction.arithmetic_pow3'
+												},
+												{
+													line: 59,
+													kind: 'instance',
+													name: 'arithmetic_pow3'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'DefinableFunction.arithmetic_pow4'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'arithmetic_pow4'
+												},
+												{
 													line: 79,
 													kind: 'lemma',
 													name: 'Definable.arithmetic_ball'
@@ -26166,6 +27841,46 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.bitDef'
 												},
 												{
+													line: 34,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.bit_defined'
+												},
+												{
+													line: 34,
+													kind: 'instance',
+													name: 'bit_defined'
+												},
+												{
+													line: 40,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.mem_definable'
+												},
+												{
+													line: 40,
+													kind: 'instance',
+													name: 'mem_definable'
+												},
+												{
+													line: 42,
+													kind: 'instance',
+													name: "FFL.FirstOrder.Arithmetic.mem_definable'"
+												},
+												{
+													line: 42,
+													kind: 'instance',
+													name: "mem_definable'"
+												},
+												{
+													line: 45,
+													kind: 'instance',
+													name: "FFL.FirstOrder.Arithmetic.mem_definable''"
+												},
+												{
+													line: 45,
+													kind: 'instance',
+													name: "mem_definable''"
+												},
+												{
 													line: 49,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.Arithmetic.mem_absolute'
@@ -26306,6 +28021,16 @@ export default {
 													name: 'eval_bexsIn'
 												},
 												{
+													line: 218,
+													kind: 'instance',
+													name: 'memRel_defined'
+												},
+												{
+													line: 221,
+													kind: 'instance',
+													name: 'memRel₃_defined'
+												},
+												{
 													line: 224,
 													kind: 'lemma',
 													name: 'eval_memRel'
@@ -26396,6 +28121,21 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.insertDef'
 												},
 												{
+													line: 319,
+													kind: 'instance',
+													name: 'insert_defined'
+												},
+												{
+													line: 322,
+													kind: 'instance',
+													name: 'insert_definable'
+												},
+												{
+													line: 324,
+													kind: 'instance',
+													name: "insert_definable'"
+												},
+												{
 													line: 328,
 													kind: 'lemma',
 													name: 'insert_le_of_le_of_le'
@@ -26466,6 +28206,21 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.bitSubsetDef'
 												},
 												{
+													line: 391,
+													kind: 'instance',
+													name: 'bitSubset_defined'
+												},
+												{
+													line: 395,
+													kind: 'instance',
+													name: 'bitSubset_definable'
+												},
+												{
+													line: 397,
+													kind: 'instance',
+													name: "bitSubset_definable'"
+												},
+												{
 													line: 401,
 													kind: 'lemma',
 													name: 'subset_iff'
@@ -26514,6 +28269,21 @@ export default {
 													line: 458,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.underDef'
+												},
+												{
+													line: 461,
+													kind: 'instance',
+													name: 'under_defined'
+												},
+												{
+													line: 464,
+													kind: 'instance',
+													name: 'under_definable'
+												},
+												{
+													line: 466,
+													kind: 'instance',
+													name: "under_definable'"
 												},
 												{
 													line: 469,
@@ -26693,6 +28463,26 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.extDef'
 												},
 												{
+													line: 38,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.ext_defined'
+												},
+												{
+													line: 38,
+													kind: 'instance',
+													name: 'ext_defined'
+												},
+												{
+													line: 41,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.ext_definable'
+												},
+												{
+													line: 41,
+													kind: 'instance',
+													name: 'ext_definable'
+												},
+												{
 													line: 43,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.Arithmetic.ext_le_add'
@@ -26823,6 +28613,16 @@ export default {
 													name: 'Exponential.Seqₛ.def'
 												},
 												{
+													line: 114,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.Exponential.Seqₛ.defined'
+												},
+												{
+													line: 114,
+													kind: 'instance',
+													name: 'Exponential.Seqₛ.defined'
+												},
+												{
 													line: 118,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.Arithmetic.Exponential.graph_iff'
@@ -26841,6 +28641,36 @@ export default {
 													line: 134,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.exponentialDef'
+												},
+												{
+													line: 142,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.Exponential.defined'
+												},
+												{
+													line: 142,
+													kind: 'instance',
+													name: 'Exponential.defined'
+												},
+												{
+													line: 146,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.exponential_definable'
+												},
+												{
+													line: 146,
+													kind: 'instance',
+													name: 'exponential_definable'
+												},
+												{
+													line: 149,
+													kind: 'instance',
+													name: "FFL.FirstOrder.Arithmetic.exponential_definable'"
+												},
+												{
+													line: 149,
+													kind: 'instance',
+													name: "exponential_definable'"
 												},
 												{
 													line: 155,
@@ -27388,6 +29218,16 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.expDef'
 												},
 												{
+													line: 814,
+													kind: 'instance',
+													name: 'exp_defined_deltaZero'
+												},
+												{
+													line: 817,
+													kind: 'instance',
+													name: 'exp_definable_deltaZero'
+												},
+												{
 													line: 820,
 													kind: 'lemma',
 													name: 'exp_of_exponential'
@@ -27553,6 +29393,26 @@ export default {
 													line: 80,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.logDef'
+												},
+												{
+													line: 83,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.log_defined'
+												},
+												{
+													line: 83,
+													kind: 'instance',
+													name: 'log_defined'
+												},
+												{
+													line: 85,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.log_definable'
+												},
+												{
+													line: 85,
+													kind: 'instance',
+													name: 'log_definable'
 												},
 												{
 													line: 89,
@@ -27723,6 +29583,26 @@ export default {
 													line: 176,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.lengthDef'
+												},
+												{
+													line: 179,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.length_defined'
+												},
+												{
+													line: 179,
+													kind: 'instance',
+													name: 'length_defined'
+												},
+												{
+													line: 182,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.length_definable'
+												},
+												{
+													line: 182,
+													kind: 'instance',
+													name: 'length_definable'
 												},
 												{
 													line: 186,
@@ -28055,6 +29935,26 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.bexpDef'
 												},
 												{
+													line: 363,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.bexp_defined'
+												},
+												{
+													line: 363,
+													kind: 'instance',
+													name: 'bexp_defined'
+												},
+												{
+													line: 366,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.bexp_definable'
+												},
+												{
+													line: 366,
+													kind: 'instance',
+													name: 'bexp_definable'
+												},
+												{
 													line: 370,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.Arithmetic.bexp_monotone_iff'
@@ -28305,6 +30205,26 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.fbitDef'
 												},
 												{
+													line: 451,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.fbit_defined'
+												},
+												{
+													line: 451,
+													kind: 'instance',
+													name: 'fbit_defined'
+												},
+												{
+													line: 453,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.fbit_definable'
+												},
+												{
+													line: 453,
+													kind: 'instance',
+													name: 'fbit_definable'
+												},
+												{
 													line: 457,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.Arithmetic.fbit_zero'
@@ -28430,6 +30350,26 @@ export default {
 													line: 24,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.pow2Def'
+												},
+												{
+													line: 27,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.pow2_defined'
+												},
+												{
+													line: 27,
+													kind: 'instance',
+													name: 'pow2_defined'
+												},
+												{
+													line: 30,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.pow2_definable'
+												},
+												{
+													line: 30,
+													kind: 'instance',
+													name: 'pow2_definable'
 												},
 												{
 													line: 32,
@@ -28600,6 +30540,26 @@ export default {
 													line: 117,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.lenbitDef'
+												},
+												{
+													line: 120,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.lenbit_defined'
+												},
+												{
+													line: 120,
+													kind: 'instance',
+													name: 'lenbit_defined'
+												},
+												{
+													line: 123,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.lenbit_definable'
+												},
+												{
+													line: 123,
+													kind: 'instance',
+													name: 'lenbit_definable'
 												},
 												{
 													line: 125,
@@ -28959,6 +30919,16 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.sppow2Def'
 												},
 												{
+													line: 28,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.sppow2_defined'
+												},
+												{
+													line: 28,
+													kind: 'instance',
+													name: 'sppow2_defined'
+												},
+												{
 													line: 31,
 													kind: 'def',
 													name: 'FFL.FirstOrder.Arithmetic.PPow2'
@@ -28977,6 +30947,26 @@ export default {
 													line: 33,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.ppow2Def'
+												},
+												{
+													line: 36,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.ppow2_defined'
+												},
+												{
+													line: 36,
+													kind: 'instance',
+													name: 'ppow2_defined'
+												},
+												{
+													line: 39,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.ppow2_definable'
+												},
+												{
+													line: 39,
+													kind: 'instance',
+													name: 'ppow2_definable'
 												},
 												{
 													line: 45,
@@ -29869,6 +31859,21 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.sUnionDef'
 												},
 												{
+													line: 89,
+													kind: 'instance',
+													name: 'sUnion_defined'
+												},
+												{
+													line: 92,
+													kind: 'instance',
+													name: 'sUnion_definable'
+												},
+												{
+													line: 94,
+													kind: 'instance',
+													name: "sUnion_definable'"
+												},
+												{
 													line: 102,
 													kind: 'def',
 													name: 'union'
@@ -29887,6 +31892,21 @@ export default {
 													line: 119,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.unionDef'
+												},
+												{
+													line: 122,
+													kind: 'instance',
+													name: 'union_defined'
+												},
+												{
+													line: 125,
+													kind: 'instance',
+													name: 'union_definable'
+												},
+												{
+													line: 127,
+													kind: 'instance',
+													name: "union_definable'"
 												},
 												{
 													line: 131,
@@ -30019,6 +32039,21 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.productDef'
 												},
 												{
+													line: 252,
+													kind: 'instance',
+													name: 'product_defined'
+												},
+												{
+													line: 255,
+													kind: 'instance',
+													name: 'product_definable'
+												},
+												{
+													line: 257,
+													kind: 'instance',
+													name: "product_definable'"
+												},
+												{
 													line: 261,
 													kind: 'lemma',
 													name: 'zero_product'
@@ -30062,6 +32097,21 @@ export default {
 													line: 330,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.domainDef'
+												},
+												{
+													line: 333,
+													kind: 'instance',
+													name: 'domain_defined'
+												},
+												{
+													line: 336,
+													kind: 'instance',
+													name: 'domain_definable'
+												},
+												{
+													line: 338,
+													kind: 'instance',
+													name: "domain_definable'"
 												},
 												{
 													line: 342,
@@ -30139,6 +32189,21 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.rangeDef'
 												},
 												{
+													line: 434,
+													kind: 'instance',
+													name: 'range_defined'
+												},
+												{
+													line: 437,
+													kind: 'instance',
+													name: 'range_definable'
+												},
+												{
+													line: 439,
+													kind: 'instance',
+													name: "range_definable'"
+												},
+												{
 													line: 443,
 													kind: 'lemma',
 													name: 'range_empty'
@@ -30187,6 +32252,21 @@ export default {
 													line: 495,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.isMappingDef'
+												},
+												{
+													line: 498,
+													kind: 'instance',
+													name: 'isMapping_defined'
+												},
+												{
+													line: 501,
+													kind: 'instance',
+													name: 'isMapping_definable'
+												},
+												{
+													line: 504,
+													kind: 'instance',
+													name: "isMapping_definable'"
 												},
 												{
 													line: 510,
@@ -30269,6 +32349,36 @@ export default {
 													name: 'zget_graph'
 												},
 												{
+													line: 555,
+													kind: 'instance',
+													name: 'IsMapping.zget_defined'
+												},
+												{
+													line: 555,
+													kind: 'instance',
+													name: 'zget_defined'
+												},
+												{
+													line: 558,
+													kind: 'instance',
+													name: 'IsMapping.zget_definable'
+												},
+												{
+													line: 558,
+													kind: 'instance',
+													name: 'zget_definable'
+												},
+												{
+													line: 560,
+													kind: 'instance',
+													name: "IsMapping.zget_definable'"
+												},
+												{
+													line: 560,
+													kind: 'instance',
+													name: "zget_definable'"
+												},
+												{
 													line: 565,
 													kind: 'lemma',
 													name: 'IsMapping.empty'
@@ -30314,6 +32424,21 @@ export default {
 													name: 'IsMapping.injective_iff_bounded'
 												},
 												{
+													line: 621,
+													kind: 'instance',
+													name: 'IsMapping.injective_defined'
+												},
+												{
+													line: 625,
+													kind: 'instance',
+													name: 'IsMapping.injective_definable'
+												},
+												{
+													line: 628,
+													kind: 'instance',
+													name: "IsMapping.injective_definable'"
+												},
+												{
 													line: 632,
 													kind: 'lemma',
 													name: 'IsMapping.injective_empty'
@@ -30332,6 +32457,21 @@ export default {
 													line: 640,
 													kind: 'lemma',
 													name: 'IsMapping.surjective_iff_bounded'
+												},
+												{
+													line: 654,
+													kind: 'instance',
+													name: 'IsMapping.surjective_defined'
+												},
+												{
+													line: 658,
+													kind: 'instance',
+													name: 'IsMapping.surjective_definable'
+												},
+												{
+													line: 661,
+													kind: 'instance',
+													name: "IsMapping.surjective_definable'"
 												},
 												{
 													line: 665,
@@ -30397,6 +32537,21 @@ export default {
 													line: 709,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.IsMapping.isFunctionDef'
+												},
+												{
+													line: 713,
+													kind: 'instance',
+													name: 'IsMapping.isFunction_defined'
+												},
+												{
+													line: 733,
+													kind: 'instance',
+													name: 'IsMapping.isFunction_definable'
+												},
+												{
+													line: 736,
+													kind: 'instance',
+													name: "IsMapping.isFunction_definable'"
 												},
 												{
 													line: 742,
@@ -30499,6 +32654,21 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.fstIdxDef'
 												},
 												{
+													line: 896,
+													kind: 'instance',
+													name: 'fstIdx_defined'
+												},
+												{
+													line: 899,
+													kind: 'instance',
+													name: 'fstIdx_definable'
+												},
+												{
+													line: 901,
+													kind: 'instance',
+													name: "fstIdx_definable'"
+												},
+												{
 													line: 908,
 													kind: 'def',
 													name: 'sndIdx'
@@ -30512,6 +32682,21 @@ export default {
 													line: 913,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.sndIdxDef'
+												},
+												{
+													line: 916,
+													kind: 'instance',
+													name: 'sndIdx_defined'
+												},
+												{
+													line: 919,
+													kind: 'instance',
+													name: 'sndIdx_definable'
+												},
+												{
+													line: 921,
+													kind: 'instance',
+													name: "sndIdx_definable'"
 												}
 											]
 										},
@@ -30900,6 +33085,26 @@ export default {
 													name: 'eval_limSeqDef'
 												},
 												{
+													line: 146,
+													kind: 'instance',
+													name: 'Construction.limSeq_definable'
+												},
+												{
+													line: 146,
+													kind: 'instance',
+													name: 'limSeq_definable'
+												},
+												{
+													line: 149,
+													kind: 'instance',
+													name: "Construction.limSeq_definable'"
+												},
+												{
+													line: 149,
+													kind: 'instance',
+													name: "limSeq_definable'"
+												},
+												{
 													line: 153,
 													kind: 'lemma',
 													name: 'Construction.mem_limSeq_succ_iff'
@@ -31050,6 +33255,36 @@ export default {
 													line: 21,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.isMultisetDef'
+												},
+												{
+													line: 24,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.isMultiset_defined'
+												},
+												{
+													line: 24,
+													kind: 'instance',
+													name: 'isMultiset_defined'
+												},
+												{
+													line: 27,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.isMultiset_definable'
+												},
+												{
+													line: 27,
+													kind: 'instance',
+													name: 'isMultiset_definable'
+												},
+												{
+													line: 30,
+													kind: 'instance',
+													name: "FFL.FirstOrder.Arithmetic.isMultiset_definable'"
+												},
+												{
+													line: 30,
+													kind: 'instance',
+													name: "isMultiset_definable'"
 												},
 												{
 													line: 36,
@@ -31262,6 +33497,26 @@ export default {
 													name: 'union_graph'
 												},
 												{
+													line: 193,
+													kind: 'instance',
+													name: 'IsMultiset.union_defined'
+												},
+												{
+													line: 193,
+													kind: 'instance',
+													name: 'union_defined'
+												},
+												{
+													line: 196,
+													kind: 'instance',
+													name: 'IsMultiset.union_definable'
+												},
+												{
+													line: 196,
+													kind: 'instance',
+													name: 'union_definable'
+												},
+												{
 													line: 199,
 													kind: 'lemma',
 													name: 'IsMultiset.pair_count_le_log'
@@ -31290,6 +33545,16 @@ export default {
 													line: 230,
 													kind: 'lemma',
 													name: 'union_polybound'
+												},
+												{
+													line: 245,
+													kind: 'instance',
+													name: "IsMultiset.union_definable'"
+												},
+												{
+													line: 245,
+													kind: 'instance',
+													name: "union_definable'"
 												}
 											]
 										},
@@ -31497,6 +33762,16 @@ export default {
 													line: 217,
 													kind: 'lemma',
 													name: 'result_defined_iff'
+												},
+												{
+													line: 221,
+													kind: 'instance',
+													name: 'result_definable'
+												},
+												{
+													line: 225,
+													kind: 'instance',
+													name: 'result_definable_delta₁'
 												}
 											]
 										},
@@ -31546,6 +33821,36 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.seqDef'
 												},
 												{
+													line: 34,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.seq_defined'
+												},
+												{
+													line: 34,
+													kind: 'instance',
+													name: 'seq_defined'
+												},
+												{
+													line: 37,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.seq_definable'
+												},
+												{
+													line: 37,
+													kind: 'instance',
+													name: 'seq_definable'
+												},
+												{
+													line: 39,
+													kind: 'instance',
+													name: "FFL.FirstOrder.Arithmetic.seq_definable'"
+												},
+												{
+													line: 39,
+													kind: 'instance',
+													name: "seq_definable'"
+												},
+												{
 													line: 54,
 													kind: 'lemma',
 													name: 'lh_exists_uniq'
@@ -31584,6 +33889,21 @@ export default {
 													line: 88,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.lhDef'
+												},
+												{
+													line: 91,
+													kind: 'instance',
+													name: 'lh_defined'
+												},
+												{
+													line: 94,
+													kind: 'instance',
+													name: 'lh_definable'
+												},
+												{
+													line: 96,
+													kind: 'instance',
+													name: "lh_definable'"
 												},
 												{
 													line: 101,
@@ -31671,6 +33991,21 @@ export default {
 													name: 'znth_graph'
 												},
 												{
+													line: 164,
+													kind: 'instance',
+													name: 'znth_defined'
+												},
+												{
+													line: 167,
+													kind: 'instance',
+													name: 'znth_definable'
+												},
+												{
+													line: 169,
+													kind: 'instance',
+													name: "znth_definable'"
+												},
+												{
 													line: 178,
 													kind: 'lemma',
 													name: 'seq_empty'
@@ -31744,6 +34079,21 @@ export default {
 													line: 231,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.seqConsDef'
+												},
+												{
+													line: 234,
+													kind: 'instance',
+													name: 'seqCons_defined'
+												},
+												{
+													line: 237,
+													kind: 'instance',
+													name: 'seqCons_definable'
+												},
+												{
+													line: 239,
+													kind: 'instance',
+													name: "seqCons_definable'"
 												},
 												{
 													line: 242,
@@ -31826,9 +34176,39 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.mkSeq₁Def'
 												},
 												{
+													line: 379,
+													kind: 'instance',
+													name: 'mkSeq₁_defined'
+												},
+												{
+													line: 382,
+													kind: 'instance',
+													name: 'mkSeq₁_definable'
+												},
+												{
+													line: 384,
+													kind: 'instance',
+													name: "mkSeq₁_definable'"
+												},
+												{
 													line: 387,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.mkSeq₂Def'
+												},
+												{
+													line: 390,
+													kind: 'instance',
+													name: 'mkSeq₂_defined'
+												},
+												{
+													line: 393,
+													kind: 'instance',
+													name: 'mkSeq₂_definable'
+												},
+												{
+													line: 395,
+													kind: 'instance',
+													name: "mkSeq₂_definable'"
 												},
 												{
 													line: 400,
@@ -31938,6 +34318,36 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.iterExpDef'
 												},
 												{
+													line: 44,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.iterExp_defined'
+												},
+												{
+													line: 44,
+													kind: 'instance',
+													name: 'iterExp_defined'
+												},
+												{
+													line: 47,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.iterExp_definable'
+												},
+												{
+													line: 47,
+													kind: 'instance',
+													name: 'iterExp_definable'
+												},
+												{
+													line: 49,
+													kind: 'instance',
+													name: "FFL.FirstOrder.Arithmetic.iterExp_definable'"
+												},
+												{
+													line: 49,
+													kind: 'instance',
+													name: "iterExp_definable'"
+												},
+												{
 													line: 58,
 													kind: 'lemma',
 													name: 'superexp_eq'
@@ -31966,6 +34376,16 @@ export default {
 													line: 88,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.superexpDef'
+												},
+												{
+													line: 91,
+													kind: 'instance',
+													name: 'superexp_defined'
+												},
+												{
+													line: 94,
+													kind: 'instance',
+													name: 'superexp_definable'
 												}
 											]
 										},
@@ -32105,6 +34525,36 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.adjoinDef'
 												},
 												{
+													line: 72,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.adjoin_defined'
+												},
+												{
+													line: 72,
+													kind: 'instance',
+													name: 'adjoin_defined'
+												},
+												{
+													line: 75,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.adjoin_definable'
+												},
+												{
+													line: 75,
+													kind: 'instance',
+													name: 'adjoin_definable'
+												},
+												{
+													line: 77,
+													kind: 'instance',
+													name: "FFL.FirstOrder.Arithmetic.adjoin_definable'"
+												},
+												{
+													line: 77,
+													kind: 'instance',
+													name: "adjoin_definable'"
+												},
+												{
 													line: 80,
 													kind: 'def',
 													name: 'FFL.FirstOrder.Arithmetic._root_.FFL.FirstOrder.Arithmetic.mkVec₁Def'
@@ -32115,6 +34565,36 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.mkVec₁Def'
 												},
 												{
+													line: 83,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.mkVec₁_defined'
+												},
+												{
+													line: 83,
+													kind: 'instance',
+													name: 'mkVec₁_defined'
+												},
+												{
+													line: 86,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.mkVec₁_definable'
+												},
+												{
+													line: 86,
+													kind: 'instance',
+													name: 'mkVec₁_definable'
+												},
+												{
+													line: 88,
+													kind: 'instance',
+													name: "FFL.FirstOrder.Arithmetic.mkVec₁_definable'"
+												},
+												{
+													line: 88,
+													kind: 'instance',
+													name: "mkVec₁_definable'"
+												},
+												{
 													line: 91,
 													kind: 'def',
 													name: 'FFL.FirstOrder.Arithmetic._root_.FFL.FirstOrder.Arithmetic.mkVec₂Def'
@@ -32123,6 +34603,36 @@ export default {
 													line: 91,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.mkVec₂Def'
+												},
+												{
+													line: 94,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.mkVec₂_defined'
+												},
+												{
+													line: 94,
+													kind: 'instance',
+													name: 'mkVec₂_defined'
+												},
+												{
+													line: 97,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.mkVec₂_definable'
+												},
+												{
+													line: 97,
+													kind: 'instance',
+													name: 'mkVec₂_definable'
+												},
+												{
+													line: 99,
+													kind: 'instance',
+													name: "FFL.FirstOrder.Arithmetic.mkVec₂_definable'"
+												},
+												{
+													line: 99,
+													kind: 'instance',
+													name: "mkVec₂_definable'"
 												},
 												{
 													line: 114,
@@ -32183,6 +34693,36 @@ export default {
 													line: 159,
 													kind: 'def',
 													name: 'graphDef'
+												},
+												{
+													line: 161,
+													kind: 'instance',
+													name: 'Nth.graph_defined'
+												},
+												{
+													line: 161,
+													kind: 'instance',
+													name: 'graph_defined'
+												},
+												{
+													line: 164,
+													kind: 'instance',
+													name: 'Nth.graph_definable'
+												},
+												{
+													line: 164,
+													kind: 'instance',
+													name: 'graph_definable'
+												},
+												{
+													line: 166,
+													kind: 'instance',
+													name: "Nth.graph_definable'"
+												},
+												{
+													line: 166,
+													kind: 'instance',
+													name: "graph_definable'"
 												},
 												{
 													line: 171,
@@ -32288,6 +34828,21 @@ export default {
 													line: 281,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.nthDef'
+												},
+												{
+													line: 285,
+													kind: 'instance',
+													name: 'nth_defined'
+												},
+												{
+													line: 291,
+													kind: 'instance',
+													name: 'nth_definable'
+												},
+												{
+													line: 293,
+													kind: 'instance',
+													name: "nth_definable'"
 												},
 												{
 													line: 297,
@@ -32415,6 +34970,36 @@ export default {
 													name: 'graph_defined'
 												},
 												{
+													line: 433,
+													kind: 'instance',
+													name: 'Construction.graph_definable'
+												},
+												{
+													line: 433,
+													kind: 'instance',
+													name: 'graph_definable'
+												},
+												{
+													line: 436,
+													kind: 'instance',
+													name: "Construction.graph_definable'"
+												},
+												{
+													line: 436,
+													kind: 'instance',
+													name: "graph_definable'"
+												},
+												{
+													line: 440,
+													kind: 'instance',
+													name: "Construction.graph_definable''"
+												},
+												{
+													line: 440,
+													kind: 'instance',
+													name: "graph_definable''"
+												},
+												{
 													line: 447,
 													kind: 'lemma',
 													name: 'graph_case'
@@ -32480,6 +35065,16 @@ export default {
 													name: 'eval_resultDef'
 												},
 												{
+													line: 529,
+													kind: 'instance',
+													name: 'result_definable'
+												},
+												{
+													line: 532,
+													kind: 'instance',
+													name: "result_definable'"
+												},
+												{
 													line: 550,
 													kind: 'def',
 													name: 'Len.blueprint'
@@ -32518,6 +35113,21 @@ export default {
 													line: 574,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.lenDef'
+												},
+												{
+													line: 576,
+													kind: 'instance',
+													name: 'len_defined'
+												},
+												{
+													line: 578,
+													kind: 'instance',
+													name: 'len_definable'
+												},
+												{
+													line: 580,
+													kind: 'instance',
+													name: "len_definable'"
 												},
 												{
 													line: 584,
@@ -32610,6 +35220,21 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.listMaxDef'
 												},
 												{
+													line: 711,
+													kind: 'instance',
+													name: 'listMax_defined'
+												},
+												{
+													line: 714,
+													kind: 'instance',
+													name: 'listMax_definable'
+												},
+												{
+													line: 716,
+													kind: 'instance',
+													name: "listMax_definable'"
+												},
+												{
 													line: 721,
 													kind: 'lemma',
 													name: 'nth_le_listMax'
@@ -32668,6 +35293,21 @@ export default {
 													line: 799,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.takeLastDef'
+												},
+												{
+													line: 801,
+													kind: 'instance',
+													name: 'takeLast_defined'
+												},
+												{
+													line: 804,
+													kind: 'instance',
+													name: 'takeLast_definable'
+												},
+												{
+													line: 806,
+													kind: 'instance',
+													name: "takeLast_definable'"
 												},
 												{
 													line: 811,
@@ -32735,6 +35375,21 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.concatDef'
 												},
 												{
+													line: 887,
+													kind: 'instance',
+													name: 'concat_defined'
+												},
+												{
+													line: 890,
+													kind: 'instance',
+													name: 'concat_definable'
+												},
+												{
+													line: 892,
+													kind: 'instance',
+													name: "concat_definable'"
+												},
+												{
 													line: 897,
 													kind: 'lemma',
 													name: 'len_concat'
@@ -32790,6 +35445,21 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.memVecDef'
 												},
 												{
+													line: 961,
+													kind: 'instance',
+													name: 'memVec_defined'
+												},
+												{
+													line: 964,
+													kind: 'instance',
+													name: 'memVec_definable'
+												},
+												{
+													line: 966,
+													kind: 'instance',
+													name: "memVec_definable'"
+												},
+												{
 													line: 981,
 													kind: 'def',
 													name: 'SubsetVec'
@@ -32808,6 +35478,21 @@ export default {
 													line: 991,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.subsetVecDef'
+												},
+												{
+													line: 996,
+													kind: 'instance',
+													name: 'subsetVec_defined'
+												},
+												{
+													line: 1006,
+													kind: 'instance',
+													name: 'subsetVec_definable'
+												},
+												{
+													line: 1009,
+													kind: 'instance',
+													name: "subsetVec_definable'"
 												},
 												{
 													line: 1024,
@@ -32838,6 +35523,21 @@ export default {
 													line: 1045,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.repeatVecDef'
+												},
+												{
+													line: 1048,
+													kind: 'instance',
+													name: 'repeatVec_defined'
+												},
+												{
+													line: 1051,
+													kind: 'instance',
+													name: 'repeatVec_definable'
+												},
+												{
+													line: 1054,
+													kind: 'instance',
+													name: "repeatVec_definable'"
 												},
 												{
 													line: 1059,
@@ -32898,6 +35598,21 @@ export default {
 													line: 1115,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.vecToSetDef'
+												},
+												{
+													line: 1117,
+													kind: 'instance',
+													name: 'vecToSet_defined'
+												},
+												{
+													line: 1120,
+													kind: 'instance',
+													name: 'vecToSet_definable'
+												},
+												{
+													line: 1122,
+													kind: 'instance',
+													name: "vecToSet_definable'"
 												},
 												{
 													line: 1127,
@@ -33105,6 +35820,26 @@ export default {
 													line: 168,
 													kind: 'lemma',
 													name: 'models_IBroadSigma_of_models_InductionOnPrenexHierarchy'
+												},
+												{
+													line: 194,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.models_InductionOnPrenexHierarchy_of_models_InductionOnHierarchy'
+												},
+												{
+													line: 194,
+													kind: 'instance',
+													name: 'models_InductionOnPrenexHierarchy_of_models_InductionOnHierarchy'
+												},
+												{
+													line: 198,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.models_InductionOnHierarchy_of_models_InductionOnPrenexHierarchy'
+												},
+												{
+													line: 198,
+													kind: 'instance',
+													name: 'models_InductionOnHierarchy_of_models_InductionOnPrenexHierarchy'
 												},
 												{
 													line: 205,
@@ -33322,6 +36057,16 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.divDef'
 												},
 												{
+													line: 122,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.div_defined'
+												},
+												{
+													line: 122,
+													kind: 'instance',
+													name: 'div_defined'
+												},
+												{
 													line: 125,
 													kind: 'lemma',
 													name: "FFL.FirstOrder.Arithmetic.div_spec_of_pos'"
@@ -33400,6 +36145,26 @@ export default {
 													line: 166,
 													kind: 'lemma',
 													name: 'div_le'
+												},
+												{
+													line: 174,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.div_polybounded'
+												},
+												{
+													line: 174,
+													kind: 'instance',
+													name: 'div_polybounded'
+												},
+												{
+													line: 176,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.div_definable'
+												},
+												{
+													line: 176,
+													kind: 'instance',
+													name: 'div_definable'
 												},
 												{
 													line: 178,
@@ -33652,6 +36417,16 @@ export default {
 													name: 'rem_graph'
 												},
 												{
+													line: 288,
+													kind: 'instance',
+													name: 'rem_defined'
+												},
+												{
+													line: 291,
+													kind: 'instance',
+													name: 'rem_definable'
+												},
+												{
 													line: 293,
 													kind: 'lemma',
 													name: 'div_add_mod'
@@ -33720,6 +36495,11 @@ export default {
 													line: 338,
 													kind: 'lemma',
 													name: 'mod_le'
+												},
+												{
+													line: 341,
+													kind: 'instance',
+													name: 'mod_polybounded'
 												},
 												{
 													line: 343,
@@ -33832,6 +36612,16 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.sqrtDef'
 												},
 												{
+													line: 456,
+													kind: 'instance',
+													name: 'sqrt_defined'
+												},
+												{
+													line: 459,
+													kind: 'instance',
+													name: 'sqrt_definable'
+												},
+												{
 													line: 461,
 													kind: 'lemma',
 													name: 'eq_sqrt'
@@ -33937,6 +36727,16 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.pairDef'
 												},
 												{
+													line: 563,
+													kind: 'instance',
+													name: 'pair_defined'
+												},
+												{
+													line: 566,
+													kind: 'instance',
+													name: 'pair_definable'
+												},
+												{
 													line: 572,
 													kind: 'def',
 													name: 'unpair'
@@ -34015,6 +36815,26 @@ export default {
 													line: 644,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.pi₂Def'
+												},
+												{
+													line: 648,
+													kind: 'instance',
+													name: 'pi₁_defined'
+												},
+												{
+													line: 654,
+													kind: 'instance',
+													name: 'pi₁_definable'
+												},
+												{
+													line: 657,
+													kind: 'instance',
+													name: 'pi₂_defined'
+												},
+												{
+													line: 663,
+													kind: 'instance',
+													name: 'pi₂_definable'
 												},
 												{
 													line: 665,
@@ -34117,6 +36937,26 @@ export default {
 													name: 'ss'
 												},
 												{
+													line: 797,
+													kind: 'instance',
+													name: 'pair₃_defined'
+												},
+												{
+													line: 801,
+													kind: 'instance',
+													name: 'pair₄_defined'
+												},
+												{
+													line: 805,
+													kind: 'instance',
+													name: 'pair₅_defined'
+												},
+												{
+													line: 810,
+													kind: 'instance',
+													name: 'pair₆_defined'
+												},
+												{
 													line: 817,
 													kind: 'def',
 													name: 'npair'
@@ -34145,6 +36985,16 @@ export default {
 													line: 836,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.unNpairDef'
+												},
+												{
+													line: 841,
+													kind: 'instance',
+													name: 'unNpair_defined'
+												},
+												{
+													line: 851,
+													kind: 'instance',
+													name: 'unNpair_definable'
 												},
 												{
 													line: 858,
@@ -34339,6 +37189,21 @@ export default {
 													name: 'models_alt'
 												},
 												{
+													line: 100,
+													kind: 'instance',
+													name: 'models_LeastNumberOnHierarchy_of_IBroadSigma'
+												},
+												{
+													line: 115,
+													kind: 'instance',
+													name: 'models_IBroadPi_of_LBroadSigma'
+												},
+												{
+													line: 118,
+													kind: 'instance',
+													name: 'models_IBroadSigma_of_LBroadPi'
+												},
+												{
 													line: 125,
 													kind: 'theorem',
 													name: 'InductionOnHierarchy_equiv_InductionOnHierarchy'
@@ -34482,6 +37347,26 @@ export default {
 													line: 81,
 													kind: 'def',
 													name: 'smashDef'
+												},
+												{
+													line: 84,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.smash_defined'
+												},
+												{
+													line: 84,
+													kind: 'instance',
+													name: 'smash_defined'
+												},
+												{
+													line: 91,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.smash_definable'
+												},
+												{
+													line: 91,
+													kind: 'instance',
+													name: 'smash_definable'
 												},
 												{
 													line: 93,
@@ -34769,6 +37654,26 @@ export default {
 													line: 85,
 													kind: 'lemma',
 													name: 'cons_app_nine'
+												},
+												{
+													line: 88,
+													kind: 'instance',
+													name: 'Nuon.ext_defined'
+												},
+												{
+													line: 88,
+													kind: 'instance',
+													name: 'ext_defined'
+												},
+												{
+													line: 91,
+													kind: 'instance',
+													name: 'Nuon.ext_Definable'
+												},
+												{
+													line: 91,
+													kind: 'instance',
+													name: 'ext_Definable'
 												},
 												{
 													line: 95,
@@ -35216,9 +38121,19 @@ export default {
 													name: 'isSegmentDef'
 												},
 												{
+													line: 585,
+													kind: 'instance',
+													name: 'isSegmentDef_defined'
+												},
+												{
 													line: 594,
 													kind: 'def',
 													name: 'segmentDef'
+												},
+												{
+													line: 598,
+													kind: 'instance',
+													name: 'segmentDef_defined'
 												},
 												{
 													line: 603,
@@ -35236,9 +38151,19 @@ export default {
 													name: 'bexs_eq_lt_iff'
 												},
 												{
+													line: 621,
+													kind: 'instance',
+													name: 'isSerieDef_defined'
+												},
+												{
 													line: 626,
 													kind: 'def',
 													name: 'seriesDef'
+												},
+												{
+													line: 631,
+													kind: 'instance',
+													name: 'seriesDef_defined'
 												},
 												{
 													line: 640,
@@ -35246,9 +38171,24 @@ export default {
 													name: 'seriesSegmentDef'
 												},
 												{
+													line: 649,
+													kind: 'instance',
+													name: 'seriesSegmentDef_defined'
+												},
+												{
 													line: 654,
 													kind: 'def',
 													name: 'nuonAuxDef'
+												},
+												{
+													line: 662,
+													kind: 'instance',
+													name: 'nuonAux_defined'
+												},
+												{
+													line: 666,
+													kind: 'instance',
+													name: 'nuonAux_definable'
 												},
 												{
 													line: 671,
@@ -35354,6 +38294,16 @@ export default {
 													line: 779,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.Arithmetic.nuonDef'
+												},
+												{
+													line: 782,
+													kind: 'instance',
+													name: 'nuon_defined'
+												},
+												{
+													line: 785,
+													kind: 'instance',
+													name: 'nuon_definable'
 												}
 											]
 										}
@@ -35646,6 +38596,16 @@ export default {
 													name: 'equiv_singleton_finiteConj'
 												},
 												{
+													line: 86,
+													kind: 'instance',
+													name: 'PeanoMinus.models_PeanoMinus'
+												},
+												{
+													line: 86,
+													kind: 'instance',
+													name: 'models_PeanoMinus'
+												},
+												{
 													line: 112,
 													kind: 'lemma',
 													name: 'le_def'
@@ -35779,6 +38739,16 @@ export default {
 													line: 289,
 													kind: 'lemma',
 													name: 'eq_nat_of_le_nat'
+												},
+												{
+													line: 293,
+													kind: 'instance',
+													name: 'models_R0_of_models_PeanoMinus'
+												},
+												{
+													line: 312,
+													kind: 'instance',
+													name: 'models_RobinsonQ_of_models_PeanoMinus'
 												},
 												{
 													line: 353,
@@ -36143,6 +39113,36 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.subDef'
 												},
 												{
+													line: 59,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.sub_defined'
+												},
+												{
+													line: 59,
+													kind: 'instance',
+													name: 'sub_defined'
+												},
+												{
+													line: 62,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.sub_definable'
+												},
+												{
+													line: 62,
+													kind: 'instance',
+													name: 'sub_definable'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.sub_polybounded'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'sub_polybounded'
+												},
+												{
 													line: 68,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.Arithmetic.sub_self'
@@ -36353,6 +39353,16 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.dvd'
 												},
 												{
+													line: 185,
+													kind: 'instance',
+													name: 'dvd_defined'
+												},
+												{
+													line: 188,
+													kind: 'instance',
+													name: 'dvd_definable'
+												},
+												{
 													line: 204,
 													kind: 'lemma',
 													name: 'le_of_dvd'
@@ -36398,14 +39408,49 @@ export default {
 													name: '_root_.FFL.FirstOrder.Arithmetic.isPrime'
 												},
 												{
+													line: 251,
+													kind: 'instance',
+													name: 'isPrime_defined'
+												},
+												{
 													line: 261,
 													kind: 'def',
 													name: 'min.dfn'
 												},
 												{
+													line: 265,
+													kind: 'instance',
+													name: 'min_defined'
+												},
+												{
+													line: 268,
+													kind: 'instance',
+													name: 'min_definable'
+												},
+												{
+													line: 271,
+													kind: 'instance',
+													name: 'min_polybounded'
+												},
+												{
 													line: 279,
 													kind: 'def',
 													name: 'max.dfn'
+												},
+												{
+													line: 283,
+													kind: 'instance',
+													name: 'max_defined'
+												},
+												{
+													line: 286,
+													kind: 'instance',
+													name: 'max_definable'
+												},
+												{
+													line: 289,
+													kind: 'instance',
+													name: 'max_polybounded'
 												}
 											]
 										}
@@ -37068,6 +40113,11 @@ export default {
 													name: 'R0.models_iff_of_Sigma0'
 												},
 												{
+													line: 174,
+													kind: 'instance',
+													name: 'consistent'
+												},
+												{
 													line: 182,
 													kind: 'theorem',
 													name: 'sigma_one_completeness'
@@ -37415,6 +40465,16 @@ export default {
 													name: 'isRegularDef'
 												},
 												{
+													line: 35,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.isRegular_defined'
+												},
+												{
+													line: 35,
+													kind: 'instance',
+													name: 'isRegular_defined'
+												},
+												{
 													line: 40,
 													kind: 'def',
 													name: 'FFL.FirstOrder.Arithmetic.CobhamLE'
@@ -37433,6 +40493,16 @@ export default {
 													line: 44,
 													kind: 'def',
 													name: 'cobhamLEDef'
+												},
+												{
+													line: 46,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.cobhamLE_defined'
+												},
+												{
+													line: 46,
+													kind: 'instance',
+													name: 'cobhamLE_defined'
 												},
 												{
 													line: 51,
@@ -37463,6 +40533,16 @@ export default {
 													line: 57,
 													kind: 'def',
 													name: 'cobhamLTDef'
+												},
+												{
+													line: 59,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.cobhamLT_defined'
+												},
+												{
+													line: 59,
+													kind: 'instance',
+													name: 'cobhamLT_defined'
 												},
 												{
 													line: 65,
@@ -37984,6 +41064,16 @@ export default {
 													line: 91,
 													kind: 'lemma',
 													name: 'IDeltaZero_weakerThan_ISigmaZero'
+												},
+												{
+													line: 104,
+													kind: 'instance',
+													name: 'IDeltaZero_equiv_ISigmaZero'
+												},
+												{
+													line: 111,
+													kind: 'instance',
+													name: 'models_IDelta'
 												}
 											]
 										}
@@ -38096,6 +41186,16 @@ export default {
 													line: 45,
 													kind: 'lemma',
 													name: 'satisfiable_union_trueArithWithStarUnbounded'
+												},
+												{
+													line: 50,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.trueArithWithStarUnbounded.eqTheory'
+												},
+												{
+													line: 50,
+													kind: 'instance',
+													name: 'trueArithWithStarUnbounded.eqTheory'
 												},
 												{
 													line: 54,
@@ -38232,6 +41332,26 @@ export default {
 											name: '_root_.FFL.FirstOrder.Theory.consistentWith'
 										},
 										{
+											line: 47,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.consistentWith.defined'
+										},
+										{
+											line: 47,
+											kind: 'instance',
+											name: 'consistentWith.defined'
+										},
+										{
+											line: 53,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.consistentWith.definable'
+										},
+										{
+											line: 53,
+											kind: 'instance',
+											name: 'consistentWith.definable'
+										},
+										{
 											line: 56,
 											kind: 'abbrev',
 											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.consistentWithPred'
@@ -38268,6 +41388,16 @@ export default {
 									relPath: 'Foundation/FirstOrder/Incompleteness/Definability.lean',
 									lineCount: 256,
 									decls: [
+										{
+											line: 26,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.PeanoMinus.delta1'
+										},
+										{
+											line: 26,
+											kind: 'instance',
+											name: 'PeanoMinus.delta1'
+										},
 										{
 											line: 34,
 											kind: 'def',
@@ -38329,6 +41459,16 @@ export default {
 											name: 'indBodyValGraph'
 										},
 										{
+											line: 75,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.indBodyVal.defined'
+										},
+										{
+											line: 75,
+											kind: 'instance',
+											name: 'indBodyVal.defined'
+										},
+										{
 											line: 87,
 											kind: 'def',
 											name: 'InductionR'
@@ -38337,6 +41477,11 @@ export default {
 											line: 93,
 											kind: 'def',
 											name: 'chInd'
+										},
+										{
+											line: 110,
+											kind: 'instance',
+											name: 'InductionR.defined'
 										},
 										{
 											line: 118,
@@ -38357,6 +41502,21 @@ export default {
 											line: 199,
 											kind: 'abbrev',
 											name: 'InductionScheme.delta1_of'
+										},
+										{
+											line: 211,
+											kind: 'instance',
+											name: 'InductionScheme.delta1_univ'
+										},
+										{
+											line: 215,
+											kind: 'instance',
+											name: 'InductionScheme.delta1_hierarchy'
+										},
+										{
+											line: 219,
+											kind: 'instance',
+											name: 'InductionScheme.delta1_prenexHierarchy'
 										},
 										{
 											line: 226,
@@ -38551,6 +41711,26 @@ export default {
 											name: '_root_.FFL.FirstOrder.Theory.witnessedBefore'
 										},
 										{
+											line: 31,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.WitnessedBefore.defined'
+										},
+										{
+											line: 31,
+											kind: 'instance',
+											name: '_root_.FFL.FirstOrder.Theory.WitnessedBefore.defined'
+										},
+										{
+											line: 35,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.WitnessedBefore.definable'
+										},
+										{
+											line: 35,
+											kind: 'instance',
+											name: '_root_.FFL.FirstOrder.Theory.WitnessedBefore.definable'
+										},
+										{
 											line: 40,
 											kind: 'def',
 											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.ProvedBefore'
@@ -38569,6 +41749,26 @@ export default {
 											line: 43,
 											kind: 'def',
 											name: '_root_.FFL.FirstOrder.Theory.provedBefore'
+										},
+										{
+											line: 46,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.ProvedBefore.defined'
+										},
+										{
+											line: 46,
+											kind: 'instance',
+											name: '_root_.FFL.FirstOrder.Theory.ProvedBefore.defined'
+										},
+										{
+											line: 50,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.ProvedBefore.definable'
+										},
+										{
+											line: 50,
+											kind: 'instance',
+											name: '_root_.FFL.FirstOrder.Theory.ProvedBefore.definable'
 										},
 										{
 											line: 54,
@@ -38822,6 +42022,26 @@ export default {
 											name: 'Refutable.quote_iff'
 										},
 										{
+											line: 52,
+											kind: 'instance',
+											name: 'Theory.refutable_defined'
+										},
+										{
+											line: 52,
+											kind: 'instance',
+											name: 'refutable_defined'
+										},
+										{
+											line: 55,
+											kind: 'instance',
+											name: 'Theory.refutable_definable'
+										},
+										{
+											line: 55,
+											kind: 'instance',
+											name: 'refutable_definable'
+										},
+										{
 											line: 66,
 											kind: 'abbrev',
 											name: 'standardRefutability'
@@ -38971,6 +42191,16 @@ export default {
 											line: 39,
 											kind: 'abbrev',
 											name: 'restrictedProvabilityPred'
+										},
+										{
+											line: 43,
+											kind: 'instance',
+											name: 'Theory.RestrictedProvable.defined'
+										},
+										{
+											line: 43,
+											kind: 'instance',
+											name: 'RestrictedProvable.defined'
 										},
 										{
 											line: 49,
@@ -39128,6 +42358,26 @@ export default {
 											line: 29,
 											kind: 'def',
 											name: '_root_.FFL.FirstOrder.Theory.rosserProvable'
+										},
+										{
+											line: 33,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.RosserProvable_defined'
+										},
+										{
+											line: 33,
+											kind: 'instance',
+											name: '_root_.FFL.FirstOrder.Theory.RosserProvable_defined'
+										},
+										{
+											line: 37,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.rosserProvable_definable'
+										},
+										{
+											line: 37,
+											kind: 'instance',
+											name: '_root_.FFL.FirstOrder.Theory.rosserProvable_definable'
 										},
 										{
 											line: 40,
@@ -39560,6 +42810,36 @@ export default {
 											name: '_root_.FFL.FirstOrder.Theory.provabilityComparisonLE'
 										},
 										{
+											line: 36,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.provability_comparison_le_defined'
+										},
+										{
+											line: 36,
+											kind: 'instance',
+											name: '_root_.FFL.FirstOrder.Theory.provability_comparison_le_defined'
+										},
+										{
+											line: 41,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.provability_comparison_le_definable'
+										},
+										{
+											line: 41,
+											kind: 'instance',
+											name: '_root_.FFL.FirstOrder.Theory.provability_comparison_le_definable'
+										},
+										{
+											line: 46,
+											kind: 'instance',
+											name: "FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.provability_comparison_le_definable'"
+										},
+										{
+											line: 46,
+											kind: 'instance',
+											name: "_root_.FFL.FirstOrder.Theory.provability_comparison_le_definable'"
+										},
+										{
 											line: 50,
 											kind: 'def',
 											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.provabilityComparisonLT'
@@ -39568,6 +42848,36 @@ export default {
 											line: 50,
 											kind: 'def',
 											name: '_root_.FFL.FirstOrder.Theory.provabilityComparisonLT'
+										},
+										{
+											line: 54,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.provability_comparison_lt_defined'
+										},
+										{
+											line: 54,
+											kind: 'instance',
+											name: '_root_.FFL.FirstOrder.Theory.provability_comparison_lt_defined'
+										},
+										{
+											line: 59,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.provability_comparison_lt_definable'
+										},
+										{
+											line: 59,
+											kind: 'instance',
+											name: '_root_.FFL.FirstOrder.Theory.provability_comparison_lt_definable'
+										},
+										{
+											line: 64,
+											kind: 'instance',
+											name: "FFL.FirstOrder.Arithmetic.Bootstrapping._root_.FFL.FirstOrder.Theory.provability_comparison_lt_definable'"
+										},
+										{
+											line: 64,
+											kind: 'instance',
+											name: "_root_.FFL.FirstOrder.Theory.provability_comparison_lt_definable'"
 										},
 										{
 											line: 80,
@@ -40495,6 +43805,16 @@ export default {
 													name: 'localReflection_Pi1_equiv_con'
 												},
 												{
+													line: 54,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.Arithmetic.models_localReflectionOn'
+												},
+												{
+													line: 54,
+													kind: 'instance',
+													name: 'models_localReflectionOn'
+												},
+												{
 													line: 62,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.Arithmetic.consistent_localReflection_of_sound'
@@ -40974,6 +44294,16 @@ export default {
 											name: 'finite_colimit_domain'
 										},
 										{
+											line: 91,
+											kind: 'instance',
+											name: 'Filter.Str'
+										},
+										{
+											line: 91,
+											kind: 'instance',
+											name: 'Str'
+										},
+										{
 											line: 95,
 											kind: 'lemma',
 											name: 'Filter.Str.rel_iff'
@@ -41309,6 +44639,16 @@ export default {
 											line: 346,
 											kind: 'abbrev',
 											name: 'Name'
+										},
+										{
+											line: 356,
+											kind: 'instance',
+											name: 'Kripke.ForcingNotion.kripke'
+										},
+										{
+											line: 356,
+											kind: 'instance',
+											name: 'kripke'
 										},
 										{
 											line: 367,
@@ -41651,6 +44991,16 @@ export default {
 											line: 295,
 											kind: 'structure',
 											name: 'Kripke.Mod'
+										},
+										{
+											line: 321,
+											kind: 'instance',
+											name: 'Kripke.Mod.kripke'
+										},
+										{
+											line: 321,
+											kind: 'instance',
+											name: 'kripke'
 										},
 										{
 											line: 335,
@@ -42760,6 +46110,16 @@ export default {
 											name: 'unprovable_def'
 										},
 										{
+											line: 336,
+											kind: 'instance',
+											name: 'LK.Proof.classical'
+										},
+										{
+											line: 336,
+											kind: 'instance',
+											name: 'classical'
+										},
+										{
 											line: 338,
 											kind: 'lemma',
 											name: 'LK.Proof.all'
@@ -43115,6 +46475,16 @@ export default {
 											name: 'ModelOfSatEq'
 										},
 										{
+											line: 47,
+											kind: 'instance',
+											name: 'ModelOfSatEq.struc'
+										},
+										{
+											line: 47,
+											kind: 'instance',
+											name: 'struc'
+										},
+										{
 											line: 53,
 											kind: 'lemma',
 											name: 'ModelOfSatEq.models'
@@ -43123,6 +46493,26 @@ export default {
 											line: 53,
 											kind: 'lemma',
 											name: 'models'
+										},
+										{
+											line: 58,
+											kind: 'instance',
+											name: 'ModelOfSatEq.mod'
+										},
+										{
+											line: 58,
+											kind: 'instance',
+											name: 'mod'
+										},
+										{
+											line: 65,
+											kind: 'instance',
+											name: 'ModelOfSatEq.strucZero'
+										},
+										{
+											line: 65,
+											kind: 'instance',
+											name: 'strucZero'
 										}
 									]
 								},
@@ -43352,6 +46742,11 @@ export default {
 											line: 204,
 											kind: 'lemma',
 											name: 'condition_le_iff'
+										},
+										{
+											line: 209,
+											kind: 'instance',
+											name: 'kripkeModel'
 										},
 										{
 											line: 239,
@@ -44168,6 +47563,16 @@ export default {
 											name: 'func_existsUnique'
 										},
 										{
+											line: 187,
+											kind: 'instance',
+											name: 'Model.struc'
+										},
+										{
+											line: 187,
+											kind: 'instance',
+											name: 'struc'
+										},
+										{
 											line: 193,
 											kind: 'lemma',
 											name: 'Model.rel_iff'
@@ -44373,6 +47778,16 @@ export default {
 											name: 'Model'
 										},
 										{
+											line: 431,
+											kind: 'instance',
+											name: 'DirectInterpretation.model_models_theory'
+										},
+										{
+											line: 431,
+											kind: 'instance',
+											name: 'model_models_theory'
+										},
+										{
 											line: 438,
 											kind: 'lemma',
 											name: 'DirectInterpretation.sound'
@@ -44386,6 +47801,11 @@ export default {
 											line: 444,
 											kind: 'abbrev',
 											name: 'ofWeakerThan'
+										},
+										{
+											line: 455,
+											kind: 'instance',
+											name: 'refl'
 										},
 										{
 											line: 462,
@@ -44433,9 +47853,24 @@ export default {
 											name: 'eval_compDirectTranslation_Model_equiv'
 										},
 										{
+											line: 610,
+											kind: 'instance',
+											name: 'compDirectTranslation_Model_equiv'
+										},
+										{
 											line: 621,
 											kind: 'abbrev',
 											name: 'comp'
+										},
+										{
+											line: 641,
+											kind: 'instance',
+											name: 'MutualDirectInterpretation.refl'
+										},
+										{
+											line: 641,
+											kind: 'instance',
+											name: 'refl'
 										},
 										{
 											line: 644,
@@ -45148,6 +48583,16 @@ export default {
 													name: 'Hom.Injective'
 												},
 												{
+													line: 189,
+													kind: 'instance',
+													name: 'Language.unsub_injective'
+												},
+												{
+													line: 189,
+													kind: 'instance',
+													name: 'unsub_injective'
+												},
+												{
 													line: 197,
 													kind: 'abbrev',
 													name: 'Tarski.Structure.extendStructure'
@@ -45293,6 +48738,16 @@ export default {
 													line: 74,
 													kind: 'def',
 													name: 'genericFilter'
+												},
+												{
+													line: 76,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.LK.Derivation.Canonical.genericFilter_isGeneric'
+												},
+												{
+													line: 76,
+													kind: 'instance',
+													name: 'genericFilter_isGeneric'
 												},
 												{
 													line: 79,
@@ -45535,6 +48990,16 @@ export default {
 													name: 'Proof.complete_iff'
 												},
 												{
+													line: 262,
+													kind: 'instance',
+													name: 'Theory.Proof.isComplete'
+												},
+												{
+													line: 262,
+													kind: 'instance',
+													name: 'Proof.isComplete'
+												},
+												{
 													line: 265,
 													kind: 'lemma',
 													name: 'Theory.satisfiable_iff_satisfiable'
@@ -45663,6 +49128,26 @@ export default {
 											name: 'domain.dfn'
 										},
 										{
+											line: 31,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.SetTheory.domain.defined'
+										},
+										{
+											line: 31,
+											kind: 'instance',
+											name: 'domain.defined'
+										},
+										{
+											line: 34,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.SetTheory.domain.definable'
+										},
+										{
+											line: 34,
+											kind: 'instance',
+											name: 'domain.definable'
+										},
+										{
 											line: 36,
 											kind: 'lemma',
 											name: 'FFL.FirstOrder.SetTheory.mem_domain_of_kpair_mem'
@@ -45748,6 +49233,16 @@ export default {
 											name: 'range.dfn'
 										},
 										{
+											line: 79,
+											kind: 'instance',
+											name: 'range.defined'
+										},
+										{
+											line: 82,
+											kind: 'instance',
+											name: 'range.definable'
+										},
+										{
 											line: 84,
 											kind: 'lemma',
 											name: 'mem_range_of_kpair_mem'
@@ -45801,6 +49296,16 @@ export default {
 											line: 127,
 											kind: 'def',
 											name: 'function.dfn'
+										},
+										{
+											line: 130,
+											kind: 'instance',
+											name: 'function.defined'
+										},
+										{
+											line: 133,
+											kind: 'instance',
+											name: 'function.definable'
 										},
 										{
 											line: 135,
@@ -45878,6 +49383,16 @@ export default {
 											name: 'IsFunction.dfn'
 										},
 										{
+											line: 217,
+											kind: 'instance',
+											name: 'IsFunction.defined'
+										},
+										{
+											line: 220,
+											kind: 'instance',
+											name: 'IsFunction.definable'
+										},
+										{
 											line: 222,
 											kind: 'lemma',
 											name: 'isFunction_iff'
@@ -45933,6 +49448,16 @@ export default {
 											name: 'unique'
 										},
 										{
+											line: 271,
+											kind: 'instance',
+											name: 'IsFunction.empty'
+										},
+										{
+											line: 271,
+											kind: 'instance',
+											name: 'empty'
+										},
+										{
 											line: 273,
 											kind: 'theorem',
 											name: 'IsFunction.insert'
@@ -45968,6 +49493,16 @@ export default {
 											name: 'Injective.dfn'
 										},
 										{
+											line: 340,
+											kind: 'instance',
+											name: 'Injective.defined'
+										},
+										{
+											line: 343,
+											kind: 'instance',
+											name: 'Injective.definable'
+										},
+										{
 											line: 345,
 											kind: 'lemma',
 											name: 'Injective.empty'
@@ -45988,6 +49523,16 @@ export default {
 											name: 'identity.dfn'
 										},
 										{
+											line: 357,
+											kind: 'instance',
+											name: 'identity.defined'
+										},
+										{
+											line: 360,
+											kind: 'instance',
+											name: 'identity.definable'
+										},
+										{
 											line: 362,
 											kind: 'lemma',
 											name: 'kpair_mem_identity_iff'
@@ -45996,6 +49541,11 @@ export default {
 											line: 366,
 											kind: 'lemma',
 											name: 'identity_mem_function'
+										},
+										{
+											line: 377,
+											kind: 'instance',
+											name: 'IsFunction.identity'
 										},
 										{
 											line: 380,
@@ -46043,6 +49593,16 @@ export default {
 											name: 'value.dfn'
 										},
 										{
+											line: 449,
+											kind: 'instance',
+											name: 'value.defined'
+										},
+										{
+											line: 452,
+											kind: 'instance',
+											name: 'value.definable'
+										},
+										{
 											line: 454,
 											kind: 'lemma',
 											name: 'value_mem_range'
@@ -46056,6 +49616,16 @@ export default {
 											line: 473,
 											kind: 'def',
 											name: 'restrict.dfn'
+										},
+										{
+											line: 476,
+											kind: 'instance',
+											name: 'restrict.defined'
+										},
+										{
+											line: 479,
+											kind: 'instance',
+											name: 'restrict.definable'
 										},
 										{
 											line: 481,
@@ -46076,6 +49646,11 @@ export default {
 											line: 507,
 											kind: 'lemma',
 											name: 'restrict_subset'
+										},
+										{
+											line: 511,
+											kind: 'instance',
+											name: 'IsFunction.restrict'
 										},
 										{
 											line: 514,
@@ -46113,6 +49688,16 @@ export default {
 											name: 'image.dfn'
 										},
 										{
+											line: 569,
+											kind: 'instance',
+											name: 'image.defined'
+										},
+										{
+											line: 572,
+											kind: 'instance',
+											name: 'image.definable'
+										},
+										{
 											line: 576,
 											kind: 'def',
 											name: 'CardLE'
@@ -46148,9 +49733,29 @@ export default {
 											name: 'CardLE.dfn'
 										},
 										{
+											line: 598,
+											kind: 'instance',
+											name: 'CardLE.defined'
+										},
+										{
+											line: 600,
+											kind: 'instance',
+											name: 'CardLE.definable'
+										},
+										{
 											line: 602,
 											kind: 'def',
 											name: 'CardLT.dfn'
+										},
+										{
+											line: 604,
+											kind: 'instance',
+											name: 'CardLT.defined'
+										},
+										{
+											line: 606,
+											kind: 'instance',
+											name: 'CardLT.definable'
 										},
 										{
 											line: 608,
@@ -46161,6 +49766,16 @@ export default {
 											line: 612,
 											kind: 'def',
 											name: 'CardEQ.dfn'
+										},
+										{
+											line: 614,
+											kind: 'instance',
+											name: 'CardEQ.defined'
+										},
+										{
+											line: 616,
+											kind: 'instance',
+											name: 'CardEQ.definable'
 										},
 										{
 											line: 618,
@@ -46285,6 +49900,26 @@ export default {
 											name: 'set_nonempty'
 										},
 										{
+											line: 55,
+											kind: 'instance',
+											name: 'Hull.nonempty'
+										},
+										{
+											line: 55,
+											kind: 'instance',
+											name: 'nonempty'
+										},
+										{
+											line: 57,
+											kind: 'instance',
+											name: 'Hull.elementaryEquiv'
+										},
+										{
+											line: 57,
+											kind: 'instance',
+											name: 'elementaryEquiv'
+										},
+										{
 											line: 60,
 											kind: 'lemma',
 											name: 'Hull.set_countable'
@@ -46293,6 +49928,36 @@ export default {
 											line: 60,
 											kind: 'lemma',
 											name: 'set_countable'
+										},
+										{
+											line: 63,
+											kind: 'instance',
+											name: 'Hull.countable'
+										},
+										{
+											line: 63,
+											kind: 'instance',
+											name: 'countable'
+										},
+										{
+											line: 66,
+											kind: 'instance',
+											name: 'Hull.countable₀'
+										},
+										{
+											line: 66,
+											kind: 'instance',
+											name: 'countable₀'
+										},
+										{
+											line: 70,
+											kind: 'instance',
+											name: 'Hull.small'
+										},
+										{
+											line: 70,
+											kind: 'instance',
+											name: 'small'
 										}
 									]
 								},
@@ -46370,6 +50035,16 @@ export default {
 											line: 70,
 											kind: 'lemma',
 											name: 'cseq_defined_iff'
+										},
+										{
+											line: 73,
+											kind: 'instance',
+											name: 'Construction.cseq_definable_param'
+										},
+										{
+											line: 73,
+											kind: 'instance',
+											name: 'cseq_definable_param'
 										},
 										{
 											line: 83,
@@ -46475,6 +50150,11 @@ export default {
 											line: 199,
 											kind: 'lemma',
 											name: 'result_defined'
+										},
+										{
+											line: 203,
+											kind: 'instance',
+											name: 'result_definable'
 										}
 									]
 								},
@@ -46514,6 +50194,26 @@ export default {
 											name: 'IsTransitive.dfn'
 										},
 										{
+											line: 27,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.SetTheory.IsTransitive.defined'
+										},
+										{
+											line: 27,
+											kind: 'instance',
+											name: 'IsTransitive.defined'
+										},
+										{
+											line: 30,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.SetTheory.IsTransitive.definable'
+										},
+										{
+											line: 30,
+											kind: 'instance',
+											name: 'IsTransitive.definable'
+										},
+										{
 											line: 36,
 											kind: 'lemma',
 											name: 'IsTransitive.mem_trans'
@@ -46522,6 +50222,16 @@ export default {
 											line: 36,
 											kind: 'lemma',
 											name: 'mem_trans'
+										},
+										{
+											line: 39,
+											kind: 'instance',
+											name: 'IsTransitive.empty'
+										},
+										{
+											line: 39,
+											kind: 'instance',
+											name: 'empty'
 										},
 										{
 											line: 41,
@@ -46599,6 +50309,16 @@ export default {
 											name: 'IsOrdinal.dfn'
 										},
 										{
+											line: 120,
+											kind: 'instance',
+											name: 'IsOrdinal.defined'
+										},
+										{
+											line: 123,
+											kind: 'instance',
+											name: 'IsOrdinal.definable'
+										},
+										{
 											line: 129,
 											kind: 'lemma',
 											name: 'IsOrdinal.of_mem'
@@ -46607,6 +50327,36 @@ export default {
 											line: 129,
 											kind: 'lemma',
 											name: 'of_mem'
+										},
+										{
+											line: 144,
+											kind: 'instance',
+											name: 'IsOrdinal.empty'
+										},
+										{
+											line: 144,
+											kind: 'instance',
+											name: 'empty'
+										},
+										{
+											line: 147,
+											kind: 'instance',
+											name: 'IsOrdinal.zero'
+										},
+										{
+											line: 147,
+											kind: 'instance',
+											name: 'zero'
+										},
+										{
+											line: 149,
+											kind: 'instance',
+											name: 'IsOrdinal.succ'
+										},
+										{
+											line: 149,
+											kind: 'instance',
+											name: 'succ'
 										},
 										{
 											line: 158,
@@ -46932,6 +50682,11 @@ export default {
 											line: 467,
 											kind: 'class',
 											name: 'IsWellFoundedRel'
+										},
+										{
+											line: 470,
+											kind: 'instance',
+											name: 'IsWellFoundedRel.mem'
 										},
 										{
 											line: 473,
@@ -47278,6 +51033,16 @@ export default {
 											name: 'domain_replAttemptOrEmpty_eq'
 										},
 										{
+											line: 288,
+											kind: 'instance',
+											name: 'Replacement.isFunction_replAttemptOrEmpty'
+										},
+										{
+											line: 288,
+											kind: 'instance',
+											name: 'isFunction_replAttemptOrEmpty'
+										},
+										{
 											line: 307,
 											kind: 'lemma',
 											name: 'Replacement.seq_replAttemptOrEmpty'
@@ -47356,6 +51121,16 @@ export default {
 											line: 421,
 											kind: 'def',
 											name: 'transfiniteRec'
+										},
+										{
+											line: 425,
+											kind: 'instance',
+											name: 'Replacement.transfiniteRec_definable'
+										},
+										{
+											line: 425,
+											kind: 'instance',
+											name: 'transfiniteRec_definable'
 										},
 										{
 											line: 438,
@@ -47512,6 +51287,26 @@ export default {
 											name: 'transClosure.dfn'
 										},
 										{
+											line: 83,
+											kind: 'instance',
+											name: 'TransitiveClosure.transClosure.defined'
+										},
+										{
+											line: 83,
+											kind: 'instance',
+											name: 'transClosure.defined'
+										},
+										{
+											line: 88,
+											kind: 'instance',
+											name: 'TransitiveClosure.transClosure.definable'
+										},
+										{
+											line: 88,
+											kind: 'instance',
+											name: 'transClosure.definable'
+										},
+										{
 											line: 91,
 											kind: 'lemma',
 											name: 'TransitiveClosure.self_subset_transClosure'
@@ -47520,6 +51315,16 @@ export default {
 											line: 91,
 											kind: 'lemma',
 											name: 'self_subset_transClosure'
+										},
+										{
+											line: 97,
+											kind: 'instance',
+											name: 'TransitiveClosure.isTransitive_transClosure'
+										},
+										{
+											line: 97,
+											kind: 'instance',
+											name: 'isTransitive_transClosure'
 										},
 										{
 											line: 107,
@@ -47719,6 +51524,26 @@ export default {
 											line: 104,
 											kind: 'lemma',
 											name: "mem_def'"
+										},
+										{
+											line: 106,
+											kind: 'instance',
+											name: 'Universe.coe_small'
+										},
+										{
+											line: 106,
+											kind: 'instance',
+											name: 'coe_small'
+										},
+										{
+											line: 108,
+											kind: 'instance',
+											name: "Universe.coe_small'"
+										},
+										{
+											line: 108,
+											kind: 'instance',
+											name: "coe_small'"
 										},
 										{
 											line: 110,
@@ -48029,6 +51854,86 @@ export default {
 											line: 228,
 											kind: 'lemma',
 											name: 'mem_powerset'
+										},
+										{
+											line: 239,
+											kind: 'instance',
+											name: 'Universe.models_bst'
+										},
+										{
+											line: 239,
+											kind: 'instance',
+											name: 'models_bst'
+										},
+										{
+											line: 298,
+											kind: 'instance',
+											name: 'Universe.models_z'
+										},
+										{
+											line: 298,
+											kind: 'instance',
+											name: 'models_z'
+										},
+										{
+											line: 318,
+											kind: 'instance',
+											name: 'Universe.models_zf'
+										},
+										{
+											line: 318,
+											kind: 'instance',
+											name: 'models_zf'
+										},
+										{
+											line: 343,
+											kind: 'instance',
+											name: 'Universe.models_ac'
+										},
+										{
+											line: 343,
+											kind: 'instance',
+											name: 'models_ac'
+										},
+										{
+											line: 358,
+											kind: 'instance',
+											name: 'Universe.models_zc'
+										},
+										{
+											line: 358,
+											kind: 'instance',
+											name: 'models_zc'
+										},
+										{
+											line: 360,
+											kind: 'instance',
+											name: 'Universe.models_zfc'
+										},
+										{
+											line: 360,
+											kind: 'instance',
+											name: 'models_zfc'
+										},
+										{
+											line: 364,
+											kind: 'instance',
+											name: 'z_consistent'
+										},
+										{
+											line: 366,
+											kind: 'instance',
+											name: 'zc_consistent'
+										},
+										{
+											line: 368,
+											kind: 'instance',
+											name: 'zf_consistent'
+										},
+										{
+											line: 370,
+											kind: 'instance',
+											name: 'zfc_consistent'
 										}
 									]
 								}
@@ -48255,6 +52160,16 @@ export default {
 													name: 'mem_def'
 												},
 												{
+													line: 228,
+													kind: 'instance',
+													name: 'QuotNormalize.elementary_equiv'
+												},
+												{
+													line: 228,
+													kind: 'instance',
+													name: 'elementary_equiv'
+												},
+												{
 													line: 250,
 													kind: 'lemma',
 													name: 'QuotNormalize.card_le'
@@ -48302,6 +52217,26 @@ export default {
 													name: 'subset_def'
 												},
 												{
+													line: 17,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.Subset.defined_isSubsetOf'
+												},
+												{
+													line: 17,
+													kind: 'instance',
+													name: 'Subset.defined_isSubsetOf'
+												},
+												{
+													line: 20,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.Subset.definable'
+												},
+												{
+													line: 20,
+													kind: 'instance',
+													name: 'Subset.definable'
+												},
+												{
 													line: 22,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.SetTheory.subset_refl'
@@ -48342,6 +52277,26 @@ export default {
 													name: 'IsEmpty.not_mem'
 												},
 												{
+													line: 35,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.IsEmpty.defined'
+												},
+												{
+													line: 35,
+													kind: 'instance',
+													name: 'IsEmpty.defined'
+												},
+												{
+													line: 38,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.IsEmpty.definable'
+												},
+												{
+													line: 38,
+													kind: 'instance',
+													name: 'IsEmpty.definable'
+												},
+												{
 													line: 40,
 													kind: 'class',
 													name: 'FFL.FirstOrder.SetTheory.IsNonempty'
@@ -48360,6 +52315,26 @@ export default {
 													line: 43,
 													kind: 'lemma',
 													name: 'isNonempty_def'
+												},
+												{
+													line: 45,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.IsNonempty.defined_isNonempty'
+												},
+												{
+													line: 45,
+													kind: 'instance',
+													name: 'IsNonempty.defined_isNonempty'
+												},
+												{
+													line: 48,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.IsNonempty.definable'
+												},
+												{
+													line: 48,
+													kind: 'instance',
+													name: 'IsNonempty.definable'
 												},
 												{
 													line: 50,
@@ -48412,6 +52387,26 @@ export default {
 													name: 'SSubset.dfn'
 												},
 												{
+													line: 66,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.SSubset.defined'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'SSubset.defined'
+												},
+												{
+													line: 69,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.SSubset.definable'
+												},
+												{
+													line: 69,
+													kind: 'instance',
+													name: 'SSubset.definable'
+												},
+												{
 													line: 71,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.SetTheory.SSubset.irrefl'
@@ -48440,6 +52435,11 @@ export default {
 													line: 75,
 													kind: 'lemma',
 													name: 'val_isSucc_iff'
+												},
+												{
+													line: 87,
+													kind: 'instance',
+													name: 'submodel'
 												},
 												{
 													line: 89,
@@ -48704,6 +52704,36 @@ export default {
 													name: 'doubleton.dfn'
 												},
 												{
+													line: 114,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.doubleton.defined'
+												},
+												{
+													line: 114,
+													kind: 'instance',
+													name: 'doubleton.defined'
+												},
+												{
+													line: 117,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.doubleton.definable'
+												},
+												{
+													line: 117,
+													kind: 'instance',
+													name: 'doubleton.definable'
+												},
+												{
+													line: 119,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.doubleton_isNonempty'
+												},
+												{
+													line: 119,
+													kind: 'instance',
+													name: 'doubleton_isNonempty'
+												},
+												{
 													line: 121,
 													kind: 'def',
 													name: 'FFL.FirstOrder.SetTheory.singleton'
@@ -48742,6 +52772,36 @@ export default {
 													line: 129,
 													kind: 'def',
 													name: 'singleton.dfn'
+												},
+												{
+													line: 131,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.singleton.defined'
+												},
+												{
+													line: 131,
+													kind: 'instance',
+													name: 'singleton.defined'
+												},
+												{
+													line: 134,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.singleton.definable'
+												},
+												{
+													line: 134,
+													kind: 'instance',
+													name: 'singleton.definable'
+												},
+												{
+													line: 137,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.singleton_isNonempty'
+												},
+												{
+													line: 137,
+													kind: 'instance',
+													name: 'singleton_isNonempty'
 												},
 												{
 													line: 139,
@@ -48814,6 +52874,26 @@ export default {
 													name: 'sUnion.dfn'
 												},
 												{
+													line: 165,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.sUnion.defined'
+												},
+												{
+													line: 165,
+													kind: 'instance',
+													name: 'sUnion.defined'
+												},
+												{
+													line: 168,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.sUnion.definable'
+												},
+												{
+													line: 168,
+													kind: 'instance',
+													name: 'sUnion.definable'
+												},
+												{
 													line: 170,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.SetTheory.sUnion_empty_eq_empty'
@@ -48882,6 +52962,26 @@ export default {
 													line: 189,
 													kind: 'def',
 													name: 'union.dfn'
+												},
+												{
+													line: 191,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.union.defined'
+												},
+												{
+													line: 191,
+													kind: 'instance',
+													name: 'union.defined'
+												},
+												{
+													line: 194,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.union.definable'
+												},
+												{
+													line: 194,
+													kind: 'instance',
+													name: 'union.definable'
 												},
 												{
 													line: 196,
@@ -49024,6 +53124,26 @@ export default {
 													name: 'insert.dfn'
 												},
 												{
+													line: 231,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.insert.defined'
+												},
+												{
+													line: 231,
+													kind: 'instance',
+													name: 'insert.defined'
+												},
+												{
+													line: 234,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.insert.definable'
+												},
+												{
+													line: 234,
+													kind: 'instance',
+													name: 'insert.definable'
+												},
+												{
 													line: 236,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.SetTheory.mem_insert'
@@ -49082,6 +53202,16 @@ export default {
 													line: 246,
 													kind: 'lemma',
 													name: 'subset_insert'
+												},
+												{
+													line: 248,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.insert_isNonempty'
+												},
+												{
+													line: 248,
+													kind: 'instance',
+													name: 'insert_isNonempty'
 												},
 												{
 													line: 250,
@@ -49164,6 +53294,26 @@ export default {
 													name: 'power.dfn'
 												},
 												{
+													line: 282,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.power.defined'
+												},
+												{
+													line: 282,
+													kind: 'instance',
+													name: 'power.defined'
+												},
+												{
+													line: 285,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.power.definable'
+												},
+												{
+													line: 285,
+													kind: 'instance',
+													name: 'power.definable'
+												},
+												{
 													line: 287,
 													kind: 'lemma',
 													name: 'FFL.FirstOrder.SetTheory.empty_mem_power'
@@ -49192,6 +53342,16 @@ export default {
 													line: 291,
 													kind: 'lemma',
 													name: 'power_empty'
+												},
+												{
+													line: 293,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.power_nonempty'
+												},
+												{
+													line: 293,
+													kind: 'instance',
+													name: 'power_nonempty'
 												}
 											]
 										},
@@ -49372,6 +53532,16 @@ export default {
 													name: 'Construction'
 												},
 												{
+													line: 55,
+													kind: 'instance',
+													name: 'Construction.map_definable'
+												},
+												{
+													line: 55,
+													kind: 'instance',
+													name: 'map_definable'
+												},
+												{
 													line: 86,
 													kind: 'lemma',
 													name: 'Construction.eval_map_faf'
@@ -49517,6 +53687,16 @@ export default {
 													name: 'result_defined_iff'
 												},
 												{
+													line: 292,
+													kind: 'instance',
+													name: 'result_definable'
+												},
+												{
+													line: 296,
+													kind: 'instance',
+													name: "result_definable'"
+												},
+												{
 													line: 306,
 													kind: 'lemma',
 													name: 'result_empty'
@@ -49579,6 +53759,26 @@ export default {
 													name: '_root_.FFL.FirstOrder.SetTheory.seq.dfn'
 												},
 												{
+													line: 36,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.seq.defined'
+												},
+												{
+													line: 36,
+													kind: 'instance',
+													name: 'seq.defined'
+												},
+												{
+													line: 39,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.seq.definable'
+												},
+												{
+													line: 39,
+													kind: 'instance',
+													name: 'seq.definable'
+												},
+												{
 													line: 56,
 													kind: 'lemma',
 													name: 'lh_exists_uniq'
@@ -49627,6 +53827,16 @@ export default {
 													line: 88,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.SetTheory.lh.dfn'
+												},
+												{
+													line: 91,
+													kind: 'instance',
+													name: 'lh.defined'
+												},
+												{
+													line: 94,
+													kind: 'instance',
+													name: 'lh.definable'
 												},
 												{
 													line: 99,
@@ -49714,6 +53924,16 @@ export default {
 													name: 'znth_graph'
 												},
 												{
+													line: 161,
+													kind: 'instance',
+													name: 'znth.defined'
+												},
+												{
+													line: 164,
+													kind: 'instance',
+													name: 'znth.definable'
+												},
+												{
 													line: 175,
 													kind: 'lemma',
 													name: 'seq_empty'
@@ -49789,6 +54009,16 @@ export default {
 													name: '_root_.FFL.FirstOrder.SetTheory.seqCons.dfn'
 												},
 												{
+													line: 233,
+													kind: 'instance',
+													name: 'seqCons.defined'
+												},
+												{
+													line: 236,
+													kind: 'instance',
+													name: 'seqCons.definable'
+												},
+												{
 													line: 243,
 													kind: 'lemma',
 													name: 'Seq.restrict'
@@ -49844,9 +54074,29 @@ export default {
 													name: '_root_.FFL.FirstOrder.SetTheory.mkSeq₁.dfn'
 												},
 												{
+													line: 364,
+													kind: 'instance',
+													name: 'mkSeq₁.defined'
+												},
+												{
+													line: 367,
+													kind: 'instance',
+													name: 'mkSeq₁.definable'
+												},
+												{
 													line: 372,
 													kind: 'def',
 													name: '_root_.FFL.FirstOrder.SetTheory.mkSeq₂.dfn'
+												},
+												{
+													line: 375,
+													kind: 'instance',
+													name: 'mkSeq₂.defined'
+												},
+												{
+													line: 378,
+													kind: 'instance',
+													name: 'mkSeq₂.definable'
 												},
 												{
 													line: 393,
@@ -50037,6 +54287,16 @@ export default {
 													name: 'sInter.dfn'
 												},
 												{
+													line: 98,
+													kind: 'instance',
+													name: 'sInter.defined'
+												},
+												{
+													line: 101,
+													kind: 'instance',
+													name: 'sInter.definable'
+												},
+												{
 													line: 103,
 													kind: 'lemma',
 													name: 'mem_sInter_iff_of_nonempty'
@@ -50080,6 +54340,16 @@ export default {
 													line: 137,
 													kind: 'def',
 													name: 'inter.dfn'
+												},
+												{
+													line: 139,
+													kind: 'instance',
+													name: 'inter.defined'
+												},
+												{
+													line: 142,
+													kind: 'instance',
+													name: 'inter.definable'
 												},
 												{
 													line: 144,
@@ -50162,6 +54432,16 @@ export default {
 													name: 'sdiff.dfn'
 												},
 												{
+													line: 193,
+													kind: 'instance',
+													name: 'sdiff.defined'
+												},
+												{
+													line: 196,
+													kind: 'instance',
+													name: 'sdiff.definable'
+												},
+												{
 													line: 198,
 													kind: 'lemma',
 													name: 'sdiff_empty'
@@ -50217,13 +54497,43 @@ export default {
 													name: 'kpair.dfn'
 												},
 												{
+													line: 249,
+													kind: 'instance',
+													name: 'kpair.defined'
+												},
+												{
+													line: 252,
+													kind: 'instance',
+													name: 'kpair.definable'
+												},
+												{
 													line: 254,
 													kind: 'def',
 													name: 'kpair.'
 												},
 												{
+													line: 256,
+													kind: 'instance',
+													name: 'kpair.'
+												},
+												{
+													line: 259,
+													kind: 'instance',
+													name: 'kpair.'
+												},
+												{
 													line: 261,
 													kind: 'def',
+													name: 'kpair.'
+												},
+												{
+													line: 265,
+													kind: 'instance',
+													name: 'kpair.'
+												},
+												{
+													line: 280,
+													kind: 'instance',
 													name: 'kpair.'
 												},
 												{
@@ -50260,6 +54570,16 @@ export default {
 													line: 320,
 													kind: 'def',
 													name: 'prod.dfn'
+												},
+												{
+													line: 322,
+													kind: 'instance',
+													name: 'prod.defined'
+												},
+												{
+													line: 325,
+													kind: 'instance',
+													name: 'prod.definable'
 												},
 												{
 													line: 327,
@@ -50312,6 +54632,16 @@ export default {
 													name: 'succ.dfn'
 												},
 												{
+													line: 363,
+													kind: 'instance',
+													name: 'succ.defined'
+												},
+												{
+													line: 366,
+													kind: 'instance',
+													name: 'succ.definable'
+												},
+												{
 													line: 368,
 													kind: 'lemma',
 													name: 'mem_succ_self'
@@ -50330,6 +54660,16 @@ export default {
 													line: 374,
 													kind: 'def',
 													name: 'IsInductive.dfn'
+												},
+												{
+													line: 377,
+													kind: 'instance',
+													name: 'IsInductive.defined'
+												},
+												{
+													line: 380,
+													kind: 'instance',
+													name: 'IsInductive.definable'
 												},
 												{
 													line: 382,
@@ -50710,6 +55050,16 @@ export default {
 													name: 'replRelOverSet_spec'
 												},
 												{
+													line: 140,
+													kind: 'instance',
+													name: 'FFL.FirstOrder.SetTheory.repl_definable'
+												},
+												{
+													line: 140,
+													kind: 'instance',
+													name: 'repl_definable'
+												},
+												{
 													line: 150,
 													kind: 'structure',
 													name: 'Repl.Blueprint'
@@ -50738,6 +55088,16 @@ export default {
 													line: 158,
 													kind: 'structure',
 													name: 'Construction'
+												},
+												{
+													line: 168,
+													kind: 'instance',
+													name: 'Construction.map_definable'
+												},
+												{
+													line: 168,
+													kind: 'instance',
+													name: 'map_definable'
 												},
 												{
 													line: 171,
@@ -51053,6 +55413,26 @@ export default {
 													line: 37,
 													kind: 'class',
 													name: 'SymbolLike'
+												},
+												{
+													line: 40,
+													kind: 'instance',
+													name: 'Bounding.lt.symbolLike'
+												},
+												{
+													line: 40,
+													kind: 'instance',
+													name: 'lt.symbolLike'
+												},
+												{
+													line: 44,
+													kind: 'instance',
+													name: 'Bounding.mem.symbolLike'
+												},
+												{
+													line: 44,
+													kind: 'instance',
+													name: 'mem.symbolLike'
 												},
 												{
 													line: 48,
@@ -51455,6 +55835,26 @@ export default {
 													line: 309,
 													kind: 'class',
 													name: 'Small'
+												},
+												{
+													line: 315,
+													kind: 'instance',
+													name: 'Hierarchy.smallLT'
+												},
+												{
+													line: 315,
+													kind: 'instance',
+													name: 'smallLT'
+												},
+												{
+													line: 322,
+													kind: 'instance',
+													name: 'Hierarchy.smallMem'
+												},
+												{
+													line: 322,
+													kind: 'instance',
+													name: 'smallMem'
 												},
 												{
 													line: 329,
@@ -52244,6 +56644,16 @@ export default {
 													name: 'ofNat_toNat'
 												},
 												{
+													line: 61,
+													kind: 'instance',
+													name: 'Semiterm.encodable'
+												},
+												{
+													line: 61,
+													kind: 'instance',
+													name: 'encodable'
+												},
+												{
 													line: 66,
 													kind: 'lemma',
 													name: 'Semiterm.encode_eq_toNat'
@@ -52302,6 +56712,16 @@ export default {
 													line: 157,
 													kind: 'lemma',
 													name: 'ofNat_toNat'
+												},
+												{
+													line: 173,
+													kind: 'instance',
+													name: 'Semiformula.encodable'
+												},
+												{
+													line: 173,
+													kind: 'instance',
+													name: 'encodable'
 												},
 												{
 													line: 180,
@@ -52422,6 +56842,16 @@ export default {
 													line: 219,
 													kind: 'lemma',
 													name: "encode_inj_sentence'"
+												},
+												{
+													line: 228,
+													kind: 'instance',
+													name: 'Semiterm.countable'
+												},
+												{
+													line: 232,
+													kind: 'instance',
+													name: 'Semiformula.countable'
 												}
 											]
 										},
@@ -54245,6 +58675,36 @@ export default {
 													name: 'eq_mem_iff'
 												},
 												{
+													line: 567,
+													kind: 'instance',
+													name: 'Semiformula.Operator.symbolLikeEq'
+												},
+												{
+													line: 567,
+													kind: 'instance',
+													name: 'symbolLikeEq'
+												},
+												{
+													line: 575,
+													kind: 'instance',
+													name: 'Semiformula.Operator.symbolLikeLT'
+												},
+												{
+													line: 575,
+													kind: 'instance',
+													name: 'symbolLikeLT'
+												},
+												{
+													line: 583,
+													kind: 'instance',
+													name: 'Semiformula.Operator.symbolLikeMem'
+												},
+												{
+													line: 583,
+													kind: 'instance',
+													name: 'symbolLikeMem'
+												},
+												{
 													line: 597,
 													kind: 'abbrev',
 													name: 'Semiterm.numeral'
@@ -54911,6 +59371,16 @@ export default {
 													name: 'encode_decode_primrec'
 												},
 												{
+													line: 354,
+													kind: 'instance',
+													name: 'Semiterm.primcodable'
+												},
+												{
+													line: 354,
+													kind: 'instance',
+													name: 'primcodable'
+												},
+												{
 													line: 381,
 													kind: 'def',
 													name: 'Semiformula.stepVecT'
@@ -55089,6 +59559,16 @@ export default {
 													line: 691,
 													kind: 'theorem',
 													name: 'encode_ofNat_primrec'
+												},
+												{
+													line: 702,
+													kind: 'instance',
+													name: 'Semiformula.primcodable'
+												},
+												{
+													line: 702,
+													kind: 'instance',
+													name: 'primcodable'
 												},
 												{
 													line: 718,
@@ -56163,6 +60643,16 @@ export default {
 											name: 'Tarski.SmallStruc'
 										},
 										{
+											line: 49,
+											kind: 'instance',
+											name: 'Tarski.Structure.unit'
+										},
+										{
+											line: 49,
+											kind: 'instance',
+											name: 'unit'
+										},
+										{
 											line: 53,
 											kind: 'abbrev',
 											name: 'Tarski.Structure.lMap'
@@ -56943,9 +61433,19 @@ export default {
 											name: 'ModelOfSat'
 										},
 										{
+											line: 632,
+											kind: 'instance',
+											name: 'nonemptyModelOfSat'
+										},
+										{
 											line: 636,
 											kind: 'def',
 											name: 'StructureModelOfSatAux'
+										},
+										{
+											line: 641,
+											kind: 'instance',
+											name: 'StructureModelOfSat'
 										},
 										{
 											line: 644,
@@ -56991,6 +61491,11 @@ export default {
 											line: 703,
 											kind: 'lemma',
 											name: 'models_of_le'
+										},
+										{
+											line: 706,
+											kind: 'instance',
+											name: 'models_theory_sup'
 										},
 										{
 											line: 712,
@@ -57475,6 +61980,36 @@ export default {
 											name: 'exs'
 										},
 										{
+											line: 275,
+											kind: 'instance',
+											name: 'Definable.eq'
+										},
+										{
+											line: 275,
+											kind: 'instance',
+											name: 'eq'
+										},
+										{
+											line: 277,
+											kind: 'instance',
+											name: 'Definable.lt'
+										},
+										{
+											line: 277,
+											kind: 'instance',
+											name: 'lt'
+										},
+										{
+											line: 280,
+											kind: 'instance',
+											name: 'Definable.mem'
+										},
+										{
+											line: 280,
+											kind: 'instance',
+											name: 'mem'
+										},
+										{
 											line: 283,
 											kind: 'lemma',
 											name: 'Definable.fconj'
@@ -57585,6 +62120,41 @@ export default {
 											name: 'DefinablePred.of_iff'
 										},
 										{
+											line: 422,
+											kind: 'instance',
+											name: 'DefinableFunction₁.graph'
+										},
+										{
+											line: 425,
+											kind: 'instance',
+											name: 'DefinableFunction₂.graph'
+										},
+										{
+											line: 428,
+											kind: 'instance',
+											name: 'DefinableFunction₃.graph'
+										},
+										{
+											line: 439,
+											kind: 'instance',
+											name: 'DefinableFunction.projection'
+										},
+										{
+											line: 439,
+											kind: 'instance',
+											name: 'projection'
+										},
+										{
+											line: 442,
+											kind: 'instance',
+											name: 'DefinableFunction.const'
+										},
+										{
+											line: 442,
+											kind: 'instance',
+											name: 'const'
+										},
+										{
 											line: 445,
 											kind: 'lemma',
 											name: 'DefinableFunction.substitution'
@@ -57593,6 +62163,26 @@ export default {
 											line: 445,
 											kind: 'lemma',
 											name: 'substitution'
+										},
+										{
+											line: 454,
+											kind: 'instance',
+											name: 'DefinableFunction.hAdd'
+										},
+										{
+											line: 454,
+											kind: 'instance',
+											name: 'hAdd'
+										},
+										{
+											line: 457,
+											kind: 'instance',
+											name: 'DefinableFunction.hMul'
+										},
+										{
+											line: 457,
+											kind: 'instance',
+											name: 'hMul'
 										},
 										{
 											line: 462,
@@ -57797,6 +62387,16 @@ export default {
 											name: 'closed'
 										},
 										{
+											line: 156,
+											kind: 'instance',
+											name: 'ClosedSubset.toStructure'
+										},
+										{
+											line: 156,
+											kind: 'instance',
+											name: 'toStructure'
+										},
+										{
 											line: 160,
 											kind: 'lemma',
 											name: 'ClosedSubset.func'
@@ -57855,6 +62455,16 @@ export default {
 											line: 213,
 											kind: 'class',
 											name: 'ElementaryEquiv'
+										},
+										{
+											line: 222,
+											kind: 'instance',
+											name: 'ElementaryEquiv.refl'
+										},
+										{
+											line: 222,
+											kind: 'instance',
+											name: 'refl'
 										},
 										{
 											line: 224,
@@ -57943,6 +62553,26 @@ export default {
 									relPath: 'Foundation/FirstOrder/Tarski/Eq.lean',
 									lineCount: 252,
 									decls: [
+										{
+											line: 23,
+											kind: 'instance',
+											name: 'Eq.models_eq'
+										},
+										{
+											line: 23,
+											kind: 'instance',
+											name: 'models_eq'
+										},
+										{
+											line: 30,
+											kind: 'instance',
+											name: "Eq.models_eqAxiom'"
+										},
+										{
+											line: 30,
+											kind: 'instance',
+											name: "models_eqAxiom'"
+										},
 										{
 											line: 34,
 											kind: 'def',
@@ -58044,6 +62674,16 @@ export default {
 											name: 'QuotEq'
 										},
 										{
+											line: 103,
+											kind: 'instance',
+											name: 'Eq.QuotEq.inhabited'
+										},
+										{
+											line: 103,
+											kind: 'instance',
+											name: 'QuotEq.inhabited'
+										},
+										{
 											line: 105,
 											kind: 'lemma',
 											name: 'Eq.of_eq_of'
@@ -58072,6 +62712,16 @@ export default {
 											line: 113,
 											kind: 'def',
 											name: 'Rel'
+										},
+										{
+											line: 117,
+											kind: 'instance',
+											name: 'QuotEq.struc'
+										},
+										{
+											line: 117,
+											kind: 'instance',
+											name: 'struc'
 										},
 										{
 											line: 121,
@@ -58174,6 +62824,16 @@ export default {
 											name: 'rel_eq'
 										},
 										{
+											line: 192,
+											kind: 'instance',
+											name: 'QuotEq.structureEq'
+										},
+										{
+											line: 192,
+											kind: 'instance',
+											name: 'structureEq'
+										},
+										{
 											line: 202,
 											kind: 'lemma',
 											name: 'consequence_iff_eq_of_models_eq'
@@ -58221,6 +62881,16 @@ export default {
 											name: 'equiv'
 										},
 										{
+											line: 33,
+											kind: 'instance',
+											name: 'Model.elementaryEquiv'
+										},
+										{
+											line: 33,
+											kind: 'instance',
+											name: 'elementaryEquiv'
+										},
+										{
 											line: 85,
 											kind: 'abbrev',
 											name: 'ofFunc'
@@ -58229,6 +62899,11 @@ export default {
 											line: 89,
 											kind: 'lemma',
 											name: 'func_ofFunc'
+										},
+										{
+											line: 98,
+											kind: 'instance',
+											name: 'add'
 										},
 										{
 											line: 110,
@@ -58279,6 +62954,11 @@ export default {
 											line: 141,
 											kind: 'lemma',
 											name: 'eval_lMap_add₂'
+										},
+										{
+											line: 152,
+											kind: 'instance',
+											name: 'sigma'
 										},
 										{
 											line: 156,
@@ -58762,6 +63442,16 @@ export default {
 											name: 'Semisentence.skolem₁'
 										},
 										{
+											line: 34,
+											kind: 'instance',
+											name: 'Tarski.Structure.skolem'
+										},
+										{
+											line: 34,
+											kind: 'instance',
+											name: 'skolem'
+										},
+										{
 											line: 40,
 											kind: 'lemma',
 											name: 'Tarski.Structure.val_skolem_func'
@@ -58852,6 +63542,16 @@ export default {
 											name: 'set_nonempty'
 										},
 										{
+											line: 107,
+											kind: 'instance',
+											name: 'SkolemHull.nonempty'
+										},
+										{
+											line: 107,
+											kind: 'instance',
+											name: 'nonempty'
+										},
+										{
 											line: 112,
 											kind: 'lemma',
 											name: 'SkolemHull.str_func_def'
@@ -58912,6 +63612,16 @@ export default {
 											name: 'countable'
 										},
 										{
+											line: 190,
+											kind: 'instance',
+											name: 'SkolemHull.countable₀'
+										},
+										{
+											line: 190,
+											kind: 'instance',
+											name: 'countable₀'
+										},
+										{
 											line: 193,
 											kind: 'lemma',
 											name: 'SkolemHull.card_le_aleph0'
@@ -58937,6 +63647,16 @@ export default {
 											line: 22,
 											kind: 'structure',
 											name: 'Uprod'
+										},
+										{
+											line: 25,
+											kind: 'instance',
+											name: 'Tarski.Structure.UprodStruc'
+										},
+										{
+											line: 25,
+											kind: 'instance',
+											name: 'UprodStruc'
 										},
 										{
 											line: 32,
@@ -59631,6 +64351,36 @@ export default {
 													name: 'proper'
 												},
 												{
+													line: 214,
+													kind: 'instance',
+													name: 'DefinableRel.eq'
+												},
+												{
+													line: 214,
+													kind: 'instance',
+													name: 'eq'
+												},
+												{
+													line: 217,
+													kind: 'instance',
+													name: 'DefinableRel.lt'
+												},
+												{
+													line: 217,
+													kind: 'instance',
+													name: 'lt'
+												},
+												{
+													line: 221,
+													kind: 'instance',
+													name: 'DefinableRel.mem'
+												},
+												{
+													line: 221,
+													kind: 'instance',
+													name: 'mem'
+												},
+												{
 													line: 229,
 													kind: 'lemma',
 													name: "Definable.mk'"
@@ -59739,6 +64489,16 @@ export default {
 													line: 313,
 													kind: 'lemma',
 													name: 'retractiont'
+												},
+												{
+													line: 321,
+													kind: 'instance',
+													name: 'Definable.const'
+												},
+												{
+													line: 321,
+													kind: 'instance',
+													name: 'const'
 												},
 												{
 													line: 332,
@@ -60084,6 +64844,21 @@ export default {
 													line: 633,
 													kind: 'lemma',
 													name: 'DefinableFunction.graph'
+												},
+												{
+													line: 636,
+													kind: 'instance',
+													name: 'DefinableFunction₁.graph'
+												},
+												{
+													line: 639,
+													kind: 'instance',
+													name: 'DefinableFunction₂.graph'
+												},
+												{
+													line: 642,
+													kind: 'instance',
+													name: 'DefinableFunction₃.graph'
 												},
 												{
 													line: 651,
@@ -65475,9 +70250,19 @@ export default {
 											name: 'isFrameDef'
 										},
 										{
+											line: 107,
+											kind: 'instance',
+											name: 'isFrame_defined'
+										},
+										{
 											line: 110,
 											kind: 'def',
 											name: 'isWorldDef'
+										},
+										{
+											line: 113,
+											kind: 'instance',
+											name: 'isWorld_defined'
 										},
 										{
 											line: 116,
@@ -65485,9 +70270,24 @@ export default {
 											name: 'isAccessibleDef'
 										},
 										{
+											line: 122,
+											kind: 'instance',
+											name: 'isAccessible_defined'
+										},
+										{
+											line: 126,
+											kind: 'instance',
+											name: 'isAccessible_definable'
+										},
+										{
 											line: 130,
 											kind: 'def',
 											name: 'isTrueDef'
+										},
+										{
+											line: 134,
+											kind: 'instance',
+											name: 'isTrue_defined'
 										},
 										{
 											line: 137,
@@ -66041,6 +70841,36 @@ export default {
 											name: 'negativeSuccessor'
 										},
 										{
+											line: 44,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.SolovaySentences.negativeSuccessor_defined'
+										},
+										{
+											line: 44,
+											kind: 'instance',
+											name: 'negativeSuccessor_defined'
+										},
+										{
+											line: 48,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.SolovaySentences.negativeSuccessor_definable'
+										},
+										{
+											line: 48,
+											kind: 'instance',
+											name: 'negativeSuccessor_definable'
+										},
+										{
+											line: 53,
+											kind: 'instance',
+											name: "FFL.FirstOrder.Arithmetic.Bootstrapping.SolovaySentences.negativeSuccessor_definable'"
+										},
+										{
+											line: 53,
+											kind: 'instance',
+											name: "negativeSuccessor_definable'"
+										},
+										{
 											line: 63,
 											kind: 'abbrev',
 											name: 'WChain'
@@ -66280,6 +71110,16 @@ export default {
 											name: 'movesDef'
 										},
 										{
+											line: 42,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.UniformSolovaySentences.moves_defined'
+										},
+										{
+											line: 42,
+											kind: 'instance',
+											name: 'moves_defined'
+										},
+										{
 											line: 45,
 											kind: 'def',
 											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.UniformSolovaySentences.nextGraph'
@@ -66288,6 +71128,16 @@ export default {
 											line: 45,
 											kind: 'def',
 											name: 'nextGraph'
+										},
+										{
+											line: 49,
+											kind: 'instance',
+											name: 'FFL.FirstOrder.Arithmetic.Bootstrapping.UniformSolovaySentences.next_defined'
+										},
+										{
+											line: 49,
+											kind: 'instance',
+											name: 'next_defined'
 										},
 										{
 											line: 56,
@@ -66328,6 +71178,16 @@ export default {
 											line: 80,
 											kind: 'def',
 											name: 'walkDef'
+										},
+										{
+											line: 83,
+											kind: 'instance',
+											name: 'walk_defined'
+										},
+										{
+											line: 86,
+											kind: 'instance',
+											name: 'walk_definable'
 										},
 										{
 											line: 88,
@@ -70696,7 +75556,7 @@ export default {
 			remoteUrl: 'https://github.com/FormalizedFormalLogic/Foundation',
 			branch: 'HEAD',
 			commit: '1defcb8a6165',
-			totalLeanFiles: 219,
+			totalLeanFiles: 221,
 			logicFileCount: 156,
 			logicRoots: [
 				{
@@ -70905,6 +75765,26 @@ export default {
 									name: 'uncast'
 								},
 								{
+									line: 178,
+									kind: 'instance',
+									name: 'Pullback.oneSidedLK'
+								},
+								{
+									line: 178,
+									kind: 'instance',
+									name: 'oneSidedLK'
+								},
+								{
+									line: 185,
+									kind: 'instance',
+									name: 'Pullback.cut'
+								},
+								{
+									line: 185,
+									kind: 'instance',
+									name: 'cut'
+								},
+								{
 									line: 196,
 									kind: 'lemma',
 									name: 'Pullback.nonempty_iff'
@@ -70978,6 +75858,16 @@ export default {
 									line: 263,
 									kind: 'lemma',
 									name: 'inconsistent_iff'
+								},
+								{
+									line: 275,
+									kind: 'instance',
+									name: 'ContextualEntailment.cl'
+								},
+								{
+									line: 275,
+									kind: 'instance',
+									name: 'cl'
 								},
 								{
 									line: 318,
@@ -71139,6 +76029,16 @@ export default {
 									line: 20,
 									kind: 'lemma',
 									name: 'fun_exists'
+								},
+								{
+									line: 23,
+									kind: 'instance',
+									name: 'FaithfullyEmbeddable.refl'
+								},
+								{
+									line: 23,
+									kind: 'instance',
+									name: 'refl'
 								},
 								{
 									line: 26,
@@ -71481,6 +76381,11 @@ export default {
 									line: 330,
 									kind: 'lemma',
 									name: 'not_incomplete_iff_complete'
+								},
+								{
+									line: 333,
+									kind: 'instance',
+									name: 'consistent_of_incomplete'
 								},
 								{
 									line: 342,
@@ -72300,6 +77205,26 @@ export default {
 									line: 151,
 									kind: 'lemma',
 									name: 'consistent_iff_nontrivial'
+								},
+								{
+									line: 158,
+									kind: 'instance',
+									name: 'LindenbaumAlgebra.nontrivial_of_consistent'
+								},
+								{
+									line: 158,
+									kind: 'instance',
+									name: 'nontrivial_of_consistent'
+								},
+								{
+									line: 168,
+									kind: 'instance',
+									name: 'LindenbaumAlgebra.heyting'
+								},
+								{
+									line: 186,
+									kind: 'instance',
+									name: 'LindenbaumAlgebra.boolean'
 								}
 							]
 						},
@@ -72397,6 +77322,11 @@ export default {
 									line: 80,
 									kind: 'def',
 									name: 'iff'
+								},
+								{
+									line: 90,
+									kind: 'instance',
+									name: 'PropLogicSymbols'
 								},
 								{
 									line: 98,
@@ -73431,6 +78361,16 @@ export default {
 									name: "of_subset'"
 								},
 								{
+									line: 191,
+									kind: 'instance',
+									name: "ModelsSet.empty'"
+								},
+								{
+									line: 191,
+									kind: 'instance',
+									name: "empty'"
+								},
+								{
 									line: 193,
 									kind: 'lemma',
 									name: 'ModelsSet.empty'
@@ -73652,6 +78592,16 @@ export default {
 											name: 'val'
 										},
 										{
+											line: 27,
+											kind: 'instance',
+											name: 'Formula.Boolean.semantics'
+										},
+										{
+											line: 27,
+											kind: 'instance',
+											name: 'semantics'
+										},
+										{
 											line: 29,
 											kind: 'lemma',
 											name: 'Formula.Boolean.models_iff_val'
@@ -73847,6 +78797,11 @@ export default {
 											line: 44,
 											kind: 'lemma',
 											name: 'val_natom'
+										},
+										{
+											line: 53,
+											kind: 'instance',
+											name: 'semantics'
 										},
 										{
 											line: 55,
@@ -74579,6 +79534,11 @@ export default {
 											line: 276,
 											kind: 'lemma',
 											name: 'unprovable_iff_consistent_adjoin'
+										},
+										{
+											line: 280,
+											kind: 'instance',
+											name: 'deductiveExplosion'
 										},
 										{
 											line: 308,
@@ -76205,6 +81165,16 @@ export default {
 											name: "deductInv'"
 										},
 										{
+											line: 573,
+											kind: 'instance',
+											name: 'FiniteContext.deduction'
+										},
+										{
+											line: 573,
+											kind: 'instance',
+											name: 'deduction'
+										},
+										{
 											line: 589,
 											kind: 'structure',
 											name: 'Context'
@@ -76380,6 +81350,16 @@ export default {
 											name: 'deductInv'
 										},
 										{
+											line: 701,
+											kind: 'instance',
+											name: 'Context.deduction'
+										},
+										{
+											line: 701,
+											kind: 'instance',
+											name: 'deduction'
+										},
+										{
 											line: 705,
 											kind: 'def',
 											name: 'Context.weakening'
@@ -76478,6 +81458,16 @@ export default {
 											line: 732,
 											kind: 'lemma',
 											name: 'iff_provable_context_provable_finiteContext_toList'
+										},
+										{
+											line: 747,
+											kind: 'instance',
+											name: 'Context.minimal'
+										},
+										{
+											line: 747,
+											kind: 'instance',
+											name: 'minimal'
 										},
 										{
 											line: 781,
@@ -77725,6 +82715,16 @@ export default {
 											name: 'mem_imp₂'
 										},
 										{
+											line: 323,
+											kind: 'instance',
+											name: 'FormulaFinset.SubformulaClosed.subformulaClosed_subformulas'
+										},
+										{
+											line: 323,
+											kind: 'instance',
+											name: 'subformulaClosed_subformulas'
+										},
+										{
 											line: 362,
 											kind: 'class',
 											name: 'FormulaSet.SubformulaClosed'
@@ -78842,6 +83842,16 @@ export default {
 											name: 'def_eq'
 										},
 										{
+											line: 90,
+											kind: 'instance',
+											name: 'Proof.classical'
+										},
+										{
+											line: 90,
+											kind: 'instance',
+											name: 'classical'
+										},
+										{
 											line: 94,
 											kind: 'abbrev',
 											name: 'NNFormula.IsTautology'
@@ -79598,6 +84608,16 @@ export default {
 									name: 'func_existsUnique'
 								},
 								{
+									line: 183,
+									kind: 'instance',
+									name: 'Model.struc'
+								},
+								{
+									line: 183,
+									kind: 'instance',
+									name: 'struc'
+								},
+								{
 									line: 189,
 									kind: 'lemma',
 									name: 'Model.rel_iff'
@@ -79803,6 +84823,16 @@ export default {
 									name: 'Model'
 								},
 								{
+									line: 415,
+									kind: 'instance',
+									name: 'DirectInterpretation.model_models_theory'
+								},
+								{
+									line: 415,
+									kind: 'instance',
+									name: 'model_models_theory'
+								},
+								{
 									line: 421,
 									kind: 'lemma',
 									name: 'DirectInterpretation.of_provability'
@@ -79816,6 +84846,11 @@ export default {
 									line: 430,
 									kind: 'abbrev',
 									name: 'ofWeakerThan'
+								},
+								{
+									line: 441,
+									kind: 'instance',
+									name: 'refl'
 								},
 								{
 									line: 447,
@@ -79853,9 +84888,24 @@ export default {
 									name: 'eval_compDirectTranslation_Model_equiv'
 								},
 								{
+									line: 576,
+									kind: 'instance',
+									name: 'compDirectTranslation_Model_equiv'
+								},
+								{
 									line: 587,
 									kind: 'abbrev',
 									name: 'comp'
+								},
+								{
+									line: 606,
+									kind: 'instance',
+									name: 'MutualDirectInterpretation.refl'
+								},
+								{
+									line: 606,
+									kind: 'instance',
+									name: 'refl'
 								},
 								{
 									line: 608,
@@ -80240,6 +85290,16 @@ export default {
 									line: 22,
 									kind: 'structure',
 									name: 'Uprod'
+								},
+								{
+									line: 25,
+									kind: 'instance',
+									name: 'Structure.UprodStruc'
+								},
+								{
+									line: 25,
+									kind: 'instance',
+									name: 'UprodStruc'
 								},
 								{
 									line: 31,
@@ -80637,6 +85697,26 @@ export default {
 											name: 'neg_succ_induction'
 										},
 										{
+											line: 195,
+											kind: 'instance',
+											name: 'InductionOnHierarchy.models_InductionScheme_alt'
+										},
+										{
+											line: 195,
+											kind: 'instance',
+											name: 'models_InductionScheme_alt'
+										},
+										{
+											line: 213,
+											kind: 'instance',
+											name: 'InductionOnHierarchy.models_alt'
+										},
+										{
+											line: 213,
+											kind: 'instance',
+											name: 'models_alt'
+										},
+										{
 											line: 218,
 											kind: 'lemma',
 											name: 'InductionOnHierarchy.least_number'
@@ -80725,6 +85805,26 @@ export default {
 											line: 367,
 											kind: 'lemma',
 											name: 'models_succInd'
+										},
+										{
+											line: 376,
+											kind: 'instance',
+											name: 'models_ISigma'
+										},
+										{
+											line: 381,
+											kind: 'instance',
+											name: 'models_ISigmaZero'
+										},
+										{
+											line: 383,
+											kind: 'instance',
+											name: 'models_ISigmaOne'
+										},
+										{
+											line: 385,
+											kind: 'instance',
+											name: 'models_Peano'
 										}
 									]
 								}
@@ -81390,6 +86490,16 @@ export default {
 													name: 'complete_aux'
 												},
 												{
+													line: 25,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.standardModel'
+												},
+												{
+													line: 25,
+													kind: 'instance',
+													name: 'standardModel'
+												},
+												{
 													line: 56,
 													kind: 'lemma',
 													name: "LO.FirstOrder.Arithmetic.standardModel_unique'"
@@ -81748,6 +86858,46 @@ export default {
 													line: 70,
 													kind: 'lemma',
 													name: 'Bounded₃.comp'
+												},
+												{
+													line: 81,
+													kind: 'instance',
+													name: 'Bounded.add'
+												},
+												{
+													line: 81,
+													kind: 'instance',
+													name: 'add'
+												},
+												{
+													line: 84,
+													kind: 'instance',
+													name: 'Bounded.mul'
+												},
+												{
+													line: 84,
+													kind: 'instance',
+													name: 'mul'
+												},
+												{
+													line: 87,
+													kind: 'instance',
+													name: 'Bounded.hAdd'
+												},
+												{
+													line: 87,
+													kind: 'instance',
+													name: 'hAdd'
+												},
+												{
+													line: 90,
+													kind: 'instance',
+													name: 'Bounded.hMul'
+												},
+												{
+													line: 90,
+													kind: 'instance',
+													name: 'hMul'
 												},
 												{
 													line: 95,
@@ -82567,6 +87717,106 @@ export default {
 													name: 'proper'
 												},
 												{
+													line: 256,
+													kind: 'instance',
+													name: 'DefinableRel.eq'
+												},
+												{
+													line: 256,
+													kind: 'instance',
+													name: 'eq'
+												},
+												{
+													line: 259,
+													kind: 'instance',
+													name: 'DefinableRel.lt'
+												},
+												{
+													line: 259,
+													kind: 'instance',
+													name: 'lt'
+												},
+												{
+													line: 262,
+													kind: 'instance',
+													name: 'DefinableRel.le'
+												},
+												{
+													line: 262,
+													kind: 'instance',
+													name: 'le'
+												},
+												{
+													line: 269,
+													kind: 'instance',
+													name: 'DefinableFunction.add'
+												},
+												{
+													line: 269,
+													kind: 'instance',
+													name: 'add'
+												},
+												{
+													line: 272,
+													kind: 'instance',
+													name: 'DefinableFunction.mul'
+												},
+												{
+													line: 272,
+													kind: 'instance',
+													name: 'mul'
+												},
+												{
+													line: 275,
+													kind: 'instance',
+													name: 'DefinableFunction.hAdd'
+												},
+												{
+													line: 275,
+													kind: 'instance',
+													name: 'hAdd'
+												},
+												{
+													line: 278,
+													kind: 'instance',
+													name: 'DefinableFunction.hMul'
+												},
+												{
+													line: 278,
+													kind: 'instance',
+													name: 'hMul'
+												},
+												{
+													line: 281,
+													kind: 'instance',
+													name: 'DefinableFunction.sq'
+												},
+												{
+													line: 281,
+													kind: 'instance',
+													name: 'sq'
+												},
+												{
+													line: 284,
+													kind: 'instance',
+													name: 'DefinableFunction.pow3'
+												},
+												{
+													line: 284,
+													kind: 'instance',
+													name: 'pow3'
+												},
+												{
+													line: 287,
+													kind: 'instance',
+													name: 'DefinableFunction.pow4'
+												},
+												{
+													line: 287,
+													kind: 'instance',
+													name: 'pow4'
+												},
+												{
 													line: 294,
 													kind: 'lemma',
 													name: "Definable.mk'"
@@ -82655,6 +87905,16 @@ export default {
 													line: 351,
 													kind: 'lemma',
 													name: 'retractiont'
+												},
+												{
+													line: 359,
+													kind: 'instance',
+													name: 'Definable.const'
+												},
+												{
+													line: 359,
+													kind: 'instance',
+													name: 'const'
 												},
 												{
 													line: 370,
@@ -83020,6 +88280,21 @@ export default {
 													line: 665,
 													kind: 'lemma',
 													name: 'DefinableFunction.graph'
+												},
+												{
+													line: 668,
+													kind: 'instance',
+													name: 'DefinableFunction₁.graph'
+												},
+												{
+													line: 671,
+													kind: 'instance',
+													name: 'DefinableFunction₂.graph'
+												},
+												{
+													line: 674,
+													kind: 'instance',
+													name: 'DefinableFunction₃.graph'
 												},
 												{
 													line: 683,
@@ -83949,6 +89224,46 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.bitDef'
 												},
 												{
+													line: 29,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.bit_defined'
+												},
+												{
+													line: 29,
+													kind: 'instance',
+													name: 'bit_defined'
+												},
+												{
+													line: 35,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.mem_definable'
+												},
+												{
+													line: 35,
+													kind: 'instance',
+													name: 'mem_definable'
+												},
+												{
+													line: 37,
+													kind: 'instance',
+													name: "LO.FirstOrder.Arithmetic.mem_definable'"
+												},
+												{
+													line: 37,
+													kind: 'instance',
+													name: "mem_definable'"
+												},
+												{
+													line: 39,
+													kind: 'instance',
+													name: "LO.FirstOrder.Arithmetic.mem_definable''"
+												},
+												{
+													line: 39,
+													kind: 'instance',
+													name: "mem_definable''"
+												},
+												{
 													line: 42,
 													kind: 'lemma',
 													name: 'LO.FirstOrder.Arithmetic.mem_absolute'
@@ -84089,6 +89404,16 @@ export default {
 													name: 'eval_bexsIn'
 												},
 												{
+													line: 170,
+													kind: 'instance',
+													name: 'memRel_defined'
+												},
+												{
+													line: 172,
+													kind: 'instance',
+													name: 'memRel₃_defined'
+												},
+												{
 													line: 174,
 													kind: 'lemma',
 													name: 'eval_memRel'
@@ -84179,6 +89504,21 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.insertDef'
 												},
 												{
+													line: 266,
+													kind: 'instance',
+													name: 'insert_defined'
+												},
+												{
+													line: 268,
+													kind: 'instance',
+													name: 'insert_definable'
+												},
+												{
+													line: 270,
+													kind: 'instance',
+													name: "insert_definable'"
+												},
+												{
 													line: 273,
 													kind: 'lemma',
 													name: 'insert_le_of_le_of_le'
@@ -84249,6 +89589,21 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.bitSubsetDef'
 												},
 												{
+													line: 331,
+													kind: 'instance',
+													name: 'bitSubset_defined'
+												},
+												{
+													line: 335,
+													kind: 'instance',
+													name: 'bitSubset_definable'
+												},
+												{
+													line: 337,
+													kind: 'instance',
+													name: "bitSubset_definable'"
+												},
+												{
 													line: 339,
 													kind: 'lemma',
 													name: 'subset_iff'
@@ -84297,6 +89652,21 @@ export default {
 													line: 387,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.underDef'
+												},
+												{
+													line: 390,
+													kind: 'instance',
+													name: 'under_defined'
+												},
+												{
+													line: 392,
+													kind: 'instance',
+													name: 'under_definable'
+												},
+												{
+													line: 394,
+													kind: 'instance',
+													name: "under_definable'"
 												},
 												{
 													line: 396,
@@ -84471,6 +89841,26 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.extDef'
 												},
 												{
+													line: 32,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.ext_defined'
+												},
+												{
+													line: 32,
+													kind: 'instance',
+													name: 'ext_defined'
+												},
+												{
+													line: 34,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.ext_definable'
+												},
+												{
+													line: 34,
+													kind: 'instance',
+													name: 'ext_definable'
+												},
+												{
 													line: 36,
 													kind: 'lemma',
 													name: 'LO.FirstOrder.Arithmetic.ext_le_add'
@@ -84601,6 +89991,16 @@ export default {
 													name: 'Exponential.Seqₛ.def'
 												},
 												{
+													line: 93,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.Exponential.Seqₛ.defined'
+												},
+												{
+													line: 93,
+													kind: 'instance',
+													name: 'Exponential.Seqₛ.defined'
+												},
+												{
 													line: 96,
 													kind: 'lemma',
 													name: 'LO.FirstOrder.Arithmetic.Exponential.graph_iff'
@@ -84619,6 +90019,36 @@ export default {
 													line: 109,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.exponentialDef'
+												},
+												{
+													line: 117,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.Exponential.defined'
+												},
+												{
+													line: 117,
+													kind: 'instance',
+													name: 'Exponential.defined'
+												},
+												{
+													line: 121,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.exponential_definable'
+												},
+												{
+													line: 121,
+													kind: 'instance',
+													name: 'exponential_definable'
+												},
+												{
+													line: 123,
+													kind: 'instance',
+													name: "LO.FirstOrder.Arithmetic.exponential_definable'"
+												},
+												{
+													line: 123,
+													kind: 'instance',
+													name: "exponential_definable'"
 												},
 												{
 													line: 127,
@@ -85166,6 +90596,16 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.expDef'
 												},
 												{
+													line: 744,
+													kind: 'instance',
+													name: 'exp_defined_deltaZero'
+												},
+												{
+													line: 746,
+													kind: 'instance',
+													name: 'exp_definable_deltaZero'
+												},
+												{
 													line: 748,
 													kind: 'lemma',
 													name: 'exp_of_exponential'
@@ -85326,6 +90766,26 @@ export default {
 													line: 71,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.logDef'
+												},
+												{
+													line: 74,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.log_defined'
+												},
+												{
+													line: 74,
+													kind: 'instance',
+													name: 'log_defined'
+												},
+												{
+													line: 76,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.log_definable'
+												},
+												{
+													line: 76,
+													kind: 'instance',
+													name: 'log_definable'
 												},
 												{
 													line: 80,
@@ -85496,6 +90956,26 @@ export default {
 													line: 159,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.lengthDef'
+												},
+												{
+													line: 162,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.length_defined'
+												},
+												{
+													line: 162,
+													kind: 'instance',
+													name: 'length_defined'
+												},
+												{
+													line: 164,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.length_definable'
+												},
+												{
+													line: 164,
+													kind: 'instance',
+													name: 'length_definable'
 												},
 												{
 													line: 168,
@@ -85828,6 +91308,26 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.bexpDef'
 												},
 												{
+													line: 333,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.bexp_defined'
+												},
+												{
+													line: 333,
+													kind: 'instance',
+													name: 'bexp_defined'
+												},
+												{
+													line: 335,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.bexp_definable'
+												},
+												{
+													line: 335,
+													kind: 'instance',
+													name: 'bexp_definable'
+												},
+												{
 													line: 339,
 													kind: 'lemma',
 													name: 'LO.FirstOrder.Arithmetic.bexp_monotone_iff'
@@ -86078,6 +91578,26 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.fbitDef'
 												},
 												{
+													line: 409,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.fbit_defined'
+												},
+												{
+													line: 409,
+													kind: 'instance',
+													name: 'fbit_defined'
+												},
+												{
+													line: 411,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.fbit_definable'
+												},
+												{
+													line: 411,
+													kind: 'instance',
+													name: 'fbit_definable'
+												},
+												{
 													line: 415,
 													kind: 'lemma',
 													name: 'LO.FirstOrder.Arithmetic.fbit_zero'
@@ -86203,6 +91723,26 @@ export default {
 													line: 22,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.pow2Def'
+												},
+												{
+													line: 25,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.pow2_defined'
+												},
+												{
+													line: 25,
+													kind: 'instance',
+													name: 'pow2_defined'
+												},
+												{
+													line: 28,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.pow2_definable'
+												},
+												{
+													line: 28,
+													kind: 'instance',
+													name: 'pow2_definable'
 												},
 												{
 													line: 30,
@@ -86373,6 +91913,26 @@ export default {
 													line: 114,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.lenbitDef'
+												},
+												{
+													line: 117,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.lenbit_defined'
+												},
+												{
+													line: 117,
+													kind: 'instance',
+													name: 'lenbit_defined'
+												},
+												{
+													line: 120,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.lenbit_definable'
+												},
+												{
+													line: 120,
+													kind: 'instance',
+													name: 'lenbit_definable'
 												},
 												{
 													line: 122,
@@ -86732,6 +92292,16 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.sppow2Def'
 												},
 												{
+													line: 24,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.sppow2_defined'
+												},
+												{
+													line: 24,
+													kind: 'instance',
+													name: 'sppow2_defined'
+												},
+												{
 													line: 27,
 													kind: 'def',
 													name: 'LO.FirstOrder.Arithmetic.PPow2'
@@ -86750,6 +92320,26 @@ export default {
 													line: 29,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.ppow2Def'
+												},
+												{
+													line: 32,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.ppow2_defined'
+												},
+												{
+													line: 32,
+													kind: 'instance',
+													name: 'ppow2_defined'
+												},
+												{
+													line: 35,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.ppow2_definable'
+												},
+												{
+													line: 35,
+													kind: 'instance',
+													name: 'ppow2_definable'
 												},
 												{
 													line: 41,
@@ -87237,6 +92827,21 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.sUnionDef'
 												},
 												{
+													line: 85,
+													kind: 'instance',
+													name: 'sUnion_defined'
+												},
+												{
+													line: 87,
+													kind: 'instance',
+													name: 'sUnion_definable'
+												},
+												{
+													line: 89,
+													kind: 'instance',
+													name: "sUnion_definable'"
+												},
+												{
 													line: 95,
 													kind: 'def',
 													name: 'union'
@@ -87255,6 +92860,21 @@ export default {
 													line: 112,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.unionDef'
+												},
+												{
+													line: 115,
+													kind: 'instance',
+													name: 'union_defined'
+												},
+												{
+													line: 118,
+													kind: 'instance',
+													name: 'union_definable'
+												},
+												{
+													line: 120,
+													kind: 'instance',
+													name: "union_definable'"
 												},
 												{
 													line: 122,
@@ -87387,6 +93007,21 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.productDef'
 												},
 												{
+													line: 235,
+													kind: 'instance',
+													name: 'product_defined'
+												},
+												{
+													line: 238,
+													kind: 'instance',
+													name: 'product_definable'
+												},
+												{
+													line: 240,
+													kind: 'instance',
+													name: "product_definable'"
+												},
+												{
 													line: 246,
 													kind: 'lemma',
 													name: 'domain_exists_unique'
@@ -87410,6 +93045,21 @@ export default {
 													line: 276,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.domainDef'
+												},
+												{
+													line: 279,
+													kind: 'instance',
+													name: 'domain_defined'
+												},
+												{
+													line: 281,
+													kind: 'instance',
+													name: 'domain_definable'
+												},
+												{
+													line: 283,
+													kind: 'instance',
+													name: "domain_definable'"
 												},
 												{
 													line: 285,
@@ -87487,6 +93137,21 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.rangeDef'
 												},
 												{
+													line: 369,
+													kind: 'instance',
+													name: 'range_defined'
+												},
+												{
+													line: 371,
+													kind: 'instance',
+													name: 'range_definable'
+												},
+												{
+													line: 373,
+													kind: 'instance',
+													name: "range_definable'"
+												},
+												{
 													line: 375,
 													kind: 'lemma',
 													name: 'range_empty'
@@ -87530,6 +93195,21 @@ export default {
 													line: 414,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.isMappingDef'
+												},
+												{
+													line: 417,
+													kind: 'instance',
+													name: 'isMapping_defined'
+												},
+												{
+													line: 420,
+													kind: 'instance',
+													name: 'isMapping_definable'
+												},
+												{
+													line: 422,
+													kind: 'instance',
+													name: "isMapping_definable'"
 												},
 												{
 													line: 426,
@@ -87732,6 +93412,21 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.fstIdxDef'
 												},
 												{
+													line: 650,
+													kind: 'instance',
+													name: 'fstIdx_defined'
+												},
+												{
+													line: 653,
+													kind: 'instance',
+													name: 'fstIdx_definable'
+												},
+												{
+													line: 655,
+													kind: 'instance',
+													name: "fstIdx_definable'"
+												},
+												{
 													line: 661,
 													kind: 'def',
 													name: 'sndIdx'
@@ -87745,6 +93440,21 @@ export default {
 													line: 665,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.sndIdxDef'
+												},
+												{
+													line: 668,
+													kind: 'instance',
+													name: 'sndIdx_defined'
+												},
+												{
+													line: 670,
+													kind: 'instance',
+													name: 'sndIdx_definable'
+												},
+												{
+													line: 672,
+													kind: 'instance',
+													name: "sndIdx_definable'"
 												}
 											]
 										},
@@ -88044,6 +93754,26 @@ export default {
 													line: 123,
 													kind: 'lemma',
 													name: 'eval_limSeqDef'
+												},
+												{
+													line: 126,
+													kind: 'instance',
+													name: 'Construction.limSeq_definable'
+												},
+												{
+													line: 126,
+													kind: 'instance',
+													name: 'limSeq_definable'
+												},
+												{
+													line: 129,
+													kind: 'instance',
+													name: "Construction.limSeq_definable'"
+												},
+												{
+													line: 129,
+													kind: 'instance',
+													name: "limSeq_definable'"
 												},
 												{
 													line: 131,
@@ -88366,6 +94096,16 @@ export default {
 													line: 197,
 													kind: 'lemma',
 													name: 'result_defined_iff'
+												},
+												{
+													line: 200,
+													kind: 'instance',
+													name: 'result_definable'
+												},
+												{
+													line: 203,
+													kind: 'instance',
+													name: 'result_definable_delta₁'
 												}
 											]
 										},
@@ -88415,6 +94155,36 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.seqDef'
 												},
 												{
+													line: 31,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.seq_defined'
+												},
+												{
+													line: 31,
+													kind: 'instance',
+													name: 'seq_defined'
+												},
+												{
+													line: 34,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.seq_definable'
+												},
+												{
+													line: 34,
+													kind: 'instance',
+													name: 'seq_definable'
+												},
+												{
+													line: 36,
+													kind: 'instance',
+													name: "LO.FirstOrder.Arithmetic.seq_definable'"
+												},
+												{
+													line: 36,
+													kind: 'instance',
+													name: "seq_definable'"
+												},
+												{
 													line: 50,
 													kind: 'lemma',
 													name: 'lh_exists_uniq'
@@ -88453,6 +94223,21 @@ export default {
 													line: 82,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.lhDef'
+												},
+												{
+													line: 85,
+													kind: 'instance',
+													name: 'lh_defined'
+												},
+												{
+													line: 87,
+													kind: 'instance',
+													name: 'lh_definable'
+												},
+												{
+													line: 89,
+													kind: 'instance',
+													name: "lh_definable'"
 												},
 												{
 													line: 93,
@@ -88540,6 +94325,21 @@ export default {
 													name: 'znth_graph'
 												},
 												{
+													line: 140,
+													kind: 'instance',
+													name: 'znth_defined'
+												},
+												{
+													line: 143,
+													kind: 'instance',
+													name: 'znth_definable'
+												},
+												{
+													line: 145,
+													kind: 'instance',
+													name: "znth_definable'"
+												},
+												{
 													line: 153,
 													kind: 'lemma',
 													name: 'seq_empty'
@@ -88613,6 +94413,21 @@ export default {
 													line: 202,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.seqConsDef'
+												},
+												{
+													line: 205,
+													kind: 'instance',
+													name: 'seqCons_defined'
+												},
+												{
+													line: 207,
+													kind: 'instance',
+													name: 'seqCons_definable'
+												},
+												{
+													line: 209,
+													kind: 'instance',
+													name: "seqCons_definable'"
 												},
 												{
 													line: 211,
@@ -88695,9 +94510,39 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.mkSeq₁Def'
 												},
 												{
+													line: 345,
+													kind: 'instance',
+													name: 'mkSeq₁_defined'
+												},
+												{
+													line: 347,
+													kind: 'instance',
+													name: 'mkSeq₁_definable'
+												},
+												{
+													line: 349,
+													kind: 'instance',
+													name: "mkSeq₁_definable'"
+												},
+												{
 													line: 351,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.mkSeq₂Def'
+												},
+												{
+													line: 354,
+													kind: 'instance',
+													name: 'mkSeq₂_defined'
+												},
+												{
+													line: 356,
+													kind: 'instance',
+													name: 'mkSeq₂_definable'
+												},
+												{
+													line: 358,
+													kind: 'instance',
+													name: "mkSeq₂_definable'"
 												},
 												{
 													line: 362,
@@ -88877,6 +94722,36 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.adjoinDef'
 												},
 												{
+													line: 69,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.adjoin_defined'
+												},
+												{
+													line: 69,
+													kind: 'instance',
+													name: 'adjoin_defined'
+												},
+												{
+													line: 71,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.adjoin_definable'
+												},
+												{
+													line: 71,
+													kind: 'instance',
+													name: 'adjoin_definable'
+												},
+												{
+													line: 73,
+													kind: 'instance',
+													name: "LO.FirstOrder.Arithmetic.adjoin_definable'"
+												},
+												{
+													line: 73,
+													kind: 'instance',
+													name: "adjoin_definable'"
+												},
+												{
 													line: 75,
 													kind: 'def',
 													name: 'LO.FirstOrder.Arithmetic._root_.LO.FirstOrder.Arithmetic.mkVec₁Def'
@@ -88887,6 +94762,36 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.mkVec₁Def'
 												},
 												{
+													line: 78,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.mkVec₁_defined'
+												},
+												{
+													line: 78,
+													kind: 'instance',
+													name: 'mkVec₁_defined'
+												},
+												{
+													line: 80,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.mkVec₁_definable'
+												},
+												{
+													line: 80,
+													kind: 'instance',
+													name: 'mkVec₁_definable'
+												},
+												{
+													line: 82,
+													kind: 'instance',
+													name: "LO.FirstOrder.Arithmetic.mkVec₁_definable'"
+												},
+												{
+													line: 82,
+													kind: 'instance',
+													name: "mkVec₁_definable'"
+												},
+												{
 													line: 84,
 													kind: 'def',
 													name: 'LO.FirstOrder.Arithmetic._root_.LO.FirstOrder.Arithmetic.mkVec₂Def'
@@ -88895,6 +94800,36 @@ export default {
 													line: 84,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.mkVec₂Def'
+												},
+												{
+													line: 87,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.mkVec₂_defined'
+												},
+												{
+													line: 87,
+													kind: 'instance',
+													name: 'mkVec₂_defined'
+												},
+												{
+													line: 89,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.mkVec₂_definable'
+												},
+												{
+													line: 89,
+													kind: 'instance',
+													name: 'mkVec₂_definable'
+												},
+												{
+													line: 91,
+													kind: 'instance',
+													name: "LO.FirstOrder.Arithmetic.mkVec₂_definable'"
+												},
+												{
+													line: 91,
+													kind: 'instance',
+													name: "mkVec₂_definable'"
 												},
 												{
 													line: 105,
@@ -88955,6 +94890,36 @@ export default {
 													line: 149,
 													kind: 'def',
 													name: 'graphDef'
+												},
+												{
+													line: 151,
+													kind: 'instance',
+													name: 'Nth.graph_defined'
+												},
+												{
+													line: 151,
+													kind: 'instance',
+													name: 'graph_defined'
+												},
+												{
+													line: 153,
+													kind: 'instance',
+													name: 'Nth.graph_definable'
+												},
+												{
+													line: 153,
+													kind: 'instance',
+													name: 'graph_definable'
+												},
+												{
+													line: 155,
+													kind: 'instance',
+													name: "Nth.graph_definable'"
+												},
+												{
+													line: 155,
+													kind: 'instance',
+													name: "graph_definable'"
 												},
 												{
 													line: 160,
@@ -89060,6 +95025,21 @@ export default {
 													line: 268,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.nthDef'
+												},
+												{
+													line: 272,
+													kind: 'instance',
+													name: 'nth_defined'
+												},
+												{
+													line: 278,
+													kind: 'instance',
+													name: 'nth_definable'
+												},
+												{
+													line: 280,
+													kind: 'instance',
+													name: "nth_definable'"
 												},
 												{
 													line: 284,
@@ -89187,6 +95167,36 @@ export default {
 													name: 'graph_defined'
 												},
 												{
+													line: 418,
+													kind: 'instance',
+													name: 'Construction.graph_definable'
+												},
+												{
+													line: 418,
+													kind: 'instance',
+													name: 'graph_definable'
+												},
+												{
+													line: 420,
+													kind: 'instance',
+													name: "Construction.graph_definable'"
+												},
+												{
+													line: 420,
+													kind: 'instance',
+													name: "graph_definable'"
+												},
+												{
+													line: 423,
+													kind: 'instance',
+													name: "Construction.graph_definable''"
+												},
+												{
+													line: 423,
+													kind: 'instance',
+													name: "graph_definable''"
+												},
+												{
 													line: 429,
 													kind: 'lemma',
 													name: 'graph_case'
@@ -89252,6 +95262,16 @@ export default {
 													name: 'eval_resultDef'
 												},
 												{
+													line: 507,
+													kind: 'instance',
+													name: 'result_definable'
+												},
+												{
+													line: 510,
+													kind: 'instance',
+													name: "result_definable'"
+												},
+												{
 													line: 527,
 													kind: 'def',
 													name: 'Len.blueprint'
@@ -89290,6 +95310,21 @@ export default {
 													line: 551,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.lenDef'
+												},
+												{
+													line: 553,
+													kind: 'instance',
+													name: 'len_defined'
+												},
+												{
+													line: 555,
+													kind: 'instance',
+													name: 'len_definable'
+												},
+												{
+													line: 557,
+													kind: 'instance',
+													name: "len_definable'"
 												},
 												{
 													line: 561,
@@ -89382,6 +95417,21 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.listMaxDef'
 												},
 												{
+													line: 682,
+													kind: 'instance',
+													name: 'listMax_defined'
+												},
+												{
+													line: 684,
+													kind: 'instance',
+													name: 'listMax_definable'
+												},
+												{
+													line: 686,
+													kind: 'instance',
+													name: "listMax_definable'"
+												},
+												{
 													line: 690,
 													kind: 'lemma',
 													name: 'nth_le_listMax'
@@ -89440,6 +95490,21 @@ export default {
 													line: 767,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.takeLastDef'
+												},
+												{
+													line: 769,
+													kind: 'instance',
+													name: 'takeLast_defined'
+												},
+												{
+													line: 771,
+													kind: 'instance',
+													name: 'takeLast_definable'
+												},
+												{
+													line: 773,
+													kind: 'instance',
+													name: "takeLast_definable'"
 												},
 												{
 													line: 777,
@@ -89507,6 +95572,21 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.concatDef'
 												},
 												{
+													line: 849,
+													kind: 'instance',
+													name: 'concat_defined'
+												},
+												{
+													line: 851,
+													kind: 'instance',
+													name: 'concat_definable'
+												},
+												{
+													line: 853,
+													kind: 'instance',
+													name: "concat_definable'"
+												},
+												{
 													line: 857,
 													kind: 'lemma',
 													name: 'len_concat'
@@ -89562,6 +95642,21 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.memVecDef'
 												},
 												{
+													line: 921,
+													kind: 'instance',
+													name: 'memVec_defined'
+												},
+												{
+													line: 924,
+													kind: 'instance',
+													name: 'memVec_definable'
+												},
+												{
+													line: 926,
+													kind: 'instance',
+													name: "memVec_definable'"
+												},
+												{
 													line: 940,
 													kind: 'def',
 													name: 'SubsetVec'
@@ -89580,6 +95675,21 @@ export default {
 													line: 950,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.subsetVecDef'
+												},
+												{
+													line: 955,
+													kind: 'instance',
+													name: 'subsetVec_defined'
+												},
+												{
+													line: 963,
+													kind: 'instance',
+													name: 'subsetVec_definable'
+												},
+												{
+													line: 965,
+													kind: 'instance',
+													name: "subsetVec_definable'"
 												},
 												{
 													line: 979,
@@ -89610,6 +95720,21 @@ export default {
 													line: 998,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.repeatVecDef'
+												},
+												{
+													line: 1000,
+													kind: 'instance',
+													name: 'repeatVec_defined'
+												},
+												{
+													line: 1003,
+													kind: 'instance',
+													name: 'repeatVec_definable'
+												},
+												{
+													line: 1005,
+													kind: 'instance',
+													name: "repeatVec_definable'"
 												},
 												{
 													line: 1009,
@@ -89670,6 +95795,21 @@ export default {
 													line: 1065,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.vecToSetDef'
+												},
+												{
+													line: 1067,
+													kind: 'instance',
+													name: 'vecToSet_defined'
+												},
+												{
+													line: 1069,
+													kind: 'instance',
+													name: 'vecToSet_definable'
+												},
+												{
+													line: 1071,
+													kind: 'instance',
+													name: "vecToSet_definable'"
 												},
 												{
 													line: 1075,
@@ -89797,6 +95937,16 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.divDef'
 												},
 												{
+													line: 112,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.div_defined'
+												},
+												{
+													line: 112,
+													kind: 'instance',
+													name: 'div_defined'
+												},
+												{
 													line: 114,
 													kind: 'lemma',
 													name: "LO.FirstOrder.Arithmetic.div_spec_of_pos'"
@@ -89875,6 +96025,26 @@ export default {
 													line: 151,
 													kind: 'lemma',
 													name: 'div_le'
+												},
+												{
+													line: 158,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.div_polybounded'
+												},
+												{
+													line: 158,
+													kind: 'instance',
+													name: 'div_polybounded'
+												},
+												{
+													line: 160,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.div_definable'
+												},
+												{
+													line: 160,
+													kind: 'instance',
+													name: 'div_definable'
 												},
 												{
 													line: 162,
@@ -90127,6 +96297,16 @@ export default {
 													name: 'rem_graph'
 												},
 												{
+													line: 270,
+													kind: 'instance',
+													name: 'rem_defined'
+												},
+												{
+													line: 273,
+													kind: 'instance',
+													name: 'rem_definable'
+												},
+												{
 													line: 275,
 													kind: 'lemma',
 													name: 'div_add_mod'
@@ -90195,6 +96375,11 @@ export default {
 													line: 319,
 													kind: 'lemma',
 													name: 'mod_le'
+												},
+												{
+													line: 322,
+													kind: 'instance',
+													name: 'mod_polybounded'
 												},
 												{
 													line: 324,
@@ -90307,6 +96492,16 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.sqrtDef'
 												},
 												{
+													line: 432,
+													kind: 'instance',
+													name: 'sqrt_defined'
+												},
+												{
+													line: 434,
+													kind: 'instance',
+													name: 'sqrt_definable'
+												},
+												{
 													line: 436,
 													kind: 'lemma',
 													name: 'eq_sqrt'
@@ -90412,6 +96607,16 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.pairDef'
 												},
 												{
+													line: 537,
+													kind: 'instance',
+													name: 'pair_defined'
+												},
+												{
+													line: 539,
+													kind: 'instance',
+													name: 'pair_definable'
+												},
+												{
 													line: 544,
 													kind: 'def',
 													name: 'unpair'
@@ -90485,6 +96690,26 @@ export default {
 													line: 602,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.pi₂Def'
+												},
+												{
+													line: 606,
+													kind: 'instance',
+													name: 'pi₁_defined'
+												},
+												{
+													line: 612,
+													kind: 'instance',
+													name: 'pi₁_definable'
+												},
+												{
+													line: 615,
+													kind: 'instance',
+													name: 'pi₂_defined'
+												},
+												{
+													line: 621,
+													kind: 'instance',
+													name: 'pi₂_definable'
 												},
 												{
 													line: 623,
@@ -90572,6 +96797,26 @@ export default {
 													name: 'ss'
 												},
 												{
+													line: 704,
+													kind: 'instance',
+													name: 'pair₃_defined'
+												},
+												{
+													line: 708,
+													kind: 'instance',
+													name: 'pair₄_defined'
+												},
+												{
+													line: 712,
+													kind: 'instance',
+													name: 'pair₅_defined'
+												},
+												{
+													line: 716,
+													kind: 'instance',
+													name: 'pair₆_defined'
+												},
+												{
 													line: 721,
 													kind: 'def',
 													name: 'npair'
@@ -90600,6 +96845,16 @@ export default {
 													line: 740,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.unNpairDef'
+												},
+												{
+													line: 745,
+													kind: 'instance',
+													name: 'unNpair_defined'
+												},
+												{
+													line: 754,
+													kind: 'instance',
+													name: 'unNpair_definable'
 												},
 												{
 													line: 759,
@@ -90760,6 +97015,26 @@ export default {
 													line: 65,
 													kind: 'def',
 													name: 'smashDef'
+												},
+												{
+													line: 68,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.smash_defined'
+												},
+												{
+													line: 68,
+													kind: 'instance',
+													name: 'smash_defined'
+												},
+												{
+													line: 75,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.smash_definable'
+												},
+												{
+													line: 75,
+													kind: 'instance',
+													name: 'smash_definable'
 												},
 												{
 													line: 77,
@@ -91047,6 +97322,26 @@ export default {
 													line: 74,
 													kind: 'lemma',
 													name: 'cons_app_nine'
+												},
+												{
+													line: 76,
+													kind: 'instance',
+													name: 'Nuon.ext_defined'
+												},
+												{
+													line: 76,
+													kind: 'instance',
+													name: 'ext_defined'
+												},
+												{
+													line: 78,
+													kind: 'instance',
+													name: 'Nuon.ext_Definable'
+												},
+												{
+													line: 78,
+													kind: 'instance',
+													name: 'ext_Definable'
 												},
 												{
 													line: 82,
@@ -91494,9 +97789,19 @@ export default {
 													name: 'isSegmentDef'
 												},
 												{
+													line: 493,
+													kind: 'instance',
+													name: 'isSegmentDef_defined'
+												},
+												{
 													line: 500,
 													kind: 'def',
 													name: 'segmentDef'
+												},
+												{
+													line: 503,
+													kind: 'instance',
+													name: 'segmentDef_defined'
 												},
 												{
 													line: 506,
@@ -91514,9 +97819,19 @@ export default {
 													name: 'bexs_eq_lt_iff'
 												},
 												{
+													line: 524,
+													kind: 'instance',
+													name: 'isSerieDef_defined'
+												},
+												{
 													line: 527,
 													kind: 'def',
 													name: 'seriesDef'
+												},
+												{
+													line: 531,
+													kind: 'instance',
+													name: 'seriesDef_defined'
 												},
 												{
 													line: 538,
@@ -91524,9 +97839,24 @@ export default {
 													name: 'seriesSegmentDef'
 												},
 												{
+													line: 547,
+													kind: 'instance',
+													name: 'seriesSegmentDef_defined'
+												},
+												{
 													line: 550,
 													kind: 'def',
 													name: 'nuonAuxDef'
+												},
+												{
+													line: 558,
+													kind: 'instance',
+													name: 'nuonAux_defined'
+												},
+												{
+													line: 561,
+													kind: 'instance',
+													name: 'nuonAux_definable'
 												},
 												{
 													line: 565,
@@ -91632,6 +97962,16 @@ export default {
 													line: 666,
 													kind: 'def',
 													name: '_root_.LO.FirstOrder.Arithmetic.nuonDef'
+												},
+												{
+													line: 669,
+													kind: 'instance',
+													name: 'nuon_defined'
+												},
+												{
+													line: 671,
+													kind: 'instance',
+													name: 'nuon_definable'
 												}
 											]
 										}
@@ -91962,6 +98302,16 @@ export default {
 													line: 329,
 													kind: 'lemma',
 													name: 'eq_nat_of_le_nat'
+												},
+												{
+													line: 333,
+													kind: 'instance',
+													name: 'models_R0_of_models_PeanoMinus'
+												},
+												{
+													line: 354,
+													kind: 'instance',
+													name: 'models_RobinsonQ_of_models_PeanoMinus'
 												},
 												{
 													line: 395,
@@ -92326,6 +98676,36 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.subDef'
 												},
 												{
+													line: 54,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.sub_defined'
+												},
+												{
+													line: 54,
+													kind: 'instance',
+													name: 'sub_defined'
+												},
+												{
+													line: 56,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.sub_definable'
+												},
+												{
+													line: 56,
+													kind: 'instance',
+													name: 'sub_definable'
+												},
+												{
+													line: 58,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.sub_polybounded'
+												},
+												{
+													line: 58,
+													kind: 'instance',
+													name: 'sub_polybounded'
+												},
+												{
 													line: 60,
 													kind: 'lemma',
 													name: 'LO.FirstOrder.Arithmetic.sub_self'
@@ -92536,6 +98916,16 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.dvd'
 												},
 												{
+													line: 173,
+													kind: 'instance',
+													name: 'dvd_defined'
+												},
+												{
+													line: 175,
+													kind: 'instance',
+													name: 'dvd_definable'
+												},
+												{
 													line: 188,
 													kind: 'lemma',
 													name: 'le_of_dvd'
@@ -92581,14 +98971,49 @@ export default {
 													name: '_root_.LO.FirstOrder.Arithmetic.isPrime'
 												},
 												{
+													line: 233,
+													kind: 'instance',
+													name: 'isPrime_defined'
+												},
+												{
 													line: 242,
 													kind: 'def',
 													name: 'min.dfn'
 												},
 												{
+													line: 246,
+													kind: 'instance',
+													name: 'min_defined'
+												},
+												{
+													line: 249,
+													kind: 'instance',
+													name: 'min_definable'
+												},
+												{
+													line: 251,
+													kind: 'instance',
+													name: 'min_polybounded'
+												},
+												{
 													line: 259,
 													kind: 'def',
 													name: 'max.dfn'
+												},
+												{
+													line: 263,
+													kind: 'instance',
+													name: 'max_defined'
+												},
+												{
+													line: 265,
+													kind: 'instance',
+													name: 'max_definable'
+												},
+												{
+													line: 267,
+													kind: 'instance',
+													name: 'max_polybounded'
 												}
 											]
 										},
@@ -93088,6 +99513,11 @@ export default {
 													name: "bold_sigma_one_completeness'"
 												},
 												{
+													line: 135,
+													kind: 'instance',
+													name: 'consistent'
+												},
+												{
 													line: 143,
 													kind: 'theorem',
 													name: 'sigma_one_completeness'
@@ -93440,6 +99870,16 @@ export default {
 													line: 40,
 													kind: 'lemma',
 													name: 'satisfiable_union_trueArithWithStarUnbounded'
+												},
+												{
+													line: 45,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.trueArithWithStarUnbounded.eqTheory'
+												},
+												{
+													line: 45,
+													kind: 'instance',
+													name: 'trueArithWithStarUnbounded.eqTheory'
 												},
 												{
 													line: 49,
@@ -94047,6 +100487,16 @@ export default {
 											name: 'unprovable_def'
 										},
 										{
+											line: 280,
+											kind: 'instance',
+											name: 'LK.Proof.classical'
+										},
+										{
+											line: 280,
+											kind: 'instance',
+											name: 'classical'
+										},
+										{
 											line: 282,
 											kind: 'lemma',
 											name: 'LK.Proof.all'
@@ -94371,6 +100821,16 @@ export default {
 											name: 'ofNat_toNat'
 										},
 										{
+											line: 58,
+											kind: 'instance',
+											name: 'Semiterm.encodable'
+										},
+										{
+											line: 58,
+											kind: 'instance',
+											name: 'encodable'
+										},
+										{
 											line: 63,
 											kind: 'lemma',
 											name: 'Semiterm.encode_eq_toNat'
@@ -94429,6 +100889,16 @@ export default {
 											line: 145,
 											kind: 'lemma',
 											name: 'ofNat_toNat'
+										},
+										{
+											line: 161,
+											kind: 'instance',
+											name: 'Semiformula.encodable'
+										},
+										{
+											line: 161,
+											kind: 'instance',
+											name: 'encodable'
 										},
 										{
 											line: 168,
@@ -94549,6 +101019,16 @@ export default {
 											line: 201,
 											kind: 'lemma',
 											name: "encode_inj_sentence'"
+										},
+										{
+											line: 210,
+											kind: 'instance',
+											name: 'Semiterm.countable'
+										},
+										{
+											line: 214,
+											kind: 'instance',
+											name: 'Semiformula.countable'
 										}
 									]
 								},
@@ -95115,6 +101595,36 @@ export default {
 											name: 'exs'
 										},
 										{
+											line: 262,
+											kind: 'instance',
+											name: 'Definable.eq'
+										},
+										{
+											line: 262,
+											kind: 'instance',
+											name: 'eq'
+										},
+										{
+											line: 264,
+											kind: 'instance',
+											name: 'Definable.lt'
+										},
+										{
+											line: 264,
+											kind: 'instance',
+											name: 'lt'
+										},
+										{
+											line: 266,
+											kind: 'instance',
+											name: 'Definable.mem'
+										},
+										{
+											line: 266,
+											kind: 'instance',
+											name: 'mem'
+										},
+										{
 											line: 268,
 											kind: 'lemma',
 											name: 'Definable.fconj'
@@ -95225,6 +101735,41 @@ export default {
 											name: 'DefinablePred.of_iff'
 										},
 										{
+											line: 393,
+											kind: 'instance',
+											name: 'DefinableFunction₁.graph'
+										},
+										{
+											line: 396,
+											kind: 'instance',
+											name: 'DefinableFunction₂.graph'
+										},
+										{
+											line: 399,
+											kind: 'instance',
+											name: 'DefinableFunction₃.graph'
+										},
+										{
+											line: 410,
+											kind: 'instance',
+											name: 'DefinableFunction.projection'
+										},
+										{
+											line: 410,
+											kind: 'instance',
+											name: 'projection'
+										},
+										{
+											line: 413,
+											kind: 'instance',
+											name: 'DefinableFunction.const'
+										},
+										{
+											line: 413,
+											kind: 'instance',
+											name: 'const'
+										},
+										{
 											line: 416,
 											kind: 'lemma',
 											name: 'DefinableFunction.substitution'
@@ -95233,6 +101778,26 @@ export default {
 											line: 416,
 											kind: 'lemma',
 											name: 'substitution'
+										},
+										{
+											line: 425,
+											kind: 'instance',
+											name: 'DefinableFunction.hAdd'
+										},
+										{
+											line: 425,
+											kind: 'instance',
+											name: 'hAdd'
+										},
+										{
+											line: 427,
+											kind: 'instance',
+											name: 'DefinableFunction.hMul'
+										},
+										{
+											line: 427,
+											kind: 'instance',
+											name: 'hMul'
 										},
 										{
 											line: 431,
@@ -95357,6 +101922,26 @@ export default {
 											name: 'EqAxiom.finite'
 										},
 										{
+											line: 99,
+											kind: 'instance',
+											name: 'Eq.models_eq'
+										},
+										{
+											line: 99,
+											kind: 'instance',
+											name: 'models_eq'
+										},
+										{
+											line: 106,
+											kind: 'instance',
+											name: "Eq.models_eqAxiom'"
+										},
+										{
+											line: 106,
+											kind: 'instance',
+											name: "models_eqAxiom'"
+										},
+										{
 											line: 110,
 											kind: 'def',
 											name: 'Eq.eqv'
@@ -95457,6 +102042,16 @@ export default {
 											name: 'QuotEq'
 										},
 										{
+											line: 174,
+											kind: 'instance',
+											name: 'Eq.QuotEq.inhabited'
+										},
+										{
+											line: 174,
+											kind: 'instance',
+											name: 'QuotEq.inhabited'
+										},
+										{
 											line: 176,
 											kind: 'lemma',
 											name: 'Eq.of_eq_of'
@@ -95485,6 +102080,16 @@ export default {
 											line: 183,
 											kind: 'def',
 											name: 'Rel'
+										},
+										{
+											line: 186,
+											kind: 'instance',
+											name: 'QuotEq.struc'
+										},
+										{
+											line: 186,
+											kind: 'instance',
+											name: 'struc'
 										},
 										{
 											line: 190,
@@ -95567,6 +102172,16 @@ export default {
 											name: 'rel_eq'
 										},
 										{
+											line: 246,
+											kind: 'instance',
+											name: 'QuotEq.structureEq'
+										},
+										{
+											line: 246,
+											kind: 'instance',
+											name: 'structureEq'
+										},
+										{
 											line: 254,
 											kind: 'lemma',
 											name: 'consequence_iff_eq'
@@ -95587,6 +102202,16 @@ export default {
 											name: 'ModelOfSatEq'
 										},
 										{
+											line: 292,
+											kind: 'instance',
+											name: 'ModelOfSatEq.struc'
+										},
+										{
+											line: 292,
+											kind: 'instance',
+											name: 'struc'
+										},
+										{
 											line: 296,
 											kind: 'lemma',
 											name: 'ModelOfSatEq.models'
@@ -95595,6 +102220,26 @@ export default {
 											line: 296,
 											kind: 'lemma',
 											name: 'models'
+										},
+										{
+											line: 300,
+											kind: 'instance',
+											name: 'ModelOfSatEq.mod'
+										},
+										{
+											line: 300,
+											kind: 'instance',
+											name: 'mod'
+										},
+										{
+											line: 306,
+											kind: 'instance',
+											name: 'ModelOfSatEq.strucZero'
+										},
+										{
+											line: 306,
+											kind: 'instance',
+											name: 'strucZero'
 										},
 										{
 											line: 336,
@@ -95644,6 +102289,16 @@ export default {
 											name: 'equiv'
 										},
 										{
+											line: 30,
+											kind: 'instance',
+											name: 'Model.elementaryEquiv'
+										},
+										{
+											line: 30,
+											kind: 'instance',
+											name: 'elementaryEquiv'
+										},
+										{
 											line: 81,
 											kind: 'abbrev',
 											name: 'ofFunc'
@@ -95652,6 +102307,11 @@ export default {
 											line: 85,
 											kind: 'lemma',
 											name: 'func_ofFunc'
+										},
+										{
+											line: 93,
+											kind: 'instance',
+											name: 'add'
 										},
 										{
 											line: 105,
@@ -95692,6 +102352,11 @@ export default {
 											line: 130,
 											kind: 'lemma',
 											name: 'eval_lMap_add₂'
+										},
+										{
+											line: 141,
+											kind: 'instance',
+											name: 'sigma'
 										},
 										{
 											line: 145,
@@ -97429,6 +104094,16 @@ export default {
 													name: 'closed'
 												},
 												{
+													line: 148,
+													kind: 'instance',
+													name: 'ClosedSubset.toStructure'
+												},
+												{
+													line: 148,
+													kind: 'instance',
+													name: 'toStructure'
+												},
+												{
 													line: 152,
 													kind: 'lemma',
 													name: 'ClosedSubset.func'
@@ -97487,6 +104162,16 @@ export default {
 													line: 201,
 													kind: 'class',
 													name: 'ElementaryEquiv'
+												},
+												{
+													line: 210,
+													kind: 'instance',
+													name: 'ElementaryEquiv.refl'
+												},
+												{
+													line: 210,
+													kind: 'instance',
+													name: 'refl'
 												},
 												{
 													line: 212,
@@ -97604,6 +104289,16 @@ export default {
 													line: 32,
 													kind: 'abbrev',
 													name: 'SmallStruc'
+												},
+												{
+													line: 42,
+													kind: 'instance',
+													name: 'Structure.unit'
+												},
+												{
+													line: 42,
+													kind: 'instance',
+													name: 'unit'
 												},
 												{
 													line: 46,
@@ -98366,9 +105061,19 @@ export default {
 													name: 'ModelOfSat'
 												},
 												{
+													line: 573,
+													kind: 'instance',
+													name: 'nonemptyModelOfSat'
+												},
+												{
 													line: 577,
 													kind: 'def',
 													name: 'StructureModelOfSatAux'
+												},
+												{
+													line: 582,
+													kind: 'instance',
+													name: 'StructureModelOfSat'
 												},
 												{
 													line: 585,
@@ -98414,6 +105119,11 @@ export default {
 													line: 640,
 													kind: 'lemma',
 													name: 'models_of_le'
+												},
+												{
+													line: 643,
+													kind: 'instance',
+													name: 'models_theory_sup'
 												},
 												{
 													line: 649,
@@ -99830,6 +106540,16 @@ export default {
 											name: 'ssnum'
 										},
 										{
+											line: 47,
+											kind: 'instance',
+											name: 'Bootstrapping.Arithmetic.substNumeral.defined'
+										},
+										{
+											line: 47,
+											kind: 'instance',
+											name: 'substNumeral.defined'
+										},
+										{
 											line: 51,
 											kind: 'def',
 											name: 'Bootstrapping.Arithmetic.ssnums'
@@ -99840,6 +106560,16 @@ export default {
 											name: 'ssnums'
 										},
 										{
+											line: 56,
+											kind: 'instance',
+											name: 'Bootstrapping.Arithmetic.substNumerals.defined'
+										},
+										{
+											line: 56,
+											kind: 'instance',
+											name: 'substNumerals.defined'
+										},
+										{
 											line: 79,
 											kind: 'def',
 											name: 'Bootstrapping.Arithmetic.ssnumParams'
@@ -99848,6 +106578,16 @@ export default {
 											line: 79,
 											kind: 'def',
 											name: 'ssnumParams'
+										},
+										{
+											line: 85,
+											kind: 'instance',
+											name: 'Bootstrapping.Arithmetic.ssnumParams.defined'
+										},
+										{
+											line: 85,
+											kind: 'instance',
+											name: 'ssnumParams.defined'
 										},
 										{
 											line: 117,
@@ -100570,6 +107310,86 @@ export default {
 													name: 'eval_rel_iff'
 												},
 												{
+													line: 49,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Language.IsFunc.defined'
+												},
+												{
+													line: 49,
+													kind: 'instance',
+													name: '_root_.LO.FirstOrder.Language.IsFunc.defined'
+												},
+												{
+													line: 51,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Language.IsRel.defined'
+												},
+												{
+													line: 51,
+													kind: 'instance',
+													name: '_root_.LO.FirstOrder.Language.IsRel.defined'
+												},
+												{
+													line: 53,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Language.IsFunc.definable'
+												},
+												{
+													line: 53,
+													kind: 'instance',
+													name: '_root_.LO.FirstOrder.Language.IsFunc.definable'
+												},
+												{
+													line: 55,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Language.IsRel.definable'
+												},
+												{
+													line: 55,
+													kind: 'instance',
+													name: '_root_.LO.FirstOrder.Language.IsRel.definable'
+												},
+												{
+													line: 57,
+													kind: 'instance',
+													name: "LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Language.IsFunc.definable'"
+												},
+												{
+													line: 57,
+													kind: 'instance',
+													name: "_root_.LO.FirstOrder.Language.IsFunc.definable'"
+												},
+												{
+													line: 60,
+													kind: 'instance',
+													name: "LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Language.IsRel.definable'"
+												},
+												{
+													line: 60,
+													kind: 'instance',
+													name: "_root_.LO.FirstOrder.Language.IsRel.definable'"
+												},
+												{
+													line: 67,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.Bootstrapping.g'
+												},
+												{
+													line: 67,
+													kind: 'instance',
+													name: 'g'
+												},
+												{
+													line: 69,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Arithmetic.Bootstrapping.g'
+												},
+												{
+													line: 69,
+													kind: 'instance',
+													name: 'g'
+												},
+												{
 													line: 72,
 													kind: 'lemma',
 													name: 'LO.FirstOrder.Arithmetic.Bootstrapping.quote_func_def'
@@ -100860,6 +107680,26 @@ export default {
 													name: 'coe_mulIndex_eq'
 												},
 												{
+													line: 194,
+													kind: 'instance',
+													name: 'Arithmetic.g'
+												},
+												{
+													line: 194,
+													kind: 'instance',
+													name: 'g'
+												},
+												{
+													line: 196,
+													kind: 'instance',
+													name: 'Arithmetic.g'
+												},
+												{
+													line: 196,
+													kind: 'instance',
+													name: 'g'
+												},
+												{
 													line: 198,
 													kind: 'lemma',
 													name: 'Arithmetic.isFunc_iff_LOR'
@@ -100937,6 +107777,16 @@ export default {
 													name: 'ofEq'
 												},
 												{
+													line: 79,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Theory.empty'
+												},
+												{
+													line: 79,
+													kind: 'instance',
+													name: 'empty'
+												},
+												{
 													line: 84,
 													kind: 'abbrev',
 													name: 'LO.FirstOrder.Theory.singleton'
@@ -100975,6 +107825,16 @@ export default {
 													line: 98,
 													kind: 'abbrev',
 													name: 'ofFinite'
+												},
+												{
+													line: 104,
+													kind: 'instance',
+													name: 'LO.FirstOrder.Theory.insert'
+												},
+												{
+													line: 104,
+													kind: 'instance',
+													name: 'insert'
 												}
 											]
 										}
@@ -101151,6 +108011,86 @@ export default {
 															name: '_root_.LO.FirstOrder.Arithmetic.qqExsDef'
 														},
 														{
+															line: 71,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqRel_defined'
+														},
+														{
+															line: 71,
+															kind: 'instance',
+															name: 'qqRel_defined'
+														},
+														{
+															line: 73,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqNRel_defined'
+														},
+														{
+															line: 73,
+															kind: 'instance',
+															name: 'qqNRel_defined'
+														},
+														{
+															line: 75,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqVerum_defined'
+														},
+														{
+															line: 75,
+															kind: 'instance',
+															name: 'qqVerum_defined'
+														},
+														{
+															line: 77,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqFalsum_defined'
+														},
+														{
+															line: 77,
+															kind: 'instance',
+															name: 'qqFalsum_defined'
+														},
+														{
+															line: 79,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqAnd_defined'
+														},
+														{
+															line: 79,
+															kind: 'instance',
+															name: 'qqAnd_defined'
+														},
+														{
+															line: 81,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqOr_defined'
+														},
+														{
+															line: 81,
+															kind: 'instance',
+															name: 'qqOr_defined'
+														},
+														{
+															line: 83,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqForall_defined'
+														},
+														{
+															line: 83,
+															kind: 'instance',
+															name: 'qqForall_defined'
+														},
+														{
+															line: 85,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqExsists_defined'
+														},
+														{
+															line: 85,
+															kind: 'instance',
+															name: 'qqExsists_defined'
+														},
+														{
 															line: 105,
 															kind: 'lemma',
 															name: 'qqRel_inj'
@@ -101309,6 +108249,36 @@ export default {
 															line: 270,
 															kind: 'def',
 															name: 'isUFormula'
+														},
+														{
+															line: 280,
+															kind: 'instance',
+															name: 'IsUFormula.defined'
+														},
+														{
+															line: 280,
+															kind: 'instance',
+															name: 'defined'
+														},
+														{
+															line: 282,
+															kind: 'instance',
+															name: 'IsUFormula.definable'
+														},
+														{
+															line: 282,
+															kind: 'instance',
+															name: 'definable'
+														},
+														{
+															line: 284,
+															kind: 'instance',
+															name: "IsUFormula.definable'"
+														},
+														{
+															line: 284,
+															kind: 'instance',
+															name: "definable'"
 														},
 														{
 															line: 288,
@@ -101549,6 +108519,16 @@ export default {
 															line: 762,
 															kind: 'lemma',
 															name: 'eval_graphDef'
+														},
+														{
+															line: 765,
+															kind: 'instance',
+															name: 'Construction.graph_definable'
+														},
+														{
+															line: 765,
+															kind: 'instance',
+															name: 'graph_definable'
 														},
 														{
 															line: 769,
@@ -101891,6 +108871,16 @@ export default {
 															name: 'result_defined'
 														},
 														{
+															line: 1051,
+															kind: 'instance',
+															name: 'Construction.result_definable'
+														},
+														{
+															line: 1051,
+															kind: 'instance',
+															name: 'result_definable'
+														},
+														{
 															line: 1055,
 															kind: 'lemma',
 															name: 'uformula_result_induction'
@@ -101924,6 +108914,21 @@ export default {
 															line: 1152,
 															kind: 'def',
 															name: 'bvGraph'
+														},
+														{
+															line: 1158,
+															kind: 'instance',
+															name: 'bv.defined'
+														},
+														{
+															line: 1161,
+															kind: 'instance',
+															name: 'bv.definable'
+														},
+														{
+															line: 1163,
+															kind: 'instance',
+															name: "bv.definable'"
 														},
 														{
 															line: 1167,
@@ -101989,6 +108994,21 @@ export default {
 															line: 1207,
 															kind: 'lemma',
 															name: 'isSemiformula_iff'
+														},
+														{
+															line: 1213,
+															kind: 'instance',
+															name: 'IsSemiformula.defined'
+														},
+														{
+															line: 1218,
+															kind: 'instance',
+															name: 'IsSemiformula.definable'
+														},
+														{
+															line: 1220,
+															kind: 'instance',
+															name: "IsSemiformula.definable'"
 														},
 														{
 															line: 1224,
@@ -102666,6 +109686,21 @@ export default {
 															name: 'negGraph'
 														},
 														{
+															line: 67,
+															kind: 'instance',
+															name: 'neg.defined'
+														},
+														{
+															line: 70,
+															kind: 'instance',
+															name: 'neg.definable'
+														},
+														{
+															line: 72,
+															kind: 'instance',
+															name: "neg.definable'"
+														},
+														{
 															line: 76,
 															kind: 'lemma',
 															name: 'neg_rel'
@@ -102771,6 +109806,21 @@ export default {
 															name: 'IsSemiformula.imp'
 														},
 														{
+															line: 190,
+															kind: 'instance',
+															name: 'imp.defined'
+														},
+														{
+															line: 192,
+															kind: 'instance',
+															name: 'imp.definable'
+														},
+														{
+															line: 194,
+															kind: 'instance',
+															name: "imp.definable'"
+														},
+														{
 															line: 202,
 															kind: 'lemma',
 															name: 'IsUFormula.iff'
@@ -102789,6 +109839,21 @@ export default {
 															line: 214,
 															kind: 'lemma',
 															name: 'lt_iff_right'
+														},
+														{
+															line: 218,
+															kind: 'instance',
+															name: 'iff.defined'
+														},
+														{
+															line: 220,
+															kind: 'instance',
+															name: 'iff.definable'
+														},
+														{
+															line: 222,
+															kind: 'instance',
+															name: "iff_definable'"
 														},
 														{
 															line: 236,
@@ -102819,6 +109884,21 @@ export default {
 															line: 278,
 															kind: 'def',
 															name: 'shiftGraph'
+														},
+														{
+															line: 284,
+															kind: 'instance',
+															name: 'shift.defined'
+														},
+														{
+															line: 287,
+															kind: 'instance',
+															name: 'shift.definable'
+														},
+														{
+															line: 289,
+															kind: 'instance',
+															name: "shift.definable'"
 														},
 														{
 															line: 293,
@@ -102926,6 +110006,21 @@ export default {
 															name: 'substsGraph'
 														},
 														{
+															line: 437,
+															kind: 'instance',
+															name: 'subst.defined'
+														},
+														{
+															line: 439,
+															kind: 'instance',
+															name: 'subst.definable'
+														},
+														{
+															line: 441,
+															kind: 'instance',
+															name: "subst.definable'"
+														},
+														{
 															line: 449,
 															kind: 'lemma',
 															name: 'substs_rel'
@@ -103021,6 +110116,21 @@ export default {
 															name: 'substs1Graph'
 														},
 														{
+															line: 769,
+															kind: 'instance',
+															name: 'substs1.defined'
+														},
+														{
+															line: 771,
+															kind: 'instance',
+															name: 'substs1.definable'
+														},
+														{
+															line: 773,
+															kind: 'instance',
+															name: "substs1.definable'"
+														},
+														{
 															line: 777,
 															kind: 'lemma',
 															name: 'IsSemiformula.substs1'
@@ -103034,6 +110144,21 @@ export default {
 															line: 786,
 															kind: 'def',
 															name: 'freeGraph'
+														},
+														{
+															line: 797,
+															kind: 'instance',
+															name: 'free.defined'
+														},
+														{
+															line: 799,
+															kind: 'instance',
+															name: 'free.definable'
+														},
+														{
+															line: 801,
+															kind: 'instance',
+															name: "free.definable'"
 														},
 														{
 															line: 805,
@@ -103079,6 +110204,21 @@ export default {
 															line: 871,
 															kind: 'def',
 															name: 'formulaComplexityGraph'
+														},
+														{
+															line: 877,
+															kind: 'instance',
+															name: 'formulaComplexity.defined'
+														},
+														{
+															line: 880,
+															kind: 'instance',
+															name: 'formulaComplexity.definable'
+														},
+														{
+															line: 882,
+															kind: 'instance',
+															name: "formulaComplexity.definable'"
 														},
 														{
 															line: 886,
@@ -103391,6 +110531,46 @@ export default {
 															name: '_root_.LO.FirstOrder.Arithmetic.qqNLTDef'
 														},
 														{
+															line: 1246,
+															kind: 'instance',
+															name: 'Arithmetic.qqEQ_defined'
+														},
+														{
+															line: 1246,
+															kind: 'instance',
+															name: 'qqEQ_defined'
+														},
+														{
+															line: 1248,
+															kind: 'instance',
+															name: 'Arithmetic.qqNEQ_defined'
+														},
+														{
+															line: 1248,
+															kind: 'instance',
+															name: 'qqNEQ_defined'
+														},
+														{
+															line: 1250,
+															kind: 'instance',
+															name: 'Arithmetic.qqLT_defined'
+														},
+														{
+															line: 1250,
+															kind: 'instance',
+															name: 'qqLT_defined'
+														},
+														{
+															line: 1252,
+															kind: 'instance',
+															name: 'Arithmetic.qqNLT_defined'
+														},
+														{
+															line: 1252,
+															kind: 'instance',
+															name: 'qqNLT_defined'
+														},
+														{
 															line: 1262,
 															kind: 'lemma',
 															name: 'Arithmetic.neg_eq'
@@ -103529,6 +110709,21 @@ export default {
 															name: 'qqConj_cons'
 														},
 														{
+															line: 58,
+															kind: 'instance',
+															name: 'qqConj.defined'
+														},
+														{
+															line: 60,
+															kind: 'instance',
+															name: 'qqConj.definable'
+														},
+														{
+															line: 62,
+															kind: 'instance',
+															name: "qqConj.definable'"
+														},
+														{
 															line: 67,
 															kind: 'lemma',
 															name: 'qqConj_semiformula'
@@ -103579,6 +110774,21 @@ export default {
 															name: 'qqDisj_cons'
 														},
 														{
+															line: 124,
+															kind: 'instance',
+															name: 'qqDisj.defined'
+														},
+														{
+															line: 126,
+															kind: 'instance',
+															name: 'qqDisj.definable'
+														},
+														{
+															line: 128,
+															kind: 'instance',
+															name: "qqDisj.definable'"
+														},
+														{
 															line: 133,
 															kind: 'lemma',
 															name: 'qqDisj_semiformula'
@@ -103622,6 +110832,21 @@ export default {
 															line: 187,
 															kind: 'def',
 															name: 'disjSeqSubstGraph'
+														},
+														{
+															line: 191,
+															kind: 'instance',
+															name: 'disjSeqSubst.defined'
+														},
+														{
+															line: 194,
+															kind: 'instance',
+															name: 'disjSeqSubst.definable'
+														},
+														{
+															line: 196,
+															kind: 'instance',
+															name: "disjSeqSubst.definable'"
 														},
 														{
 															line: 200,
@@ -103672,6 +110897,21 @@ export default {
 															line: 253,
 															kind: 'def',
 															name: 'substItrGraph'
+														},
+														{
+															line: 255,
+															kind: 'instance',
+															name: 'substItr.defined'
+														},
+														{
+															line: 258,
+															kind: 'instance',
+															name: 'substItr.definable'
+														},
+														{
+															line: 260,
+															kind: 'instance',
+															name: "substItr.definable'"
 														},
 														{
 															line: 264,
@@ -103737,6 +110977,21 @@ export default {
 															line: 394,
 															kind: 'lemma',
 															name: 'le_qqVerums'
+														},
+														{
+															line: 399,
+															kind: 'instance',
+															name: 'qqVerums.defined'
+														},
+														{
+															line: 401,
+															kind: 'instance',
+															name: 'qqVerums.definable'
+														},
+														{
+															line: 403,
+															kind: 'instance',
+															name: "qqVerums.definable'"
 														},
 														{
 															line: 407,
@@ -105181,6 +112436,36 @@ export default {
 															name: 'isFormulaSet'
 														},
 														{
+															line: 32,
+															kind: 'instance',
+															name: 'IsFormulaSet.defined'
+														},
+														{
+															line: 32,
+															kind: 'instance',
+															name: 'defined'
+														},
+														{
+															line: 35,
+															kind: 'instance',
+															name: 'IsFormulaSet.definable'
+														},
+														{
+															line: 35,
+															kind: 'instance',
+															name: 'definable'
+														},
+														{
+															line: 37,
+															kind: 'instance',
+															name: "IsFormulaSet.definable'"
+														},
+														{
+															line: 37,
+															kind: 'instance',
+															name: "definable'"
+														},
+														{
 															line: 41,
 															kind: 'lemma',
 															name: 'empty'
@@ -105256,6 +112541,16 @@ export default {
 															name: 'setShift_graph'
 														},
 														{
+															line: 126,
+															kind: 'instance',
+															name: 'setShift.defined'
+														},
+														{
+															line: 128,
+															kind: 'instance',
+															name: 'setShift.definable'
+														},
+														{
 															line: 134,
 															kind: 'def',
 															name: 'axL'
@@ -105311,9 +112606,19 @@ export default {
 															name: 'axLGraph'
 														},
 														{
+															line: 159,
+															kind: 'instance',
+															name: 'axL.defined'
+														},
+														{
 															line: 161,
 															kind: 'def',
 															name: 'verumIntroGraph'
+														},
+														{
+															line: 164,
+															kind: 'instance',
+															name: 'verumIntro.defined'
 														},
 														{
 															line: 166,
@@ -105321,9 +112626,19 @@ export default {
 															name: 'andIntroGraph'
 														},
 														{
+															line: 169,
+															kind: 'instance',
+															name: 'andIntro.defined'
+														},
+														{
 															line: 171,
 															kind: 'def',
 															name: 'orIntroGraph'
+														},
+														{
+															line: 174,
+															kind: 'instance',
+															name: 'orIntro.defined'
 														},
 														{
 															line: 176,
@@ -105331,9 +112646,19 @@ export default {
 															name: 'allIntroGraph'
 														},
 														{
+															line: 179,
+															kind: 'instance',
+															name: 'allIntro.defined'
+														},
+														{
 															line: 181,
 															kind: 'def',
 															name: 'exsIntroGraph'
+														},
+														{
+															line: 184,
+															kind: 'instance',
+															name: 'exsIntro.defined'
 														},
 														{
 															line: 186,
@@ -105341,9 +112666,19 @@ export default {
 															name: 'wkRuleGraph'
 														},
 														{
+															line: 189,
+															kind: 'instance',
+															name: 'wkRule.defined'
+														},
+														{
 															line: 191,
 															kind: 'def',
 															name: 'shiftRuleGraph'
+														},
+														{
+															line: 194,
+															kind: 'instance',
+															name: 'shiftRule.defined'
 														},
 														{
 															line: 196,
@@ -105351,9 +112686,19 @@ export default {
 															name: 'cutRuleGraph'
 														},
 														{
+															line: 199,
+															kind: 'instance',
+															name: 'cutRule_defined'
+														},
+														{
 															line: 201,
 															kind: 'def',
 															name: 'axmGraph'
+														},
+														{
+															line: 204,
+															kind: 'instance',
+															name: 'axm_defined'
 														},
 														{
 															line: 206,
@@ -105739,6 +113084,156 @@ export default {
 															line: 490,
 															kind: 'lemma',
 															name: "provabilityPred'_val"
+														},
+														{
+															line: 496,
+															kind: 'instance',
+															name: 'FirstOrder.Arithmetic.Bootstrapping.Derivation.defined'
+														},
+														{
+															line: 496,
+															kind: 'instance',
+															name: 'Derivation.defined'
+														},
+														{
+															line: 498,
+															kind: 'instance',
+															name: 'FirstOrder.Arithmetic.Bootstrapping.Derivation.definable'
+														},
+														{
+															line: 498,
+															kind: 'instance',
+															name: 'Derivation.definable'
+														},
+														{
+															line: 500,
+															kind: 'instance',
+															name: "FirstOrder.Arithmetic.Bootstrapping.Derivation.definable'"
+														},
+														{
+															line: 500,
+															kind: 'instance',
+															name: "Derivation.definable'"
+														},
+														{
+															line: 502,
+															kind: 'instance',
+															name: 'FirstOrder.Arithmetic.Bootstrapping.DerivationOf.defined'
+														},
+														{
+															line: 502,
+															kind: 'instance',
+															name: 'DerivationOf.defined'
+														},
+														{
+															line: 505,
+															kind: 'instance',
+															name: 'FirstOrder.Arithmetic.Bootstrapping.DerivationOf.definable'
+														},
+														{
+															line: 505,
+															kind: 'instance',
+															name: 'DerivationOf.definable'
+														},
+														{
+															line: 507,
+															kind: 'instance',
+															name: "FirstOrder.Arithmetic.Bootstrapping.DerivationOf.definable'"
+														},
+														{
+															line: 507,
+															kind: 'instance',
+															name: "DerivationOf.definable'"
+														},
+														{
+															line: 509,
+															kind: 'instance',
+															name: 'FirstOrder.Arithmetic.Bootstrapping.Derivable.defined'
+														},
+														{
+															line: 509,
+															kind: 'instance',
+															name: 'Derivable.defined'
+														},
+														{
+															line: 511,
+															kind: 'instance',
+															name: 'FirstOrder.Arithmetic.Bootstrapping.Derivable.definable'
+														},
+														{
+															line: 511,
+															kind: 'instance',
+															name: 'Derivable.definable'
+														},
+														{
+															line: 514,
+															kind: 'instance',
+															name: "FirstOrder.Arithmetic.Bootstrapping.Derivable.definable'"
+														},
+														{
+															line: 514,
+															kind: 'instance',
+															name: "Derivable.definable'"
+														},
+														{
+															line: 516,
+															kind: 'instance',
+															name: 'FirstOrder.Arithmetic.Bootstrapping.Proof.defined'
+														},
+														{
+															line: 516,
+															kind: 'instance',
+															name: 'Proof.defined'
+														},
+														{
+															line: 519,
+															kind: 'instance',
+															name: 'FirstOrder.Arithmetic.Bootstrapping.Proof.definable'
+														},
+														{
+															line: 519,
+															kind: 'instance',
+															name: 'Proof.definable'
+														},
+														{
+															line: 521,
+															kind: 'instance',
+															name: "FirstOrder.Arithmetic.Bootstrapping.Proof.definable'"
+														},
+														{
+															line: 521,
+															kind: 'instance',
+															name: "Proof.definable'"
+														},
+														{
+															line: 523,
+															kind: 'instance',
+															name: 'FirstOrder.Arithmetic.Bootstrapping.Provable.defined'
+														},
+														{
+															line: 523,
+															kind: 'instance',
+															name: 'Provable.defined'
+														},
+														{
+															line: 525,
+															kind: 'instance',
+															name: 'FirstOrder.Arithmetic.Bootstrapping.Provable.definable'
+														},
+														{
+															line: 525,
+															kind: 'instance',
+															name: 'Provable.definable'
+														},
+														{
+															line: 528,
+															kind: 'instance',
+															name: "FirstOrder.Arithmetic.Bootstrapping.Provable.definable'"
+														},
+														{
+															line: 528,
+															kind: 'instance',
+															name: "Provable.definable'"
 														},
 														{
 															line: 534,
@@ -107630,6 +115125,16 @@ export default {
 															name: '_root_.LO.FirstOrder.Arithmetic.qqBvarDef'
 														},
 														{
+															line: 54,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqBvar_defined'
+														},
+														{
+															line: 54,
+															kind: 'instance',
+															name: 'qqBvar_defined'
+														},
+														{
 															line: 56,
 															kind: 'def',
 															name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Arithmetic.qqFvarDef'
@@ -107638,6 +115143,16 @@ export default {
 															line: 56,
 															kind: 'def',
 															name: '_root_.LO.FirstOrder.Arithmetic.qqFvarDef'
+														},
+														{
+															line: 58,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqFvar_defined'
+														},
+														{
+															line: 58,
+															kind: 'instance',
+															name: 'qqFvar_defined'
 														},
 														{
 															line: 60,
@@ -107658,6 +115173,16 @@ export default {
 															line: 68,
 															kind: 'def',
 															name: '_root_.LO.FirstOrder.Arithmetic.qqFuncDef'
+														},
+														{
+															line: 71,
+															kind: 'instance',
+															name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqFunc_defined'
+														},
+														{
+															line: 71,
+															kind: 'instance',
+															name: 'qqFunc_defined'
 														},
 														{
 															line: 77,
@@ -107708,6 +115233,36 @@ export default {
 															line: 138,
 															kind: 'def',
 															name: 'isUTerm'
+														},
+														{
+															line: 144,
+															kind: 'instance',
+															name: 'IsUTerm.defined'
+														},
+														{
+															line: 144,
+															kind: 'instance',
+															name: 'defined'
+														},
+														{
+															line: 146,
+															kind: 'instance',
+															name: 'IsUTerm.definable'
+														},
+														{
+															line: 146,
+															kind: 'instance',
+															name: 'definable'
+														},
+														{
+															line: 148,
+															kind: 'instance',
+															name: "IsUTerm.definable'"
+														},
+														{
+															line: 148,
+															kind: 'instance',
+															name: "definable'"
 														},
 														{
 															line: 154,
@@ -107798,6 +115353,36 @@ export default {
 															line: 194,
 															kind: 'lemma',
 															name: 'mkSeq₂_iff'
+														},
+														{
+															line: 203,
+															kind: 'instance',
+															name: 'IsUTermVec.defined'
+														},
+														{
+															line: 203,
+															kind: 'instance',
+															name: 'defined'
+														},
+														{
+															line: 207,
+															kind: 'instance',
+															name: 'IsUTermVec.definable'
+														},
+														{
+															line: 207,
+															kind: 'instance',
+															name: 'definable'
+														},
+														{
+															line: 209,
+															kind: 'instance',
+															name: "IsUTermVec.definable'"
+														},
+														{
+															line: 209,
+															kind: 'instance',
+															name: "definable'"
 														},
 														{
 															line: 217,
@@ -108023,6 +115608,26 @@ export default {
 															line: 411,
 															kind: 'lemma',
 															name: 'eval_graphDef'
+														},
+														{
+															line: 414,
+															kind: 'instance',
+															name: 'Construction.graph_definable'
+														},
+														{
+															line: 414,
+															kind: 'instance',
+															name: 'graph_definable'
+														},
+														{
+															line: 417,
+															kind: 'instance',
+															name: 'Construction.graph_definable₂'
+														},
+														{
+															line: 417,
+															kind: 'instance',
+															name: 'graph_definable₂'
 														},
 														{
 															line: 420,
@@ -108380,6 +115985,36 @@ export default {
 															name: 'termBVVec_cons'
 														},
 														{
+															line: 672,
+															kind: 'instance',
+															name: 'termBV.defined'
+														},
+														{
+															line: 674,
+															kind: 'instance',
+															name: 'termBV.definable'
+														},
+														{
+															line: 676,
+															kind: 'instance',
+															name: "termBV.definable'"
+														},
+														{
+															line: 678,
+															kind: 'instance',
+															name: 'termBVVec.defined'
+														},
+														{
+															line: 681,
+															kind: 'instance',
+															name: 'termBVVec.definable'
+														},
+														{
+															line: 683,
+															kind: 'instance',
+															name: "termBVVec.definable'"
+														},
+														{
 															line: 693,
 															kind: 'class',
 															name: 'IsSemiterm'
@@ -108493,6 +116128,36 @@ export default {
 															line: 788,
 															kind: 'lemma',
 															name: 'IsSemitermVec.doubleton'
+														},
+														{
+															line: 794,
+															kind: 'instance',
+															name: 'IsSemiterm.defined'
+														},
+														{
+															line: 801,
+															kind: 'instance',
+															name: 'IsSemiterm.definable'
+														},
+														{
+															line: 803,
+															kind: 'instance',
+															name: "IsSemiterm.definable'"
+														},
+														{
+															line: 805,
+															kind: 'instance',
+															name: 'IsSemitermVec.defined'
+														},
+														{
+															line: 812,
+															kind: 'instance',
+															name: 'IsSemitermVec.definable'
+														},
+														{
+															line: 814,
+															kind: 'instance',
+															name: "IsSemitermVec.definable'"
 														},
 														{
 															line: 818,
@@ -108949,6 +116614,36 @@ export default {
 															name: 'termSubst_func'
 														},
 														{
+															line: 61,
+															kind: 'instance',
+															name: 'termSubst.defined'
+														},
+														{
+															line: 65,
+															kind: 'instance',
+															name: 'termSubst.definable'
+														},
+														{
+															line: 67,
+															kind: 'instance',
+															name: "termSubst.definable'"
+														},
+														{
+															line: 69,
+															kind: 'instance',
+															name: 'termSubstVec.defined'
+														},
+														{
+															line: 73,
+															kind: 'instance',
+															name: 'termSubstVec.definable'
+														},
+														{
+															line: 75,
+															kind: 'instance',
+															name: "termSubstVec.definable'"
+														},
+														{
 															line: 79,
 															kind: 'lemma',
 															name: 'len_termSubstVec'
@@ -109062,6 +116757,36 @@ export default {
 															line: 201,
 															kind: 'lemma',
 															name: 'termShift_func'
+														},
+														{
+															line: 207,
+															kind: 'instance',
+															name: 'termShift.defined'
+														},
+														{
+															line: 210,
+															kind: 'instance',
+															name: 'termShift.definable'
+														},
+														{
+															line: 212,
+															kind: 'instance',
+															name: "termShift.definable'"
+														},
+														{
+															line: 214,
+															kind: 'instance',
+															name: 'termShiftVec.defined'
+														},
+														{
+															line: 217,
+															kind: 'instance',
+															name: 'termShiftVec.definable'
+														},
+														{
+															line: 219,
+															kind: 'instance',
+															name: "termShiftVec.definable'"
 														},
 														{
 															line: 223,
@@ -109179,6 +116904,36 @@ export default {
 															name: 'termBShift_func'
 														},
 														{
+															line: 340,
+															kind: 'instance',
+															name: 'termBShift.defined'
+														},
+														{
+															line: 343,
+															kind: 'instance',
+															name: 'termBShift.definable'
+														},
+														{
+															line: 345,
+															kind: 'instance',
+															name: "termBShift.definable'"
+														},
+														{
+															line: 347,
+															kind: 'instance',
+															name: 'termBShiftVec.defined'
+														},
+														{
+															line: 350,
+															kind: 'instance',
+															name: 'termBShiftVec.definable'
+														},
+														{
+															line: 352,
+															kind: 'instance',
+															name: "termBShiftVec.definable'"
+														},
+														{
 															line: 356,
 															kind: 'lemma',
 															name: 'len_termBShiftVec'
@@ -109292,6 +117047,21 @@ export default {
 															line: 476,
 															kind: 'def',
 															name: 'qVecGraph'
+														},
+														{
+															line: 483,
+															kind: 'instance',
+															name: 'qVec.defined'
+														},
+														{
+															line: 485,
+															kind: 'instance',
+															name: 'qVec.definable'
+														},
+														{
+															line: 487,
+															kind: 'instance',
+															name: "qVec.definable'"
 														},
 														{
 															line: 491,
@@ -109409,6 +117179,26 @@ export default {
 															name: 'qqMulGraph'
 														},
 														{
+															line: 648,
+															kind: 'instance',
+															name: 'Arithmetic.qqAdd_defined'
+														},
+														{
+															line: 648,
+															kind: 'instance',
+															name: 'qqAdd_defined'
+														},
+														{
+															line: 651,
+															kind: 'instance',
+															name: 'Arithmetic.qqMul_defined'
+														},
+														{
+															line: 651,
+															kind: 'instance',
+															name: 'qqMul_defined'
+														},
+														{
 															line: 660,
 															kind: 'lemma',
 															name: 'lt_qqAdd_left'
@@ -109514,6 +117304,26 @@ export default {
 															name: 'numeralAuxGraph'
 														},
 														{
+															line: 711,
+															kind: 'instance',
+															name: 'Numeral.numeralAux.defined'
+														},
+														{
+															line: 711,
+															kind: 'instance',
+															name: 'numeralAux.defined'
+														},
+														{
+															line: 714,
+															kind: 'instance',
+															name: 'Numeral.numeralAux.definable'
+														},
+														{
+															line: 714,
+															kind: 'instance',
+															name: 'numeralAux.definable'
+														},
+														{
 															line: 718,
 															kind: 'lemma',
 															name: 'lt_numeralAux_self'
@@ -109567,6 +117377,21 @@ export default {
 															line: 760,
 															kind: 'lemma',
 															name: 'le_numeral_self'
+														},
+														{
+															line: 767,
+															kind: 'instance',
+															name: 'numeral_defined'
+														},
+														{
+															line: 771,
+															kind: 'instance',
+															name: 'numeral_definable'
+														},
+														{
+															line: 773,
+															kind: 'instance',
+															name: "numeral_definable'"
 														},
 														{
 															line: 777,
@@ -111092,6 +118917,16 @@ export default {
 											name: 'Hom.Injective'
 										},
 										{
+											line: 164,
+											kind: 'instance',
+											name: 'Language.unsub_injective'
+										},
+										{
+											line: 164,
+											kind: 'instance',
+											name: 'unsub_injective'
+										},
+										{
 											line: 172,
 											kind: 'abbrev',
 											name: 'Structure.extendStructure'
@@ -111237,6 +119072,16 @@ export default {
 											line: 71,
 											kind: 'def',
 											name: 'genericFilter'
+										},
+										{
+											line: 73,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Derivation.Canonical.genericFilter_isGeneric'
+										},
+										{
+											line: 73,
+											kind: 'instance',
+											name: 'genericFilter_isGeneric'
 										},
 										{
 											line: 76,
@@ -111479,6 +119324,16 @@ export default {
 											name: 'Proof.complete_iff'
 										},
 										{
+											line: 255,
+											kind: 'instance',
+											name: 'Theory.Proof.isComplete'
+										},
+										{
+											line: 255,
+											kind: 'instance',
+											name: 'Proof.isComplete'
+										},
+										{
 											line: 257,
 											kind: 'lemma',
 											name: 'Theory.satisfiable_iff_satisfiable'
@@ -111607,6 +119462,26 @@ export default {
 											line: 42,
 											kind: 'def',
 											name: '_root_.LO.FirstOrder.Theory.consistentWith'
+										},
+										{
+											line: 45,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.Bootstrapping.consistentWith.defined'
+										},
+										{
+											line: 45,
+											kind: 'instance',
+											name: 'consistentWith.defined'
+										},
+										{
+											line: 48,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.Bootstrapping.consistentWith.definable'
+										},
+										{
+											line: 48,
+											kind: 'instance',
+											name: 'consistentWith.definable'
 										},
 										{
 											line: 50,
@@ -111895,6 +119770,36 @@ export default {
 											name: '_root_.LO.FirstOrder.Arithmetic.qqAllsDef'
 										},
 										{
+											line: 65,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqAlls_defined'
+										},
+										{
+											line: 65,
+											kind: 'instance',
+											name: 'qqAlls_defined'
+										},
+										{
+											line: 68,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.Bootstrapping.qqAlls_definable'
+										},
+										{
+											line: 68,
+											kind: 'instance',
+											name: 'qqAlls_definable'
+										},
+										{
+											line: 70,
+											kind: 'instance',
+											name: "LO.FirstOrder.Arithmetic.Bootstrapping.qqAlls_definable'"
+										},
+										{
+											line: 70,
+											kind: 'instance',
+											name: "qqAlls_definable'"
+										},
+										{
 											line: 76,
 											kind: 'lemma',
 											name: 'le_qqAll'
@@ -112030,6 +119935,21 @@ export default {
 											name: '_root_.LO.FirstOrder.Arithmetic.fvarVecDef'
 										},
 										{
+											line: 394,
+											kind: 'instance',
+											name: 'fvarVec_defined'
+										},
+										{
+											line: 397,
+											kind: 'instance',
+											name: 'fvarVec_definable'
+										},
+										{
+											line: 399,
+											kind: 'instance',
+											name: "fvarVec_definable'"
+										},
+										{
 											line: 401,
 											kind: 'lemma',
 											name: 'len_fvarVec'
@@ -112095,6 +120015,16 @@ export default {
 											name: '_root_.LO.FirstOrder.Arithmetic.qqBallDef'
 										},
 										{
+											line: 557,
+											kind: 'instance',
+											name: 'qqBall_defined'
+										},
+										{
+											line: 560,
+											kind: 'instance',
+											name: 'qqBall_definable'
+										},
+										{
 											line: 568,
 											kind: 'def',
 											name: 'IsSigma1F.Phi'
@@ -112145,6 +120075,11 @@ export default {
 											name: 'isSigma1'
 										},
 										{
+											line: 690,
+											kind: 'instance',
+											name: 'IsSigma1.defined'
+										},
+										{
 											line: 693,
 											kind: 'lemma',
 											name: 'IsSigma1.case_iff'
@@ -112188,6 +120123,16 @@ export default {
 											line: 743,
 											kind: 'lemma',
 											name: 'IsSigma1.of_all'
+										},
+										{
+											line: 768,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.PeanoMinus.delta1'
+										},
+										{
+											line: 768,
+											kind: 'instance',
+											name: 'PeanoMinus.delta1'
 										},
 										{
 											line: 783,
@@ -112270,6 +120215,16 @@ export default {
 											name: 'indBodyVal_quote'
 										},
 										{
+											line: 845,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.indBodyVal_definable'
+										},
+										{
+											line: 845,
+											kind: 'instance',
+											name: 'indBodyVal_definable'
+										},
+										{
 											line: 858,
 											kind: 'def',
 											name: 'LO.FirstOrder.Arithmetic.indSubstConst0'
@@ -112320,6 +120275,16 @@ export default {
 											name: 'indBodyValGraph'
 										},
 										{
+											line: 888,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.indBodyVal.defined'
+										},
+										{
+											line: 888,
+											kind: 'instance',
+											name: 'indBodyVal.defined'
+										},
+										{
 											line: 913,
 											kind: 'def',
 											name: 'InductionUnivR'
@@ -112328,6 +120293,11 @@ export default {
 											line: 922,
 											kind: 'def',
 											name: 'chUniv'
+										},
+										{
+											line: 942,
+											kind: 'instance',
+											name: 'InductionUnivR.defined'
 										},
 										{
 											line: 954,
@@ -112343,6 +120313,11 @@ export default {
 											line: 1026,
 											kind: 'theorem',
 											name: 'chUniv_mem_iff'
+										},
+										{
+											line: 1116,
+											kind: 'instance',
+											name: 'InductionScheme.delta1_univ'
 										},
 										{
 											line: 1130,
@@ -112380,6 +120355,11 @@ export default {
 											name: 'chSigma1'
 										},
 										{
+											line: 1262,
+											kind: 'instance',
+											name: 'InductionSigma1R.defined'
+										},
+										{
 											line: 1272,
 											kind: 'lemma',
 											name: 'mem_inductionScheme_sigma1_iff'
@@ -112388,6 +120368,21 @@ export default {
 											line: 1286,
 											kind: 'theorem',
 											name: 'chSigma1_mem_iff'
+										},
+										{
+											line: 1368,
+											kind: 'instance',
+											name: 'InductionScheme.delta1_sigma1'
+										},
+										{
+											line: 1380,
+											kind: 'instance',
+											name: 'PA_delta1Definable'
+										},
+										{
+											line: 1383,
+											kind: 'instance',
+											name: 'ISigma1_delta1Definable'
 										}
 									]
 								},
@@ -112425,6 +120420,26 @@ export default {
 											line: 46,
 											kind: 'lemma',
 											name: 'Refutable.quote_iff'
+										},
+										{
+											line: 49,
+											kind: 'instance',
+											name: 'Theory.refutable_defined'
+										},
+										{
+											line: 49,
+											kind: 'instance',
+											name: 'refutable_defined'
+										},
+										{
+											line: 52,
+											kind: 'instance',
+											name: 'Theory.refutable_definable'
+										},
+										{
+											line: 52,
+											kind: 'instance',
+											name: 'refutable_definable'
 										},
 										{
 											line: 63,
@@ -112549,6 +120564,16 @@ export default {
 											line: 29,
 											kind: 'abbrev',
 											name: 'restrictedProvabilityPred'
+										},
+										{
+											line: 31,
+											kind: 'instance',
+											name: 'Theory.RestrictedProvable.defined'
+										},
+										{
+											line: 31,
+											kind: 'instance',
+											name: 'RestrictedProvable.defined'
 										},
 										{
 											line: 35,
@@ -112716,6 +120741,26 @@ export default {
 											line: 22,
 											kind: 'def',
 											name: '_root_.LO.FirstOrder.Theory.rosserProvable'
+										},
+										{
+											line: 25,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Theory.RosserProvable_defined'
+										},
+										{
+											line: 25,
+											kind: 'instance',
+											name: '_root_.LO.FirstOrder.Theory.RosserProvable_defined'
+										},
+										{
+											line: 29,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Theory.rosserProvable_definable'
+										},
+										{
+											line: 29,
+											kind: 'instance',
+											name: '_root_.LO.FirstOrder.Theory.rosserProvable_definable'
 										},
 										{
 											line: 32,
@@ -112991,6 +121036,36 @@ export default {
 											name: '_root_.LO.FirstOrder.Theory.provabilityComparisonLE'
 										},
 										{
+											line: 31,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Theory.provability_comparison_le_defined'
+										},
+										{
+											line: 31,
+											kind: 'instance',
+											name: '_root_.LO.FirstOrder.Theory.provability_comparison_le_defined'
+										},
+										{
+											line: 35,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Theory.provability_comparison_le_definable'
+										},
+										{
+											line: 35,
+											kind: 'instance',
+											name: '_root_.LO.FirstOrder.Theory.provability_comparison_le_definable'
+										},
+										{
+											line: 39,
+											kind: 'instance',
+											name: "LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Theory.provability_comparison_le_definable'"
+										},
+										{
+											line: 39,
+											kind: 'instance',
+											name: "_root_.LO.FirstOrder.Theory.provability_comparison_le_definable'"
+										},
+										{
 											line: 43,
 											kind: 'def',
 											name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Theory.provabilityComparisonLT'
@@ -112999,6 +121074,36 @@ export default {
 											line: 43,
 											kind: 'def',
 											name: '_root_.LO.FirstOrder.Theory.provabilityComparisonLT'
+										},
+										{
+											line: 46,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Theory.provability_comparison_lt_defined'
+										},
+										{
+											line: 46,
+											kind: 'instance',
+											name: '_root_.LO.FirstOrder.Theory.provability_comparison_lt_defined'
+										},
+										{
+											line: 50,
+											kind: 'instance',
+											name: 'LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Theory.provability_comparison_lt_definable'
+										},
+										{
+											line: 50,
+											kind: 'instance',
+											name: '_root_.LO.FirstOrder.Theory.provability_comparison_lt_definable'
+										},
+										{
+											line: 54,
+											kind: 'instance',
+											name: "LO.FirstOrder.Arithmetic.Bootstrapping._root_.LO.FirstOrder.Theory.provability_comparison_lt_definable'"
+										},
+										{
+											line: 54,
+											kind: 'instance',
+											name: "_root_.LO.FirstOrder.Theory.provability_comparison_lt_definable'"
 										},
 										{
 											line: 70,
@@ -114227,6 +122332,26 @@ export default {
 											line: 338,
 											kind: 'def',
 											name: 'deductInv'
+										},
+										{
+											line: 352,
+											kind: 'instance',
+											name: 'Theory.minimal'
+										},
+										{
+											line: 352,
+											kind: 'instance',
+											name: 'minimal'
+										},
+										{
+											line: 355,
+											kind: 'instance',
+											name: 'Theory.cl'
+										},
+										{
+											line: 355,
+											kind: 'instance',
+											name: 'cl'
 										}
 									]
 								},
@@ -114763,6 +122888,16 @@ export default {
 											name: 'finite_colimit_domain'
 										},
 										{
+											line: 87,
+											kind: 'instance',
+											name: 'Filter.Str'
+										},
+										{
+											line: 87,
+											kind: 'instance',
+											name: 'Str'
+										},
+										{
 											line: 91,
 											kind: 'lemma',
 											name: 'Filter.Str.rel_iff'
@@ -115073,6 +123208,16 @@ export default {
 											line: 262,
 											kind: 'structure',
 											name: 'IntKripke'
+										},
+										{
+											line: 287,
+											kind: 'instance',
+											name: 'IntKripke.kripke'
+										},
+										{
+											line: 287,
+											kind: 'instance',
+											name: 'kripke'
 										},
 										{
 											line: 300,
@@ -115420,6 +123565,16 @@ export default {
 											line: 307,
 											kind: 'abbrev',
 											name: 'Name'
+										},
+										{
+											line: 317,
+											kind: 'instance',
+											name: 'ForcingNotion.kripke'
+										},
+										{
+											line: 317,
+											kind: 'instance',
+											name: 'kripke'
 										},
 										{
 											line: 325,
@@ -115928,6 +124083,26 @@ export default {
 											name: 'domain.dfn'
 										},
 										{
+											line: 31,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.domain.defined'
+										},
+										{
+											line: 31,
+											kind: 'instance',
+											name: 'domain.defined'
+										},
+										{
+											line: 33,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.domain.definable'
+										},
+										{
+											line: 33,
+											kind: 'instance',
+											name: 'domain.definable'
+										},
+										{
 											line: 35,
 											kind: 'lemma',
 											name: 'LO.FirstOrder.SetTheory.mem_domain_of_kpair_mem'
@@ -116013,6 +124188,16 @@ export default {
 											name: 'range.dfn'
 										},
 										{
+											line: 76,
+											kind: 'instance',
+											name: 'range.defined'
+										},
+										{
+											line: 78,
+											kind: 'instance',
+											name: 'range.definable'
+										},
+										{
 											line: 80,
 											kind: 'lemma',
 											name: 'mem_range_of_kpair_mem'
@@ -116066,6 +124251,16 @@ export default {
 											line: 120,
 											kind: 'def',
 											name: 'function.dfn'
+										},
+										{
+											line: 122,
+											kind: 'instance',
+											name: 'function.defined'
+										},
+										{
+											line: 125,
+											kind: 'instance',
+											name: 'function.definable'
 										},
 										{
 											line: 127,
@@ -116143,6 +124338,16 @@ export default {
 											name: 'IsFunction.dfn'
 										},
 										{
+											line: 203,
+											kind: 'instance',
+											name: 'IsFunction.defined'
+										},
+										{
+											line: 205,
+											kind: 'instance',
+											name: 'IsFunction.definable'
+										},
+										{
 											line: 207,
 											kind: 'lemma',
 											name: 'isFunction_iff'
@@ -116198,6 +124403,16 @@ export default {
 											name: 'unique'
 										},
 										{
+											line: 253,
+											kind: 'instance',
+											name: 'IsFunction.empty'
+										},
+										{
+											line: 253,
+											kind: 'instance',
+											name: 'empty'
+										},
+										{
 											line: 255,
 											kind: 'def',
 											name: 'IsFunction.insert'
@@ -116233,6 +124448,16 @@ export default {
 											name: 'Injective.dfn'
 										},
 										{
+											line: 317,
+											kind: 'instance',
+											name: 'Injective.defined'
+										},
+										{
+											line: 319,
+											kind: 'instance',
+											name: 'Injective.definable'
+										},
+										{
 											line: 321,
 											kind: 'lemma',
 											name: 'Injective.empty'
@@ -116253,6 +124478,16 @@ export default {
 											name: 'identity.dfn'
 										},
 										{
+											line: 333,
+											kind: 'instance',
+											name: 'identity.defined'
+										},
+										{
+											line: 335,
+											kind: 'instance',
+											name: 'identity.definable'
+										},
+										{
 											line: 337,
 											kind: 'lemma',
 											name: 'kpair_mem_identity_iff'
@@ -116261,6 +124496,11 @@ export default {
 											line: 341,
 											kind: 'lemma',
 											name: 'identity_mem_function'
+										},
+										{
+											line: 352,
+											kind: 'instance',
+											name: 'IsFunction.identity'
 										},
 										{
 											line: 354,
@@ -116308,6 +124548,16 @@ export default {
 											name: 'value.dfn'
 										},
 										{
+											line: 416,
+											kind: 'instance',
+											name: 'value.defined'
+										},
+										{
+											line: 419,
+											kind: 'instance',
+											name: 'value.definable'
+										},
+										{
 											line: 421,
 											kind: 'lemma',
 											name: 'value_mem_range'
@@ -116321,6 +124571,16 @@ export default {
 											line: 440,
 											kind: 'def',
 											name: 'restrict.dfn'
+										},
+										{
+											line: 442,
+											kind: 'instance',
+											name: 'restrict.defined'
+										},
+										{
+											line: 445,
+											kind: 'instance',
+											name: 'restrict.definable'
 										},
 										{
 											line: 447,
@@ -116378,6 +124638,16 @@ export default {
 											name: 'image.dfn'
 										},
 										{
+											line: 532,
+											kind: 'instance',
+											name: 'image.defined'
+										},
+										{
+											line: 535,
+											kind: 'instance',
+											name: 'image.definable'
+										},
+										{
 											line: 539,
 											kind: 'def',
 											name: 'CardLE'
@@ -116413,9 +124683,29 @@ export default {
 											name: 'CardLE.dfn'
 										},
 										{
+											line: 561,
+											kind: 'instance',
+											name: 'CardLE.defined'
+										},
+										{
+											line: 563,
+											kind: 'instance',
+											name: 'CardLE.definable'
+										},
+										{
 											line: 565,
 											kind: 'def',
 											name: 'CardLT.dfn'
+										},
+										{
+											line: 567,
+											kind: 'instance',
+											name: 'CardLT.defined'
+										},
+										{
+											line: 569,
+											kind: 'instance',
+											name: 'CardLT.definable'
 										},
 										{
 											line: 571,
@@ -116426,6 +124716,16 @@ export default {
 											line: 575,
 											kind: 'def',
 											name: 'CardEQ.dfn'
+										},
+										{
+											line: 577,
+											kind: 'instance',
+											name: 'CardEQ.defined'
+										},
+										{
+											line: 579,
+											kind: 'instance',
+											name: 'CardEQ.definable'
 										},
 										{
 											line: 581,
@@ -116550,6 +124850,26 @@ export default {
 											name: 'set_nonempty'
 										},
 										{
+											line: 50,
+											kind: 'instance',
+											name: 'Hull.nonempty'
+										},
+										{
+											line: 50,
+											kind: 'instance',
+											name: 'nonempty'
+										},
+										{
+											line: 52,
+											kind: 'instance',
+											name: 'Hull.elementaryEquiv'
+										},
+										{
+											line: 52,
+											kind: 'instance',
+											name: 'elementaryEquiv'
+										},
+										{
 											line: 55,
 											kind: 'lemma',
 											name: 'Hull.set_countable'
@@ -116558,6 +124878,36 @@ export default {
 											line: 55,
 											kind: 'lemma',
 											name: 'set_countable'
+										},
+										{
+											line: 57,
+											kind: 'instance',
+											name: 'Hull.countable'
+										},
+										{
+											line: 57,
+											kind: 'instance',
+											name: 'countable'
+										},
+										{
+											line: 59,
+											kind: 'instance',
+											name: 'Hull.countable₀'
+										},
+										{
+											line: 59,
+											kind: 'instance',
+											name: 'countable₀'
+										},
+										{
+											line: 61,
+											kind: 'instance',
+											name: 'Hull.small'
+										},
+										{
+											line: 61,
+											kind: 'instance',
+											name: 'small'
 										}
 									]
 								},
@@ -116597,6 +124947,26 @@ export default {
 											name: 'IsTransitive.dfn'
 										},
 										{
+											line: 27,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.IsTransitive.defined'
+										},
+										{
+											line: 27,
+											kind: 'instance',
+											name: 'IsTransitive.defined'
+										},
+										{
+											line: 30,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.IsTransitive.definable'
+										},
+										{
+											line: 30,
+											kind: 'instance',
+											name: 'IsTransitive.definable'
+										},
+										{
 											line: 35,
 											kind: 'lemma',
 											name: 'IsTransitive.mem_trans'
@@ -116605,6 +124975,16 @@ export default {
 											line: 35,
 											kind: 'lemma',
 											name: 'mem_trans'
+										},
+										{
+											line: 37,
+											kind: 'instance',
+											name: 'IsTransitive.empty'
+										},
+										{
+											line: 37,
+											kind: 'instance',
+											name: 'empty'
 										},
 										{
 											line: 39,
@@ -116682,6 +125062,16 @@ export default {
 											name: 'IsOrdinal.dfn'
 										},
 										{
+											line: 116,
+											kind: 'instance',
+											name: 'IsOrdinal.defined'
+										},
+										{
+											line: 118,
+											kind: 'instance',
+											name: 'IsOrdinal.definable'
+										},
+										{
 											line: 124,
 											kind: 'lemma',
 											name: 'IsOrdinal.of_mem'
@@ -116690,6 +125080,36 @@ export default {
 											line: 124,
 											kind: 'lemma',
 											name: 'of_mem'
+										},
+										{
+											line: 139,
+											kind: 'instance',
+											name: 'IsOrdinal.empty'
+										},
+										{
+											line: 139,
+											kind: 'instance',
+											name: 'empty'
+										},
+										{
+											line: 142,
+											kind: 'instance',
+											name: 'IsOrdinal.zero'
+										},
+										{
+											line: 142,
+											kind: 'instance',
+											name: 'zero'
+										},
+										{
+											line: 144,
+											kind: 'instance',
+											name: 'IsOrdinal.succ'
+										},
+										{
+											line: 144,
+											kind: 'instance',
+											name: 'succ'
 										},
 										{
 											line: 153,
@@ -117007,6 +125427,11 @@ export default {
 											name: 'IsWellFoundedRel'
 										},
 										{
+											line: 452,
+											kind: 'instance',
+											name: 'IsWellFoundedRel.mem'
+										},
+										{
 											line: 455,
 											kind: 'class',
 											name: 'SetLike'
@@ -117199,6 +125624,26 @@ export default {
 											line: 100,
 											kind: 'lemma',
 											name: "mem_def'"
+										},
+										{
+											line: 102,
+											kind: 'instance',
+											name: 'Universe.coe_small'
+										},
+										{
+											line: 102,
+											kind: 'instance',
+											name: 'coe_small'
+										},
+										{
+											line: 104,
+											kind: 'instance',
+											name: "Universe.coe_small'"
+										},
+										{
+											line: 104,
+											kind: 'instance',
+											name: "coe_small'"
 										},
 										{
 											line: 106,
@@ -117509,6 +125954,76 @@ export default {
 											line: 214,
 											kind: 'lemma',
 											name: 'mem_powerset'
+										},
+										{
+											line: 225,
+											kind: 'instance',
+											name: 'Universe.models_zf'
+										},
+										{
+											line: 225,
+											kind: 'instance',
+											name: 'models_zf'
+										},
+										{
+											line: 296,
+											kind: 'instance',
+											name: 'Universe.models_ac'
+										},
+										{
+											line: 296,
+											kind: 'instance',
+											name: 'models_ac'
+										},
+										{
+											line: 312,
+											kind: 'instance',
+											name: 'Universe.models_zfc'
+										},
+										{
+											line: 312,
+											kind: 'instance',
+											name: 'models_zfc'
+										},
+										{
+											line: 314,
+											kind: 'instance',
+											name: 'Universe.models_z'
+										},
+										{
+											line: 314,
+											kind: 'instance',
+											name: 'models_z'
+										},
+										{
+											line: 316,
+											kind: 'instance',
+											name: 'Universe.models_zc'
+										},
+										{
+											line: 316,
+											kind: 'instance',
+											name: 'models_zc'
+										},
+										{
+											line: 320,
+											kind: 'instance',
+											name: 'z_consistent'
+										},
+										{
+											line: 322,
+											kind: 'instance',
+											name: 'zc_consistent'
+										},
+										{
+											line: 324,
+											kind: 'instance',
+											name: 'zf_consistent'
+										},
+										{
+											line: 326,
+											kind: 'instance',
+											name: 'zfc_consistent'
 										}
 									]
 								},
@@ -117718,6 +126233,36 @@ export default {
 											name: 'doubleton.dfn'
 										},
 										{
+											line: 105,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.doubleton.defined'
+										},
+										{
+											line: 105,
+											kind: 'instance',
+											name: 'doubleton.defined'
+										},
+										{
+											line: 108,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.doubleton.definable'
+										},
+										{
+											line: 108,
+											kind: 'instance',
+											name: 'doubleton.definable'
+										},
+										{
+											line: 110,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.doubleton_isNonempty'
+										},
+										{
+											line: 110,
+											kind: 'instance',
+											name: 'doubleton_isNonempty'
+										},
+										{
 											line: 112,
 											kind: 'def',
 											name: 'LO.FirstOrder.SetTheory.singleton'
@@ -117756,6 +126301,36 @@ export default {
 											line: 120,
 											kind: 'def',
 											name: 'singleton.dfn'
+										},
+										{
+											line: 122,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.singleton.defined'
+										},
+										{
+											line: 122,
+											kind: 'instance',
+											name: 'singleton.defined'
+										},
+										{
+											line: 125,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.singleton.definable'
+										},
+										{
+											line: 125,
+											kind: 'instance',
+											name: 'singleton.definable'
+										},
+										{
+											line: 127,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.singleton_isNonempty'
+										},
+										{
+											line: 127,
+											kind: 'instance',
+											name: 'singleton_isNonempty'
 										},
 										{
 											line: 129,
@@ -117828,6 +126403,26 @@ export default {
 											name: 'sUnion.dfn'
 										},
 										{
+											line: 153,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.sUnion.defined'
+										},
+										{
+											line: 153,
+											kind: 'instance',
+											name: 'sUnion.defined'
+										},
+										{
+											line: 156,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.sUnion.definable'
+										},
+										{
+											line: 156,
+											kind: 'instance',
+											name: 'sUnion.definable'
+										},
+										{
 											line: 158,
 											kind: 'lemma',
 											name: 'LO.FirstOrder.SetTheory.sUnion_empty_eq_empty'
@@ -117896,6 +126491,26 @@ export default {
 											line: 177,
 											kind: 'def',
 											name: 'union.dfn'
+										},
+										{
+											line: 179,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.union.defined'
+										},
+										{
+											line: 179,
+											kind: 'instance',
+											name: 'union.defined'
+										},
+										{
+											line: 182,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.union.definable'
+										},
+										{
+											line: 182,
+											kind: 'instance',
+											name: 'union.definable'
 										},
 										{
 											line: 184,
@@ -118038,6 +126653,26 @@ export default {
 											name: 'insert.dfn'
 										},
 										{
+											line: 217,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.insert.defined'
+										},
+										{
+											line: 217,
+											kind: 'instance',
+											name: 'insert.defined'
+										},
+										{
+											line: 220,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.insert.definable'
+										},
+										{
+											line: 220,
+											kind: 'instance',
+											name: 'insert.definable'
+										},
+										{
 											line: 222,
 											kind: 'lemma',
 											name: 'LO.FirstOrder.SetTheory.mem_insert'
@@ -118096,6 +126731,16 @@ export default {
 											line: 232,
 											kind: 'lemma',
 											name: 'subset_insert'
+										},
+										{
+											line: 234,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.insert_isNonempty'
+										},
+										{
+											line: 234,
+											kind: 'instance',
+											name: 'insert_isNonempty'
 										},
 										{
 											line: 236,
@@ -118178,6 +126823,26 @@ export default {
 											name: 'power.dfn'
 										},
 										{
+											line: 266,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.power.defined'
+										},
+										{
+											line: 266,
+											kind: 'instance',
+											name: 'power.defined'
+										},
+										{
+											line: 269,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.power.definable'
+										},
+										{
+											line: 269,
+											kind: 'instance',
+											name: 'power.definable'
+										},
+										{
 											line: 271,
 											kind: 'lemma',
 											name: 'LO.FirstOrder.SetTheory.empty_mem_power'
@@ -118206,6 +126871,16 @@ export default {
 											line: 275,
 											kind: 'lemma',
 											name: 'power_empty'
+										},
+										{
+											line: 277,
+											kind: 'instance',
+											name: 'LO.FirstOrder.SetTheory.power_nonempty'
+										},
+										{
+											line: 277,
+											kind: 'instance',
+											name: 'power_nonempty'
 										},
 										{
 											line: 281,
@@ -118293,6 +126968,16 @@ export default {
 											name: 'sInter.dfn'
 										},
 										{
+											line: 346,
+											kind: 'instance',
+											name: 'sInter.defined'
+										},
+										{
+											line: 349,
+											kind: 'instance',
+											name: 'sInter.definable'
+										},
+										{
 											line: 351,
 											kind: 'lemma',
 											name: 'mem_sInter_iff_of_nonempty'
@@ -118336,6 +127021,16 @@ export default {
 											line: 384,
 											kind: 'def',
 											name: 'inter.dfn'
+										},
+										{
+											line: 386,
+											kind: 'instance',
+											name: 'inter.defined'
+										},
+										{
+											line: 388,
+											kind: 'instance',
+											name: 'inter.definable'
 										},
 										{
 											line: 390,
@@ -118418,6 +127113,16 @@ export default {
 											name: 'sdiff.dfn'
 										},
 										{
+											line: 438,
+											kind: 'instance',
+											name: 'sdiff.defined'
+										},
+										{
+											line: 440,
+											kind: 'instance',
+											name: 'sdiff.definable'
+										},
+										{
 											line: 442,
 											kind: 'lemma',
 											name: 'sdiff_empty'
@@ -118473,13 +127178,43 @@ export default {
 											name: 'kpair.dfn'
 										},
 										{
+											line: 493,
+											kind: 'instance',
+											name: 'kpair.defined'
+										},
+										{
+											line: 496,
+											kind: 'instance',
+											name: 'kpair.definable'
+										},
+										{
 											line: 498,
 											kind: 'def',
 											name: 'kpair.'
 										},
 										{
+											line: 500,
+											kind: 'instance',
+											name: 'kpair.'
+										},
+										{
+											line: 503,
+											kind: 'instance',
+											name: 'kpair.'
+										},
+										{
 											line: 505,
 											kind: 'def',
+											name: 'kpair.'
+										},
+										{
+											line: 508,
+											kind: 'instance',
+											name: 'kpair.'
+										},
+										{
+											line: 522,
+											kind: 'instance',
 											name: 'kpair.'
 										},
 										{
@@ -118516,6 +127251,16 @@ export default {
 											line: 562,
 											kind: 'def',
 											name: 'prod.dfn'
+										},
+										{
+											line: 564,
+											kind: 'instance',
+											name: 'prod.defined'
+										},
+										{
+											line: 567,
+											kind: 'instance',
+											name: 'prod.definable'
 										},
 										{
 											line: 569,
@@ -118568,6 +127313,16 @@ export default {
 											name: 'succ.dfn'
 										},
 										{
+											line: 604,
+											kind: 'instance',
+											name: 'succ.defined'
+										},
+										{
+											line: 607,
+											kind: 'instance',
+											name: 'succ.definable'
+										},
+										{
 											line: 609,
 											kind: 'lemma',
 											name: 'mem_succ_self'
@@ -118586,6 +127341,16 @@ export default {
 											line: 615,
 											kind: 'def',
 											name: 'IsInductive.dfn'
+										},
+										{
+											line: 618,
+											kind: 'instance',
+											name: 'IsInductive.defined'
+										},
+										{
+											line: 621,
+											kind: 'instance',
+											name: 'IsInductive.definable'
 										},
 										{
 											line: 623,
@@ -118913,6 +127678,16 @@ export default {
 											line: 137,
 											kind: 'structure',
 											name: 'Construction'
+										},
+										{
+											line: 147,
+											kind: 'instance',
+											name: 'Construction.map_definable'
+										},
+										{
+											line: 147,
+											kind: 'instance',
+											name: 'map_definable'
 										},
 										{
 											line: 150,
@@ -119321,6 +128096,16 @@ export default {
 													name: 'mem_def'
 												},
 												{
+													line: 196,
+													kind: 'instance',
+													name: 'QuotNormalize.elementary_equiv'
+												},
+												{
+													line: 196,
+													kind: 'instance',
+													name: 'elementary_equiv'
+												},
+												{
 													line: 217,
 													kind: 'lemma',
 													name: 'QuotNormalize.card_le'
@@ -119368,6 +128153,26 @@ export default {
 													name: 'subset_def'
 												},
 												{
+													line: 16,
+													kind: 'instance',
+													name: 'LO.FirstOrder.SetTheory.Subset.defined_isSubsetOf'
+												},
+												{
+													line: 16,
+													kind: 'instance',
+													name: 'Subset.defined_isSubsetOf'
+												},
+												{
+													line: 19,
+													kind: 'instance',
+													name: 'LO.FirstOrder.SetTheory.Subset.definable'
+												},
+												{
+													line: 19,
+													kind: 'instance',
+													name: 'Subset.definable'
+												},
+												{
 													line: 21,
 													kind: 'lemma',
 													name: 'LO.FirstOrder.SetTheory.subset_refl'
@@ -119408,6 +128213,26 @@ export default {
 													name: 'IsEmpty.not_mem'
 												},
 												{
+													line: 33,
+													kind: 'instance',
+													name: 'LO.FirstOrder.SetTheory.IsEmpty.defined'
+												},
+												{
+													line: 33,
+													kind: 'instance',
+													name: 'IsEmpty.defined'
+												},
+												{
+													line: 36,
+													kind: 'instance',
+													name: 'LO.FirstOrder.SetTheory.IsEmpty.definable'
+												},
+												{
+													line: 36,
+													kind: 'instance',
+													name: 'IsEmpty.definable'
+												},
+												{
 													line: 38,
 													kind: 'class',
 													name: 'LO.FirstOrder.SetTheory.IsNonempty'
@@ -119426,6 +128251,26 @@ export default {
 													line: 41,
 													kind: 'lemma',
 													name: 'isNonempty_def'
+												},
+												{
+													line: 43,
+													kind: 'instance',
+													name: 'LO.FirstOrder.SetTheory.IsNonempty.defined_isNonempty'
+												},
+												{
+													line: 43,
+													kind: 'instance',
+													name: 'IsNonempty.defined_isNonempty'
+												},
+												{
+													line: 46,
+													kind: 'instance',
+													name: 'LO.FirstOrder.SetTheory.IsNonempty.definable'
+												},
+												{
+													line: 46,
+													kind: 'instance',
+													name: 'IsNonempty.definable'
 												},
 												{
 													line: 48,
@@ -119478,6 +128323,26 @@ export default {
 													name: 'SSubset.dfn'
 												},
 												{
+													line: 64,
+													kind: 'instance',
+													name: 'LO.FirstOrder.SetTheory.SSubset.defined'
+												},
+												{
+													line: 64,
+													kind: 'instance',
+													name: 'SSubset.defined'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'LO.FirstOrder.SetTheory.SSubset.definable'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'SSubset.definable'
+												},
+												{
 													line: 68,
 													kind: 'lemma',
 													name: 'LO.FirstOrder.SetTheory.SSubset.irrefl'
@@ -119506,6 +128371,11 @@ export default {
 													line: 72,
 													kind: 'lemma',
 													name: 'val_isSucc_iff'
+												},
+												{
+													line: 92,
+													kind: 'instance',
+													name: 'submodel'
 												},
 												{
 													line: 94,
@@ -119553,6 +128423,16 @@ export default {
 											line: 16,
 											kind: 'abbrev',
 											name: 'Semisentence.skolem₁'
+										},
+										{
+											line: 28,
+											kind: 'instance',
+											name: 'Structure.skolem'
+										},
+										{
+											line: 28,
+											kind: 'instance',
+											name: 'skolem'
 										},
 										{
 											line: 34,
@@ -119645,6 +128525,16 @@ export default {
 											name: 'set_nonempty'
 										},
 										{
+											line: 98,
+											kind: 'instance',
+											name: 'SkolemHull.nonempty'
+										},
+										{
+											line: 98,
+											kind: 'instance',
+											name: 'nonempty'
+										},
+										{
 											line: 103,
 											kind: 'lemma',
 											name: 'SkolemHull.str_func_def'
@@ -119703,6 +128593,16 @@ export default {
 											line: 176,
 											kind: 'lemma',
 											name: 'countable'
+										},
+										{
+											line: 178,
+											kind: 'instance',
+											name: 'SkolemHull.countable₀'
+										},
+										{
+											line: 178,
+											kind: 'instance',
+											name: 'countable₀'
 										},
 										{
 											line: 181,
@@ -125184,6 +134084,11 @@ export default {
 									name: 'ArrowParCoherence'
 								},
 								{
+									line: 340,
+									kind: 'instance',
+									name: 'arrowPar'
+								},
+								{
 									line: 348,
 									kind: 'lemma',
 									name: 'arrowPar_coherence_def'
@@ -125474,7 +134379,7 @@ export default {
 			remoteUrl: 'https://github.com/cslib-community/alc',
 			branch: 'main',
 			commit: '2c5c87f1db3d',
-			totalLeanFiles: 1,
+			totalLeanFiles: 3,
 			logicFileCount: 2,
 			logicRoots: [
 				{
@@ -125685,7 +134590,7 @@ export default {
 			remoteUrl: 'https://github.com/leanprover/cslib',
 			branch: 'main',
 			commit: '8279282593a9',
-			totalLeanFiles: 350,
+			totalLeanFiles: 401,
 			logicFileCount: 25,
 			logicRoots: [
 				{
@@ -126731,6 +135636,26 @@ export default {
 													name: 'Proposition.negative'
 												},
 												{
+													line: 114,
+													kind: 'instance',
+													name: 'Cslib.Logic.CLL.Proposition.positiveDecidable'
+												},
+												{
+													line: 114,
+													kind: 'instance',
+													name: 'Proposition.positiveDecidable'
+												},
+												{
+													line: 118,
+													kind: 'instance',
+													name: 'Cslib.Logic.CLL.Proposition.negativeDecidable'
+												},
+												{
+													line: 118,
+													kind: 'instance',
+													name: 'Proposition.negativeDecidable'
+												},
+												{
 													line: 123,
 													kind: 'def',
 													name: 'Cslib.Logic.CLL.Proposition.dual'
@@ -127465,6 +136390,16 @@ export default {
 													line: 178,
 													kind: 'abbrev',
 													name: 'MLL.Proof'
+												},
+												{
+													line: 181,
+													kind: 'opaque',
+													name: 'Cslib.Logic.CLL.MLL'
+												},
+												{
+													line: 181,
+													kind: 'opaque',
+													name: 'MLL'
 												},
 												{
 													line: 191,
@@ -130857,6 +139792,16 @@ export default {
 											name: 'Proposition'
 										},
 										{
+											line: 56,
+											kind: 'instance',
+											name: 'Cslib.Logic.PL.instBotProposition'
+										},
+										{
+											line: 56,
+											kind: 'instance',
+											name: 'instBotProposition'
+										},
+										{
 											line: 58,
 											kind: 'abbrev',
 											name: 'Cslib.Logic.PL.Proposition.neg'
@@ -130875,6 +139820,16 @@ export default {
 											line: 61,
 											kind: 'abbrev',
 											name: 'Proposition.verum'
+										},
+										{
+											line: 63,
+											kind: 'instance',
+											name: 'Cslib.Logic.PL.instTopProposition'
+										},
+										{
+											line: 63,
+											kind: 'instance',
+											name: 'instTopProposition'
 										},
 										{
 											line: 73,
@@ -131019,6 +139974,26 @@ export default {
 													line: 93,
 													kind: 'inductive',
 													name: 'Derivation'
+												},
+												{
+													line: 122,
+													kind: 'opaque',
+													name: 'NaturalDeduction.ND'
+												},
+												{
+													line: 122,
+													kind: 'opaque',
+													name: 'ND'
+												},
+												{
+													line: 129,
+													kind: 'opaque',
+													name: 'NaturalDeduction.ND₁'
+												},
+												{
+													line: 129,
+													kind: 'opaque',
+													name: 'ND₁'
 												},
 												{
 													line: 137,
@@ -131578,6 +140553,16 @@ export default {
 											lineCount: 167,
 											decls: [
 												{
+													line: 31,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.NaturalDeduction.instIsIntuitionisticND₁'
+												},
+												{
+													line: 31,
+													kind: 'instance',
+													name: 'instIsIntuitionisticND₁'
+												},
+												{
 													line: 35,
 													kind: 'def',
 													name: 'Cslib.Logic.PL.NaturalDeduction.derivBotImpCtx'
@@ -131596,6 +140581,16 @@ export default {
 													line: 39,
 													kind: 'def',
 													name: 'contra'
+												},
+												{
+													line: 43,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.NaturalDeduction.instIsClassicalCPL'
+												},
+												{
+													line: 43,
+													kind: 'instance',
+													name: 'instIsClassicalCPL'
 												},
 												{
 													line: 47,
@@ -131626,6 +140621,26 @@ export default {
 													line: 59,
 													kind: 'def',
 													name: 'peirce'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.NaturalDeduction.instIsClassicalLEM'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'instIsClassicalLEM'
+												},
+												{
+													line: 73,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.NaturalDeduction.instIsClassicalPeirce'
+												},
+												{
+													line: 73,
+													kind: 'instance',
+													name: 'instIsClassicalPeirce'
 												},
 												{
 													line: 84,
@@ -132000,6 +141015,16 @@ export default {
 											name: 'InferenceSystem'
 										},
 										{
+											line: 39,
+											kind: 'opaque',
+											name: 'Cslib.Logic.InferenceSystem.Default'
+										},
+										{
+											line: 39,
+											kind: 'opaque',
+											name: 'InferenceSystem.Default'
+										},
+										{
 											line: 42,
 											kind: 'abbrev',
 											name: 'Cslib.Logic.HasInferenceSystem'
@@ -132075,7 +141100,7 @@ export default {
 			remoteUrl: 'https://github.com/cslib-community/cslib-frontier',
 			branch: 'main',
 			commit: '2ea1689559e8',
-			totalLeanFiles: 18666,
+			totalLeanFiles: 22775,
 			logicFileCount: 841,
 			logicRoots: [
 				{
@@ -141235,6 +150260,16 @@ export default {
 													name: 'AtomicIndex'
 												},
 												{
+													line: 95,
+													kind: 'instance',
+													name: 'Cslib.Logic.FO.AtomicIndex.finite'
+												},
+												{
+													line: 95,
+													kind: 'instance',
+													name: 'AtomicIndex.finite'
+												},
+												{
 													line: 101,
 													kind: 'def',
 													name: 'Cslib.Logic.FO.AtomicIndex.formula'
@@ -141313,6 +150348,16 @@ export default {
 													line: 146,
 													kind: 'def',
 													name: 'RankType'
+												},
+												{
+													line: 151,
+													kind: 'instance',
+													name: 'Cslib.Logic.FO.RankType.finite'
+												},
+												{
+													line: 151,
+													kind: 'instance',
+													name: 'RankType.finite'
 												},
 												{
 													line: 158,
@@ -144420,6 +153465,11 @@ export default {
 													name: 'PebbleType'
 												},
 												{
+													line: 391,
+													kind: 'instance',
+													name: 'PebbleType.finite'
+												},
+												{
 													line: 399,
 													kind: 'def',
 													name: 'pebbleType'
@@ -147149,6 +156199,36 @@ export default {
 															name: 'ModTwoQuant'
 														},
 														{
+															line: 83,
+															kind: 'instance',
+															name: 'Cslib.Logic.FO.FiniteVariable.instExQuantTagModTwoQuant'
+														},
+														{
+															line: 83,
+															kind: 'instance',
+															name: 'instExQuantTagModTwoQuant'
+														},
+														{
+															line: 89,
+															kind: 'instance',
+															name: 'Cslib.Logic.FO.FiniteVariable.instQuantifierModTwoQuant'
+														},
+														{
+															line: 89,
+															kind: 'instance',
+															name: 'instQuantifierModTwoQuant'
+														},
+														{
+															line: 101,
+															kind: 'instance',
+															name: 'Cslib.Logic.FO.FiniteVariable.instLawfulExQuantModTwoQuant'
+														},
+														{
+															line: 101,
+															kind: 'instance',
+															name: 'instLawfulExQuantModTwoQuant'
+														},
+														{
 															line: 111,
 															kind: 'def',
 															name: 'Cslib.Logic.FO.FiniteVariable.apexMatchGraph'
@@ -148949,6 +158029,11 @@ export default {
 													name: 'WitnessIndex'
 												},
 												{
+													line: 277,
+													kind: 'instance',
+													name: 'finite_witnessIndex'
+												},
+												{
 													line: 286,
 													kind: 'def',
 													name: 'maxRelArity'
@@ -149042,6 +158127,11 @@ export default {
 													line: 584,
 													kind: 'structure',
 													name: 'BoundedNbhdData'
+												},
+												{
+													line: 589,
+													kind: 'instance',
+													name: 'finite_boundedNbhdData'
 												},
 												{
 													line: 600,
@@ -151061,6 +160151,16 @@ export default {
 													name: 'Quantifier.dual_dual'
 												},
 												{
+													line: 283,
+													kind: 'instance',
+													name: 'Cslib.Logic.FO.MultiStructural.instFintypeQuantifier'
+												},
+												{
+													line: 283,
+													kind: 'instance',
+													name: 'instFintypeQuantifier'
+												},
+												{
 													line: 288,
 													kind: 'theorem',
 													name: 'Cslib.Logic.FO.MultiStructural.Fintype.card_quantifier'
@@ -151134,6 +160234,11 @@ export default {
 													line: 350,
 													kind: 'class',
 													name: 'HasNoHigherFunctions'
+												},
+												{
+													line: 354,
+													kind: 'instance',
+													name: 'instHasNoHigherFunctionsOfIsRelational'
 												},
 												{
 													line: 359,
@@ -151414,6 +160519,11 @@ export default {
 													line: 667,
 													kind: 'abbrev',
 													name: 'AtomFact'
+												},
+												{
+													line: 671,
+													kind: 'instance',
+													name: 'instFiniteAtomFact'
 												},
 												{
 													line: 682,
@@ -156329,6 +165439,16 @@ export default {
 													name: 'arithExpansion'
 												},
 												{
+													line: 120,
+													kind: 'instance',
+													name: 'Cslib.Logic.FO.Ordered.arithStructure'
+												},
+												{
+													line: 120,
+													kind: 'instance',
+													name: 'arithStructure'
+												},
+												{
 													line: 129,
 													kind: 'lemma',
 													name: 'Cslib.Logic.FO.Ordered.powTwo_fin_iff'
@@ -158266,6 +167386,16 @@ export default {
 													name: 'endpointOrderHom'
 												},
 												{
+													line: 97,
+													kind: 'instance',
+													name: 'Cslib.Logic.FO.Ordered.endpointOrderStructure'
+												},
+												{
+													line: 97,
+													kind: 'instance',
+													name: 'endpointOrderStructure'
+												},
+												{
 													line: 106,
 													kind: 'def',
 													name: 'QFNumeric.zero'
@@ -158461,6 +167591,36 @@ export default {
 													line: 50,
 													kind: 'structure',
 													name: 'Structure'
+												},
+												{
+													line: 59,
+													kind: 'instance',
+													name: 'Cslib.Logic.FO.Ordered.structureCoeSort'
+												},
+												{
+													line: 59,
+													kind: 'instance',
+													name: 'structureCoeSort'
+												},
+												{
+													line: 63,
+													kind: 'instance',
+													name: 'Cslib.Logic.FO.Ordered.structureInput'
+												},
+												{
+													line: 63,
+													kind: 'instance',
+													name: 'structureInput'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'Cslib.Logic.FO.Ordered.structureSize'
+												},
+												{
+													line: 66,
+													kind: 'instance',
+													name: 'structureSize'
 												},
 												{
 													line: 70,
@@ -159131,6 +168291,11 @@ export default {
 											lineCount: 235,
 											decls: [
 												{
+													line: 29,
+													kind: 'instance',
+													name: 'of'
+												},
+												{
 													line: 69,
 													kind: 'inductive',
 													name: 'Cslib.Logic.FO.Ordered.SuccRelation'
@@ -159149,6 +168314,16 @@ export default {
 													line: 75,
 													kind: 'abbrev',
 													name: 'succSymbols'
+												},
+												{
+													line: 80,
+													kind: 'instance',
+													name: 'Cslib.Logic.FO.Ordered.succStructure'
+												},
+												{
+													line: 80,
+													kind: 'instance',
+													name: 'succStructure'
 												},
 												{
 													line: 86,
@@ -162982,6 +172157,16 @@ export default {
 													lineCount: 565,
 													decls: [
 														{
+															line: 79,
+															kind: 'instance',
+															name: 'Cslib.Logic.FO.Ordered.Structure.instNeZeroSize'
+														},
+														{
+															line: 79,
+															kind: 'instance',
+															name: 'Structure.instNeZeroSize'
+														},
+														{
 															line: 82,
 															kind: 'theorem',
 															name: 'Cslib.Logic.FO.Ordered.realize_zero_eq'
@@ -164109,6 +173294,16 @@ export default {
 															line: 181,
 															kind: 'theorem',
 															name: 'isQF_varSucc'
+														},
+														{
+															line: 189,
+															kind: 'instance',
+															name: 'QFNumeric.instNeZeroOfFactTwoLe'
+														},
+														{
+															line: 189,
+															kind: 'instance',
+															name: 'instNeZeroOfFactTwoLe'
 														},
 														{
 															line: 193,
@@ -165544,6 +174739,16 @@ export default {
 													name: 'ColoringTag.Coord'
 												},
 												{
+													line: 161,
+													kind: 'instance',
+													name: 'cnf.instFiniteColoringTagCoord'
+												},
+												{
+													line: 161,
+													kind: 'instance',
+													name: 'instFiniteColoringTagCoord'
+												},
+												{
 													line: 170,
 													kind: 'def',
 													name: 'cnf.GadgetDomain'
@@ -165901,6 +175106,16 @@ export default {
 													name: 'ColoringClauseTag.Coord'
 												},
 												{
+													line: 96,
+													kind: 'instance',
+													name: 'Cslib.Logic.FO.graph.instFiniteColoringClauseTagCoord'
+												},
+												{
+													line: 96,
+													kind: 'instance',
+													name: 'instFiniteColoringClauseTagCoord'
+												},
+												{
 													line: 102,
 													kind: 'def',
 													name: 'Cslib.Logic.FO.graph.coloringClauseTemplates'
@@ -166112,6 +175327,16 @@ export default {
 													line: 182,
 													kind: 'abbrev',
 													name: 'OccurrenceTag.Coord'
+												},
+												{
+													line: 187,
+													kind: 'instance',
+													name: 'cnf.instFiniteOccurrenceTagCoord'
+												},
+												{
+													line: 187,
+													kind: 'instance',
+													name: 'instFiniteOccurrenceTagCoord'
 												},
 												{
 													line: 193,
@@ -167752,6 +176977,11 @@ export default {
 													name: 'TupleVertex'
 												},
 												{
+													line: 186,
+													kind: 'instance',
+													name: 'instFiniteTupleVertex'
+												},
+												{
 													line: 197,
 													kind: 'abbrev',
 													name: 'TupleVertex.elems'
@@ -168731,6 +177961,11 @@ export default {
 											relPath: 'CslibFrontier/Logics/FirstOrder/Reduction/Nontrivial.lean',
 											lineCount: 175,
 											decls: [
+												{
+													line: 24,
+													kind: 'instance',
+													name: 'with'
+												},
 												{
 													line: 30,
 													kind: 'structure',
@@ -170225,6 +179460,11 @@ export default {
 											lineCount: 204,
 											decls: [
 												{
+													line: 28,
+													kind: 'axiom',
+													name: 'by'
+												},
+												{
 													line: 84,
 													kind: 'def',
 													name: 'Cslib.Logic.FO.graph.binomialRandomStructure'
@@ -170618,6 +179858,16 @@ export default {
 													line: 132,
 													kind: 'theorem',
 													name: 'coe_half'
+												},
+												{
+													line: 135,
+													kind: 'axiom',
+													name: 'Cslib.Logic.FO.graph.for'
+												},
+												{
+													line: 135,
+													kind: 'axiom',
+													name: 'for'
 												},
 												{
 													line: 138,
@@ -172282,6 +181532,11 @@ export default {
 													lineCount: 257,
 													decls: [
 														{
+															line: 49,
+															kind: 'axiom',
+															name: 'holds'
+														},
+														{
 															line: 73,
 															kind: 'def',
 															name: 'Cslib.Logic.FO.Relational.atomEmbed'
@@ -172824,6 +182079,16 @@ export default {
 											line: 483,
 											kind: 'theorem',
 											name: 'valid_iff_forall_atoms'
+										},
+										{
+											line: 493,
+											kind: 'instance',
+											name: 'decidableValidOfFintype'
+										},
+										{
+											line: 499,
+											kind: 'instance',
+											name: 'decidableValidNat'
 										},
 										{
 											line: 503,
@@ -186848,6 +196113,11 @@ export default {
 											lineCount: 510,
 											decls: [
 												{
+													line: 24,
+													kind: 'axiom',
+													name: 'polynomials'
+												},
+												{
 													line: 112,
 													kind: 'structure',
 													name: 'IPS.Certificate'
@@ -195437,6 +204707,11 @@ export default {
 													lineCount: 184,
 													decls: [
 														{
+															line: 31,
+															kind: 'axiom',
+															name: 'multiple'
+														},
+														{
 															line: 59,
 															kind: 'def',
 															name: 'Cslib.Logic.PL.NS.IsFPHPMatch'
@@ -200865,6 +210140,11 @@ export default {
 															name: 'card_support_le_degree'
 														},
 														{
+															line: 344,
+															kind: 'axiom',
+															name: 'of'
+														},
+														{
 															line: 345,
 															kind: 'theorem',
 															name: 'X_mul_monomial_sub_mem'
@@ -200932,6 +210212,11 @@ export default {
 														'CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/ResXorSimulation.lean',
 													lineCount: 324,
 													decls: [
+														{
+															line: 71,
+															kind: 'axiom',
+															name: 'when'
+														},
 														{
 															line: 98,
 															kind: 'def',
@@ -203676,6 +212961,16 @@ export default {
 																	name: 'ELOPExtVar'
 																},
 																{
+																	line: 47,
+																	kind: 'instance',
+																	name: 'Cslib.Logic.PL.instFintypeELOPExtVar'
+																},
+																{
+																	line: 47,
+																	kind: 'instance',
+																	name: 'instFintypeELOPExtVar'
+																},
+																{
 																	line: 56,
 																	kind: 'abbrev',
 																	name: 'Cslib.Logic.PL.ELOPVar'
@@ -204215,6 +213510,16 @@ export default {
 																			line: 96,
 																			kind: 'structure',
 																			name: 'OrderedPair'
+																		},
+																		{
+																			line: 105,
+																			kind: 'instance',
+																			name: 'Cslib.Logic.PL.instFintypeOrderedPair'
+																		},
+																		{
+																			line: 105,
+																			kind: 'instance',
+																			name: 'instFintypeOrderedPair'
 																		},
 																		{
 																			line: 118,
@@ -230945,6 +240250,16 @@ export default {
 													name: 'AffineSystem.Holds'
 												},
 												{
+													line: 72,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.AffineEquation.decidableHolds'
+												},
+												{
+													line: 72,
+													kind: 'instance',
+													name: 'AffineEquation.decidableHolds'
+												},
+												{
 													line: 77,
 													kind: 'def',
 													name: 'Cslib.Logic.PL.AffineSystem.countSat'
@@ -232125,6 +241440,16 @@ export default {
 													name: 'hastadCheck'
 												},
 												{
+													line: 126,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.CSP.on'
+												},
+												{
+													line: 126,
+													kind: 'instance',
+													name: 'on'
+												},
+												{
 													line: 129,
 													kind: 'def',
 													name: 'Cslib.Logic.PL.CSP.hastadTest'
@@ -233286,6 +242611,16 @@ export default {
 													name: 'Occurrence'
 												},
 												{
+													line: 74,
+													kind: 'instance',
+													name: 'Occurrence.instDecidableEq'
+												},
+												{
+													line: 84,
+													kind: 'instance',
+													name: 'Occurrence.instFintype'
+												},
+												{
 													line: 95,
 													kind: 'def',
 													name: 'Occurrence.relation'
@@ -233854,6 +243189,16 @@ export default {
 													name: 'primalGraph_adj'
 												},
 												{
+													line: 72,
+													kind: 'instance',
+													name: 'CSP.instDecidableRelPrimalGraphAdj'
+												},
+												{
+													line: 72,
+													kind: 'instance',
+													name: 'instDecidableRelPrimalGraphAdj'
+												},
+												{
 													line: 77,
 													kind: 'theorem',
 													name: 'CSP.isClique_scope_of_mem'
@@ -233892,6 +243237,16 @@ export default {
 													line: 96,
 													kind: 'def',
 													name: 'activePrimalGraph'
+												},
+												{
+													line: 101,
+													kind: 'instance',
+													name: 'CSP.instDecidableRelActivePrimalGraphAdj'
+												},
+												{
+													line: 101,
+													kind: 'instance',
+													name: 'instDecidableRelActivePrimalGraphAdj'
 												},
 												{
 													line: 105,
@@ -236187,6 +245542,16 @@ export default {
 											lineCount: 153,
 											decls: [
 												{
+													line: 55,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.has'
+												},
+												{
+													line: 55,
+													kind: 'instance',
+													name: 'has'
+												},
+												{
 													line: 56,
 													kind: 'def',
 													name: 'Cslib.Logic.PL.CSP.unsatVal'
@@ -237707,6 +247072,11 @@ export default {
 													relPath: 'CslibFrontier/Logics/Propositional/CSP/Edge/Size.lean',
 													lineCount: 167,
 													decls: [
+														{
+															line: 23,
+															kind: 'instance',
+															name: 'but'
+														},
 														{
 															line: 36,
 															kind: 'def',
@@ -240383,6 +249753,16 @@ export default {
 															line: 66,
 															kind: 'def',
 															name: 'standardizedRelation'
+														},
+														{
+															line: 72,
+															kind: 'instance',
+															name: 'Cslib.BitString.instDecidableStandardizedRelation'
+														},
+														{
+															line: 72,
+															kind: 'instance',
+															name: 'instDecidableStandardizedRelation'
 														},
 														{
 															line: 77,
@@ -280449,6 +289829,16 @@ export default {
 													name: 'parseDIMACS_toDIMACS'
 												},
 												{
+													line: 1069,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.VeriPB.Text.does'
+												},
+												{
+													line: 1069,
+													kind: 'instance',
+													name: 'does'
+												},
+												{
 													line: 1070,
 													kind: 'structure',
 													name: 'Cslib.Logic.PL.VeriPB.Text.Names.Covers'
@@ -281690,6 +291080,16 @@ export default {
 													name: 'values_rename'
 												},
 												{
+													line: 185,
+													kind: 'instance',
+													name: 'Instance.and'
+												},
+												{
+													line: 185,
+													kind: 'instance',
+													name: 'and'
+												},
+												{
 													line: 186,
 													kind: 'theorem',
 													name: 'Instance.values_congr'
@@ -282849,6 +292249,11 @@ export default {
 											lineCount: 421,
 											decls: [
 												{
+													line: 144,
+													kind: 'instance',
+													name: 'with'
+												},
+												{
 													line: 210,
 													kind: 'def',
 													name: 'Cslib.Logic.PL.VeriPB.Text.proofNames'
@@ -282957,6 +292362,16 @@ export default {
 													line: 337,
 													kind: 'theorem',
 													name: 'holds_of_checkOPB_sat'
+												},
+												{
+													line: 344,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.VeriPB.Text.parses'
+												},
+												{
+													line: 344,
+													kind: 'instance',
+													name: 'parses'
 												},
 												{
 													line: 347,
@@ -297260,6 +306675,16 @@ export default {
 													name: 'SatisfiesLit'
 												},
 												{
+													line: 106,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.Redundancy.instDecidableSatisfiesLit'
+												},
+												{
+													line: 106,
+													kind: 'instance',
+													name: 'instDecidableSatisfiesLit'
+												},
+												{
 													line: 111,
 													kind: 'def',
 													name: 'Cslib.Logic.PL.Redundancy.SatisfiesClause'
@@ -297270,6 +306695,16 @@ export default {
 													name: 'SatisfiesClause'
 												},
 												{
+													line: 115,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.Redundancy.instDecidableSatisfiesClause'
+												},
+												{
+													line: 115,
+													kind: 'instance',
+													name: 'instDecidableSatisfiesClause'
+												},
+												{
 													line: 120,
 													kind: 'def',
 													name: 'Cslib.Logic.PL.Redundancy.SatisfiesFormula'
@@ -297278,6 +306713,16 @@ export default {
 													line: 120,
 													kind: 'def',
 													name: 'SatisfiesFormula'
+												},
+												{
+													line: 124,
+													kind: 'instance',
+													name: 'Cslib.Logic.PL.Redundancy.instDecidableSatisfiesFormula'
+												},
+												{
+													line: 124,
+													kind: 'instance',
+													name: 'instDecidableSatisfiesFormula'
 												},
 												{
 													line: 130,
@@ -297368,6 +306813,16 @@ export default {
 													line: 159,
 													kind: 'lemma',
 													name: 'formulaSat_iff_exists_partialAssign'
+												},
+												{
+													line: 178,
+													kind: 'instance',
+													name: 'instDecidableIsTautology'
+												},
+												{
+													line: 182,
+													kind: 'instance',
+													name: 'instDecidableIsNontaut'
 												},
 												{
 													line: 186,
@@ -309530,6 +318985,11 @@ export default {
 													name: 'layeredVertexEquiv'
 												},
 												{
+													line: 235,
+													kind: 'instance',
+													name: 'instFintypeLayeredVertex'
+												},
+												{
 													line: 257,
 													kind: 'theorem',
 													name: 'card_layeredVertex'
@@ -309553,6 +319013,11 @@ export default {
 													line: 285,
 													kind: 'def',
 													name: 'layeredExpanderDAG'
+												},
+												{
+													line: 290,
+													kind: 'instance',
+													name: 'instDecidableRelLayeredExpanderAdj'
 												},
 												{
 													line: 295,
@@ -313554,6 +323019,16 @@ export default {
 															name: 'wClauseEquiv'
 														},
 														{
+															line: 104,
+															kind: 'instance',
+															name: 'SBI.instFintypeWClause'
+														},
+														{
+															line: 104,
+															kind: 'instance',
+															name: 'instFintypeWClause'
+														},
+														{
 															line: 108,
 															kind: 'def',
 															name: 'SBI.WClause.toClause'
@@ -314830,6 +324305,11 @@ export default {
 																'CslibFrontier/Logics/Propositional/Resolution/TseitinAutomatability/RegularUB/DAGBuilder.lean',
 															lineCount: 638,
 															decls: [
+																{
+																	line: 23,
+																	kind: 'axiom',
+																	name: 'leaves'
+																},
 																{
 																	line: 39,
 																	kind: 'structure',
@@ -319816,6 +329296,16 @@ export default {
 											name: 'GroundTag.Coord'
 										},
 										{
+											line: 146,
+											kind: 'instance',
+											name: 'Cslib.Logic.ESO.Sentence.instFiniteGroundTagCoord'
+										},
+										{
+											line: 146,
+											kind: 'instance',
+											name: 'instFiniteGroundTagCoord'
+										},
+										{
 											line: 153,
 											kind: 'def',
 											name: 'Cslib.Logic.ESO.Sentence.termCoord'
@@ -322082,6 +331572,16 @@ export default {
 											name: 'DecidableParityTree'
 										},
 										{
+											line: 598,
+											kind: 'instance',
+											name: 'instDecidablePredDecidableParityTreeStart'
+										},
+										{
+											line: 602,
+											kind: 'instance',
+											name: 'instDecidableDecidableParityTreeTr'
+										},
+										{
 											line: 609,
 											kind: 'def',
 											name: 'validTree'
@@ -322696,6 +332196,16 @@ export default {
 													line: 146,
 													kind: 'abbrev',
 													name: 'AuxVar'
+												},
+												{
+													line: 149,
+													kind: 'instance',
+													name: 'Cslib.Logic.ESO.Horn.Sentence.instFiniteInnerVar'
+												},
+												{
+													line: 149,
+													kind: 'instance',
+													name: 'instFiniteInnerVar'
 												},
 												{
 													line: 162,
@@ -326791,6 +336301,11 @@ export default {
 													name: 'wordCon_iff'
 												},
 												{
+													line: 378,
+													kind: 'instance',
+													name: 'wordCon.finite_quotient'
+												},
+												{
 													line: 388,
 													kind: 'theorem',
 													name: 'mem_language_iff_of_wordCon'
@@ -328917,6 +338432,11 @@ export default {
 													name: 'starFreeTest_eq_true_iff'
 												},
 												{
+													line: 1122,
+													kind: 'instance',
+													name: 'decidableIsStarFreeLanguage'
+												},
+												{
 													line: 1141,
 													kind: 'theorem',
 													name: 'Cslib.Logic.WordMSO.foDefinable_iff_exists_isAperiodicMonoid'
@@ -329750,6 +339270,21 @@ export default {
 											name: 'ltlToGenBuchi'
 										},
 										{
+											line: 374,
+											kind: 'instance',
+											name: 'instDecidableMemStartLtlToGenBuchi'
+										},
+										{
+											line: 378,
+											kind: 'instance',
+											name: 'instDecidableTrLtlToGenBuchi'
+										},
+										{
+											line: 384,
+											kind: 'instance',
+											name: 'instDecidableMemAcceptLtlToGenBuchi'
+										},
+										{
 											line: 390,
 											kind: 'abbrev',
 											name: 'ltlToBuchi'
@@ -329808,6 +339343,21 @@ export default {
 											line: 789,
 											kind: 'def',
 											name: 'KripkeStructure.counterexampleNBA'
+										},
+										{
+											line: 796,
+											kind: 'instance',
+											name: 'KripkeStructure.instDecidableMemStartCounterexampleNBA'
+										},
+										{
+											line: 801,
+											kind: 'instance',
+											name: 'KripkeStructure.instDecidableTrCounterexampleNBA'
+										},
+										{
+											line: 808,
+											kind: 'instance',
+											name: 'KripkeStructure.instDecidableMemAcceptCounterexampleNBA'
 										},
 										{
 											line: 814,
@@ -330328,6 +339878,16 @@ export default {
 									name: 'ipc_curry_iff'
 								},
 								{
+									line: 532,
+									kind: 'instance',
+									name: 'Cslib.Logic.IntuitionisticHeytingAndKripke.instHeytingAlgebraLindenbaumIPC'
+								},
+								{
+									line: 532,
+									kind: 'instance',
+									name: 'instHeytingAlgebraLindenbaumIPC'
+								},
+								{
 									line: 626,
 									kind: 'theorem',
 									name: 'Cslib.Logic.IntuitionisticHeytingAndKripke.lindenbaumIPC_mk_le_iff'
@@ -330796,6 +340356,16 @@ export default {
 									line: 1884,
 									kind: 'theorem',
 									name: 'ipcDecideBool_eq_true_iff'
+								},
+								{
+									line: 1920,
+									kind: 'instance',
+									name: 'Cslib.Logic.IntuitionisticHeytingAndKripke.instDecidableIPCProvableNil'
+								},
+								{
+									line: 1920,
+									kind: 'instance',
+									name: 'instDecidableIPCProvableNil'
 								},
 								{
 									line: 1923,
@@ -331368,6 +340938,16 @@ export default {
 									name: 's4DecideBool_eq_true_iff'
 								},
 								{
+									line: 3002,
+									kind: 'instance',
+									name: 'Cslib.Logic.IntuitionisticHeytingAndKripke.instDecidableS4ProvableNil'
+								},
+								{
+									line: 3002,
+									kind: 'instance',
+									name: 'instDecidableS4ProvableNil'
+								},
+								{
 									line: 3007,
 									kind: 'def',
 									name: 'Cslib.Logic.IntuitionisticHeytingAndKripke.godelBoxTrans'
@@ -331425,6 +341005,16 @@ export default {
 								'CslibFrontier/Foundations/Logic/StoneDualityUltrafiltersLosAndCompactness.lean',
 							lineCount: 1328,
 							decls: [
+								{
+									line: 124,
+									kind: 'instance',
+									name: 'Cslib.Logic.StoneDualityAndUltrafilters.instIsEmptyPrimeFilterOfSubsingleton'
+								},
+								{
+									line: 124,
+									kind: 'instance',
+									name: 'instIsEmptyPrimeFilterOfSubsingleton'
+								},
 								{
 									line: 133,
 									kind: 'theorem',
@@ -331766,6 +341356,16 @@ export default {
 									name: 'isStoneClopen_sdiff'
 								},
 								{
+									line: 670,
+									kind: 'instance',
+									name: 'Cslib.Logic.StoneDualityAndUltrafilters.instBooleanAlgebraStoneClopen'
+								},
+								{
+									line: 670,
+									kind: 'instance',
+									name: 'instBooleanAlgebraStoneClopen'
+								},
+								{
 									line: 710,
 									kind: 'theorem',
 									name: 'Cslib.Logic.StoneDualityAndUltrafilters.stoneClopenMap_le_iff'
@@ -331954,6 +341554,16 @@ export default {
 									line: 1177,
 									kind: 'theorem',
 									name: 'primeUltraField_model_field'
+								},
+								{
+									line: 1191,
+									kind: 'instance',
+									name: 'Cslib.Logic.StoneDualityAndUltrafilters.instFieldPrimeUltraField'
+								},
+								{
+									line: 1191,
+									kind: 'instance',
+									name: 'instFieldPrimeUltraField'
 								},
 								{
 									line: 1199,
@@ -332640,7 +342250,7 @@ export default {
 			remoteUrl: 'https://github.com/cslib-community/manyvalued',
 			branch: 'main',
 			commit: 'aafa5ec2f6ab',
-			totalLeanFiles: 11,
+			totalLeanFiles: 16,
 			logicFileCount: 11,
 			logicRoots: [
 				{
@@ -333227,6 +342837,16 @@ export default {
 													name: 'Judgement'
 												},
 												{
+													line: 170,
+													kind: 'opaque',
+													name: 'Cslib.Logic.Kleene.NaturalDeduction.ND'
+												},
+												{
+													line: 170,
+													kind: 'opaque',
+													name: 'ND'
+												},
+												{
 													line: 184,
 													kind: 'def',
 													name: 'Judgement.Satisfies'
@@ -333786,6 +343406,11 @@ export default {
 													name: 'Derivation'
 												},
 												{
+													line: 273,
+													kind: 'opaque',
+													name: 'SC'
+												},
+												{
 													line: 284,
 													kind: 'def',
 													name: 'Derivation.CutFree'
@@ -334128,8 +343753,2531 @@ export default {
 			branch: 'main',
 			commit: '91064985e32d',
 			totalLeanFiles: 26,
-			logicFileCount: 4,
+			logicFileCount: 15,
 			logicRoots: [
+				{
+					name: 'Relevance',
+					relPath: 'RequestProject/Relevance',
+					fileCount: 4,
+					files: [
+						{
+							name: 'Church.lean',
+							relPath: 'RequestProject/Relevance/Church.lean',
+							lineCount: 150,
+							decls: [
+								{
+									line: 33,
+									kind: 'inductive',
+									name: 'Relevance.Formula'
+								},
+								{
+									line: 47,
+									kind: 'inductive',
+									name: 'Relevance.Thm'
+								},
+								{
+									line: 47,
+									kind: 'inductive',
+									name: 'Thm'
+								},
+								{
+									line: 63,
+									kind: 'inductive',
+									name: 'Relevance.Deriv'
+								},
+								{
+									line: 63,
+									kind: 'inductive',
+									name: 'Deriv'
+								},
+								{
+									line: 80,
+									kind: 'theorem',
+									name: 'Thm.pre'
+								},
+								{
+									line: 80,
+									kind: 'theorem',
+									name: 'pre'
+								},
+								{
+									line: 85,
+									kind: 'theorem',
+									name: 'Thm.perm'
+								},
+								{
+									line: 85,
+									kind: 'theorem',
+									name: 'perm'
+								},
+								{
+									line: 89,
+									kind: 'theorem',
+									name: 'Thm.suf'
+								},
+								{
+									line: 89,
+									kind: 'theorem',
+									name: 'suf'
+								},
+								{
+									line: 93,
+									kind: 'theorem',
+									name: 'Thm.trans'
+								},
+								{
+									line: 93,
+									kind: 'theorem',
+									name: 'trans'
+								},
+								{
+									line: 98,
+									kind: 'theorem',
+									name: 'Thm.assertion'
+								},
+								{
+									line: 98,
+									kind: 'theorem',
+									name: 'assertion'
+								},
+								{
+									line: 106,
+									kind: 'def',
+									name: 'curry'
+								},
+								{
+									line: 110,
+									kind: 'lemma',
+									name: 'curry_nil'
+								},
+								{
+									line: 111,
+									kind: 'lemma',
+									name: 'curry_cons'
+								},
+								{
+									line: 114,
+									kind: 'lemma',
+									name: 'curry_append'
+								},
+								{
+									line: 123,
+									kind: 'theorem',
+									name: 'Thm.curry_mono'
+								},
+								{
+									line: 123,
+									kind: 'theorem',
+									name: 'curry_mono'
+								},
+								{
+									line: 130,
+									kind: 'theorem',
+									name: 'Thm.curry_perm'
+								},
+								{
+									line: 130,
+									kind: 'theorem',
+									name: 'curry_perm'
+								},
+								{
+									line: 139,
+									kind: 'theorem',
+									name: 'Thm.curry_suf'
+								},
+								{
+									line: 139,
+									kind: 'theorem',
+									name: 'curry_suf'
+								}
+							]
+						},
+						{
+							name: 'Embeddings.lean',
+							relPath: 'RequestProject/Relevance/Embeddings.lean',
+							lineCount: 134,
+							decls: [
+								{
+									line: 30,
+									kind: 'def',
+									name: 'Relevance.Formula.toIL'
+								},
+								{
+									line: 30,
+									kind: 'def',
+									name: 'Formula.toIL'
+								},
+								{
+									line: 35,
+									kind: 'def',
+									name: 'Relevance.Formula.toCL'
+								},
+								{
+									line: 35,
+									kind: 'def',
+									name: 'Formula.toCL'
+								},
+								{
+									line: 39,
+									kind: 'lemma',
+									name: 'Relevance.LJ.weaken'
+								},
+								{
+									line: 39,
+									kind: 'lemma',
+									name: 'LJ.weaken'
+								},
+								{
+									line: 47,
+									kind: 'lemma',
+									name: 'Relevance.LK.weaken'
+								},
+								{
+									line: 47,
+									kind: 'lemma',
+									name: 'LK.weaken'
+								},
+								{
+									line: 55,
+									kind: 'lemma',
+									name: 'Relevance.LK.weakenR'
+								},
+								{
+									line: 55,
+									kind: 'lemma',
+									name: 'LK.weakenR'
+								},
+								{
+									line: 64,
+									kind: 'theorem',
+									name: 'Relevance.LR.toLJ'
+								},
+								{
+									line: 64,
+									kind: 'theorem',
+									name: 'LR.toLJ'
+								},
+								{
+									line: 85,
+									kind: 'theorem',
+									name: 'Relevance.LR.toLK'
+								},
+								{
+									line: 85,
+									kind: 'theorem',
+									name: 'LR.toLK'
+								},
+								{
+									line: 113,
+									kind: 'theorem',
+									name: 'Relevance.toIL_not_conservative'
+								},
+								{
+									line: 113,
+									kind: 'theorem',
+									name: 'toIL_not_conservative'
+								},
+								{
+									line: 123,
+									kind: 'theorem',
+									name: 'Relevance.toCL_not_conservative'
+								},
+								{
+									line: 123,
+									kind: 'theorem',
+									name: 'toCL_not_conservative'
+								}
+							]
+						},
+						{
+							name: 'Sequent.lean',
+							relPath: 'RequestProject/Relevance/Sequent.lean',
+							lineCount: 191,
+							decls: [
+								{
+									line: 43,
+									kind: 'inductive',
+									name: 'Relevance.LR'
+								},
+								{
+									line: 43,
+									kind: 'inductive',
+									name: 'LR'
+								},
+								{
+									line: 57,
+									kind: 'theorem',
+									name: 'LR.cast'
+								},
+								{
+									line: 57,
+									kind: 'theorem',
+									name: 'cast'
+								},
+								{
+									line: 61,
+									kind: 'theorem',
+									name: 'LR.mp'
+								},
+								{
+									line: 61,
+									kind: 'theorem',
+									name: 'mp'
+								},
+								{
+									line: 67,
+									kind: 'theorem',
+									name: 'LR.impR_inv'
+								},
+								{
+									line: 67,
+									kind: 'theorem',
+									name: 'impR_inv'
+								},
+								{
+									line: 72,
+									kind: 'theorem',
+									name: 'LR.of_thm'
+								},
+								{
+									line: 72,
+									kind: 'theorem',
+									name: 'of_thm'
+								},
+								{
+									line: 93,
+									kind: 'theorem',
+									name: 'LR.of_curry'
+								},
+								{
+									line: 93,
+									kind: 'theorem',
+									name: 'of_curry'
+								},
+								{
+									line: 99,
+									kind: 'theorem',
+									name: 'LR.thm_transfer'
+								},
+								{
+									line: 99,
+									kind: 'theorem',
+									name: 'thm_transfer'
+								},
+								{
+									line: 105,
+									kind: 'theorem',
+									name: 'LR.toThm'
+								},
+								{
+									line: 105,
+									kind: 'theorem',
+									name: 'toThm'
+								},
+								{
+									line: 141,
+									kind: 'theorem',
+									name: 'LR.iff_thm'
+								},
+								{
+									line: 141,
+									kind: 'theorem',
+									name: 'iff_thm'
+								},
+								{
+									line: 146,
+									kind: 'theorem',
+									name: 'LR.nil_iff_thm'
+								},
+								{
+									line: 146,
+									kind: 'theorem',
+									name: 'nil_iff_thm'
+								},
+								{
+									line: 152,
+									kind: 'theorem',
+									name: 'Deriv.cast'
+								},
+								{
+									line: 152,
+									kind: 'theorem',
+									name: 'cast'
+								},
+								{
+									line: 155,
+									kind: 'theorem',
+									name: 'Deriv.toLR'
+								},
+								{
+									line: 155,
+									kind: 'theorem',
+									name: 'toLR'
+								},
+								{
+									line: 162,
+									kind: 'theorem',
+									name: 'Deriv.of_curry'
+								},
+								{
+									line: 162,
+									kind: 'theorem',
+									name: 'of_curry'
+								},
+								{
+									line: 168,
+									kind: 'theorem',
+									name: 'Deriv.ofLR'
+								},
+								{
+									line: 168,
+									kind: 'theorem',
+									name: 'ofLR'
+								},
+								{
+									line: 173,
+									kind: 'theorem',
+									name: 'Deriv.iff_LR'
+								},
+								{
+									line: 173,
+									kind: 'theorem',
+									name: 'iff_LR'
+								},
+								{
+									line: 177,
+									kind: 'theorem',
+									name: 'Deriv.nil_iff_thm'
+								},
+								{
+									line: 177,
+									kind: 'theorem',
+									name: 'nil_iff_thm'
+								},
+								{
+									line: 182,
+									kind: 'theorem',
+									name: 'Deriv.deduction'
+								},
+								{
+									line: 182,
+									kind: 'theorem',
+									name: 'deduction'
+								}
+							]
+						},
+						{
+							name: 'Sugihara.lean',
+							relPath: 'RequestProject/Relevance/Sugihara.lean',
+							lineCount: 107,
+							decls: [
+								{
+									line: 33,
+									kind: 'def',
+									name: 'Relevance.sugiharaImp'
+								},
+								{
+									line: 33,
+									kind: 'def',
+									name: 'sugiharaImp'
+								},
+								{
+									line: 43,
+									kind: 'def',
+									name: 'Relevance.sugiharaEval'
+								},
+								{
+									line: 43,
+									kind: 'def',
+									name: 'sugiharaEval'
+								},
+								{
+									line: 49,
+									kind: 'theorem',
+									name: 'Relevance.Thm.sugihara_sound'
+								},
+								{
+									line: 49,
+									kind: 'theorem',
+									name: 'Thm.sugihara_sound'
+								},
+								{
+									line: 72,
+									kind: 'theorem',
+									name: 'Relevance.not_thm_K'
+								},
+								{
+									line: 72,
+									kind: 'theorem',
+									name: 'not_thm_K'
+								},
+								{
+									line: 79,
+									kind: 'theorem',
+									name: 'Relevance.not_thm_weak_id'
+								},
+								{
+									line: 79,
+									kind: 'theorem',
+									name: 'not_thm_weak_id'
+								},
+								{
+									line: 88,
+									kind: 'theorem',
+									name: 'Relevance.Deriv.weakening_fails'
+								},
+								{
+									line: 88,
+									kind: 'theorem',
+									name: 'Deriv.weakening_fails'
+								},
+								{
+									line: 96,
+									kind: 'theorem',
+									name: 'Relevance.LR.weakening_not_admissible'
+								},
+								{
+									line: 96,
+									kind: 'theorem',
+									name: 'LR.weakening_not_admissible'
+								},
+								{
+									line: 101,
+									kind: 'theorem',
+									name: 'Relevance.LR.not_K'
+								},
+								{
+									line: 101,
+									kind: 'theorem',
+									name: 'LR.not_K'
+								}
+							]
+						}
+					],
+					dirs: []
+				},
+				{
+					name: 'Semantics',
+					relPath: 'RequestProject/Semantics',
+					fileCount: 7,
+					files: [
+						{
+							name: 'BicartesianClosed.lean',
+							relPath: 'RequestProject/Semantics/BicartesianClosed.lean',
+							lineCount: 234,
+							decls: [
+								{
+									line: 41,
+									kind: 'def',
+									name: 'CategoryTheory.PosetReflection.Pre'
+								},
+								{
+									line: 41,
+									kind: 'def',
+									name: 'PosetReflection.Pre'
+								},
+								{
+									line: 45,
+									kind: 'def',
+									name: 'CategoryTheory.PosetReflection.Pre.of'
+								},
+								{
+									line: 45,
+									kind: 'def',
+									name: 'PosetReflection.Pre.of'
+								},
+								{
+									line: 49,
+									kind: 'def',
+									name: 'CategoryTheory.PosetReflection.Pre.val'
+								},
+								{
+									line: 49,
+									kind: 'def',
+									name: 'PosetReflection.Pre.val'
+								},
+								{
+									line: 57,
+									kind: 'lemma',
+									name: 'CategoryTheory.PosetReflection.Pre.le_def'
+								},
+								{
+									line: 57,
+									kind: 'lemma',
+									name: 'PosetReflection.Pre.le_def'
+								},
+								{
+									line: 62,
+									kind: 'def',
+									name: 'CategoryTheory.PosetReflection'
+								},
+								{
+									line: 62,
+									kind: 'def',
+									name: 'PosetReflection'
+								},
+								{
+									line: 72,
+									kind: 'def',
+									name: 'PosetReflection.mk'
+								},
+								{
+									line: 72,
+									kind: 'def',
+									name: 'mk'
+								},
+								{
+									line: 74,
+									kind: 'lemma',
+									name: 'PosetReflection.mk_le_mk'
+								},
+								{
+									line: 74,
+									kind: 'lemma',
+									name: 'mk_le_mk'
+								},
+								{
+									line: 78,
+									kind: 'lemma',
+									name: 'PosetReflection.ind'
+								},
+								{
+									line: 78,
+									kind: 'lemma',
+									name: 'ind'
+								},
+								{
+									line: 83,
+									kind: 'def',
+									name: 'PosetReflection.lift₂'
+								},
+								{
+									line: 83,
+									kind: 'def',
+									name: 'lift₂'
+								},
+								{
+									line: 91,
+									kind: 'lemma',
+									name: 'PosetReflection.lift₂_mk'
+								},
+								{
+									line: 91,
+									kind: 'lemma',
+									name: 'lift₂_mk'
+								},
+								{
+									line: 99,
+									kind: 'def',
+									name: 'PosetReflection.swap'
+								},
+								{
+									line: 99,
+									kind: 'def',
+									name: 'swap'
+								},
+								{
+									line: 102,
+									kind: 'def',
+									name: 'PosetReflection.expMap'
+								},
+								{
+									line: 102,
+									kind: 'def',
+									name: 'expMap'
+								},
+								{
+									line: 107,
+									kind: 'def',
+									name: 'PosetReflection.prodMap'
+								},
+								{
+									line: 107,
+									kind: 'def',
+									name: 'prodMap'
+								},
+								{
+									line: 123,
+									kind: 'instance',
+									name: 'PosetReflection.instHeytingAlgebra'
+								},
+								{
+									line: 123,
+									kind: 'instance',
+									name: 'instHeytingAlgebra'
+								},
+								{
+									line: 177,
+									kind: 'def',
+									name: 'IL.Formula.interp'
+								},
+								{
+									line: 177,
+									kind: 'def',
+									name: 'Formula.interp'
+								},
+								{
+									line: 186,
+									kind: 'def',
+									name: 'IL.ctxObj'
+								},
+								{
+									line: 186,
+									kind: 'def',
+									name: 'ctxObj'
+								},
+								{
+									line: 190,
+									kind: 'lemma',
+									name: 'IL.mk_interp'
+								},
+								{
+									line: 190,
+									kind: 'lemma',
+									name: 'mk_interp'
+								},
+								{
+									line: 206,
+									kind: 'lemma',
+									name: 'IL.mk_ctxObj'
+								},
+								{
+									line: 206,
+									kind: 'lemma',
+									name: 'mk_ctxObj'
+								},
+								{
+									line: 216,
+									kind: 'theorem',
+									name: 'IL.LJ.sound_bicartesianClosed'
+								},
+								{
+									line: 216,
+									kind: 'theorem',
+									name: 'LJ.sound_bicartesianClosed'
+								},
+								{
+									line: 226,
+									kind: 'theorem',
+									name: 'IL.LJ.sound_bicartesianClosed_none'
+								},
+								{
+									line: 226,
+									kind: 'theorem',
+									name: 'LJ.sound_bicartesianClosed_none'
+								}
+							]
+						},
+						{
+							name: 'Boolean.lean',
+							relPath: 'RequestProject/Semantics/Boolean.lean',
+							lineCount: 402,
+							decls: [
+								{
+									line: 34,
+									kind: 'def',
+									name: 'CL.Formula.eval'
+								},
+								{
+									line: 34,
+									kind: 'def',
+									name: 'Formula.eval'
+								},
+								{
+									line: 44,
+									kind: 'def',
+									name: 'CL.Valid'
+								},
+								{
+									line: 44,
+									kind: 'def',
+									name: 'Valid'
+								},
+								{
+									line: 51,
+									kind: 'lemma',
+									name: 'CL.boolean_impL'
+								},
+								{
+									line: 51,
+									kind: 'lemma',
+									name: 'boolean_impL'
+								},
+								{
+									line: 58,
+									kind: 'lemma',
+									name: 'CL.boolean_impR'
+								},
+								{
+									line: 58,
+									kind: 'lemma',
+									name: 'boolean_impR'
+								},
+								{
+									line: 67,
+									kind: 'theorem',
+									name: 'LK.sound'
+								},
+								{
+									line: 125,
+									kind: 'lemma',
+									name: "LK.cast'"
+								},
+								{
+									line: 125,
+									kind: 'lemma',
+									name: "cast'"
+								},
+								{
+									line: 128,
+									kind: 'lemma',
+									name: "LK.trans'"
+								},
+								{
+									line: 128,
+									kind: 'lemma',
+									name: "trans'"
+								},
+								{
+									line: 131,
+									kind: 'lemma',
+									name: 'LK.conj_le_left'
+								},
+								{
+									line: 131,
+									kind: 'lemma',
+									name: 'conj_le_left'
+								},
+								{
+									line: 132,
+									kind: 'lemma',
+									name: 'LK.conj_le_right'
+								},
+								{
+									line: 132,
+									kind: 'lemma',
+									name: 'conj_le_right'
+								},
+								{
+									line: 133,
+									kind: 'lemma',
+									name: 'LK.le_conj'
+								},
+								{
+									line: 133,
+									kind: 'lemma',
+									name: 'le_conj'
+								},
+								{
+									line: 135,
+									kind: 'lemma',
+									name: 'LK.le_disj_left'
+								},
+								{
+									line: 135,
+									kind: 'lemma',
+									name: 'le_disj_left'
+								},
+								{
+									line: 136,
+									kind: 'lemma',
+									name: 'LK.le_disj_right'
+								},
+								{
+									line: 136,
+									kind: 'lemma',
+									name: 'le_disj_right'
+								},
+								{
+									line: 137,
+									kind: 'lemma',
+									name: 'LK.disj_le'
+								},
+								{
+									line: 137,
+									kind: 'lemma',
+									name: 'disj_le'
+								},
+								{
+									line: 139,
+									kind: 'lemma',
+									name: 'LK.le_tt'
+								},
+								{
+									line: 139,
+									kind: 'lemma',
+									name: 'le_tt'
+								},
+								{
+									line: 140,
+									kind: 'lemma',
+									name: 'LK.ff_le'
+								},
+								{
+									line: 140,
+									kind: 'lemma',
+									name: 'ff_le'
+								},
+								{
+									line: 143,
+									kind: 'lemma',
+									name: 'LK.neg_left'
+								},
+								{
+									line: 143,
+									kind: 'lemma',
+									name: 'neg_left'
+								},
+								{
+									line: 148,
+									kind: 'lemma',
+									name: 'LK.neg_right'
+								},
+								{
+									line: 148,
+									kind: 'lemma',
+									name: 'neg_right'
+								},
+								{
+									line: 152,
+									kind: 'lemma',
+									name: 'LK.conj_neg_le'
+								},
+								{
+									line: 152,
+									kind: 'lemma',
+									name: 'conj_neg_le'
+								},
+								{
+									line: 158,
+									kind: 'lemma',
+									name: 'LK.tt_le_disj_neg'
+								},
+								{
+									line: 158,
+									kind: 'lemma',
+									name: 'tt_le_disj_neg'
+								},
+								{
+									line: 166,
+									kind: 'lemma',
+									name: 'LK.distrib'
+								},
+								{
+									line: 166,
+									kind: 'lemma',
+									name: 'distrib'
+								},
+								{
+									line: 185,
+									kind: 'lemma',
+									name: 'LK.imp_le'
+								},
+								{
+									line: 185,
+									kind: 'lemma',
+									name: 'imp_le'
+								},
+								{
+									line: 191,
+									kind: 'lemma',
+									name: 'LK.le_imp'
+								},
+								{
+									line: 191,
+									kind: 'lemma',
+									name: 'le_imp'
+								},
+								{
+									line: 195,
+									kind: 'lemma',
+									name: 'LK.neg_anti'
+								},
+								{
+									line: 195,
+									kind: 'lemma',
+									name: 'neg_anti'
+								},
+								{
+									line: 200,
+									kind: 'lemma',
+									name: 'LK.imp_mono'
+								},
+								{
+									line: 200,
+									kind: 'lemma',
+									name: 'imp_mono'
+								},
+								{
+									line: 207,
+									kind: 'lemma',
+									name: 'LK.conj_mono'
+								},
+								{
+									line: 207,
+									kind: 'lemma',
+									name: 'conj_mono'
+								},
+								{
+									line: 211,
+									kind: 'lemma',
+									name: 'LK.disj_mono'
+								},
+								{
+									line: 211,
+									kind: 'lemma',
+									name: 'disj_mono'
+								},
+								{
+									line: 220,
+									kind: 'def',
+									name: 'LPre'
+								},
+								{
+									line: 230,
+									kind: 'def',
+									name: 'Lindenbaum'
+								},
+								{
+									line: 238,
+									kind: 'def',
+									name: 'Lindenbaum.mk'
+								},
+								{
+									line: 238,
+									kind: 'def',
+									name: 'mk'
+								},
+								{
+									line: 240,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_le_mk'
+								},
+								{
+									line: 240,
+									kind: 'lemma',
+									name: 'mk_le_mk'
+								},
+								{
+									line: 243,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_eq_mk'
+								},
+								{
+									line: 243,
+									kind: 'lemma',
+									name: 'mk_eq_mk'
+								},
+								{
+									line: 247,
+									kind: 'lemma',
+									name: 'Lindenbaum.ind'
+								},
+								{
+									line: 247,
+									kind: 'lemma',
+									name: 'ind'
+								},
+								{
+									line: 250,
+									kind: 'def',
+									name: 'Lindenbaum.lift₂'
+								},
+								{
+									line: 250,
+									kind: 'def',
+									name: 'lift₂'
+								},
+								{
+									line: 267,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_sup'
+								},
+								{
+									line: 267,
+									kind: 'lemma',
+									name: 'mk_sup'
+								},
+								{
+									line: 268,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_inf'
+								},
+								{
+									line: 268,
+									kind: 'lemma',
+									name: 'mk_inf'
+								},
+								{
+									line: 269,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_top'
+								},
+								{
+									line: 269,
+									kind: 'lemma',
+									name: 'mk_top'
+								},
+								{
+									line: 270,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_bot'
+								},
+								{
+									line: 270,
+									kind: 'lemma',
+									name: 'mk_bot'
+								},
+								{
+									line: 271,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_compl'
+								},
+								{
+									line: 271,
+									kind: 'lemma',
+									name: 'mk_compl'
+								},
+								{
+									line: 272,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_himp'
+								},
+								{
+									line: 272,
+									kind: 'lemma',
+									name: 'mk_himp'
+								},
+								{
+									line: 275,
+									kind: 'instance',
+									name: 'Lindenbaum.instBooleanAlgebra'
+								},
+								{
+									line: 275,
+									kind: 'instance',
+									name: 'instBooleanAlgebra'
+								},
+								{
+									line: 313,
+									kind: 'lemma',
+									name: 'Lindenbaum.eval_mk'
+								},
+								{
+									line: 313,
+									kind: 'lemma',
+									name: 'eval_mk'
+								},
+								{
+									line: 322,
+									kind: 'lemma',
+									name: 'Lindenbaum.le_sup_imp_LK'
+								},
+								{
+									line: 322,
+									kind: 'lemma',
+									name: 'le_sup_imp_LK'
+								},
+								{
+									line: 341,
+									kind: 'lemma',
+									name: 'Lindenbaum.inf_le_sup_imp_LK'
+								},
+								{
+									line: 341,
+									kind: 'lemma',
+									name: 'inf_le_sup_imp_LK'
+								},
+								{
+									line: 366,
+									kind: 'theorem',
+									name: 'LK.complete'
+								},
+								{
+									line: 376,
+									kind: 'theorem',
+									name: 'LK.iff_valid'
+								},
+								{
+									line: 384,
+									kind: 'def',
+									name: 'LK.polycategory'
+								},
+								{
+									line: 391,
+									kind: 'def',
+									name: 'evalPolyfunctor'
+								}
+							]
+						},
+						{
+							name: 'GirardQuantale.lean',
+							relPath: 'RequestProject/Semantics/GirardQuantale.lean',
+							lineCount: 457,
+							decls: [
+								{
+									line: 44,
+									kind: 'structure',
+									name: 'whose'
+								},
+								{
+									line: 45,
+									kind: 'class',
+									name: 'CommQuantale'
+								},
+								{
+									line: 53,
+									kind: 'def',
+									name: 'CommQuantale.limp'
+								},
+								{
+									line: 53,
+									kind: 'def',
+									name: 'limp'
+								},
+								{
+									line: 55,
+									kind: 'lemma',
+									name: 'CommQuantale.sSup_mul'
+								},
+								{
+									line: 55,
+									kind: 'lemma',
+									name: 'sSup_mul'
+								},
+								{
+									line: 58,
+									kind: 'lemma',
+									name: 'CommQuantale.qmul_sup'
+								},
+								{
+									line: 58,
+									kind: 'lemma',
+									name: 'qmul_sup'
+								},
+								{
+									line: 61,
+									kind: 'lemma',
+									name: 'CommQuantale.qsup_mul'
+								},
+								{
+									line: 61,
+									kind: 'lemma',
+									name: 'qsup_mul'
+								},
+								{
+									line: 64,
+									kind: 'lemma',
+									name: 'CommQuantale.qmul_le_mul_left'
+								},
+								{
+									line: 64,
+									kind: 'lemma',
+									name: 'qmul_le_mul_left'
+								},
+								{
+									line: 67,
+									kind: 'lemma',
+									name: 'CommQuantale.le_limp_iff'
+								},
+								{
+									line: 67,
+									kind: 'lemma',
+									name: 'le_limp_iff'
+								},
+								{
+									line: 84,
+									kind: 'lemma',
+									name: 'CommQuantale.mul_bot'
+								},
+								{
+									line: 84,
+									kind: 'lemma',
+									name: 'mul_bot'
+								},
+								{
+									line: 87,
+									kind: 'lemma',
+									name: 'CommQuantale.bot_mul'
+								},
+								{
+									line: 87,
+									kind: 'lemma',
+									name: 'bot_mul'
+								},
+								{
+									line: 93,
+									kind: 'class',
+									name: 'GirardQuantale'
+								},
+								{
+									line: 106,
+									kind: 'def',
+									name: 'GirardQuantale.lneg'
+								},
+								{
+									line: 106,
+									kind: 'def',
+									name: 'lneg'
+								},
+								{
+									line: 108,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_lneg'
+								},
+								{
+									line: 108,
+									kind: 'lemma',
+									name: 'lneg_lneg'
+								},
+								{
+									line: 110,
+									kind: 'lemma',
+									name: 'GirardQuantale.le_lneg_iff'
+								},
+								{
+									line: 110,
+									kind: 'lemma',
+									name: 'le_lneg_iff'
+								},
+								{
+									line: 112,
+									kind: 'lemma',
+									name: 'GirardQuantale.le_iff_mul_lneg'
+								},
+								{
+									line: 112,
+									kind: 'lemma',
+									name: 'le_iff_mul_lneg'
+								},
+								{
+									line: 116,
+									kind: 'lemma',
+									name: 'GirardQuantale.mul_lneg_le'
+								},
+								{
+									line: 116,
+									kind: 'lemma',
+									name: 'mul_lneg_le'
+								},
+								{
+									line: 118,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_mul_le'
+								},
+								{
+									line: 118,
+									kind: 'lemma',
+									name: 'lneg_mul_le'
+								},
+								{
+									line: 120,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_anti'
+								},
+								{
+									line: 120,
+									kind: 'lemma',
+									name: 'lneg_anti'
+								},
+								{
+									line: 123,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_inj'
+								},
+								{
+									line: 123,
+									kind: 'lemma',
+									name: 'lneg_inj'
+								},
+								{
+									line: 126,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_le_iff'
+								},
+								{
+									line: 126,
+									kind: 'lemma',
+									name: 'lneg_le_iff'
+								},
+								{
+									line: 131,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_one'
+								},
+								{
+									line: 131,
+									kind: 'lemma',
+									name: 'lneg_one'
+								},
+								{
+									line: 134,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_dualizing'
+								},
+								{
+									line: 134,
+									kind: 'lemma',
+									name: 'lneg_dualizing'
+								},
+								{
+									line: 137,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_bot'
+								},
+								{
+									line: 137,
+									kind: 'lemma',
+									name: 'lneg_bot'
+								},
+								{
+									line: 139,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_top'
+								},
+								{
+									line: 139,
+									kind: 'lemma',
+									name: 'lneg_top'
+								},
+								{
+									line: 141,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_sup'
+								},
+								{
+									line: 141,
+									kind: 'lemma',
+									name: 'lneg_sup'
+								},
+								{
+									line: 147,
+									kind: 'lemma',
+									name: 'GirardQuantale.lneg_inf'
+								},
+								{
+									line: 147,
+									kind: 'lemma',
+									name: 'lneg_inf'
+								},
+								{
+									line: 153,
+									kind: 'class',
+									name: 'GirardQuantale.Exponential'
+								},
+								{
+									line: 153,
+									kind: 'class',
+									name: 'Exponential'
+								},
+								{
+									line: 168,
+									kind: 'lemma',
+									name: 'GirardQuantale.bang_le_one'
+								},
+								{
+									line: 168,
+									kind: 'lemma',
+									name: 'bang_le_one'
+								},
+								{
+									line: 170,
+									kind: 'lemma',
+									name: 'GirardQuantale.bang_mul_self'
+								},
+								{
+									line: 170,
+									kind: 'lemma',
+									name: 'bang_mul_self'
+								},
+								{
+									line: 173,
+									kind: 'def',
+									name: 'GirardQuantale.IsBang'
+								},
+								{
+									line: 173,
+									kind: 'def',
+									name: 'IsBang'
+								},
+								{
+									line: 175,
+									kind: 'lemma',
+									name: 'GirardQuantale.isBang_one'
+								},
+								{
+									line: 175,
+									kind: 'lemma',
+									name: 'isBang_one'
+								},
+								{
+									line: 177,
+									kind: 'lemma',
+									name: 'GirardQuantale.IsBang.mul'
+								},
+								{
+									line: 177,
+									kind: 'lemma',
+									name: 'IsBang.mul'
+								},
+								{
+									line: 180,
+									kind: 'lemma',
+									name: 'GirardQuantale.isBang_prod'
+								},
+								{
+									line: 180,
+									kind: 'lemma',
+									name: 'isBang_prod'
+								},
+								{
+									line: 184,
+									kind: 'lemma',
+									name: 'GirardQuantale.IsBang.le_bang'
+								},
+								{
+									line: 184,
+									kind: 'lemma',
+									name: 'IsBang.le_bang'
+								},
+								{
+									line: 192,
+									kind: 'def',
+									name: 'toThinPolycategory'
+								},
+								{
+									line: 210,
+									kind: 'def',
+									name: 'OfCompleteBooleanAlgebra'
+								},
+								{
+									line: 217,
+									kind: 'instance',
+									name: 'instOfCompleteBooleanAlgebra'
+								},
+								{
+									line: 257,
+									kind: 'def',
+									name: 'ILLe.Formula.qeval'
+								},
+								{
+									line: 257,
+									kind: 'def',
+									name: 'Formula.qeval'
+								},
+								{
+									line: 273,
+									kind: 'def',
+									name: 'ILLe.QValid'
+								},
+								{
+									line: 273,
+									kind: 'def',
+									name: 'QValid'
+								},
+								{
+									line: 276,
+									kind: 'lemma',
+									name: 'ILLe.isBang_prod_bang'
+								},
+								{
+									line: 276,
+									kind: 'lemma',
+									name: 'isBang_prod_bang'
+								},
+								{
+									line: 284,
+									kind: 'lemma',
+									name: 'ILLe.isBang_prod_wn'
+								},
+								{
+									line: 284,
+									kind: 'lemma',
+									name: 'isBang_prod_wn'
+								},
+								{
+									line: 295,
+									kind: 'theorem',
+									name: 'ILLe.ILC.sound_girardQuantale'
+								},
+								{
+									line: 295,
+									kind: 'theorem',
+									name: 'ILC.sound_girardQuantale'
+								},
+								{
+									line: 439,
+									kind: 'def',
+									name: 'ILLe.ILC.polycategory'
+								},
+								{
+									line: 439,
+									kind: 'def',
+									name: 'ILC.polycategory'
+								},
+								{
+									line: 446,
+									kind: 'def',
+									name: 'ILLe.ILC.evalPolyfunctor'
+								},
+								{
+									line: 446,
+									kind: 'def',
+									name: 'ILC.evalPolyfunctor'
+								}
+							]
+						},
+						{
+							name: 'Heyting.lean',
+							relPath: 'RequestProject/Semantics/Heyting.lean',
+							lineCount: 628,
+							decls: [
+								{
+									line: 58,
+									kind: 'def',
+									name: 'IL.Formula.evalG'
+								},
+								{
+									line: 58,
+									kind: 'def',
+									name: 'Formula.evalG'
+								},
+								{
+									line: 69,
+									kind: 'def',
+									name: 'IL.ValidG'
+								},
+								{
+									line: 69,
+									kind: 'def',
+									name: 'ValidG'
+								},
+								{
+									line: 74,
+									kind: 'def',
+									name: 'IL.Formula.eval'
+								},
+								{
+									line: 74,
+									kind: 'def',
+									name: 'Formula.eval'
+								},
+								{
+									line: 79,
+									kind: 'def',
+									name: 'IL.Valid'
+								},
+								{
+									line: 79,
+									kind: 'def',
+									name: 'Valid'
+								},
+								{
+									line: 83,
+									kind: 'lemma',
+									name: 'IL.valid_iff'
+								},
+								{
+									line: 83,
+									kind: 'lemma',
+									name: 'valid_iff'
+								},
+								{
+									line: 92,
+									kind: 'inductive',
+									name: 'IL.LJm'
+								},
+								{
+									line: 92,
+									kind: 'inductive',
+									name: 'LJm'
+								},
+								{
+									line: 115,
+									kind: 'theorem',
+									name: 'IL.LJm.soundG'
+								},
+								{
+									line: 115,
+									kind: 'theorem',
+									name: 'LJm.soundG'
+								},
+								{
+									line: 160,
+									kind: 'theorem',
+									name: 'IL.LJm.sound'
+								},
+								{
+									line: 160,
+									kind: 'theorem',
+									name: 'LJm.sound'
+								},
+								{
+									line: 166,
+									kind: 'theorem',
+									name: 'IL.LJm.not_exfalso'
+								},
+								{
+									line: 166,
+									kind: 'theorem',
+									name: 'LJm.not_exfalso'
+								},
+								{
+									line: 175,
+									kind: 'theorem',
+									name: 'IL.LJm.toLJ'
+								},
+								{
+									line: 175,
+									kind: 'theorem',
+									name: 'LJm.toLJ'
+								},
+								{
+									line: 206,
+									kind: 'theorem',
+									name: 'IL.LJ.sound'
+								},
+								{
+									line: 206,
+									kind: 'theorem',
+									name: 'LJ.sound'
+								},
+								{
+									line: 269,
+									kind: 'structure',
+									name: 'IL.ImpPreorder'
+								},
+								{
+									line: 269,
+									kind: 'structure',
+									name: 'ImpPreorder'
+								},
+								{
+									line: 288,
+									kind: 'def',
+									name: 'ImpPreorder.Carrier'
+								},
+								{
+									line: 288,
+									kind: 'def',
+									name: 'Carrier'
+								},
+								{
+									line: 296,
+									kind: 'def',
+									name: 'ImpPreorder.Lindenbaum'
+								},
+								{
+									line: 296,
+									kind: 'def',
+									name: 'Lindenbaum'
+								},
+								{
+									line: 306,
+									kind: 'def',
+									name: 'Lindenbaum.mk'
+								},
+								{
+									line: 306,
+									kind: 'def',
+									name: 'mk'
+								},
+								{
+									line: 308,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_le_mk'
+								},
+								{
+									line: 308,
+									kind: 'lemma',
+									name: 'mk_le_mk'
+								},
+								{
+									line: 312,
+									kind: 'lemma',
+									name: 'Lindenbaum.ind'
+								},
+								{
+									line: 312,
+									kind: 'lemma',
+									name: 'ind'
+								},
+								{
+									line: 315,
+									kind: 'lemma',
+									name: 'Lindenbaum.with_mono'
+								},
+								{
+									line: 315,
+									kind: 'lemma',
+									name: 'with_mono'
+								},
+								{
+									line: 319,
+									kind: 'lemma',
+									name: 'Lindenbaum.disj_mono'
+								},
+								{
+									line: 319,
+									kind: 'lemma',
+									name: 'disj_mono'
+								},
+								{
+									line: 323,
+									kind: 'lemma',
+									name: 'Lindenbaum.imp_mono'
+								},
+								{
+									line: 323,
+									kind: 'lemma',
+									name: 'imp_mono'
+								},
+								{
+									line: 340,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_sup'
+								},
+								{
+									line: 340,
+									kind: 'lemma',
+									name: 'mk_sup'
+								},
+								{
+									line: 341,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_inf'
+								},
+								{
+									line: 341,
+									kind: 'lemma',
+									name: 'mk_inf'
+								},
+								{
+									line: 342,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_top'
+								},
+								{
+									line: 342,
+									kind: 'lemma',
+									name: 'mk_top'
+								},
+								{
+									line: 343,
+									kind: 'lemma',
+									name: 'Lindenbaum.mk_himp'
+								},
+								{
+									line: 343,
+									kind: 'lemma',
+									name: 'mk_himp'
+								},
+								{
+									line: 346,
+									kind: 'instance',
+									name: 'Lindenbaum.instGeneralizedHeytingAlgebra'
+								},
+								{
+									line: 346,
+									kind: 'instance',
+									name: 'instGeneralizedHeytingAlgebra'
+								},
+								{
+									line: 372,
+									kind: 'def',
+									name: 'Lindenbaum.heytingAlgebra'
+								},
+								{
+									line: 372,
+									kind: 'def',
+									name: 'heytingAlgebra'
+								},
+								{
+									line: 386,
+									kind: 'lemma',
+									name: "LJm.cast'"
+								},
+								{
+									line: 386,
+									kind: 'lemma',
+									name: "cast'"
+								},
+								{
+									line: 389,
+									kind: 'lemma',
+									name: 'LJm.swap2'
+								},
+								{
+									line: 389,
+									kind: 'lemma',
+									name: 'swap2'
+								},
+								{
+									line: 393,
+									kind: 'lemma',
+									name: 'LJm.mp'
+								},
+								{
+									line: 393,
+									kind: 'lemma',
+									name: 'mp'
+								},
+								{
+									line: 397,
+									kind: 'lemma',
+									name: 'LJm.pair'
+								},
+								{
+									line: 397,
+									kind: 'lemma',
+									name: 'pair'
+								},
+								{
+									line: 401,
+									kind: 'lemma',
+									name: 'LJm.with_left_iff'
+								},
+								{
+									line: 401,
+									kind: 'lemma',
+									name: 'with_left_iff'
+								},
+								{
+									line: 411,
+									kind: 'def',
+									name: 'LJm.impPreorder'
+								},
+								{
+									line: 411,
+									kind: 'def',
+									name: 'impPreorder'
+								},
+								{
+									line: 434,
+									kind: 'lemma',
+									name: "LJ.cast'"
+								},
+								{
+									line: 434,
+									kind: 'lemma',
+									name: "cast'"
+								},
+								{
+									line: 438,
+									kind: 'def',
+									name: 'LJ.impPreorder'
+								},
+								{
+									line: 438,
+									kind: 'def',
+									name: 'impPreorder'
+								},
+								{
+									line: 484,
+									kind: 'abbrev',
+									name: 'LindenbaumM'
+								},
+								{
+									line: 488,
+									kind: 'abbrev',
+									name: 'Lindenbaum'
+								},
+								{
+									line: 491,
+									kind: 'instance',
+									name: 'LindenbaumM.instGeneralizedHeytingAlgebra'
+								},
+								{
+									line: 495,
+									kind: 'instance',
+									name: 'Lindenbaum.instHeytingAlgebra'
+								},
+								{
+									line: 500,
+									kind: 'lemma',
+									name: 'LindenbaumM.evalG_mk'
+								},
+								{
+									line: 511,
+									kind: 'lemma',
+									name: 'Lindenbaum.eval_mk'
+								},
+								{
+									line: 522,
+									kind: 'lemma',
+									name: 'LJm.of_inf_le'
+								},
+								{
+									line: 538,
+									kind: 'lemma',
+									name: 'LJ.of_inf_le'
+								},
+								{
+									line: 565,
+									kind: 'theorem',
+									name: 'LJm.completeG'
+								},
+								{
+									line: 580,
+									kind: 'theorem',
+									name: 'LJm.iff_validG'
+								},
+								{
+									line: 586,
+									kind: 'theorem',
+									name: 'LJ.complete'
+								},
+								{
+									line: 601,
+									kind: 'theorem',
+									name: 'LJ.iff_valid'
+								},
+								{
+									line: 608,
+									kind: 'def',
+									name: 'LJ.operad'
+								},
+								{
+									line: 614,
+									kind: 'def',
+									name: 'evalOperadFunctor'
+								}
+							]
+						},
+						{
+							name: 'Okada.lean',
+							relPath: 'RequestProject/Semantics/Okada.lean',
+							lineCount: 151,
+							decls: [
+								{
+									line: 25,
+									kind: 'structure',
+									name: 'Okada.Sys'
+								},
+								{
+									line: 25,
+									kind: 'structure',
+									name: 'Sys'
+								},
+								{
+									line: 36,
+									kind: 'def',
+									name: 'Okada.basic'
+								},
+								{
+									line: 36,
+									kind: 'def',
+									name: 'basic'
+								},
+								{
+									line: 39,
+									kind: 'def',
+									name: 'Okada.cl'
+								},
+								{
+									line: 39,
+									kind: 'def',
+									name: 'cl'
+								},
+								{
+									line: 44,
+									kind: 'lemma',
+									name: 'Okada.subset_cl'
+								},
+								{
+									line: 44,
+									kind: 'lemma',
+									name: 'subset_cl'
+								},
+								{
+									line: 46,
+									kind: 'lemma',
+									name: 'Okada.cl_subset_basic'
+								},
+								{
+									line: 46,
+									kind: 'lemma',
+									name: 'cl_subset_basic'
+								},
+								{
+									line: 49,
+									kind: 'lemma',
+									name: 'Okada.cl_mono'
+								},
+								{
+									line: 49,
+									kind: 'lemma',
+									name: 'cl_mono'
+								},
+								{
+									line: 54,
+									kind: 'def',
+									name: 'Okada.Closed'
+								},
+								{
+									line: 54,
+									kind: 'def',
+									name: 'Closed'
+								},
+								{
+									line: 58,
+									kind: 'lemma',
+									name: 'Closed.basic_closed'
+								},
+								{
+									line: 58,
+									kind: 'lemma',
+									name: 'basic_closed'
+								},
+								{
+									line: 61,
+									kind: 'lemma',
+									name: 'Closed.cl_closed'
+								},
+								{
+									line: 61,
+									kind: 'lemma',
+									name: 'cl_closed'
+								},
+								{
+									line: 65,
+									kind: 'def',
+									name: 'Closed.ofBasic'
+								},
+								{
+									line: 65,
+									kind: 'def',
+									name: 'ofBasic'
+								},
+								{
+									line: 68,
+									kind: 'lemma',
+									name: 'Closed.add_mem'
+								},
+								{
+									line: 68,
+									kind: 'lemma',
+									name: 'add_mem'
+								},
+								{
+									line: 77,
+									kind: 'lemma',
+									name: 'Closed.mem_of_add_self'
+								},
+								{
+									line: 77,
+									kind: 'lemma',
+									name: 'mem_of_add_self'
+								},
+								{
+									line: 85,
+									kind: 'lemma',
+									name: 'Closed.le_def'
+								},
+								{
+									line: 85,
+									kind: 'lemma',
+									name: 'le_def'
+								},
+								{
+									line: 98,
+									kind: 'lemma',
+									name: 'Closed.inf_val'
+								},
+								{
+									line: 98,
+									kind: 'lemma',
+									name: 'inf_val'
+								},
+								{
+									line: 100,
+									kind: 'lemma',
+									name: 'Closed.sup_val'
+								},
+								{
+									line: 100,
+									kind: 'lemma',
+									name: 'sup_val'
+								},
+								{
+									line: 106,
+									kind: 'lemma',
+									name: 'Closed.top_val'
+								},
+								{
+									line: 106,
+									kind: 'lemma',
+									name: 'top_val'
+								},
+								{
+									line: 123,
+									kind: 'lemma',
+									name: 'Closed.himp_val'
+								},
+								{
+									line: 123,
+									kind: 'lemma',
+									name: 'himp_val'
+								},
+								{
+									line: 138,
+									kind: 'lemma',
+									name: 'Closed.mem_inf_map'
+								},
+								{
+									line: 138,
+									kind: 'lemma',
+									name: 'mem_inf_map'
+								}
+							]
+						},
+						{
+							name: 'Polycategory.lean',
+							relPath: 'RequestProject/Semantics/Polycategory.lean',
+							lineCount: 157,
+							decls: [
+								{
+									line: 17,
+									kind: 'structure',
+									name: 'all'
+								},
+								{
+									line: 31,
+									kind: 'structure',
+									name: 'ThinPolycategory'
+								},
+								{
+									line: 41,
+									kind: 'structure',
+									name: 'ThinMultisetPolycategory'
+								},
+								{
+									line: 52,
+									kind: 'structure',
+									name: 'ThinColoredOperad'
+								},
+								{
+									line: 61,
+									kind: 'structure',
+									name: 'ThinMultisetColoredOperad'
+								},
+								{
+									line: 70,
+									kind: 'structure',
+									name: 'ThinPolycategory.Functor'
+								},
+								{
+									line: 78,
+									kind: 'structure',
+									name: 'ThinMultisetPolycategory.Functor'
+								},
+								{
+									line: 86,
+									kind: 'structure',
+									name: 'ThinColoredOperad.Functor'
+								},
+								{
+									line: 94,
+									kind: 'structure',
+									name: 'ThinMultisetColoredOperad.Functor'
+								},
+								{
+									line: 102,
+									kind: 'def',
+									name: 'ThinPolycategory.toOperad'
+								},
+								{
+									line: 110,
+									kind: 'def',
+									name: 'ThinMultisetPolycategory.toOperad'
+								},
+								{
+									line: 117,
+									kind: 'def',
+									name: 'DistribLattice.toThinPolycategory'
+								},
+								{
+									line: 128,
+									kind: 'def',
+									name: 'DistribLattice.toThinMultisetPolycategory'
+								},
+								{
+									line: 139,
+									kind: 'def',
+									name: 'SemilatticeInf.toThinColoredOperad'
+								},
+								{
+									line: 148,
+									kind: 'def',
+									name: 'SemilatticeInf.toThinMultisetColoredOperad'
+								}
+							]
+						},
+						{
+							name: 'StarAutonomous.lean',
+							relPath: 'RequestProject/Semantics/StarAutonomous.lean',
+							lineCount: 269,
+							decls: [
+								{
+									line: 17,
+									kind: 'structure',
+									name: 'maps'
+								},
+								{
+									line: 43,
+									kind: 'def',
+									name: 'CategoryTheory.doubleDualMap'
+								},
+								{
+									line: 43,
+									kind: 'def',
+									name: 'doubleDualMap'
+								},
+								{
+									line: 49,
+									kind: 'class',
+									name: 'CategoryTheory.StarAutonomous'
+								},
+								{
+									line: 49,
+									kind: 'class',
+									name: 'StarAutonomous'
+								},
+								{
+									line: 58,
+									kind: 'def',
+									name: 'StarAutonomous.dual'
+								},
+								{
+									line: 58,
+									kind: 'def',
+									name: 'dual'
+								},
+								{
+									line: 61,
+									kind: 'def',
+									name: 'StarAutonomous.par'
+								},
+								{
+									line: 61,
+									kind: 'def',
+									name: 'par'
+								},
+								{
+									line: 64,
+									kind: 'def',
+									name: 'StarAutonomous.ev'
+								},
+								{
+									line: 64,
+									kind: 'def',
+									name: 'ev'
+								},
+								{
+									line: 67,
+									kind: 'def',
+									name: 'StarAutonomous.dualTensorAux'
+								},
+								{
+									line: 67,
+									kind: 'def',
+									name: 'dualTensorAux'
+								},
+								{
+									line: 74,
+									kind: 'def',
+									name: 'StarAutonomous.linearDistrib'
+								},
+								{
+									line: 74,
+									kind: 'def',
+									name: 'linearDistrib'
+								},
+								{
+									line: 86,
+									kind: 'def',
+									name: "StarAutonomous.dualTensorAux'"
+								},
+								{
+									line: 86,
+									kind: 'def',
+									name: "dualTensorAux'"
+								},
+								{
+									line: 91,
+									kind: 'def',
+									name: "StarAutonomous.linearDistrib'"
+								},
+								{
+									line: 91,
+									kind: 'def',
+									name: "linearDistrib'"
+								},
+								{
+									line: 113,
+									kind: 'instance',
+									name: 'GirardQuantale.instMonoidalCategory'
+								},
+								{
+									line: 113,
+									kind: 'instance',
+									name: 'instMonoidalCategory'
+								},
+								{
+									line: 133,
+									kind: 'instance',
+									name: 'GirardQuantale.instSymmetricCategory'
+								},
+								{
+									line: 133,
+									kind: 'instance',
+									name: 'instSymmetricCategory'
+								},
+								{
+									line: 141,
+									kind: 'lemma',
+									name: 'GirardQuantale.limp_mono_right'
+								},
+								{
+									line: 141,
+									kind: 'lemma',
+									name: 'limp_mono_right'
+								},
+								{
+									line: 145,
+									kind: 'instance',
+									name: 'GirardQuantale.instMonoidalClosed'
+								},
+								{
+									line: 145,
+									kind: 'instance',
+									name: 'instMonoidalClosed'
+								},
+								{
+									line: 160,
+									kind: 'lemma',
+									name: 'GirardQuantale.ihom_obj'
+								},
+								{
+									line: 160,
+									kind: 'lemma',
+									name: 'ihom_obj'
+								},
+								{
+									line: 165,
+									kind: 'instance',
+									name: 'GirardQuantale.instStarAutonomous'
+								},
+								{
+									line: 165,
+									kind: 'instance',
+									name: 'instStarAutonomous'
+								},
+								{
+									line: 179,
+									kind: 'def',
+									name: 'GirardQuantale.tensorAll'
+								},
+								{
+									line: 179,
+									kind: 'def',
+									name: 'tensorAll'
+								},
+								{
+									line: 182,
+									kind: 'def',
+									name: 'GirardQuantale.parAll'
+								},
+								{
+									line: 182,
+									kind: 'def',
+									name: 'parAll'
+								},
+								{
+									line: 186,
+									kind: 'theorem',
+									name: 'GirardQuantale.polycategory_representable'
+								},
+								{
+									line: 186,
+									kind: 'theorem',
+									name: 'polycategory_representable'
+								},
+								{
+									line: 202,
+									kind: 'def',
+									name: 'ILLe.tensorList'
+								},
+								{
+									line: 202,
+									kind: 'def',
+									name: 'tensorList'
+								},
+								{
+									line: 207,
+									kind: 'def',
+									name: 'ILLe.parList'
+								},
+								{
+									line: 207,
+									kind: 'def',
+									name: 'parList'
+								},
+								{
+									line: 213,
+									kind: 'lemma',
+									name: 'ILC.tensorList_left'
+								},
+								{
+									line: 213,
+									kind: 'lemma',
+									name: 'tensorList_left'
+								},
+								{
+									line: 224,
+									kind: 'lemma',
+									name: 'ILC.parList_right'
+								},
+								{
+									line: 224,
+									kind: 'lemma',
+									name: 'parList_right'
+								},
+								{
+									line: 235,
+									kind: 'lemma',
+									name: 'ILC.tensorList_right'
+								},
+								{
+									line: 235,
+									kind: 'lemma',
+									name: 'tensorList_right'
+								},
+								{
+									line: 242,
+									kind: 'lemma',
+									name: 'ILC.parList_left'
+								},
+								{
+									line: 242,
+									kind: 'lemma',
+									name: 'parList_left'
+								},
+								{
+									line: 251,
+									kind: 'theorem',
+									name: 'ILC.representable'
+								},
+								{
+									line: 251,
+									kind: 'theorem',
+									name: 'representable'
+								}
+							]
+						}
+					],
+					dirs: []
+				},
 				{
 					name: '(root-logic-files)',
 					relPath: 'RequestProject',

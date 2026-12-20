@@ -31,7 +31,8 @@ const FOUNDATION_TARGETS = [
 	'Foundation/Propositional',
 	'Foundation/FirstOrder',
 	'Foundation/SecondOrder',
-	'Foundation/ProvabilityLogic'
+	'Foundation/ProvabilityLogic',
+	'Foundation/Zoo'
 ];
 
 const REPO_SPECS: RepoSpec[] = [
@@ -96,7 +97,9 @@ const REPO_SPECS: RepoSpec[] = [
 			'RequestProject/Logics/Formulas.lean',
 			'RequestProject/Logics/Calculi.lean',
 			'RequestProject/Logics/Translations.lean',
-			'RequestProject/Logics/Diagram.lean'
+			'RequestProject/Logics/Diagram.lean',
+			'RequestProject/Relevance',
+			'RequestProject/Semantics'
 		]
 	}
 ];
@@ -221,7 +224,7 @@ function scanRepo(spec: RepoSpec): RepoTree {
 	const remoteUrl = normalizeRemoteUrl(runGit(repoDir, ['remote', 'get-url', 'origin']));
 	const branch = runGit(repoDir, ['rev-parse', '--abbrev-ref', 'HEAD']) || 'detached';
 	const commit = runGit(repoDir, ['rev-parse', '--short=12', 'HEAD']) || 'unknown';
-	const totalLeanFiles = countAllLeanFiles(join(repoDir, spec.codeRoot));
+	const totalLeanFiles = countAllLeanFiles(repoDir);
 	const logicRoots: DirNode[] = [];
 	const standaloneFiles: FileEntry[] = [];
 
