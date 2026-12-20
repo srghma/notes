@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	"schemaVersion": 2,
-	"generatedAt": "2026-12-20T21:06:25.802Z",
+	"generatedAt": "2026-12-20T21:25:37.371Z",
 	"nodes": [
 		{
 			"id": "arith:𝗕𝚺0",
@@ -126,7 +126,7 @@ export default {
 				"Foundation",
 				"Foundation-pre-855"
 			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 does NOT apply: R₀ is not Δ₁ (beam-verified, Foundation v4.37.0).",
+			"sourceNote": "Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 applies in the literature (consistent r.e. theory interpreting Q; Gödel 1931), but the Lean incomplete theorem additionally needs [T.Δ₁] and [SoundOnHierarchy 𝚺 1] instances not provided for R₀ — beam check found no instance, which is not evidence that G1 does not apply.",
 			"kind": "theory"
 		},
 		{

@@ -1,12 +1,13 @@
 # Justfile for logic-projects
 
-# Full pipeline from clean repo: scan repos, rebuild zoo graph, validate, test, type-check, then dev server
+# Full pipeline from clean repo: scan repos, rebuild zoo graph, validate, test, type-check, generate relations table, then dev server
 dev:
     bun scripts/scan-trees.ts
     bun scripts/catalog-zoo-builder.ts
     bun scripts/validate-logic-catalog.ts
     bunx vitest run
     bun run check
+    bun scripts/relations-table.ts
     bun run dev
 
 # Run tests only
@@ -20,6 +21,10 @@ validate:
 # Rebuild the zoo graph from catalog
 zoo:
     bun scripts/catalog-zoo-builder.ts
+
+# Generate the relations table (relations-table.md)
+relations:
+    bun scripts/relations-table.ts
 
 # Type check
 check-types:

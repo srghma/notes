@@ -235,8 +235,7 @@ function scanRepo(spec: RepoSpec): RepoTree {
 	for (const target of spec.logicTargets) {
 		const absTarget = join(repoDir, target);
 		if (!existsSync(absTarget)) {
-			console.warn(`[warn] ${spec.id}: target missing (${target})`);
-			continue;
+			throw new Error(`[scan] ${spec.id}: target missing (${target}) → ${absTarget}`);
 		}
 		if (target.endsWith('.lean')) {
 			standaloneFiles.push(parseLeanFile(repoDir, absTarget));

@@ -281,8 +281,19 @@ export interface CatalogNode {
 	implementations: Implementation[];
 	/** Theory is essentially undecidable (interprets Q / has undecidable theoremhood). Verified. */
 	essentiallyUndecidable?: boolean;
-	/** Gödel's first incompleteness theorem applies (theory is r.e., consistent, interprets Q). */
-	g1Applicable?: boolean;
+	/**
+	 * Gödel's first incompleteness theorem applies (theory is r.e., consistent, interprets Q).
+	 * `true`/`false` = Lean-verified; 'literature-only'/'unverified' = no Lean instance decision.
+	 * A failed instance search is NOT evidence of `false`.
+	 */
+	g1Applicable?: boolean | 'literature-only' | 'unverified';
+	/**
+	 * Gödel's second incompleteness theorem applies (theory can formalize its own
+	 * provability and Con(T) is unprovable in T, given consistency).
+	 * `true`/`false` = Lean-verified; 'literature-only'/'unverified' = no Lean instance decision.
+	 * A failed instance search is NOT evidence of `false`.
+	 */
+	g2Applicable?: boolean | 'literature-only' | 'unverified';
 	notes?: string;
 }
 

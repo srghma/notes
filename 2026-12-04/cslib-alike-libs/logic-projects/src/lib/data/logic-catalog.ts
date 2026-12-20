@@ -225,9 +225,9 @@ export const catalog: LogicCatalog = {
 				}
 			],
 			essentiallyUndecidable: true,
-			g1Applicable: false,
+			g1Applicable: 'literature-only',
 			notes:
-				'Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 does NOT apply: R₀ is not Δ₁ (beam-verified, Foundation v4.37.0).'
+				'Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 applies in the literature (consistent r.e. theory interpreting Q; Gödel 1931), but the Lean incomplete theorem additionally needs [T.Δ₁] and [SoundOnHierarchy 𝚺 1] instances not provided for R₀ — beam check found no instance, which is not evidence that G1 does not apply.'
 		},
 		{
 			id: 'arith:𝗜𝗢𝗽𝗲𝗻',
