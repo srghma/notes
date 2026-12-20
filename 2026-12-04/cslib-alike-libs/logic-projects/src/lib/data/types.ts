@@ -159,6 +159,8 @@ export interface LogicZooPayload {
 	arithmeticRawEdges: LogicZooRawEdge[];
 	nodes: LogicZooNode[];
 	edges: LogicZooEdge[];
+	/** Unverified and rejected relations, for the audit view. Not shown by default. */
+	auditEdges?: LogicZooEdge[];
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

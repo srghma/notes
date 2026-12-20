@@ -13,11 +13,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import {
-	LEAN_PROJECTS_ROOT,
-	FOUNDATION_PRE_855_ROOT,
-	UNITY_LOGIC_REPO_ROOT
-} from '../src/config';
+import { LEAN_PROJECTS_ROOT, FOUNDATION_PRE_855_ROOT, UNITY_LOGIC_REPO_ROOT } from '../src/config';
 import {
 	isStrengthRelation,
 	type CatalogNode,
@@ -142,11 +138,7 @@ function checkImplementation(
 	}
 }
 
-function checkEvidence(
-	ev: EvidenceRef,
-	relationId: string,
-	issues: ValidationIssue[]
-): void {
+function checkEvidence(ev: EvidenceRef, relationId: string, issues: ValidationIssue[]): void {
 	const entry = getFileEntry(ev.repo, ev.file);
 	if (!entry.exists) {
 		issues.push({
@@ -307,10 +299,7 @@ function checkRelation(
 			// but theory→logic mixing is suspicious. Flag as warning.
 			const kindA = nodeA.kind;
 			const kindB = nodeB.kind;
-			if (
-				(kindA === 'theory' && kindB === 'logic') ||
-				(kindA === 'logic' && kindB === 'theory')
-			) {
+			if ((kindA === 'theory' && kindB === 'logic') || (kindA === 'logic' && kindB === 'theory')) {
 				issues.push({
 					severity: 'warning',
 					category: 'compatibility',
@@ -524,7 +513,7 @@ async function main() {
 		issues.push({
 			severity: 'info',
 			category: 'missing-evidence',
-			message: `${unverifiedRels.length}/${catalog.relations.length} relations have no evidence and are marked "unverified". None can appear in the default graph.`,
+			message: `${unverifiedRels.length}/${catalog.relations.length} relations have no evidence and are marked "unverified". None can appear in the default graph.`
 		});
 	}
 
@@ -610,7 +599,11 @@ async function main() {
 		console.log('─'.repeat(70));
 		for (const issue of categoryIssues) {
 			const icon = issue.severity === 'error' ? '❌' : issue.severity === 'warning' ? '⚠️' : 'ℹ️';
-			const ref = issue.relationId ? ` [${issue.relationId}]` : issue.nodeId ? ` [${issue.nodeId}]` : '';
+			const ref = issue.relationId
+				? ` [${issue.relationId}]`
+				: issue.nodeId
+					? ` [${issue.nodeId}]`
+					: '';
 			console.log(`  ${icon}${ref} ${issue.message}`);
 		}
 	}

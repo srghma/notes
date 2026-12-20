@@ -60,7 +60,7 @@ function inferNodeKind(id: string, label: string): NodeKind {
 		lower.includes('sigma') ||
 		lower.includes('rho') ||
 		lower.includes('tau') ||
-		lower.includes('q') && lower.includes('robinson')
+		(lower.includes('q') && lower.includes('robinson'))
 	)
 		return 'theory';
 	if (lower.includes('hoare') || lower.includes('wp') || lower.includes('calculus'))
@@ -75,11 +75,23 @@ function inferNodeKind(id: string, label: string): NodeKind {
 function inferLanguage(id: string): LanguageClass {
 	const lower = id.toLowerCase();
 	if (lower.includes('arith') || lower.startsWith('arith:')) return 'arithmetic';
-	if (lower.includes('fol') || lower.includes('ifol') || lower.includes('fo-')) return 'first-order';
-	if (lower.includes('sol') || lower.includes('mso') || lower.includes('s2s') || lower.includes('word'))
+	if (lower.includes('fol') || lower.includes('ifol') || lower.includes('fo-'))
+		return 'first-order';
+	if (
+		lower.includes('sol') ||
+		lower.includes('mso') ||
+		lower.includes('s2s') ||
+		lower.includes('word')
+	)
 		return 'second-order';
 	if (lower.includes('hol')) return 'higher-order';
-	if (lower.includes('modal') || lower.includes('alc') || lower.includes('hml') || lower.includes('btl') || lower.includes('prov:'))
+	if (
+		lower.includes('modal') ||
+		lower.includes('alc') ||
+		lower.includes('hml') ||
+		lower.includes('btl') ||
+		lower.includes('prov:')
+	)
 		return 'modal';
 	if (lower.includes('ltl') || lower.includes('temporal')) return 'temporal';
 	if (
@@ -91,10 +103,22 @@ function inferLanguage(id: string): LanguageClass {
 		lower.includes('linear')
 	)
 		return 'linear';
-	if (lower.includes('k3') || lower.includes('lp') || lower.includes('fde') || lower.includes('many'))
+	if (
+		lower.includes('k3') ||
+		lower.includes('lp') ||
+		lower.includes('fde') ||
+		lower.includes('many')
+	)
 		return 'many-valued';
-	if (lower.includes('hoare') || lower.includes('wp') || lower.includes('real-arith')) return 'program';
-	if (lower.includes('cpc') || lower.includes('ipc') || lower.includes('mpc') || lower.includes('qbf') || lower.includes('ile'))
+	if (lower.includes('hoare') || lower.includes('wp') || lower.includes('real-arith'))
+		return 'program';
+	if (
+		lower.includes('cpc') ||
+		lower.includes('ipc') ||
+		lower.includes('mpc') ||
+		lower.includes('qbf') ||
+		lower.includes('ile')
+	)
 		return 'propositional';
 	return 'other';
 }

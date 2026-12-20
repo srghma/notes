@@ -36,12 +36,14 @@ const QUARANTINE: Quarantine[] = [
 	// Wrong-kind strength relations (validator errors)
 	{
 		relationId: 'zoo-9',
-		reason: 'Boolean clones are operation algebras, not sublogics of CPC. Use algebraic-classification edge instead.',
+		reason:
+			'Boolean clones are operation algebras, not sublogics of CPC. Use algebraic-classification edge instead.',
 		auditRef: 'T3.2 zoo-9: wrong-kind'
 	},
 	{
 		relationId: 'zoo-10',
-		reason: 'Strength relation between two frameworks (boolean-clones → polymorphism). Use specialization edge.',
+		reason:
+			'Strength relation between two frameworks (boolean-clones → polymorphism). Use specialization edge.',
 		auditRef: 'T3.2 zoo-10: wrong-kind'
 	},
 	{
@@ -58,12 +60,14 @@ const QUARANTINE: Quarantine[] = [
 	// Wrong source/target system
 	{
 		relationId: 'zoo-2',
-		reason: 'Proved statement is LJm→INC conservativity, not MPC→ILE. Replace with il-ljm → inc (conservative-extension).',
+		reason:
+			'Proved statement is LJm→INC conservativity, not MPC→ILE. Replace with il-ljm → inc (conservative-extension).',
 		auditRef: 'T3.2 zoo-2: wrong source system'
 	},
 	{
 		relationId: 'zoo-6',
-		reason: 'Unity CLC is separate from LLK. Only CLLneg.T → ILLe translation exists. Use translation to ill-extended.',
+		reason:
+			'Unity CLC is separate from LLK. Only CLLneg.T → ILLe translation exists. Use translation to ill-extended.',
 		auditRef: 'T2.5/T3.2 zoo-6: wrong system'
 	},
 	{
@@ -80,14 +84,16 @@ const QUARANTINE: Quarantine[] = [
 	// Unsupported VPV edges
 	{
 		relationId: 'zoo-49',
-		reason: 'No formal relation between VPV and IΣ₀+Ω₁ found. KPT file explicitly disclaims PV/PV₁ connection.',
+		reason:
+			'No formal relation between VPV and IΣ₀+Ω₁ found. KPT file explicitly disclaims PV/PV₁ connection.',
 		auditRef: 'T2.3/T3.2 zoo-49: unsupported'
 	},
 
 	// Wrong-kind program logic edges
 	{
 		relationId: 'zoo-52',
-		reason: 'Hoare/WP assertions are arbitrary state predicates, not FOL formulas. Use assertion-language edge.',
+		reason:
+			'Hoare/WP assertions are arbitrary state predicates, not FOL formulas. Use assertion-language edge.',
 		auditRef: 'T3.2 zoo-52: wrong-kind'
 	},
 	{
@@ -99,12 +105,14 @@ const QUARANTINE: Quarantine[] = [
 	// Wrong-kind provability→arithmetic edges (should be provability-logic-of)
 	{
 		relationId: 'zoo-54',
-		reason: 'Proved relation is PL(PA) ≊ GL, not a plain translation. Use provability-logic-of edge.',
+		reason:
+			'Proved relation is PL(PA) ≊ GL, not a plain translation. Use provability-logic-of edge.',
 		auditRef: 'T3.2 zoo-54: wrong-kind'
 	},
 	{
 		relationId: 'zoo-55',
-		reason: 'Proved relation is PL(PA,TA) ≊ S, not S→TA translation. Use provability-logic-of edge.',
+		reason:
+			'Proved relation is PL(PA,TA) ≊ S, not S→TA translation. Use provability-logic-of edge.',
 		auditRef: 'T3.2 zoo-55: wrong-kind'
 	},
 	{
@@ -121,7 +129,8 @@ const QUARANTINE: Quarantine[] = [
 	// Unsupported cross-repo inclusions
 	{
 		relationId: 'zoo-18',
-		reason: 'No propositional-fragment theorem between IPC and IFOL found. Use fragment-of after adding embedding.',
+		reason:
+			'No propositional-fragment theorem between IPC and IFOL found. Use fragment-of after adding embedding.',
 		auditRef: 'T3.2 zoo-18: unsupported'
 	},
 	{
@@ -131,7 +140,8 @@ const QUARANTINE: Quarantine[] = [
 	},
 	{
 		relationId: 'zoo-20',
-		reason: 'Intuitionistic and classical FOL syntax are separate. Use axiomatic-extension only after bridge.',
+		reason:
+			'Intuitionistic and classical FOL syntax are separate. Use axiomatic-extension only after bridge.',
 		auditRef: 'T3.2 zoo-20: unsupported'
 	},
 	{
@@ -202,12 +212,14 @@ const QUARANTINE: Quarantine[] = [
 	// Wrong direction/kind arithmetic edges
 	{
 		relationId: 'zoo-48',
-		reason: 'EQ is a theory in arbitrary FOL language. Use "EQ formulated-in fol-classical", not FOL→EQ translation.',
+		reason:
+			'EQ is a theory in arbitrary FOL language. Use "EQ formulated-in fol-classical", not FOL→EQ translation.',
 		auditRef: 'T3.2 zoo-48: wrong direction/kind'
 	},
 	{
 		relationId: 'zoo-51',
-		reason: 'RealArithmetic is polynomial formulas, not full FOL ℝ. No Tarski–Seidenberg theorem found.',
+		reason:
+			'RealArithmetic is polynomial formulas, not full FOL ℝ. No Tarski–Seidenberg theorem found.',
 		auditRef: 'T3.2 zoo-51: wrong direction/unsupported'
 	},
 
@@ -231,7 +243,8 @@ const QUARANTINE: Quarantine[] = [
 	},
 	{
 		relationId: 'zoo-7',
-		reason: 'No K3-consequence→CPC inclusion theorem found. K3 has no tautologies but no bridge proved.',
+		reason:
+			'No K3-consequence→CPC inclusion theorem found. K3 has no tautologies but no bridge proved.',
 		auditRef: 'T3.2 zoo-7: unsupported'
 	},
 	{
@@ -256,17 +269,20 @@ const QUARANTINE: Quarantine[] = [
 	},
 	{
 		relationId: 'zoo-23',
-		reason: 'ESO→SO and SO→SO(LFP) proved, not FO(LFP/TC)→SOL directly. Add definability translation.',
+		reason:
+			'ESO→SO and SO→SO(LFP) proved, not FO(LFP/TC)→SOL directly. Add definability translation.',
 		auditRef: 'T3.2 zoo-23: unsupported as drawn'
 	},
 	{
 		relationId: 'zoo-30',
-		reason: 'No CPC inclusion theorem for modal logic found. Use K-over-CPC axiomatic-extension after adding one.',
+		reason:
+			'No CPC inclusion theorem for modal logic found. Use K-over-CPC axiomatic-extension after adding one.',
 		auditRef: 'T3.2 zoo-30: unsupported'
 	},
 	{
 		relationId: 'zoo-33',
-		reason: 'BTL proposition is alias of modal proposition. Direction is reversed: use BTL→modal specialization.',
+		reason:
+			'BTL proposition is alias of modal proposition. Direction is reversed: use BTL→modal specialization.',
 		auditRef: 'T3.2 zoo-33: wrong direction'
 	}
 ];
@@ -285,207 +301,387 @@ const ARITHMETIC_EVIDENCE: ArithmeticEvidence[] = [
 	{
 		relationId: 'arith-0',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 24 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 24
+			}
 		]
 	},
 	{
 		relationId: 'arith-1',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 30 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 30
+			}
 		]
 	},
 	{
 		relationId: 'arith-2',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 22 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 22
+			}
 		]
 	},
 	{
 		relationId: 'arith-3',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 28 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 28
+			}
 		]
 	},
 	{
 		relationId: 'arith-4',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 20 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 20
+			}
 		]
 	},
 	{
 		relationId: 'arith-5',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean', declaration: '', line: 74 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean',
+				declaration: '',
+				line: 74
+			}
 		]
 	},
 	{
 		relationId: 'arith-6',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/R0/Basic.lean', declaration: '', line: 34 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/R0/Basic.lean',
+				declaration: '',
+				line: 34
+			}
 		]
 	},
 	{
 		relationId: 'arith-7',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean', declaration: '', line: 749 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+				declaration: '',
+				line: 749
+			}
 		]
 	},
 	{
 		relationId: 'arith-8',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 58 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 58
+			}
 		]
 	},
 	{
 		relationId: 'arith-9',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Schema/DeltaInduction.lean', declaration: '', line: 104 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Schema/DeltaInduction.lean',
+				declaration: '',
+				line: 104
+			}
 		]
 	},
 	{
 		relationId: 'arith-10',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 56 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 56
+			}
 		]
 	},
 	{
 		relationId: 'arith-11',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 38 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 38
+			}
 		]
 	},
 	{
 		relationId: 'arith-12',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 60 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 60
+			}
 		]
 	},
 	{
 		relationId: 'arith-13',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 52 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 52
+			}
 		]
 	},
 	{
 		relationId: 'arith-14',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 32 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 32
+			}
 		]
 	},
 	{
 		relationId: 'arith-15',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean', declaration: '', line: 153 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean',
+				declaration: '',
+				line: 153
+			}
 		]
 	},
 	{
 		relationId: 'arith-16',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean', declaration: '', line: 71 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean',
+				declaration: '',
+				line: 71
+			}
 		]
 	},
 	{
 		relationId: 'arith-17',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 54 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 54
+			}
 		]
 	},
 	{
 		relationId: 'arith-18',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 34 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 34
+			}
 		]
 	},
 	{
 		relationId: 'arith-19',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 36 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 36
+			}
 		]
 	},
 	{
 		relationId: 'arith-20',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 15 },
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Second.lean', declaration: '', line: 35 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+				declaration: '',
+				line: 15
+			},
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Incompleteness/Second.lean',
+				declaration: '',
+				line: 35
+			}
 		]
 	},
 	{
 		relationId: 'arith-21',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 19 },
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Second.lean', declaration: '', line: 40 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+				declaration: '',
+				line: 19
+			},
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Incompleteness/Second.lean',
+				declaration: '',
+				line: 40
+			}
 		]
 	},
 	{
 		relationId: 'arith-22',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 17 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+				declaration: '',
+				line: 17
+			}
 		]
 	},
 	{
 		relationId: 'arith-23',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 42 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 42
+			}
 		]
 	},
 	{
 		relationId: 'arith-24',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 40 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 40
+			}
 		]
 	},
 	{
 		relationId: 'arith-25',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 44 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+				declaration: '',
+				line: 44
+			}
 		]
 	},
 	{
 		relationId: 'arith-26',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 21 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+				declaration: '',
+				line: 21
+			}
 		]
 	},
 	{
 		relationId: 'arith-27',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 25 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+				declaration: '',
+				line: 25
+			}
 		]
 	},
 	{
 		relationId: 'arith-28',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 27 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+				declaration: '',
+				line: 27
+			}
 		]
 	},
 	{
 		relationId: 'arith-29',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 23 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+				declaration: '',
+				line: 23
+			}
 		]
 	},
 	{
 		relationId: 'arith-30',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean', declaration: '', line: 286 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+				declaration: '',
+				line: 286
+			}
 		]
 	},
 	{
 		relationId: 'arith-31',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/PeanoMinus/Basic.lean', declaration: '', line: 576 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/PeanoMinus/Basic.lean',
+				declaration: '',
+				line: 576
+			}
 		]
 	},
 	{
 		relationId: 'arith-32',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean', declaration: '', line: 111 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean',
+				declaration: '',
+				line: 111
+			}
 		]
 	},
 	{
 		relationId: 'arith-33',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean', declaration: '', line: 117 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean',
+				declaration: '',
+				line: 117
+			}
 		]
 	}
 ];
@@ -499,33 +695,63 @@ const PROVABILITY_EVIDENCE: ArithmeticEvidence[] = [
 	{
 		relationId: 'zoo-42',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/Example.lean', declaration: '', line: 31 },
-			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/GLPlusBoxBot/Basic.lean', declaration: '', line: 54 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/ProvabilityLogic/Example.lean',
+				declaration: '',
+				line: 31
+			},
+			{
+				repo: 'Foundation',
+				file: 'Foundation/ProvabilityLogic/GLPlusBoxBot/Basic.lean',
+				declaration: '',
+				line: 54
+			}
 		]
 	},
 	{
 		relationId: 'zoo-43',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/Example.lean', declaration: '', line: 43 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/ProvabilityLogic/Example.lean',
+				declaration: '',
+				line: 43
+			}
 		]
 	},
 	{
 		relationId: 'zoo-44',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/Example.lean', declaration: '', line: 51 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/ProvabilityLogic/Example.lean',
+				declaration: '',
+				line: 51
+			}
 		]
 	},
 	// Non-strict only — strictness requires [Inhabited α]
 	{
 		relationId: 'zoo-45',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/A/Basic.lean', declaration: '', line: 107 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/ProvabilityLogic/A/Basic.lean',
+				declaration: '',
+				line: 107
+			}
 		]
 	},
 	{
 		relationId: 'zoo-46',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/D/Basic.lean', declaration: '', line: 38 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/ProvabilityLogic/D/Basic.lean',
+				declaration: '',
+				line: 38
+			}
 		]
 	}
 ];
@@ -557,31 +783,56 @@ const UNITY_EVIDENCE: ArithmeticEvidence[] = [
 	{
 		relationId: 'zoo-13',
 		evidence: [
-			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'IL.girard', line: 99 }
+			{
+				repo: 'unity-of-logic',
+				file: 'RequestProject/Logics/Translations.lean',
+				declaration: 'IL.girard',
+				line: 99
+			}
 		]
 	},
 	{
 		relationId: 'zoo-14',
 		evidence: [
-			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'ILe.T', line: 75 }
+			{
+				repo: 'unity-of-logic',
+				file: 'RequestProject/Logics/Translations.lean',
+				declaration: 'ILe.T',
+				line: 75
+			}
 		]
 	},
 	{
 		relationId: 'zoo-15',
 		evidence: [
-			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'CLLneg.T', line: 129 }
+			{
+				repo: 'unity-of-logic',
+				file: 'RequestProject/Logics/Translations.lean',
+				declaration: 'CLLneg.T',
+				line: 129
+			}
 		]
 	},
 	{
 		relationId: 'zoo-16',
 		evidence: [
-			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'CL.Twn', line: 142 }
+			{
+				repo: 'unity-of-logic',
+				file: 'RequestProject/Logics/Translations.lean',
+				declaration: 'CL.Twn',
+				line: 142
+			}
 		]
 	},
 	{
 		relationId: 'zoo-17',
 		evidence: [
-			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'CL.Tbang', line: 88 }
+			{
+				repo: 'unity-of-logic',
+				file: 'RequestProject/Logics/Translations.lean',
+				declaration: 'CL.Tbang',
+				line: 88
+			}
 		]
 	}
 ];
@@ -592,36 +843,47 @@ const CORRECTION_EVIDENCE: ArithmeticEvidence[] = [
 	{
 		relationId: 'zoo-0',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/Propositional/Hilbert/Basic.lean', declaration: '', line: 89 }
+			{
+				repo: 'Foundation',
+				file: 'Foundation/Propositional/Hilbert/Basic.lean',
+				declaration: '',
+				line: 89
+			}
 		]
 	},
 	// zoo-1: ipc → cpc non-strict
 	{
 		relationId: 'zoo-1',
 		evidence: [
-			{ repo: 'Foundation', file: 'Foundation/Propositional/Hilbert/Basic.lean', declaration: '', line: 89 },
+			{
+				repo: 'Foundation',
+				file: 'Foundation/Propositional/Hilbert/Basic.lean',
+				declaration: '',
+				line: 89
+			},
 			{ repo: 'cslib', file: 'Cslib/Logics/Propositional/Defs.lean', declaration: '', line: 91 }
 		]
 	},
 	// zoo-31: alc → modal specialization
 	{
 		relationId: 'zoo-31',
-		evidence: [
-			{ repo: 'alc', file: 'Alc/Basic.lean', declaration: '', line: 14 }
-		]
+		evidence: [{ repo: 'alc', file: 'Alc/Basic.lean', declaration: '', line: 14 }]
 	},
 	// zoo-32: hml → modal specialization
 	{
 		relationId: 'zoo-32',
-		evidence: [
-			{ repo: 'cslib', file: 'Cslib/Logics/HML/Basic.lean', declaration: '', line: 68 }
-		]
+		evidence: [{ repo: 'cslib', file: 'Cslib/Logics/HML/Basic.lean', declaration: '', line: 68 }]
 	},
 	// zoo-3: ill → ille translation (ILL.embed)
 	{
 		relationId: 'zoo-3',
 		evidence: [
-			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'ILL.embed', line: 50 }
+			{
+				repo: 'unity-of-logic',
+				file: 'RequestProject/Logics/Translations.lean',
+				declaration: 'ILL.embed',
+				line: 50
+			}
 		]
 	}
 ];
@@ -1050,24 +1312,25 @@ const CURATED_NODE_IMPLS: Record<string, Implementation[]> = {
 			status: 'verified'
 		}
 	],
-	'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)': [
-		{
-			repo: 'Foundation',
-			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
-			declaration: '_root_.FFL.FirstOrder.Theory.Con',
-			line: 64,
-			status: 'verified',
-			note: 'Iterated Con/Incon extension, built from Con and Incon abbreviations'
-		},
-		{
-			repo: 'Foundation-pre-855',
-			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
-			declaration: '_root_.LO.FirstOrder.Theory.Con',
-			line: 61,
-			status: 'verified',
-			note: 'Iterated Con/Incon extension, built from Con and Incon abbreviations'
-		}
-	],
+	'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)':
+		[
+			{
+				repo: 'Foundation',
+				file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+				declaration: '_root_.FFL.FirstOrder.Theory.Con',
+				line: 64,
+				status: 'verified',
+				note: 'Iterated Con/Incon extension, built from Con and Incon abbreviations'
+			},
+			{
+				repo: 'Foundation-pre-855',
+				file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+				declaration: '_root_.LO.FirstOrder.Theory.Con',
+				line: 61,
+				status: 'verified',
+				note: 'Iterated Con/Incon extension, built from Con and Incon abbreviations'
+			}
+		],
 
 	// ─────────────────────────────────────────────────────────────────────────
 	// Non-arithmetic nodes: cpc, ipc, ifol, fol-classical
@@ -1076,62 +1339,338 @@ const CURATED_NODE_IMPLS: Record<string, Implementation[]> = {
 	// pre-855 ifol Formula/Deduction implementations.
 	// ─────────────────────────────────────────────────────────────────────────
 
-	'cpc': [
-		{ repo: 'CSwL', file: 'CSwL/Logic/PL.lean', declaration: 'Formula', line: 53, status: 'pedagogical' },
-		{ repo: 'CSwL', file: 'CSwL/Logic/Proof.lean', declaration: 'double', line: 56, status: 'pedagogical' },
-		{ repo: 'Foundation', file: 'Foundation/Propositional/Formula/Basic.lean', declaration: 'Formula', line: 13, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/Propositional/Entailment/Cl.lean', declaration: 'DNE', line: 11, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/Propositional/Hilbert/Basic.lean', declaration: 'Hilbert.Proof', line: 35, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/Propositional/LK/Basic.lean', declaration: 'LK.Derivation', line: 12, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/Propositional/Boolean/Tait.lean', declaration: 'consistentTheory', line: 64, status: 'verified' },
-		{ repo: 'cslib', file: 'Cslib/Logics/Propositional/Defs.lean', declaration: 'Proposition', line: 43, status: 'verified' },
-		{ repo: 'cslib', file: 'Cslib/Logics/Propositional/NaturalDeduction/Basic.lean', declaration: 'Derivation', line: 93, status: 'verified' },
-		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/Propositional/Semantics.lean', declaration: 'eval', line: 47, status: 'verified' },
-		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/Propositional/CNF.lean', declaration: 'CNF', line: 67, status: 'verified' },
-		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/Propositional/DNF.lean', declaration: 'DNF', line: 50, status: 'verified' },
-		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Formula/Basic.lean', declaration: 'Formula', line: 13, status: 'verified' },
-		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Entailment/Cl.lean', declaration: 'DNE', line: 11, status: 'verified' },
-		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Hilbert/Basic.lean', declaration: 'HilbertProof', line: 35, status: 'verified' },
-		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Boolean/Tait.lean', declaration: 'consistentTheory', line: 64, status: 'verified' },
-		{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Formulas.lean', declaration: 'CL.Formula', line: 40, status: 'verified' },
-		{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Calculi.lean', declaration: 'LK', line: 57, status: 'verified' }
+	cpc: [
+		{
+			repo: 'CSwL',
+			file: 'CSwL/Logic/PL.lean',
+			declaration: 'Formula',
+			line: 53,
+			status: 'pedagogical'
+		},
+		{
+			repo: 'CSwL',
+			file: 'CSwL/Logic/Proof.lean',
+			declaration: 'double',
+			line: 56,
+			status: 'pedagogical'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/Propositional/Formula/Basic.lean',
+			declaration: 'Formula',
+			line: 13,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/Propositional/Entailment/Cl.lean',
+			declaration: 'DNE',
+			line: 11,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/Propositional/Hilbert/Basic.lean',
+			declaration: 'Hilbert.Proof',
+			line: 35,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/Propositional/LK/Basic.lean',
+			declaration: 'LK.Derivation',
+			line: 12,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/Propositional/Boolean/Tait.lean',
+			declaration: 'consistentTheory',
+			line: 64,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib',
+			file: 'Cslib/Logics/Propositional/Defs.lean',
+			declaration: 'Proposition',
+			line: 43,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib',
+			file: 'Cslib/Logics/Propositional/NaturalDeduction/Basic.lean',
+			declaration: 'Derivation',
+			line: 93,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib-frontier',
+			file: 'CslibFrontier/Logics/Propositional/Semantics.lean',
+			declaration: 'eval',
+			line: 47,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib-frontier',
+			file: 'CslibFrontier/Logics/Propositional/CNF.lean',
+			declaration: 'CNF',
+			line: 67,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib-frontier',
+			file: 'CslibFrontier/Logics/Propositional/DNF.lean',
+			declaration: 'DNF',
+			line: 50,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/Propositional/Formula/Basic.lean',
+			declaration: 'Formula',
+			line: 13,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/Propositional/Entailment/Cl.lean',
+			declaration: 'DNE',
+			line: 11,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/Propositional/Hilbert/Basic.lean',
+			declaration: 'HilbertProof',
+			line: 35,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/Propositional/Boolean/Tait.lean',
+			declaration: 'consistentTheory',
+			line: 64,
+			status: 'verified'
+		},
+		{
+			repo: 'unity-of-logic',
+			file: 'RequestProject/Logics/Formulas.lean',
+			declaration: 'CL.Formula',
+			line: 40,
+			status: 'verified'
+		},
+		{
+			repo: 'unity-of-logic',
+			file: 'RequestProject/Logics/Calculi.lean',
+			declaration: 'LK',
+			line: 57,
+			status: 'verified'
+		}
 	],
 
-	'ipc': [
-		{ repo: 'Foundation', file: 'Foundation/Propositional/Entailment/Int.lean', declaration: 'Int', line: 64, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/Propositional/Heyting/Semantics.lean', declaration: 'Heyting.Model', line: 43, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/Propositional/Dialectica/Basic.lean', declaration: 'Realizable', line: 40, status: 'verified' },
-		{ repo: 'cslib', file: 'Cslib/Logics/Propositional/Defs.lean', declaration: 'IPL', line: 91, status: 'verified' },
-		{ repo: 'cslib', file: 'Cslib/Logics/Propositional/NaturalDeduction/Basic.lean', declaration: 'Derivation', line: 93, status: 'verified' },
-		{ repo: 'cslib-frontier', file: 'CslibFrontier/Foundations/Logic/IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean', declaration: 'IPCProvable', line: 188, status: 'verified' },
-		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/Propositional/Semantics.lean', declaration: 'eval', line: 47, status: 'verified' },
-		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Entailment/Int.lean', declaration: 'Int', line: 71, status: 'verified' },
-		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Heyting/Semantics.lean', declaration: 'HeytingSemantics', line: 40, status: 'verified' },
-		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Dialectica/Basic.lean', declaration: 'Realizable', line: 38, status: 'verified' },
-		{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Formulas.lean', declaration: 'IL.Formula', line: 59, status: 'verified' },
-		{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Calculi.lean', declaration: 'LJ', line: 92, status: 'verified' }
+	ipc: [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/Propositional/Entailment/Int.lean',
+			declaration: 'Int',
+			line: 64,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/Propositional/Heyting/Semantics.lean',
+			declaration: 'Heyting.Model',
+			line: 43,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/Propositional/Dialectica/Basic.lean',
+			declaration: 'Realizable',
+			line: 40,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib',
+			file: 'Cslib/Logics/Propositional/Defs.lean',
+			declaration: 'IPL',
+			line: 91,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib',
+			file: 'Cslib/Logics/Propositional/NaturalDeduction/Basic.lean',
+			declaration: 'Derivation',
+			line: 93,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib-frontier',
+			file: 'CslibFrontier/Foundations/Logic/IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean',
+			declaration: 'IPCProvable',
+			line: 188,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib-frontier',
+			file: 'CslibFrontier/Logics/Propositional/Semantics.lean',
+			declaration: 'eval',
+			line: 47,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/Propositional/Entailment/Int.lean',
+			declaration: 'Int',
+			line: 71,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/Propositional/Heyting/Semantics.lean',
+			declaration: 'HeytingSemantics',
+			line: 40,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/Propositional/Dialectica/Basic.lean',
+			declaration: 'Realizable',
+			line: 38,
+			status: 'verified'
+		},
+		{
+			repo: 'unity-of-logic',
+			file: 'RequestProject/Logics/Formulas.lean',
+			declaration: 'IL.Formula',
+			line: 59,
+			status: 'verified'
+		},
+		{
+			repo: 'unity-of-logic',
+			file: 'RequestProject/Logics/Calculi.lean',
+			declaration: 'LJ',
+			line: 92,
+			status: 'verified'
+		}
 	],
 
-	'ifol': [
-		{ repo: 'Foundation', file: 'Foundation/FirstOrder/Syntax/Intuitionistic/Formula.lean', declaration: 'Semiformulaᵢ', line: 20, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/FirstOrder/LJ/Basic.lean', declaration: 'Derivation', line: 46, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/FirstOrder/Kripke/Intuitionistic.lean', declaration: 'Kripke.Mod', line: 295, status: 'verified' },
-		{ repo: 'Foundation-pre-855', file: 'Foundation/FirstOrder/Intuitionistic/Formula.lean', declaration: 'Semiformulaᵢ', line: 18, status: 'verified' },
-		{ repo: 'Foundation-pre-855', file: 'Foundation/FirstOrder/Intuitionistic/Deduction.lean', declaration: 'Intuitionistic', line: 41, status: 'verified' },
-		{ repo: 'Foundation-pre-855', file: 'Foundation/FirstOrder/Kripke/Intuitionistic.lean', declaration: 'IntKripke', line: 262, status: 'verified' }
+	ifol: [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Syntax/Intuitionistic/Formula.lean',
+			declaration: 'Semiformulaᵢ',
+			line: 20,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/LJ/Basic.lean',
+			declaration: 'Derivation',
+			line: 46,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Kripke/Intuitionistic.lean',
+			declaration: 'Kripke.Mod',
+			line: 295,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Intuitionistic/Formula.lean',
+			declaration: 'Semiformulaᵢ',
+			line: 18,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Intuitionistic/Deduction.lean',
+			declaration: 'Intuitionistic',
+			line: 41,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Kripke/Intuitionistic.lean',
+			declaration: 'IntKripke',
+			line: 262,
+			status: 'verified'
+		}
 	],
 
 	'fol-classical': [
-		{ repo: 'CSwL', file: 'CSwL/Logic/FOL.lean', declaration: 'Variable', line: 45, status: 'pedagogical' },
-		{ repo: 'CSwL', file: 'CSwL/ModelChecking.lean', declaration: 'DET', line: 101, status: 'pedagogical' },
-		{ repo: 'Foundation', file: 'Foundation/FirstOrder/Syntax/Classical/Formula.lean', declaration: 'Semiformula', line: 28, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/FirstOrder/LK/Basic.lean', declaration: 'LK.Derivation', line: 60, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/FirstOrder/Tarski/Model.lean', declaration: 'Model', line: 15, status: 'verified' },
-		{ repo: 'Foundation', file: 'Foundation/FirstOrder/Kripke/Classical.lean', declaration: 'WeaklyForces', line: 21, status: 'verified' },
-		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/FirstOrder/Basic.lean', declaration: 'atVar', line: 93, status: 'verified' },
-		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/FirstOrder/EhrenfeuchtFraisse/Basic.lean', declaration: 'PartialIso', line: 87, status: 'verified' },
-		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/FirstOrder/Locality/Gaifman.lean', declaration: 'gaifmanGraph', line: 83, status: 'verified' },
-		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/FirstOrder/Trakhtenbrot/Sentence.lean', declaration: 'singleRel', line: 107, status: 'verified' }
+		{
+			repo: 'CSwL',
+			file: 'CSwL/Logic/FOL.lean',
+			declaration: 'Variable',
+			line: 45,
+			status: 'pedagogical'
+		},
+		{
+			repo: 'CSwL',
+			file: 'CSwL/ModelChecking.lean',
+			declaration: 'DET',
+			line: 101,
+			status: 'pedagogical'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Syntax/Classical/Formula.lean',
+			declaration: 'Semiformula',
+			line: 28,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/LK/Basic.lean',
+			declaration: 'LK.Derivation',
+			line: 60,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Tarski/Model.lean',
+			declaration: 'Model',
+			line: 15,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Kripke/Classical.lean',
+			declaration: 'WeaklyForces',
+			line: 21,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib-frontier',
+			file: 'CslibFrontier/Logics/FirstOrder/Basic.lean',
+			declaration: 'atVar',
+			line: 93,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib-frontier',
+			file: 'CslibFrontier/Logics/FirstOrder/EhrenfeuchtFraisse/Basic.lean',
+			declaration: 'PartialIso',
+			line: 87,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib-frontier',
+			file: 'CslibFrontier/Logics/FirstOrder/Locality/Gaifman.lean',
+			declaration: 'gaifmanGraph',
+			line: 83,
+			status: 'verified'
+		},
+		{
+			repo: 'cslib-frontier',
+			file: 'CslibFrontier/Logics/FirstOrder/Trakhtenbrot/Sentence.lean',
+			declaration: 'singleRel',
+			line: 107,
+			status: 'verified'
+		}
 	]
 };
 
@@ -1142,7 +1681,12 @@ const CURATED_NODE_IMPLS: Record<string, Implementation[]> = {
 function applyCorrections(base: LogicCatalog): LogicCatalog {
 	const quarantineMap = new Map(QUARANTINE.map((q) => [q.relationId, q]));
 	const evidenceMap = new Map<string, EvidenceRef[]>();
-	for (const item of [...ARITHMETIC_EVIDENCE, ...PROVABILITY_EVIDENCE, ...UNITY_EVIDENCE, ...CORRECTION_EVIDENCE]) {
+	for (const item of [
+		...ARITHMETIC_EVIDENCE,
+		...PROVABILITY_EVIDENCE,
+		...UNITY_EVIDENCE,
+		...CORRECTION_EVIDENCE
+	]) {
 		evidenceMap.set(item.relationId, item.evidence);
 	}
 
@@ -1229,4 +1773,6 @@ const verifiedCount = catalog.relations.filter((r) => r.status === 'verified').l
 const unverifiedCount = catalog.relations.filter((r) => r.status === 'unverified').length;
 
 console.log(`[catalog] ${catalog.nodes.length} nodes, ${catalog.relations.length} relations`);
-console.log(`[catalog] verified=${verifiedCount} unverified=${unverifiedCount} rejected=${rejectedCount}`);
+console.log(
+	`[catalog] verified=${verifiedCount} unverified=${unverifiedCount} rejected=${rejectedCount}`
+);
