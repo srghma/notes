@@ -3261,6 +3261,132 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	];
 	nodes.push(...missingSystemNodes3);
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// Missing systems batch (part 4): unity semantics, Foundation calculi, tooling
+	// (audit T1.2)
+	// ─────────────────────────────────────────────────────────────────────────
+
+	const missingSystemNodes4: CatalogNode[] = [
+		// Unity semantics
+		{
+			id: 'okada',
+			label: 'Okada Algebras',
+			subtitle: 'Okada closed-set algebras (unity)',
+			kind: 'semantics',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Semantics/Okada.lean',
+					declaration: 'Sys',
+					line: 25,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — unity-okada'
+		},
+		{
+			id: 'thin-polycategory',
+			label: 'Thin Polycategories',
+			subtitle: 'Thin polycategories and coloured operads (unity)',
+			kind: 'framework',
+			language: 'other',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Semantics/Polycategory.lean',
+					declaration: 'ThinPolycategory',
+					line: 31,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — unity-thin-polycategory'
+		},
+		// Foundation calculi
+		{
+			id: 'tait',
+			label: 'Tait Calculus',
+			subtitle: 'Tait-style classical propositional calculus (Foundation)',
+			kind: 'calculus',
+			language: 'propositional',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/Propositional/Boolean/Tait.lean',
+					declaration: 'consistentTheory',
+					line: 64,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-tait'
+		},
+		{
+			id: 'dialectica',
+			label: 'Dialectica',
+			subtitle: 'Dialectica witnesses/counters (Foundation)',
+			kind: 'semantics',
+			language: 'propositional',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/Propositional/Dialectica/Basic.lean',
+					declaration: 'Player',
+					line: 17,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-dialectica'
+		},
+		{
+			id: 'fol-interpretation',
+			label: 'FO Interpretation',
+			subtitle: 'Direct/mutual first-order interpretations (Foundation)',
+			kind: 'framework',
+			language: 'first-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/LK/Interpretation.lean',
+					declaration: 'DirectTranslation',
+					line: 15,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-fol-interpretation'
+		},
+		// Tooling
+		{
+			id: 'zoo-tooling',
+			label: 'Zoo Tooling',
+			subtitle: 'Arithmetic/provability zoo generation (Foundation)',
+			kind: 'tool',
+			language: 'arithmetic',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Zoo/Basic.lean',
+					declaration: 'EdgeType',
+					line: 23,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-zoo-tooling'
+		}
+	];
+	nodes.push(...missingSystemNodes4);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);

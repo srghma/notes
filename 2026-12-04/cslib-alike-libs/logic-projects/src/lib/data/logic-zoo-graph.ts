@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:32:20.846Z',
+	generatedAt: '2026-12-20T15:33:11.727Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -1173,6 +1173,60 @@ export default {
 			cluster: 'arithmetic',
 			repos: ['cslib-frontier'],
 			sourceNote: 'Added from audit T1.2 — frontier-sql'
+		},
+		{
+			id: 'okada',
+			label: 'Okada Algebras',
+			subtitle: 'Okada closed-set algebras (unity)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-okada'
+		},
+		{
+			id: 'thin-polycategory',
+			label: 'Thin Polycategories',
+			subtitle: 'Thin polycategories and coloured operads (unity)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-thin-polycategory'
+		},
+		{
+			id: 'tait',
+			label: 'Tait Calculus',
+			subtitle: 'Tait-style classical propositional calculus (Foundation)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-tait'
+		},
+		{
+			id: 'dialectica',
+			label: 'Dialectica',
+			subtitle: 'Dialectica witnesses/counters (Foundation)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-dialectica'
+		},
+		{
+			id: 'fol-interpretation',
+			label: 'FO Interpretation',
+			subtitle: 'Direct/mutual first-order interpretations (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-fol-interpretation'
+		},
+		{
+			id: 'zoo-tooling',
+			label: 'Zoo Tooling',
+			subtitle: 'Arithmetic/provability zoo generation (Foundation)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-zoo-tooling'
 		}
 	],
 	edges: [
