@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Layers, FolderTree, GitBranch, Code2, ExternalLink, RefreshCw } from '@lucide/svelte';
-	import rawTreeData from '#lib/data/projects-with-logics-dirs-and-files.json';
-	import rawInfoData from '#lib/data/projects-with-logics-dirs-and-files-info.json';
+	import rawTreeData from '#lib/data/projects-with-logics-dirs-and-files';
+	import rawInfoData from '#lib/data/projects-with-logics-dirs-and-files-info';
 	import type {
 		LinkMode,
 		LogicFamilyInfo,
@@ -48,7 +48,8 @@
 					</h1>
 					<p class="mt-1 text-sm text-zinc-400">
 						Cross-repository comparison of implemented logics, core grammars/datastructures, and
-						architectural differences across 6 Lean projects ({totalLogicFiles} logic files out of
+						architectural differences across 8 repository snapshots ({totalLogicFiles} logic files out
+						of
 						{totalLeanFiles.toLocaleString()} total).
 					</p>
 				</div>
@@ -71,14 +72,14 @@
 					</button>
 					<button
 						type="button"
-						onclick={() => (linkMode = 'vscode')}
+						onclick={() => (linkMode = 'antigravity')}
 						class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors {linkMode ===
-						'vscode'
+						'antigravity'
 							? 'bg-indigo-600 text-white'
 							: 'text-zinc-400 hover:text-zinc-200'}"
 					>
 						<Code2 class="h-3 w-3" />
-						VS Code local
+						Antigravity IDE local
 					</button>
 				</div>
 			</div>
@@ -128,6 +129,10 @@
 						bun run scripts/scan-trees.ts
 					</code>
 					<span>· {treeData.generatedAt.slice(0, 10)}</span>
+					<span>
+						· HOL: {treeData.holSearch.matches.length} explicit match(es) / {treeData.holSearch.searchedFileCount.toLocaleString()}
+						source files
+					</span>
 				</div>
 			</div>
 		</div>

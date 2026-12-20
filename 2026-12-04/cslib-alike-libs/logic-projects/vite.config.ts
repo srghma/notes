@@ -1,10 +1,12 @@
+import { precompile } from '@ark/aot/unplugin';
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig({
 	plugins: [
+		precompile.vite(),
 		tailwindcss(),
 		sveltekit({
 			compilerOptions: {

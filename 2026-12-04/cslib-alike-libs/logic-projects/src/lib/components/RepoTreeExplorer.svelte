@@ -7,7 +7,7 @@
 		RepoId,
 		ScannedProjectsPayload
 	} from '#lib/data/types';
-	import { REPO_ORDER, buildFileHref } from '#lib/utils/links';
+	import { REPO_ORDER, REPO_LABELS, buildFileHref, handleLocalLinkClick } from '#lib/utils/links';
 
 	interface Props {
 		treeData: ScannedProjectsPayload;
@@ -68,6 +68,7 @@
 					<div class="flex flex-wrap items-center justify-between gap-2">
 						<a
 							href={buildFileHref(currentRepo, file.relPath, file.decls[0]?.line ?? 1, linkMode)}
+							onclick={(event) => handleLocalLinkClick(event, linkMode)}
 							target={linkMode === 'github' ? '_blank' : undefined}
 							rel={linkMode === 'github' ? 'noreferrer' : undefined}
 							class="inline-flex items-center gap-1.5 font-mono text-xs text-indigo-300 hover:text-indigo-200"
@@ -93,6 +94,7 @@
 							{#each file.decls.slice(0, 8) as d (`${d.line}:${d.name}`)}
 								<a
 									href={buildFileHref(currentRepo, file.relPath, d.line, linkMode)}
+									onclick={(event) => handleLocalLinkClick(event, linkMode)}
 									target={linkMode === 'github' ? '_blank' : undefined}
 									rel={linkMode === 'github' ? 'noreferrer' : undefined}
 									class="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300 hover:border-indigo-500/60 hover:text-indigo-200"
@@ -125,7 +127,7 @@
 					? 'border-indigo-500 bg-indigo-950/50 text-indigo-200'
 					: 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200'}"
 			>
-				{repoId}
+				{REPO_LABELS[repoId]}
 				{#if repo}
 					<span class="ml-1 text-[10px] opacity-75">({repo.logicFileCount})</span>
 				{/if}

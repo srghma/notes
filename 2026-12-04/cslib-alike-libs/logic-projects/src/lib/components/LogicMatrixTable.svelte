@@ -17,7 +17,12 @@
 		RepoLogicCell,
 		ScannedProjectsPayload
 	} from '#lib/data/types';
-	import { REPO_ORDER, buildGrammarHref } from '#lib/utils/links';
+	import {
+		handleLocalLinkClick,
+		REPO_LABELS,
+		REPO_ORDER,
+		buildGrammarHref
+	} from '#lib/utils/links';
 
 	interface Props {
 		logics: LogicFamilyInfo[];
@@ -32,7 +37,23 @@
 	let search = $state('');
 	let selectedCategory = $state<string>('all');
 	let onlyOverlapping = $state(false);
-	let onlyLinear = $state(false);
+	let hiddenRepos = $state<RepoId[]>([]);
+	let hideDescription = $state(false);
+
+	const visibleRepos = $derived(REPO_ORDER.filter((id) => !hiddenRepos.includes(id)));
+
+	function toggleRepoColumn(id: RepoId) {
+		if (hiddenRepos.includes(id)) {
+			hiddenRepos = hiddenRepos.filter((r) => r !== id);
+		} else {
+			hiddenRepos = [...hiddenRepos, id];
+		}
+	}
+
+	function showAllColumns() {
+		hiddenRepos = [];
+		hideDescription = false;
+	}
 
 	const categoryMap = $derived(new Map(categories.map((cat) => [cat.id, cat.label])));
 
@@ -40,7 +61,6 @@
 		const q = search.trim().toLowerCase();
 		return logics.filter((logic) => {
 			if (selectedCategory !== 'all' && logic.family !== selectedCategory) return false;
-			if (onlyLinear && logic.family !== 'linear') return false;
 			if (onlyOverlapping) {
 				const count = REPO_ORDER.filter((r) => logic.repos[r]?.present).length;
 				if (count < 2) return false;
@@ -118,18 +138,48 @@
 			Overlapping (2+ repos)
 		</label>
 
-		<label class="flex cursor-pointer items-center gap-2 text-xs text-zinc-300 select-none">
-			<input
-				type="checkbox"
-				bind:checked={onlyLinear}
-				class="rounded border-zinc-700 bg-zinc-950 text-indigo-500 focus:ring-indigo-500"
-			/>
-			Linear only
-		</label>
-
 		<span class="ml-auto text-xs text-zinc-400">
 			Showing <strong class="text-zinc-200">{filteredLogics.length}</strong> / {logics.length} logics
 		</span>
+	</div>
+
+	<!-- Column visibility toggles -->
+	<div
+		class="flex flex-wrap items-center gap-1.5 rounded-xl border border-zinc-800/80 bg-zinc-900/50 px-3 py-2 text-xs"
+	>
+		<span class="mr-1 text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
+			Columns:
+		</span>
+		{#each REPO_ORDER as repoId (repoId)}
+			{@const hidden = hiddenRepos.includes(repoId)}
+			<button
+				type="button"
+				onclick={() => toggleRepoColumn(repoId)}
+				class="rounded-md border px-2 py-0.5 text-[11px] transition-colors {hidden
+					? 'border-zinc-800 bg-zinc-950 text-zinc-500 line-through hover:border-zinc-700 hover:text-zinc-300'
+					: 'border-indigo-500/40 bg-indigo-950/40 text-indigo-200 hover:bg-indigo-950/60'}"
+			>
+				{REPO_LABELS[repoId]}
+			</button>
+		{/each}
+		<button
+			type="button"
+			onclick={() => (hideDescription = !hideDescription)}
+			class="rounded-md border px-2 py-0.5 text-[11px] transition-colors {hideDescription
+				? 'border-zinc-800 bg-zinc-950 text-zinc-500 line-through hover:border-zinc-700 hover:text-zinc-300'
+				: 'border-indigo-500/40 bg-indigo-950/40 text-indigo-200 hover:bg-indigo-950/60'}"
+		>
+			Description
+		</button>
+		{#if hiddenRepos.length > 0 || hideDescription}
+			<button
+				type="button"
+				onclick={showAllColumns}
+				class="ml-auto text-[11px] text-indigo-400 hover:text-indigo-300"
+			>
+				Show all
+			</button>
+		{/if}
 	</div>
 
 	<!-- Matrix Table -->
@@ -141,11 +191,11 @@
 				<tr class="border-b border-zinc-800">
 					<th class="px-3 py-3 font-semibold">Logic Short</th>
 					<th class="px-3 py-3 font-semibold">Full Name</th>
-					{#each REPO_ORDER as repoId (repoId)}
+					{#each visibleRepos as repoId (repoId)}
 						{@const repo = treeData.repos[repoId]}
 						<th class="px-3 py-3 font-semibold">
 							<div class="flex flex-col gap-0.5">
-								<span class="text-zinc-100">{repoId}</span>
+								<span class="text-zinc-100">{REPO_LABELS[repoId]}</span>
 								{#if repo}
 									<span class="font-mono text-[10px] font-normal text-zinc-500 lowercase">
 										{repo.branch}@{repo.commit.slice(0, 7)} ({repo.logicFileCount}f)
@@ -154,7 +204,9 @@
 							</div>
 						</th>
 					{/each}
-					<th class="min-w-[240px] px-3 py-3 font-semibold">Description</th>
+					{#if !hideDescription}
+						<th class="min-w-[240px] px-3 py-3 font-semibold">Description</th>
+					{/if}
 				</tr>
 			</thead>
 			<tbody class="divide-y divide-zinc-800/80">
@@ -193,7 +245,7 @@
 						</td>
 
 						<!-- 6 Repo Columns -->
-						{#each REPO_ORDER as repoId (repoId)}
+						{#each visibleRepos as repoId (repoId)}
 							{@const cell = logic.repos[repoId]}
 							{@const repo = treeData.repos[repoId]}
 							<td class="max-w-[230px] px-2.5 py-3">
@@ -230,6 +282,7 @@
 												{@const href = buildGrammarHref(repo, grammar, linkMode)}
 												<a
 													{href}
+													onclick={(event) => handleLocalLinkClick(event, linkMode)}
 													target={linkMode === 'github' ? '_blank' : undefined}
 													rel={linkMode === 'github' ? 'noreferrer' : undefined}
 													title={`${grammar.kind} ${grammar.symbol} — ${grammar.gist} (${grammar.file}:${grammar.line})`}
@@ -290,15 +343,17 @@
 						{/each}
 
 						<!-- Description & Cross-repo differences -->
-						<td class="px-3 py-3 text-zinc-300">
-							<p class="leading-relaxed">{logic.description}</p>
-							{#if overlapCount > 1}
-								<p class="mt-1.5 border-l-2 border-violet-600/50 pl-2 text-[11px] text-zinc-400">
-									<strong class="text-violet-300">Diff:</strong>
-									{logic.differences}
-								</p>
-							{/if}
-						</td>
+						{#if !hideDescription}
+							<td class="px-3 py-3 text-zinc-300">
+								<p class="leading-relaxed">{logic.description}</p>
+								{#if overlapCount > 1}
+									<p class="mt-1.5 border-l-2 border-violet-600/50 pl-2 text-[11px] text-zinc-400">
+										<strong class="text-violet-300">Diff:</strong>
+										{logic.differences}
+									</p>
+								{/if}
+							</td>
+						{/if}
 					</tr>
 				{/each}
 			</tbody>

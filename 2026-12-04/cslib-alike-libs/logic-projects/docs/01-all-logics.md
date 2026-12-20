@@ -65,3 +65,15 @@ Here is the summary of all logics implemented across the six repositories, group
 | **First-Order & Second-Order Logic** | `Foundation`, `cslib-frontier`, `CSwL`          | **Foundation** formalizes proof theory (LK, LJ, cut-elimination, completeness, Kripke/Tarski semantics). **cslib-frontier** focuses on finite-model theory, expressiveness, Ehrenfeucht–Fraïssé games, locality, Trakhtenbrot's theorem, and automata-theoretic MSO/S2S. **CSwL** is pedagogical.                                                       |
 | **Modal & Temporal Logic**           | `cslib`, `Foundation`, `cslib-frontier`, `alc`  | **cslib** provides general multimodal/unimodal frameworks (15-system cube), HML, and BTL. **alc** builds description logic ALC directly on top of cslib's $K_m$. **Foundation** specializes in provability logics (GL, Grz, S, D) with Solovay arithmetic interpretations. **cslib-frontier** focuses on LTL-to-Büchi compilation and satisfiability.   |
 | **Many-Valued (Kleene K3)**          | `manyvalued`, `cslib`, `cslib-frontier`         | **cslib** defines the basic K3 truth values and orders. **manyvalued** is a full proof-theoretic development of K3 (3-sided sequent calculus, natural deduction, soundness, completeness, compactness, decidability). **cslib-frontier** generalizes beyond K3 to an arbitrary-index truth-value lattice covering LP and Belnap–Dunn 4-valued logic.    |
+
+### F. Unity of Logic: sequent-calculus formalizations
+
+The additional repository `lean-melearning-2001.06138-sequent-calculi-for-a-unity-of-logic` is included as **Unity of Logic**. Its `RequestProject/Logics/Formulas.lean` defines the formula grammars for CL, IL, ILL, ILLᵉ, CLL, ILᵉ, and CLL⁻. `Calculi.lean` defines LK, LJ, LLJ, ILC, LLK, INC, and CLC. `Translations.lean`, `Diagram.lean`, and `map-of-grammars.typ` document and formalize the translations and relationships. The matrix links representative grammar and calculus declarations rather than treating the Typst diagram as Lean code.
+
+### G. Foundation before PR #855
+
+`Foundation-pre-855` is an independent checkout at `1defcb8a61659798987058f3923c73dde66e75d6`, the parent of commit `ad73947` (`remove: linear logic & coherence space (#855)`). The current Foundation checkout is tracked separately. The historical tree contains first-order linear-logic syntax and calculus, MLL and MELL propositional developments, Geometry of Interaction, and coherence-space semantics. These historical sources are not evidence that the same developments remain in current Foundation.
+
+### H. Higher-Order Logic (HOL) search
+
+The scanner searches Lean and documentation sources in all eight repository trees for the uppercase acronym `HOL`, the phrase “higher-order logic” / “higher order logic”, and `HigherOrderLogic`. Matches include repository, file, line, and source excerpt in `projects-with-logics-dirs-and-files.json`. The acronym search is case-sensitive so ordinary identifiers such as `hol` do not create noise. Search hits are evidence of terminology, not proof of a formalized logic. HOL remains a separate row from SOL and MSO/S2S.

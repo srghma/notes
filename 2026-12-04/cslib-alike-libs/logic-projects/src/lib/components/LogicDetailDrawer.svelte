@@ -6,7 +6,9 @@
 		buildFileHref,
 		buildGrammarHref,
 		checkGrammarSync,
-		findFilesInDirs
+		findFilesInDirs,
+		REPO_LABELS,
+		handleLocalLinkClick
 	} from '#lib/utils/links';
 
 	interface Props {
@@ -65,7 +67,7 @@
 					>
 						<div class="flex flex-wrap items-center justify-between gap-2">
 							<div class="flex items-center gap-2">
-								<h4 class="text-sm font-semibold text-zinc-100">{repoId}</h4>
+								<h4 class="text-sm font-semibold text-zinc-100">{REPO_LABELS[repoId]}</h4>
 								{#if repo}
 									<span class="font-mono text-xs text-zinc-500">
 										{repo.branch}@{repo.commit}
@@ -121,6 +123,7 @@
 										</div>
 										<a
 											href={buildGrammarHref(repo, grammar, linkMode)}
+											onclick={(event) => handleLocalLinkClick(event, linkMode)}
 											target={linkMode === 'github' ? '_blank' : undefined}
 											rel={linkMode === 'github' ? 'noreferrer' : undefined}
 											class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-indigo-600/50 bg-indigo-950/40 px-2.5 py-1.5 text-xs font-medium text-indigo-200 hover:bg-indigo-900/50"
@@ -148,6 +151,7 @@
 										<div class="flex items-center justify-between gap-2 px-1.5 py-0.5 text-xs">
 											<a
 												href={buildFileHref(repo, f.relPath, f.decls[0]?.line ?? 1, linkMode)}
+												onclick={(event) => handleLocalLinkClick(event, linkMode)}
 												target={linkMode === 'github' ? '_blank' : undefined}
 												rel={linkMode === 'github' ? 'noreferrer' : undefined}
 												class="flex min-w-0 items-center gap-1.5 font-mono text-zinc-300 hover:text-indigo-300"

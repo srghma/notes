@@ -1,4 +1,15 @@
-export type RepoId = 'CSwL' | 'Foundation' | 'alc' | 'cslib' | 'cslib-frontier' | 'manyvalued';
+export const REPO_IDS = [
+	'CSwL',
+	'Foundation',
+	'Foundation-pre-855',
+	'alc',
+	'cslib',
+	'cslib-frontier',
+	'manyvalued',
+	'unity-of-logic'
+] as const;
+
+export type RepoId = (typeof REPO_IDS)[number];
 
 export type DeclKind = 'inductive' | 'structure' | 'class' | 'abbrev' | 'def';
 
@@ -35,9 +46,25 @@ export interface RepoTree {
 	logicRoots: DirNode[];
 }
 
+export interface HolSearchMatch {
+	repoId: RepoId;
+	file: string;
+	line: number;
+	terms: string[];
+	snippet: string;
+}
+
+export interface HolSearchResult {
+	query: string;
+	searchedAt: string;
+	searchedFileCount: number;
+	matches: HolSearchMatch[];
+}
+
 export interface ScannedProjectsPayload {
 	generatedAt: string;
 	sourceRoot: string;
+	holSearch: HolSearchResult;
 	repos: Record<RepoId, RepoTree>;
 }
 
@@ -93,4 +120,4 @@ export interface LogicInfoPayload {
 	logics: LogicFamilyInfo[];
 }
 
-export type LinkMode = 'github' | 'vscode';
+export type LinkMode = 'github' | 'antigravity';

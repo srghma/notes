@@ -1,37 +1,51 @@
-import type {
-	DirNode,
-	FileEntry,
-	GrammarLink,
-	LinkMode,
-	RepoId,
-	RepoTree,
-	ScannedProjectsPayload
+import {
+	REPO_IDS,
+	type DirNode,
+	type FileEntry,
+	type GrammarLink,
+	type LinkMode,
+	type RepoId,
+	type RepoTree,
+	type ScannedProjectsPayload
 } from '#lib/data/types';
 
-export const REPO_ORDER: RepoId[] = [
-	'CSwL',
-	'Foundation',
-	'alc',
-	'cslib',
-	'cslib-frontier',
-	'manyvalued'
-];
+export const REPO_ORDER: readonly RepoId[] = REPO_IDS;
+
+export const REPO_LABELS: Record<RepoId, string> = {
+	CSwL: 'CSwL',
+	Foundation: 'Foundation (current)',
+	'Foundation-pre-855': 'Foundation (pre-#855)',
+	alc: 'alc',
+	cslib: 'cslib',
+	'cslib-frontier': 'cslib-frontier',
+	manyvalued: 'manyvalued',
+	'unity-of-logic': 'Unity of Logic'
+};
+
+function localOpenHref(repo: RepoTree | undefined, file: string, line: number): string {
+	if (!repo?.rootPath) throw new Error('Cannot open a local file without a repository root path.');
+	const root = repo.rootPath.replace(/[/\\]+$/, '');
+	const clean = file.replace(/^[/\\]+/, '');
+	if (!clean || clean.split('/').includes('..'))
+		throw new Error(`Invalid repository-relative file path: ${file}`);
+	const absoluteFile = `${root}/${clean}`;
+	return `/open-local?file=${encodeURIComponent(absoluteFile)}&line=${line}`;
+}
+
+function githubBlobHref(repo: RepoTree | undefined, file: string, line: number): string {
+	if (!repo) throw new Error('Cannot build GitHub link without repository metadata.');
+	if (!repo.remoteUrl) throw new Error(`Missing remoteUrl for repository ${repo.id}.`);
+	const ref = repo.branch === 'HEAD' ? repo.commit : repo.branch;
+	if (!ref) throw new Error(`Missing branch/commit for repository ${repo.id}.`);
+	return `${repo.remoteUrl}/blob/${ref}/${file}#L${line}`;
+}
 
 export function buildGrammarHref(
 	repo: RepoTree | undefined,
 	grammar: GrammarLink,
 	mode: LinkMode
 ): string {
-	const file = grammar.file.replace(/^\/+/, '');
-	const line = Math.max(1, grammar.line || 1);
-
-	if (mode === 'vscode' && repo?.rootPath) {
-		return `vscode://file/${repo.rootPath}/${file}:${line}`;
-	}
-
-	const base = repo?.remoteUrl || fallbackRemote(repo?.id);
-	const branch = repo?.branch || 'main';
-	return `${base}/blob/${branch}/${file}#L${line}`;
+	return buildFileHref(repo, grammar.file, Math.max(1, grammar.line || 1), mode);
 }
 
 export function buildFileHref(
@@ -40,38 +54,33 @@ export function buildFileHref(
 	line = 1,
 	mode: LinkMode = 'github'
 ): string {
-	const clean = relPath.replace(/^\/+/, '');
-	if (mode === 'vscode' && repo?.rootPath) {
-		return `vscode://file/${repo.rootPath}/${clean}:${line}`;
-	}
-	const base = repo?.remoteUrl || fallbackRemote(repo?.id);
-	const branch = repo?.branch || 'main';
-	return `${base}/blob/${branch}/${clean}#L${line}`;
+	const clean = relPath.replace(/^[/\\]+/, '');
+	const safeLine = Math.max(1, line);
+	if (mode === 'antigravity') return localOpenHref(repo, clean, safeLine);
+	return githubBlobHref(repo, clean, safeLine);
 }
 
-function fallbackRemote(id?: RepoId): string {
-	switch (id) {
-		case 'CSwL':
-			return 'https://github.com/cslib-community/CSwL';
-		case 'Foundation':
-			return 'https://github.com/FormalizedFormalLogic/Foundation';
-		case 'alc':
-			return 'https://github.com/cslib-community/alc';
-		case 'cslib':
-			return 'https://github.com/leanprover/cslib';
-		case 'cslib-frontier':
-			return 'https://github.com/cslib-community/cslib-frontier';
-		case 'manyvalued':
-			return 'https://github.com/cslib-community/manyvalued';
-		default:
-			return 'https://github.com';
-	}
+export function handleLocalLinkClick(event: MouseEvent, mode: LinkMode): void {
+	if (mode !== 'antigravity') return;
+	event.preventDefault();
+	const anchor = event.currentTarget;
+	if (!(anchor instanceof HTMLAnchorElement))
+		throw new Error('Local file link did not originate from an anchor.');
+	void fetch(anchor.href)
+		.then(async (response) => {
+			if (response.ok) return;
+			const body = (await response.json().catch(() => null)) as { message?: string } | null;
+			throw new Error(body?.message ?? `Antigravity launch failed (${response.status}).`);
+		})
+		.catch((cause: unknown) => {
+			const message = cause instanceof Error ? cause.message : String(cause);
+			window.alert(message);
+		});
 }
 
 export function flattenDirFiles(nodes: DirNode[]): FileEntry[] {
 	const out: FileEntry[] = [];
 	const seen = new Set<string>();
-
 	function walk(list: DirNode[]) {
 		for (const node of list) {
 			for (const file of node.files) {
@@ -83,7 +92,6 @@ export function flattenDirFiles(nodes: DirNode[]): FileEntry[] {
 			walk(node.dirs);
 		}
 	}
-
 	walk(nodes);
 	return out;
 }
@@ -91,8 +99,11 @@ export function flattenDirFiles(nodes: DirNode[]): FileEntry[] {
 export function findFilesInDirs(repo: RepoTree | undefined, dirs: string[]): FileEntry[] {
 	if (!repo || dirs.length === 0) return [];
 	const all = flattenDirFiles(repo.logicRoots);
-	return all.filter((f) =>
-		dirs.some((d) => f.relPath === d || f.relPath === `${d}.lean` || f.relPath.startsWith(`${d}/`))
+	return all.filter((file) =>
+		dirs.some(
+			(dir) =>
+				file.relPath === dir || file.relPath === `${dir}.lean` || file.relPath.startsWith(`${dir}/`)
+		)
 	);
 }
 
@@ -104,21 +115,20 @@ export function checkGrammarSync(
 	const repo = treeData.repos[repoId];
 	if (!repo) return { ok: false, reason: 'Repo missing from scan JSON' };
 	const files = flattenDirFiles(repo.logicRoots);
-	const match = files.find((f) => f.relPath === grammar.file);
+	const match = files.find((file) => file.relPath === grammar.file);
 	if (!match) return { ok: false, reason: 'File not indexed in tree scan' };
 	if (grammar.kind === 'doc') return { ok: true };
 	const decl = match.decls.find(
-		(d) =>
-			(d.name === grammar.symbol || d.name.endsWith(`.${grammar.symbol}`)) &&
-			d.line === grammar.line
+		(item) =>
+			(item.name === grammar.symbol || item.name.endsWith(`.${grammar.symbol}`)) &&
+			item.line === grammar.line
 	);
 	if (!decl) {
 		const moved = match.decls.find(
-			(d) => d.name === grammar.symbol || d.name.endsWith(`.${grammar.symbol}`)
+			(item) => item.name === grammar.symbol || item.name.endsWith(`.${grammar.symbol}`)
 		);
-		if (moved) {
-			return { ok: false, reason: `Symbol moved to L${moved.line}` };
-		}
+		if (moved) return { ok: false, reason: `Symbol moved to L${moved.line}` };
+		return { ok: false, reason: `Declaration not found: ${grammar.symbol}` };
 	}
 	return { ok: true };
 }
