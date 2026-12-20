@@ -40,5 +40,16 @@ export default defineConfig(
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
 		rules: {}
+	},
+	{
+		// Bun test files: disable type-checked rules since bun:test types
+		// are not resolvable by the TypeScript ESLint project service
+		files: ['**/*.test.ts'],
+		rules: {
+			'@typescript-eslint/no-unsafe-call': 'off',
+			'@typescript-eslint/no-unsafe-member-access': 'off',
+			'@typescript-eslint/no-unsafe-assignment': 'off',
+			'@typescript-eslint/no-unused-vars': 'off'
+		}
 	}
 );

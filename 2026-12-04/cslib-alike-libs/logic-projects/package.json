@@ -19,7 +19,8 @@
 		"catalog:build": "bun scripts/build-catalog.ts",
 		"catalog:validate": "bun scripts/validate-logic-catalog.ts",
 		"catalog:zoo": "bun scripts/catalog-zoo-builder.ts",
-		"audit": "bun scripts/validate-logic-catalog.ts"
+		"audit": "bun scripts/validate-logic-catalog.ts",
+		"test": "bun test scripts/"
 	},
 	"devDependencies": {
 		"@ark/aot": "^3.0.11",
