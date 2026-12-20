@@ -26,6 +26,7 @@
 	let showLeanVerified = $state(true);
 	let showLiteratureOnly = $state(true);
 	let showUnverified = $state(true);
+	let layoutDirection = $state<'UD' | 'DU'>('UD');
 
 	const REPO_COLORS: Record<RepoId, string> = {
 		Foundation: '#1e3a8a',
@@ -243,6 +244,9 @@
 		const nodesData = new DataSet(visNodes);
 		const edgesData = new DataSet(visEdges);
 		network.setData({ nodes: nodesData, edges: edgesData });
+		network.setOptions({
+			layout: { hierarchical: { direction: layoutDirection } }
+		});
 		if (selectedNodeId) {
 			network.selectNodes([selectedNodeId]);
 		}
@@ -312,6 +316,15 @@
 					<span class="text-zinc-400">unverified</span>
 				</label>
 			</div>
+
+			<!-- Layout direction toggle -->
+			<button
+				type="button"
+				onclick={() => (layoutDirection = layoutDirection === 'UD' ? 'DU' : 'UD')}
+				class="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-[10px] text-zinc-300 hover:border-zinc-700"
+			>
+				{layoutDirection === 'UD' ? '▼ Weaker at top' : '▲ Stronger at top'}
+			</button>
 		</div>
 
 		<div class="mt-2 text-[11px] text-zinc-500">
