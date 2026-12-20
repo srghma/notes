@@ -15,7 +15,10 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"catalog:build": "bun scripts/build-catalog.ts",
+		"catalog:validate": "bun scripts/validate-logic-catalog.ts",
+		"audit": "bun scripts/validate-logic-catalog.ts"
 	},
 	"devDependencies": {
 		"@ark/aot": "^3.0.11",

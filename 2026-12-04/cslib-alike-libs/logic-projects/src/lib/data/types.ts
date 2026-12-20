@@ -160,3 +160,141 @@ export interface LogicZooPayload {
 	nodes: LogicZooNode[];
 	edges: LogicZooEdge[];
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Catalog schema (milestone 1): curated nodes, implementations, relations
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type NodeKind =
+	| 'logic'
+	| 'theory'
+	| 'calculus'
+	| 'proof-system'
+	| 'semantics'
+	| 'framework'
+	| 'pedagogical'
+	| 'tool';
+
+export type LanguageClass =
+	| 'propositional'
+	| 'first-order'
+	| 'second-order'
+	| 'higher-order'
+	| 'modal'
+	| 'temporal'
+	| 'linear'
+	| 'many-valued'
+	| 'arithmetic'
+	| 'set-theory'
+	| 'type-theory'
+	| 'program'
+	| 'description'
+	| 'process'
+	| 'other';
+
+export type ImplementationStatus = 'verified' | 'partial' | 'unverified' | 'pedagogical';
+
+export type RelationKind =
+	| 'equivalent'
+	| 'weaker-than'
+	| 'strictly-weaker-than'
+	| 'translation'
+	| 'conservative-extension'
+	| 'interpretation'
+	| 'formulated-in'
+	| 'specialization'
+	| 'fragment-of'
+	| 'proof-calculus-for'
+	| 'p-simulates'
+	| 'separates'
+	| 'provability-logic-of'
+	| 'assertion-language';
+
+export type RelationStatus = 'verified' | 'unverified' | 'rejected';
+
+export type StrengthRelationKind = 'weaker-than' | 'strictly-weaker-than';
+
+export function isStrengthRelation(kind: RelationKind): kind is StrengthRelationKind {
+	return kind === 'weaker-than' || kind === 'strictly-weaker-than';
+}
+
+export interface EvidenceRef {
+	repo: RepoId;
+	file: string;
+	declaration: string;
+	line: number;
+}
+
+export interface Implementation {
+	repo: RepoId;
+	file: string;
+	declaration: string;
+	line: number;
+	status: ImplementationStatus;
+	reuse?: string;
+	note?: string;
+}
+
+export interface CatalogNode {
+	id: string;
+	label: string;
+	subtitle?: string;
+	kind: NodeKind;
+	language: LanguageClass;
+	family: LogicCategory;
+	cluster: ZooCluster;
+	implementations: Implementation[];
+	goedelIncompleteness?: boolean;
+	notes?: string;
+}
+
+export interface CatalogRelation {
+	id: string;
+	kind: RelationKind;
+	// Strength relations use weaker/stronger; other relations use from/to.
+	weaker?: string;
+	stronger?: string;
+	from?: string;
+	to?: string;
+	evidence: EvidenceRef[];
+	status: RelationStatus;
+	hypotheses?: string;
+	note?: string;
+}
+
+export interface LogicCatalog {
+	schemaVersion: number;
+	nodes: CatalogNode[];
+	relations: CatalogRelation[];
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Validation report types
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type ValidationSeverity = 'error' | 'warning' | 'info';
+
+export type ValidationCategory =
+	| 'repository'
+	| 'missing-evidence'
+	| 'direction'
+	| 'compatibility'
+	| 'strictness'
+	| 'duplicate'
+	| 'self-loop'
+	| 'cycle';
+
+export interface ValidationIssue {
+	severity: ValidationSeverity;
+	category: ValidationCategory;
+	message: string;
+	nodeId?: string;
+	relationId?: string;
+}
+
+export interface ValidationReport {
+	issues: ValidationIssue[];
+	errorCount: number;
+	warningCount: number;
+	infoCount: number;
+}
