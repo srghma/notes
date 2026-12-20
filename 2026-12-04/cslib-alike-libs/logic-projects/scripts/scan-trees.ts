@@ -31,8 +31,16 @@ const FOUNDATION_TARGETS = [
 	'Foundation/Propositional',
 	'Foundation/FirstOrder',
 	'Foundation/SecondOrder',
-	'Foundation/ProvabilityLogic',
-	'Foundation/Zoo'
+	'Foundation/ProvabilityLogic'
+];
+
+const FOUNDATION_PRE_855_TARGETS = [
+	'Foundation/Logic',
+	'Foundation/Propositional',
+	'Foundation/FirstOrder',
+	'Foundation/SecondOrder',
+	'Foundation/LinearLogic',
+	'Foundation/Semantics/CoherenceSpace'
 ];
 
 const REPO_SPECS: RepoSpec[] = [
@@ -52,11 +60,7 @@ const REPO_SPECS: RepoSpec[] = [
 		id: 'Foundation-pre-855',
 		rootPath: FOUNDATION_PRE_855_ROOT,
 		codeRoot: 'Foundation',
-		logicTargets: [
-			...FOUNDATION_TARGETS,
-			'Foundation/LinearLogic',
-			'Foundation/Semantics/CoherenceSpace'
-		]
+		logicTargets: FOUNDATION_PRE_855_TARGETS
 	},
 	{
 		id: 'alc',
