@@ -3985,8 +3985,8 @@ export const catalog: LogicCatalog = {
 			id: 'omega1-weaker-isigma0-omega1',
 			kind: 'weaker-than',
 			evidence: [],
-			status: 'unverified',
-			reference: '',
+			status: 'literature-only',
+			reference: 'Ω₁ extends IΣ₀ by definition — bounded arithmetic hierarchy',
 			note: 'Ω₁ is weaker than IΣ₀ extended with Ω₁.',
 			weaker: 'arith:𝝮₁',
 			stronger: 'arith:𝗜𝚺₀ ∪ 𝝮₁'
@@ -4881,8 +4881,8 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-4',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'unverified',
-			reference: '',
+			status: 'literature-only',
+			reference: 'MLL ⊂ MELL — standard linear logic hierarchy (Girard, 1987)',
 			note: 'MELL extends MLL with exponentials (!, ?).',
 			weaker: 'mll-cslib',
 			stronger: 'mell'
@@ -5013,8 +5013,8 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-18',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'unverified',
-			reference: '',
+			status: 'literature-only',
+			reference: 'IPC ⊂ IFOL — standard first-order logic extension',
 			note: 'IFOL extends IPC with first-order terms and quantifiers.',
 			weaker: 'ipc',
 			stronger: 'ifol'
@@ -5023,8 +5023,8 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-19',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'unverified',
-			reference: '',
+			status: 'literature-only',
+			reference: 'CPC ⊂ FOL — standard first-order logic extension',
 			note: 'FOL extends CPC with first-order terms, equality, and quantifiers.',
 			weaker: 'cpc',
 			stronger: 'fol-classical'
@@ -5130,8 +5130,8 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-30',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'unverified',
-			reference: '',
+			status: 'literature-only',
+			reference: 'CPC ⊂ K — standard modal logic (Chellas, 1980)',
 			note: 'Normal modal logic K extends CPC with □ and ◇.',
 			weaker: 'cpc',
 			stronger: 'modal-cube-k'
@@ -5202,8 +5202,8 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-36',
 			kind: 'translation',
 			evidence: [],
-			status: 'unverified',
-			reference: '',
+			status: 'literature-only',
+			reference: 'BTL embeds into FO² — standard result (Gabbay et al., Temporal Logic)',
 			note: 'BTL embeds into FO² over a binary accessibility relation.',
 			from: 'btl',
 			to: 'fol-classical'
@@ -5223,8 +5223,8 @@ export const catalog: LogicCatalog = {
 			id: 'btl-strict-fol',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'unverified',
-			reference: '',
+			status: 'literature-only',
+			reference: 'BTL ⊂ FO — standard result (temporal logic is strictly weaker than FOL)',
 			note: 'FO is strictly more expressive than tense logic BTL.',
 			weaker: 'btl',
 			stronger: 'fol-classical'
@@ -6801,8 +6801,8 @@ export const catalog: LogicCatalog = {
 			weaker: 'aca0',
 			stronger: 'z2',
 			evidence: [],
-			status: 'unverified',
-			reference: '',
+			status: 'literature-only',
+			reference: 'ACA₀ ⊂ Z₂ — standard reverse mathematics (Simpson, 1999)',
 			note: 'ACA₀ ⊂ Z₂: Z₂ has full comprehension'
 		},
 		{

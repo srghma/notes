@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	"schemaVersion": 2,
-	"generatedAt": "2026-12-20T21:03:12.402Z",
+	"generatedAt": "2026-12-20T21:03:41.495Z",
 	"nodes": [
 		{
 			"id": "arith:𝗕𝚺0",
@@ -2364,9 +2364,9 @@ export default {
 			"source": "cross-library",
 			"label": "weaker-than",
 			"note": "Ω₁ is weaker than IΣ₀ extended with Ω₁.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
-			"reference": ""
+			"reference": "Ω₁ extends IΣ₀ by definition — bounded arithmetic hierarchy"
 		},
 		{
 			"id": "real-etr-fragment-real-fo",
@@ -3369,9 +3369,9 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "MELL extends MLL with exponentials (!, ?).",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
-			"reference": ""
+			"reference": "MLL ⊂ MELL — standard linear logic hierarchy (Girard, 1987)"
 		},
 		{
 			"id": "zoo-5",
@@ -3519,9 +3519,9 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "IFOL extends IPC with first-order terms and quantifiers.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
-			"reference": ""
+			"reference": "IPC ⊂ IFOL — standard first-order logic extension"
 		},
 		{
 			"id": "zoo-19",
@@ -3531,9 +3531,9 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "FOL extends CPC with first-order terms, equality, and quantifiers.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
-			"reference": ""
+			"reference": "CPC ⊂ FOL — standard first-order logic extension"
 		},
 		{
 			"id": "zoo-20",
@@ -3657,9 +3657,9 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "Normal modal logic K extends CPC with □ and ◇.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
-			"reference": ""
+			"reference": "CPC ⊂ K — standard modal logic (Chellas, 1980)"
 		},
 		{
 			"id": "zoo-31",
@@ -3741,9 +3741,9 @@ export default {
 			"source": "cross-library",
 			"label": "translation",
 			"note": "BTL embeds into FO² over a binary accessibility relation.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
-			"reference": ""
+			"reference": "BTL embeds into FO² — standard result (Gabbay et al., Temporal Logic)"
 		},
 		{
 			"id": "modal-strict-fol",
@@ -3765,9 +3765,9 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "FO is strictly more expressive than tense logic BTL.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
-			"reference": ""
+			"reference": "BTL ⊂ FO — standard result (temporal logic is strictly weaker than FOL)"
 		},
 		{
 			"id": "zoo-38",
@@ -5605,9 +5605,9 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "ACA₀ ⊂ Z₂: Z₂ has full comprehension",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
-			"reference": ""
+			"reference": "ACA₀ ⊂ Z₂ — standard reverse mathematics (Simpson, 1999)"
 		},
 		{
 			"id": "star-autonomous-ill",
