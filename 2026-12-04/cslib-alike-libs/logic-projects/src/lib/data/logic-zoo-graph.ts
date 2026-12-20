@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:22:54.032Z',
+	generatedAt: '2026-12-20T15:23:56.822Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -414,22 +414,6 @@ export default {
 				'Only pre-855 has a dedicated MELL fragment. cslib has full CLL syntax only (audit T1.1).'
 		},
 		{
-			id: 'k3',
-			label: 'K3 (Strong Kleene)',
-			subtitle: 'Three-valued logic with non-designated middle value',
-			family: 'many-valued',
-			cluster: 'temporal-manyvalued',
-			repos: ['cslib', 'cslib-frontier', 'manyvalued']
-		},
-		{
-			id: 'lp-fde',
-			label: 'LP / FDE / ∞-Valued',
-			subtitle: 'Paraconsistent TruthValue ι (LP, Belnap–Dunn, infinite)',
-			family: 'many-valued',
-			cluster: 'temporal-manyvalued',
-			repos: ['cslib-frontier']
-		},
-		{
 			id: 'hml',
 			label: 'HML',
 			subtitle: 'Hennessy–Milner Logic (action-indexed modalities over LTS)',
@@ -608,14 +592,6 @@ export default {
 			id: 'real-arithmetic',
 			label: 'RealArith / ETR',
 			subtitle: 'Existential & First-Order Theory of (ℝ, +, ·, <) (decidable)',
-			family: 'program-arithmetic',
-			cluster: 'arithmetic',
-			repos: ['cslib-frontier']
-		},
-		{
-			id: 'hoare-wp',
-			label: 'Hoare / WP',
-			subtitle: 'Hoare, CostHoare, & Weakest-Precondition program calculi',
 			family: 'program-arithmetic',
 			cluster: 'arithmetic',
 			repos: ['cslib-frontier']
@@ -827,6 +803,114 @@ export default {
 			cluster: 'propositional-linear',
 			repos: ['Foundation-pre-855'],
 			sourceNote: 'Split from mll — audit T4.1. GoI semantics, not a logic'
+		},
+		{
+			id: 'k3-algebra',
+			label: 'K3 (algebra)',
+			subtitle: 'Strong Kleene three-valued algebra (cslib)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Split from k3 — audit T4.1'
+		},
+		{
+			id: 'k3-matrix',
+			label: 'K3 (matrix)',
+			subtitle: 'Strong Kleene truth values / matrices (cslib-frontier)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from k3 — audit T4.1'
+		},
+		{
+			id: 'k3-semantics',
+			label: 'K3 (semantics)',
+			subtitle: 'Strong Kleene formula semantics (manyvalued)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['manyvalued'],
+			sourceNote: 'Split from k3 — audit T4.1. Reuses cslib K3'
+		},
+		{
+			id: 'k3-signed',
+			label: 'K3 (signed)',
+			subtitle: 'Signed formulas for strong Kleene (manyvalued)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['manyvalued'],
+			sourceNote: 'Split from k3 — audit T4.1'
+		},
+		{
+			id: 'k3-nd',
+			label: 'K3 (ND)',
+			subtitle: 'Natural deduction for strong Kleene (manyvalued)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['manyvalued'],
+			sourceNote: 'Split from k3 — audit T4.1'
+		},
+		{
+			id: 'k3-sequent',
+			label: 'K3 (sequent)',
+			subtitle: 'Sequent calculus for strong Kleene (manyvalued)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['manyvalued'],
+			sourceNote: 'Split from k3 — audit T4.1'
+		},
+		{
+			id: 'fde',
+			label: 'FDE',
+			subtitle: 'First-degree entailment / Belnap-Dunn four-valued logic',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from lp-fde — audit T4.1'
+		},
+		{
+			id: 'infinite-valued',
+			label: 'Infinite-valued',
+			subtitle: 'Infinite-valued paraconsistent logic (cslib-frontier)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from lp-fde — audit T4.1'
+		},
+		{
+			id: 'hoare',
+			label: 'Hoare logic',
+			subtitle: 'Hoare triples for state transitions (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from hoare-wp — audit T4.1'
+		},
+		{
+			id: 'cost-hoare',
+			label: 'Cost Hoare',
+			subtitle: 'Cost-annotated Hoare logic (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from hoare-wp — audit T4.1'
+		},
+		{
+			id: 'wp-state-transition',
+			label: 'WP (state transition)',
+			subtitle: 'Weakest precondition for state transitions (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from hoare-wp — audit T4.1'
+		},
+		{
+			id: 'program-wp',
+			label: 'Program WP',
+			subtitle: 'Weakest precondition for imperative programs (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from hoare-wp — audit T4.1'
 		}
 	],
 	edges: [

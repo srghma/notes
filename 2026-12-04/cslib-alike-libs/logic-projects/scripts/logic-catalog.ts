@@ -2380,6 +2380,266 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 			'Only pre-855 has a dedicated MELL fragment. cslib has full CLL syntax only (audit T1.1).';
 	}
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// Many-valued / program-logic batch: split k3, lp-fde, hoare-wp (audit T4.1)
+	// All relations referencing these nodes are already quarantined.
+	// ─────────────────────────────────────────────────────────────────────────
+
+	// Split k3 → k3-algebra, k3-matrix, k3-semantics, k3-signed, k3-nd, k3-sequent
+	const k3Idx = nodes.findIndex((n) => n.id === 'k3');
+	if (k3Idx >= 0) {
+		nodes.splice(k3Idx, 1);
+	}
+	const k3Nodes: CatalogNode[] = [
+		{
+			id: 'k3-algebra',
+			label: 'K3 (algebra)',
+			subtitle: 'Strong Kleene three-valued algebra (cslib)',
+			kind: 'semantics',
+			language: 'many-valued',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Kleene/Basic.lean',
+					declaration: 'Value',
+					line: 59,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from k3 — audit T4.1'
+		},
+		{
+			id: 'k3-matrix',
+			label: 'K3 (matrix)',
+			subtitle: 'Strong Kleene truth values / matrices (cslib-frontier)',
+			kind: 'semantics',
+			language: 'many-valued',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Paraconsistent/TruthValue.lean',
+					declaration: 'TruthValue',
+					line: 73,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from k3 — audit T4.1'
+		},
+		{
+			id: 'k3-semantics',
+			label: 'K3 (semantics)',
+			subtitle: 'Strong Kleene formula semantics (manyvalued)',
+			kind: 'semantics',
+			language: 'many-valued',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'manyvalued',
+					file: 'Manyvalued/Logics/Kleene/Semantics.lean',
+					declaration: 'Formula',
+					line: 55,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from k3 — audit T4.1. Reuses cslib K3'
+		},
+		{
+			id: 'k3-signed',
+			label: 'K3 (signed)',
+			subtitle: 'Signed formulas for strong Kleene (manyvalued)',
+			kind: 'semantics',
+			language: 'many-valued',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'manyvalued',
+					file: 'Manyvalued/Logics/Kleene/SignedFormula.lean',
+					declaration: 'SignedFormula',
+					line: 74,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from k3 — audit T4.1'
+		},
+		{
+			id: 'k3-nd',
+			label: 'K3 (ND)',
+			subtitle: 'Natural deduction for strong Kleene (manyvalued)',
+			kind: 'calculus',
+			language: 'many-valued',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'manyvalued',
+					file: 'Manyvalued/Logics/Kleene/NaturalDeduction/Basic.lean',
+					declaration: 'Derivation',
+					line: 93,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from k3 — audit T4.1'
+		},
+		{
+			id: 'k3-sequent',
+			label: 'K3 (sequent)',
+			subtitle: 'Sequent calculus for strong Kleene (manyvalued)',
+			kind: 'calculus',
+			language: 'many-valued',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'manyvalued',
+					file: 'Manyvalued/Logics/Kleene/SequentCalculus/Basic.lean',
+					declaration: 'Derivation',
+					line: 201,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from k3 — audit T4.1'
+		}
+	];
+	nodes.push(...k3Nodes);
+
+	// Split lp-fde → fde, infinite-valued
+	const lpFdeIdx = nodes.findIndex((n) => n.id === 'lp-fde');
+	if (lpFdeIdx >= 0) {
+		nodes.splice(lpFdeIdx, 1);
+	}
+	const lpFdeNodes: CatalogNode[] = [
+		{
+			id: 'fde',
+			label: 'FDE',
+			subtitle: 'First-degree entailment / Belnap-Dunn four-valued logic',
+			kind: 'logic',
+			language: 'many-valued',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Paraconsistent/TruthValue.lean',
+					declaration: 'TruthValue',
+					line: 73,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from lp-fde — audit T4.1'
+		},
+		{
+			id: 'infinite-valued',
+			label: 'Infinite-valued',
+			subtitle: 'Infinite-valued paraconsistent logic (cslib-frontier)',
+			kind: 'logic',
+			language: 'many-valued',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Paraconsistent/InfiniteValued.lean',
+					declaration: 'Formula',
+					line: 135,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from lp-fde — audit T4.1'
+		}
+	];
+	nodes.push(...lpFdeNodes);
+
+	// Split hoare-wp → hoare, cost-hoare, wp-state-transition, program-wp
+	const hoareWpIdx = nodes.findIndex((n) => n.id === 'hoare-wp');
+	if (hoareWpIdx >= 0) {
+		nodes.splice(hoareWpIdx, 1);
+	}
+	const hoareWpNodes: CatalogNode[] = [
+		{
+			id: 'hoare',
+			label: 'Hoare logic',
+			subtitle: 'Hoare triples for state transitions (cslib-frontier)',
+			kind: 'calculus',
+			language: 'program',
+			family: 'program-arithmetic',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/DataStructure/StateTransition/Hoare.lean',
+					declaration: 'Hoare',
+					line: 51,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from hoare-wp — audit T4.1'
+		},
+		{
+			id: 'cost-hoare',
+			label: 'Cost Hoare',
+			subtitle: 'Cost-annotated Hoare logic (cslib-frontier)',
+			kind: 'calculus',
+			language: 'program',
+			family: 'program-arithmetic',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/DataStructure/StateTransition/CostHoare.lean',
+					declaration: 'StateTransitionSpec.CostHoare',
+					line: 62,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from hoare-wp — audit T4.1'
+		},
+		{
+			id: 'wp-state-transition',
+			label: 'WP (state transition)',
+			subtitle: 'Weakest precondition for state transitions (cslib-frontier)',
+			kind: 'calculus',
+			language: 'program',
+			family: 'program-arithmetic',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/DataStructure/StateTransition/WP.lean',
+					declaration: 'wp',
+					line: 55,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from hoare-wp — audit T4.1'
+		},
+		{
+			id: 'program-wp',
+			label: 'Program WP',
+			subtitle: 'Weakest precondition for imperative programs (cslib-frontier)',
+			kind: 'calculus',
+			language: 'program',
+			family: 'program-arithmetic',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Computability/Program/WP.lean',
+					declaration: 'WP',
+					line: 54,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from hoare-wp — audit T4.1'
+		}
+	];
+	nodes.push(...hoareWpNodes);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);
