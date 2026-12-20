@@ -2,7 +2,7 @@
 import type { ScannedProjectsPayload } from './types';
 
 export default {
-	generatedAt: '2026-12-20T21:25:33.872Z',
+	generatedAt: '2026-12-20T22:21:59.001Z',
 	sourceRoot: '/home/srghma/projects/lean-projects-that-can-have-linear-logics',
 	repos: {
 		CSwL: {

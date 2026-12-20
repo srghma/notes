@@ -18,12 +18,14 @@ import {
 	isStrengthRelation,
 	type CatalogNode,
 	type CatalogRelation,
+	type DeclKind,
 	type EvidenceRef,
 	type Implementation,
 	type LogicCatalog,
 	type RepoId,
 	type ValidationCategory
 } from '../src/lib/data/types';
+import { LEAN_DECL_RE } from '../src/lib/utils/regexps';
 import { UnionFind, findCycles } from '../src/lib/utils/graph';
 import {
 	createFileScanner,
@@ -82,6 +84,25 @@ function checkImplementation(
 	}
 }
 
+// Declaration kinds that only introduce an entity (no relation between nodes)
+const DEFINITION_KINDS = new Set<DeclKind>([
+	'inductive',
+	'structure',
+	'class',
+	'abbrev',
+	'def',
+	'opaque',
+	'axiom'
+]);
+// Declaration kinds that can state a relation between two nodes
+const THEOREM_KINDS = new Set<DeclKind>(['theorem', 'lemma']);
+// `instance` is neutral: instances are frequently definitional (inferInstance),
+// so neither definitionOnly nor theorem-level evidence is assumed from the kind alone.
+// Anonymous instances (`instance : T := ...` or `instance [args] : T := ...`) have no
+// name, so LEAN_DECL_RE misses them.
+const ANON_INSTANCE_RE =
+	/^(?:@\[[^\]]+\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+)*instance(\s*\[[^\]]*\])?\s*:/;
+
 function checkEvidence(
 	ev: EvidenceRef,
 	relationId: string,
@@ -90,8 +111,47 @@ function checkEvidence(
 	const entry = getFileEntry(ev.repo, ev.file);
 	const filePath = `${ev.repo}/${ev.file}`;
 
+	// File existence + line range (catches drift to deleted/out-of-range lines)
 	if (!checkLineRange(filePath, ev.line, entry, collector, 'missing-evidence', { relationId })) {
 		return;
+	}
+
+	const line = entry.lines[ev.line - 1] ?? '';
+	if (line.trim() === '') {
+		collector.warning(
+			'evidence-strength',
+			`Evidence ${filePath}:${ev.line} for relation ${relationId} points at an empty line`,
+			{ relationId }
+		);
+		return;
+	}
+
+	// Declaration-kind consistency: theorem-level evidence should cite a
+	// theorem/lemma/instance line; definitionOnly evidence should cite a declaration.
+	const trimmed = line.trim();
+	const match = LEAN_DECL_RE.exec(trimmed);
+	const isAnonInstance = !match && ANON_INSTANCE_RE.test(trimmed);
+	if (!match && !isAnonInstance) {
+		collector.warning(
+			'evidence-strength',
+			`Evidence ${filePath}:${ev.line} for relation ${relationId} is not a declaration line (proof step or continuation — verify the line still shows the claimed fact)`,
+			{ relationId }
+		);
+		return;
+	}
+	const kind: DeclKind = match ? (match[1] as DeclKind) : 'instance';
+	if (ev.definitionOnly && THEOREM_KINDS.has(kind)) {
+		collector.warning(
+			'evidence-strength',
+			`Evidence ${filePath}:${ev.line} for relation ${relationId} is a '${kind}' but flagged definitionOnly`,
+			{ relationId }
+		);
+	} else if (!ev.definitionOnly && DEFINITION_KINDS.has(kind)) {
+		collector.warning(
+			'evidence-strength',
+			`Evidence ${filePath}:${ev.line} for relation ${relationId} cites only a '${kind}' declaration — set definitionOnly: true and consider status 'partial'`,
+			{ relationId }
+		);
 	}
 }
 
@@ -172,26 +232,100 @@ function checkRelation(
 			{ relationId: rel.id }
 		);
 	}
+	// Definition-only evidence: a declaration line shows an entity exists, not that a relation holds.
+	if (
+		rel.status === 'lean-verified' &&
+		rel.evidence.length > 0 &&
+		rel.evidence.every((ev) => ev.definitionOnly)
+	) {
+		collector.warning(
+			'evidence-strength',
+			`Relation ${rel.id} (${rel.kind}) is lean-verified but cites only declaration lines, not a theorem relating the two nodes`,
+			{ relationId: rel.id }
+		);
+	}
+	// Structured citation: literature-only relations need a complete citation (author/work/year).
+	if (rel.status === 'literature-only') {
+		const c = rel.citation;
+		if (!c) {
+			collector.error(
+				'citation-structure',
+				`Relation ${rel.id} (${rel.kind}) is literature-only but lacks a structured citation (author/work/year): ${rel.reference}`,
+				{ relationId: rel.id }
+			);
+		} else if (!c.author.trim() || !c.work.trim() || !Number.isInteger(c.year) || c.year <= 0) {
+			collector.error(
+				'citation-structure',
+				`Relation ${rel.id} (${rel.kind}) has an incomplete citation — author, work and year must be non-empty: ${JSON.stringify(c)}`,
+				{ relationId: rel.id }
+			);
+		} else {
+			// The free-text reference should name the cited author and year.
+			const norm = (s: string) => s.toLowerCase().replace(/[–—]/g, '-');
+			const ref = norm(rel.reference);
+			const authorKey =
+				norm(c.author)
+					.split(/[\s-]+/)
+					.filter(Boolean)
+					.pop() ?? '';
+			if (
+				ref &&
+				(!ref.includes(String(c.year)) || (authorKey !== '' && !ref.includes(authorKey)))
+			) {
+				collector.warning(
+					'citation-structure',
+					`Relation ${rel.id} (${rel.kind}): reference "${rel.reference}" does not match citation ${c.author} (${c.year})`,
+					{ relationId: rel.id }
+				);
+			}
+		}
+	}
 	for (const ev of rel.evidence) {
 		checkEvidence(ev, rel.id, collector);
 	}
 
-	// Strictness check
-	if (rel.kind === 'strictly-weaker-than' && rel.status === 'lean-verified') {
-		const hasStrictnessNote =
-			rel.note?.toLowerCase().includes('strict') ||
-			rel.evidence.some((ev) => {
-				const entry = getFileEntry(ev.repo, ev.file);
-				if (!entry.exists) return false;
-				const line = entry.lines[ev.line - 1] ?? '';
-				return /strict|SStrict|ssub|⪱|proper/i.test(line);
-			});
-		if (!hasStrictnessNote) {
+	// Strictness: when the main status/evidence only covers the non-strict inclusion
+	// (lean-verified or partial), the strictness tier must be recorded explicitly via
+	// strictStatus — a note merely containing the word "strict" is not evidence.
+	if (isStrengthRelation(rel) && rel.strict === true) {
+		const needsStrictStatus = rel.status === 'lean-verified' || rel.status === 'partial';
+		if (needsStrictStatus && !rel.strictStatus) {
 			collector.warning(
 				'strictness',
-				`Strict relation ${rel.id} lacks explicit strictness evidence. Only non-strict inclusion may be proved.`,
+				`Strict relation ${rel.id} (${rel.status}) lacks a strictStatus field. If the evidence proves only the inclusion, set strictStatus (e.g. 'literature-only' with a strictCitation).`,
 				{ relationId: rel.id }
 			);
+		}
+		if (rel.strictStatus === 'literature-only' && !rel.strictCitation) {
+			collector.error(
+				'strictness',
+				`Strict relation ${rel.id} has strictStatus 'literature-only' but no strictCitation (author/work/year).`,
+				{ relationId: rel.id }
+			);
+		}
+		if (rel.strictStatus && rel.strictStatus !== 'literature-only' && rel.strictCitation) {
+			collector.warning(
+				'strictness',
+				`Strict relation ${rel.id} has a strictCitation but strictStatus is '${rel.strictStatus}' — a citation only applies to 'literature-only'.`,
+				{ relationId: rel.id }
+			);
+		}
+		if (rel.strictStatus === 'unverified' || rel.strictStatus === 'unsupported') {
+			collector.warning(
+				'strictness',
+				`Strict relation ${rel.id} has strictStatus '${rel.strictStatus}' — consider removing the strict flag until strictness is evidenced.`,
+				{ relationId: rel.id }
+			);
+		}
+		if (rel.strictCitation) {
+			const c = rel.strictCitation;
+			if (!c.author.trim() || !c.work.trim() || !Number.isInteger(c.year) || c.year <= 0) {
+				collector.error(
+					'strictness',
+					`Strict relation ${rel.id} has an incomplete strictCitation — author, work and year must be non-empty: ${JSON.stringify(c)}`,
+					{ relationId: rel.id }
+				);
+			}
 		}
 	}
 }
@@ -446,6 +580,7 @@ async function main() {
 
 	// Build report
 	const leanVerifiedCount = catalog.relations.filter((r) => r.status === 'lean-verified').length;
+	const partialCount = catalog.relations.filter((r) => r.status === 'partial').length;
 	const literatureOnlyCount = catalog.relations.filter(
 		(r) => r.status === 'literature-only'
 	).length;
@@ -455,7 +590,7 @@ async function main() {
 
 	const stats = [
 		`Catalog: ${catalog.nodes.length} nodes, ${catalog.relations.length} relations`,
-		`Relations: ${leanVerifiedCount} lean-verified, ${literatureOnlyCount} literature-only, ${unverifiedCount} unverified, ${unsupportedCount} unsupported`,
+		`Relations: ${leanVerifiedCount} lean-verified, ${partialCount} partial, ${literatureOnlyCount} literature-only, ${unverifiedCount} unverified, ${unsupportedCount} unsupported`,
 		`Nodes with implementations: ${nodesWithImpls}/${catalog.nodes.length}`
 	];
 
@@ -466,6 +601,8 @@ async function main() {
 			categoryLabels: {
 				repository: '📁 Repository problems',
 				'missing-evidence': '🔗 Missing evidence',
+				'evidence-strength': '📏 Evidence strength',
+				'citation-structure': '🔖 Citation structure',
 				direction: '↕️ Direction problems',
 				compatibility: '🧩 Compatibility problems',
 				strictness: '📐 Strictness problems',

@@ -167,6 +167,8 @@ export interface LogicZooNode {
 	sourceNote: NonEmptyString;
 	/** Node kind from the catalog (logic, theory, framework, tool, etc.) */
 	kind: NodeKind;
+	/** True when the node has no Lean implementation (literature-only node). */
+	noLeanImplementation?: boolean;
 }
 
 export interface LogicZooEdge {
@@ -183,6 +185,14 @@ export interface LogicZooEdge {
 	evidence: EvidenceRef[];
 	/** Literature reference (Wikipedia, paper) for 'literature-only' status edges */
 	reference: string;
+	/**
+	 * Verification tier of the strictness claim (strength edges only). Present when
+	 * `type` is 'ssub' and the main `status`/`evidence` only covers the non-strict
+	 * inclusion — e.g. lean-verified inclusion with literature-only strictness.
+	 */
+	strictStatus?: RelationStatus;
+	/** Structured citation for strictness when `strictStatus` is 'literature-only'. */
+	strictCitation?: Citation;
 }
 
 export interface LogicZooPayload {
@@ -225,10 +235,26 @@ export type LanguageClass =
 
 export type ImplementationStatus = 'verified' | 'partial' | 'unverified' | 'pedagogical';
 
+/**
+ * Direction conventions per relation kind (from → to):
+ * - weaker-than: weaker → stronger (fields `weaker`/`stronger`); `strict: true` = proper inclusion
+ * - equivalent: symmetric, no direction
+ * - interpretation: semantics/model → logic it models
+ * - translation: source logic → target logic
+ * - glivenko-translation: classical → intuitionistic
+ * - fragment-of: fragment → ambient logic
+ * - captures: logic → complexity class it captures
+ * - proof-calculus-for: calculus → logic/semantics it is a calculus for
+ * - p-simulates: simulator → simulated (OPPOSITE of weaker → stronger)
+ * - specialization: special case → general case
+ * - formulated-in: object → logic language it is formulated in
+ * - axiomatic-extension / conservative-extension: base → extension
+ * - provability-logic-of: provability logic → theory
+ * - separates / assertion-language / algebraic-classification / uses-predicates-over: see notes
+ */
 export type RelationKind =
 	| 'equivalent'
 	| 'weaker-than'
-	| 'strictly-weaker-than'
 	| 'translation'
 	| 'glivenko-translation'
 	| 'conservative-extension'
@@ -246,20 +272,33 @@ export type RelationKind =
 	| 'uses-predicates-over'
 	| 'captures';
 
-export type RelationStatus = 'lean-verified' | 'literature-only' | 'unverified' | 'unsupported';
+/**
+ * Verification tier of a catalog relation / zoo edge:
+ * - 'lean-verified': theorem/instance-level Lean evidence relates the two nodes.
+ * - 'partial': definition-level only — either a definitional fact (e.g. inclusion by
+ *   union or type alias) or Lean evidence citing declaration lines (`definitionOnly`)
+ *   rather than a theorem relating the nodes.
+ * - 'literature-only': no Lean proof; a structured literature citation is required.
+ * - 'unverified': no Lean proof and no checked literature source.
+ * - 'unsupported': claimed to be false or invalid; hidden from the default graph.
+ */
+export type RelationStatus =
+	'lean-verified' | 'partial' | 'literature-only' | 'unverified' | 'unsupported';
 
-export type StrengthRelationKind = 'weaker-than' | 'strictly-weaker-than';
+export type StrengthRelationKind = 'weaker-than';
 
 export function isStrengthRelation(
 	rel: CatalogRelation
 ): rel is Extract<CatalogRelation, { kind: StrengthRelationKind }> {
-	return rel.kind === 'weaker-than' || rel.kind === 'strictly-weaker-than';
+	return rel.kind === 'weaker-than';
 }
 
 export interface EvidenceRef {
 	repo: RepoId;
 	file: NonEmptyString;
 	line: number;
+	/** True when the cited line is a declaration/header, not a theorem relating the two nodes. */
+	definitionOnly?: boolean;
 }
 
 export interface Implementation {
@@ -294,7 +333,15 @@ export interface CatalogNode {
 	 * A failed instance search is NOT evidence of `false`.
 	 */
 	g2Applicable?: boolean | 'literature-only' | 'unverified';
+	/** True when the node intentionally has no Lean implementation (literature-only node). */
+	noLeanImplementation?: boolean;
 	notes?: string;
+}
+
+export interface Citation {
+	author: string;
+	work: string;
+	year: number;
 }
 
 interface CatalogRelationBase {
@@ -304,6 +351,8 @@ interface CatalogRelationBase {
 	note: NonEmptyString;
 	/** Literature reference (Wikipedia, paper) for 'literature-only' status relations. Empty for 'lean-verified' (evidence is the reference). */
 	reference: string;
+	/** Structured citation for 'literature-only' relations: author, work and year. */
+	citation?: Citation;
 }
 
 export type CatalogRelation =
@@ -311,6 +360,17 @@ export type CatalogRelation =
 			kind: StrengthRelationKind;
 			weaker: NonEmptyString;
 			stronger: NonEmptyString;
+			/** True when the inclusion is proper (strict). False/absent = inclusion, possibly equal. */
+			strict?: boolean;
+			/**
+			 * Verification tier of the strictness claim, required when `strict` is true and the
+			 * main `status`/`evidence` only covers the non-strict inclusion (e.g. lean-verified
+			 * inclusion with literature-only strictness). 'lean-verified' means the cited Lean
+			 * evidence also proves strictness.
+			 */
+			strictStatus?: RelationStatus;
+			/** Structured citation for strictness when `strictStatus` is 'literature-only'. */
+			strictCitation?: Citation;
 	  })
 	| (CatalogRelationBase & {
 			kind: Exclude<RelationKind, StrengthRelationKind>;
@@ -333,6 +393,8 @@ export type ValidationSeverity = 'error' | 'warning' | 'info';
 export type ValidationCategory =
 	| 'repository'
 	| 'missing-evidence'
+	| 'evidence-strength'
+	| 'citation-structure'
 	| 'direction'
 	| 'compatibility'
 	| 'strictness'

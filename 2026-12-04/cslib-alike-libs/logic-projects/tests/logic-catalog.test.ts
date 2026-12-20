@@ -35,6 +35,8 @@ describe('Logic Catalog', () => {
 		for (const node of catalog.nodes) {
 			// Framework nodes (complexity classes, etc.) may legitimately have no implementations
 			if (node.kind === 'framework' && node.id.startsWith('cx-')) continue;
+			// Nodes intentionally without a Lean implementation (literature-only nodes)
+			if (node.noLeanImplementation) continue;
 			expect(node.implementations.length).toBeGreaterThan(0);
 		}
 	});
@@ -54,6 +56,29 @@ describe('Logic Catalog', () => {
 			if (rel.status === 'lean-verified') {
 				expect(rel.evidence.length).toBeGreaterThan(0);
 			}
+		}
+	});
+
+	test('strict Lean/partial relations record strictness provenance', () => {
+		for (const rel of catalog.relations) {
+			if (
+				isStrengthRelation(rel) &&
+				rel.strict === true &&
+				(rel.status === 'lean-verified' || rel.status === 'partial')
+			) {
+				expect(rel.strictStatus, rel.id).toBeDefined();
+			}
+		}
+	});
+
+	test('no Troelstra–van Dalen Proof Theory 1977 citation remains', () => {
+		for (const rel of catalog.relations) {
+			expect(rel.reference).not.toContain('Troelstra–van Dalen, Proof Theory (1977)');
+			expect(rel.citation).not.toMatchObject({
+				author: 'Troelstra–van Dalen',
+				work: 'Proof Theory',
+				year: 1977
+			});
 		}
 	});
 
@@ -85,9 +110,9 @@ describe('Zoo Builder', () => {
 		expect(payload.nodes.length).toBeGreaterThan(0);
 	});
 
-	test('only lean-verified, literature-only, and unverified relations appear in active edges', () => {
+	test('only known relation statuses appear in active edges', () => {
 		for (const edge of payload.edges) {
-			expect(['lean-verified', 'literature-only', 'unverified']).toContain(edge.status);
+			expect(['lean-verified', 'partial', 'literature-only', 'unverified']).toContain(edge.status);
 		}
 	});
 
@@ -106,6 +131,8 @@ describe('Zoo Builder', () => {
 		for (const node of payload.nodes) {
 			// Framework nodes (complexity classes, etc.) may legitimately have no repos
 			if (node.kind === 'framework' && node.id.startsWith('cx-')) continue;
+			// Nodes intentionally without a Lean implementation (literature-only nodes)
+			if (node.noLeanImplementation) continue;
 			expect(node.repos.length).toBeGreaterThan(0);
 		}
 	});
@@ -134,7 +161,9 @@ describe('Zoo Builder', () => {
 		const nodeIds = new Set(folSolNodes.map((n) => n.id));
 		expect(nodeIds.has('fol-classical')).toBe(true);
 		expect(nodeIds.has('ifol')).toBe(true);
-		expect(nodeIds.has('sol')).toBe(true);
+		expect(nodeIds.has('sol-foundation')).toBe(true);
+		expect(nodeIds.has('sol-frontier')).toBe(true);
+		expect(nodeIds.has('sol-pre855')).toBe(true);
 		// hol removed as pedagogical (audit T4.1)
 	});
 
@@ -311,7 +340,13 @@ describe('Catalog content invariants', () => {
 describe('New features', () => {
 	test('unverified tier exists in schema', () => {
 		// The unverified tier is a valid RelationStatus value
-		const validStatuses: string[] = ['lean-verified', 'literature-only', 'unverified', 'unsupported'];
+		const validStatuses: string[] = [
+			'lean-verified',
+			'partial',
+			'literature-only',
+			'unverified',
+			'unsupported'
+		];
 		for (const rel of catalog.relations) {
 			expect(validStatuses).toContain(rel.status);
 		}
@@ -361,7 +396,10 @@ describe('New features', () => {
 		const translation34 = catalog.relations.find((r) => r.id === 'zoo-34');
 		const strictModal = catalog.relations.find((r) => r.id === 'modal-strict-fol');
 		expect(translation34?.kind).toBe('translation');
-		expect(strictModal?.kind).toBe('strictly-weaker-than');
+		expect(strictModal?.kind).toBe('weaker-than');
+		if (strictModal && isStrengthRelation(strictModal)) {
+			expect(strictModal.strict).toBe(true);
+		}
 	});
 
 	test('glivenko-translation kind is used correctly', () => {

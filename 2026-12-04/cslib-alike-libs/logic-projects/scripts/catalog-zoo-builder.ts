@@ -30,8 +30,6 @@ function mapRelationKindToEdgeType(kind: CatalogRelation['kind']): ZooEdgeType {
 			return 'eq';
 		case 'weaker-than':
 			return 'sub';
-		case 'strictly-weaker-than':
-			return 'ssub';
 		case 'translation':
 			return 'translation';
 		case 'glivenko-translation':
@@ -97,19 +95,18 @@ function reposFromImpls(impls: { repo: RepoId }[]): RepoId[] {
 }
 
 export function buildZooPayloadFromCatalog(cat: LogicCatalog): LogicZooPayload {
-	// Build nodes — include nodes that have implementations OR are framework nodes
-	const nodes: LogicZooNode[] = cat.nodes
-		.filter((n) => n.implementations.length > 0 || n.kind === 'framework')
-		.map((n) => ({
-			id: n.id,
-			label: n.label,
-			subtitle: n.subtitle,
-			family: n.family,
-			cluster: nodeCluster(n.family),
-			repos: reposFromImpls(n.implementations),
-			sourceNote: n.notes ?? '',
-			kind: n.kind
-		}));
+	// Build nodes — every catalog node appears (implementations or framework status not required)
+	const nodes: LogicZooNode[] = cat.nodes.map((n) => ({
+		id: n.id,
+		label: n.label,
+		subtitle: n.subtitle,
+		family: n.family,
+		cluster: nodeCluster(n.family),
+		repos: reposFromImpls(n.implementations),
+		sourceNote: n.notes ?? '',
+		kind: n.kind,
+		noLeanImplementation: n.noLeanImplementation
+	}));
 
 	const nodeIds = new Set(nodes.map((n) => n.id));
 
@@ -129,13 +126,26 @@ export function buildZooPayloadFromCatalog(cat: LogicCatalog): LogicZooPayload {
 				id: rel.id,
 				from,
 				to,
-				type: mapRelationKindToEdgeType(rel.kind),
+				type: isStrengthRelation(rel)
+					? rel.strict
+						? 'ssub'
+						: 'sub'
+					: mapRelationKindToEdgeType(rel.kind),
 				source: 'cross-library',
-				label: rel.kind,
+				label: isStrengthRelation(rel)
+					? rel.strict
+						? 'weaker-than (strict)'
+						: 'weaker-than'
+					: rel.kind,
 				note: rel.note,
 				status: rel.status,
 				evidence: rel.evidence,
-				reference: rel.reference
+				reference: rel.reference,
+				// Carry strictness provenance to the UI; omitted entirely when absent.
+				...(isStrengthRelation(rel) && rel.strictStatus ? { strictStatus: rel.strictStatus } : {}),
+				...(isStrengthRelation(rel) && rel.strictCitation
+					? { strictCitation: rel.strictCitation }
+					: {})
 			};
 		}
 	);

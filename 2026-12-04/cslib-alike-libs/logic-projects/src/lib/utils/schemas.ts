@@ -113,7 +113,8 @@ const schemas = type.scope({
 	EvidenceRef: {
 		repo: 'RepoId',
 		file: 'string',
-		line: 'number'
+		line: 'number',
+		'definitionOnly?': 'boolean'
 	},
 	LogicZooNode: {
 		id: 'string',
@@ -123,7 +124,8 @@ const schemas = type.scope({
 		cluster: 'ZooCluster',
 		repos: 'RepoId[]',
 		sourceNote: 'string',
-		kind: 'NodeKind'
+		kind: 'NodeKind',
+		'noLeanImplementation?': 'boolean'
 	},
 	LogicZooEdge: {
 		id: 'string',
@@ -133,9 +135,15 @@ const schemas = type.scope({
 		source: 'ZooEdgeSource',
 		label: 'string',
 		note: 'string',
-		status: "'lean-verified' | 'literature-only' | 'unverified' | 'unsupported'",
+		status: "'lean-verified' | 'partial' | 'literature-only' | 'unverified' | 'unsupported'",
 		evidence: 'EvidenceRef[]',
-		reference: 'string'
+		reference: 'string',
+		'strictStatus?': 'RelationStatus',
+		'strictCitation?': {
+			author: 'string',
+			work: 'string',
+			year: 'number'
+		}
 	},
 	LogicZooPayload: {
 		schemaVersion: 'number',
@@ -149,7 +157,7 @@ const schemas = type.scope({
 	// ─────────────────────────────────────────────────────────────────────────
 	NodeKind:
 		"'logic' | 'theory' | 'calculus' | 'proof-system' | 'semantics' | 'framework' | 'pedagogical' | 'tool'",
-	RelationStatus: "'lean-verified' | 'literature-only' | 'unverified' | 'unsupported'"
+	RelationStatus: "'lean-verified' | 'partial' | 'literature-only' | 'unverified' | 'unsupported'"
 });
 
 // Export the module with all schemas

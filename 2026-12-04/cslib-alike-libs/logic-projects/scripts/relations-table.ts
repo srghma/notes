@@ -9,9 +9,10 @@ function main(): void {
 	const rows = catalog.relations.map((rel) => {
 		const from = isStrengthRelation(rel) ? rel.weaker : rel.from;
 		const to = isStrengthRelation(rel) ? rel.stronger : rel.to;
+		const kindLabel = isStrengthRelation(rel) && rel.strict ? 'weaker-than (strict)' : rel.kind;
 		const evidenceRefs = rel.evidence.map((e) => `${e.repo}/${e.file}:${e.line}`).join('; ');
 		const evidence = evidenceRefs || (rel.reference ? `ref: ${rel.reference}` : '—');
-		return `| ${[rel.id, rel.kind, from, to, rel.status, evidence].join(' | ')} |`;
+		return `| ${[rel.id, kindLabel, from, to, rel.status, evidence].join(' | ')} |`;
 	});
 
 	const byStatus: Record<string, number> = {};
@@ -27,7 +28,9 @@ function main(): void {
 	].join('\n');
 
 	writeFileSync(OUTPUT_PATH, markdown, 'utf8');
-	console.log(`[relations] wrote ${OUTPUT_PATH} (${catalog.relations.length} relations: ${JSON.stringify(byStatus)})`);
+	console.log(
+		`[relations] wrote ${OUTPUT_PATH} (${catalog.relations.length} relations: ${JSON.stringify(byStatus)})`
+	);
 }
 
 main();

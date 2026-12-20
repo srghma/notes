@@ -24,6 +24,7 @@
 	let selectedNodeId = $state<string | null>(null);
 	let search = $state('');
 	let showLeanVerified = $state(true);
+	let showPartial = $state(true);
 	let showLiteratureOnly = $state(true);
 	let showUnverified = $state(true);
 	let layoutDirection = $state<'UD' | 'DU'>('UD');
@@ -132,6 +133,7 @@
 				visibleNodeIds.has(e.from) &&
 				visibleNodeIds.has(e.to) &&
 				(e.status === 'lean-verified' ? showLeanVerified : true) &&
+				(e.status === 'partial' ? showPartial : true) &&
 				(e.status === 'literature-only' ? showLiteratureOnly : true) &&
 				(e.status === 'unverified' ? showUnverified : true)
 		);
@@ -439,6 +441,10 @@
 					<span class="text-zinc-300">verified</span>
 				</label>
 				<label class="flex cursor-pointer items-center gap-1">
+					<input type="checkbox" bind:checked={showPartial} class="accent-sky-500" />
+					<span class="text-sky-400">partial</span>
+				</label>
+				<label class="flex cursor-pointer items-center gap-1">
 					<input type="checkbox" bind:checked={showLiteratureOnly} class="accent-amber-500" />
 					<span class="text-amber-400">literature</span>
 				</label>
@@ -529,9 +535,20 @@
 											<span class="rounded bg-amber-950 px-1 text-[10px] text-amber-400">
 												literature
 											</span>
+										{:else if edge.status === 'partial'}
+											<span class="rounded bg-indigo-950 px-1 text-[10px] text-indigo-400">
+												partial
+											</span>
 										{:else if edge.status === 'unverified'}
 											<span class="rounded bg-zinc-800 px-1 text-[10px] text-zinc-400">
 												unverified
+											</span>
+										{/if}
+										{#if edge.strictStatus}
+											<span class="rounded bg-purple-950 px-1 text-[10px] text-purple-300">
+												strict: {edge.strictStatus === 'literature-only'
+													? 'literature'
+													: edge.strictStatus}
 											</span>
 										{/if}
 									</button>
@@ -547,6 +564,12 @@
 									{#if edge.reference}
 										<div class="mt-0.5 text-[10px] text-amber-500/70">
 											{edge.reference}
+										</div>
+									{/if}
+									{#if edge.strictCitation}
+										<div class="mt-0.5 text-[10px] text-purple-400/80">
+											strict: {edge.strictCitation.author}, {edge.strictCitation.work} ({edge
+												.strictCitation.year})
 										</div>
 									{/if}
 								</div>
