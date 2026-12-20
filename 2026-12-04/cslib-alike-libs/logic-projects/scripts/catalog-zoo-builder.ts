@@ -7,24 +7,21 @@
  *
  * Strategy:
  *   - Nodes: from catalog nodes (repos derived from implementations)
- *   - Active edges: verified strength relations (weaker-than, strictly-weaker-than,
- *     equivalent) + verified translations — mapped to old edge types for UI compat
- *   - Audit edges: unverified and rejected relations — separate collection
- *
- * The old payload format is preserved so the UI doesn't break. A future phase
- * will update the UI to use the new relation kinds directly.
+ *   - Active edges: verified + known relations
+ *   - All edges: verified, known, and unverified relations
  */
-import type {
-	CatalogRelation,
-	LogicCatalog,
-	LogicZooEdge,
-	LogicZooNode,
-	LogicZooPayload,
-	RepoId,
-	ZooEdgeType
+import {
+	isStrengthRelation,
+	type CatalogRelation,
+	type LogicCatalog,
+	type LogicZooEdge,
+	type LogicZooNode,
+	type LogicZooPayload,
+	type RepoId,
+	type ZooEdgeType
 } from '../src/lib/data/types';
-import { partition, filterMap } from '../src/lib/utils/transforms';
-import catalog from './logic-catalog';
+import { filterMap } from '../src/lib/utils/transforms';
+import catalog from '../src/lib/data/logic-catalog';
 
 // Map new relation kinds to old ZooEdgeType for UI compatibility
 function mapRelationKindToEdgeType(kind: CatalogRelation['kind']): ZooEdgeType {
@@ -36,21 +33,38 @@ function mapRelationKindToEdgeType(kind: CatalogRelation['kind']): ZooEdgeType {
 		case 'strictly-weaker-than':
 			return 'ssub';
 		case 'translation':
-		case 'interpretation':
-		case 'formulated-in':
-		case 'specialization':
-		case 'fragment-of':
-		case 'conservative-extension':
-		case 'provability-logic-of':
-		case 'assertion-language':
 			return 'translation';
+		case 'glivenko-translation':
+			return 'glivenko-translation';
+		case 'conservative-extension':
+			return 'conservative-extension';
+		case 'axiomatic-extension':
+			return 'axiomatic-extension';
+		case 'interpretation':
+			return 'interpretation';
+		case 'formulated-in':
+			return 'formulated-in';
+		case 'specialization':
+			return 'specialization';
+		case 'fragment-of':
+			return 'fragment-of';
 		case 'proof-calculus-for':
+			return 'proof-calculus-for';
 		case 'p-simulates':
+			return 'p-simulates';
 		case 'separates':
-			return 'sub';
+			return 'separates';
+		case 'provability-logic-of':
+			return 'provability-logic-of';
+		case 'assertion-language':
+			return 'assertion-language';
+		case 'algebraic-classification':
+			return 'algebraic-classification';
+		case 'uses-predicates-over':
+			return 'uses-predicates-over';
 		default: {
 			const _exhaustive: never = kind;
-			throw new Error(`Unhandled relation kind: ${_exhaustive}`);
+			throw new Error(`Unhandled relation kind: ${String(_exhaustive)}`);
 		}
 	}
 }
@@ -91,58 +105,83 @@ export function buildZooPayloadFromCatalog(cat: LogicCatalog): LogicZooPayload {
 			family: n.family,
 			cluster: nodeCluster(n.family),
 			repos: reposFromImpls(n.implementations),
-			sourceNote: n.notes
+			sourceNote: n.notes ?? '',
+			kind: n.kind
 		}));
 
 	const nodeIds = new Set(nodes.map((n) => n.id));
 
-	// Build edges — partition verified (active) vs unverified/rejected (audit)
-	// Only include relations with valid endpoints that exist in the node set
-	interface EdgeWithStatus {
-		edge: LogicZooEdge;
-		status: 'verified' | 'unverified' | 'rejected';
-	}
-
-	const edgesWithStatus: EdgeWithStatus[] = filterMap(
+	// Build edges — only include relations with valid endpoints that exist in the node set
+	const edges: LogicZooEdge[] = filterMap(
 		cat.relations,
 		(rel) => {
-			const from = rel.weaker ?? rel.from;
-			const to = rel.stronger ?? rel.to;
-			return from !== undefined && to !== undefined && nodeIds.has(from) && nodeIds.has(to);
+			if (isStrengthRelation(rel)) {
+				return nodeIds.has(rel.weaker) && nodeIds.has(rel.stronger);
+			}
+			return nodeIds.has(rel.from) && nodeIds.has(rel.to);
 		},
-		(rel): EdgeWithStatus => {
-			const from = rel.weaker ?? rel.from;
-			const to = rel.stronger ?? rel.to;
+		(rel): LogicZooEdge => {
+			const from = isStrengthRelation(rel) ? rel.weaker : rel.from;
+			const to = isStrengthRelation(rel) ? rel.stronger : rel.to;
 			return {
-				edge: {
-					id: rel.id,
-					from: from!,
-					to: to!,
-					type: mapRelationKindToEdgeType(rel.kind),
-					source: 'cross-library',
-					label: rel.kind,
-					note: rel.note,
-					status: rel.status,
-					evidence: rel.evidence
-				},
-				status: rel.status
+				id: rel.id,
+				from,
+				to,
+				type: mapRelationKindToEdgeType(rel.kind),
+				source: 'cross-library',
+				label: rel.kind,
+				note: rel.note,
+				status: rel.status,
+				evidence: rel.evidence,
+				reference: rel.reference
 			};
 		}
 	);
 
-	const [active, audit] = partition(edgesWithStatus, (x) => x.status === 'verified');
-	const activeEdges = active.map((x) => x.edge);
-	const auditEdges = audit.map((x) => x.edge);
+	// ── Build-time consistency checks (fail fast) ──
+
+	// 1. Every catalog node with implementations must appear as a zoo node
+	for (const catNode of cat.nodes) {
+		if (catNode.implementations.length > 0 && !nodeIds.has(catNode.id)) {
+			throw new Error(
+				`[builder] Catalog node "${catNode.id}" has ${catNode.implementations.length} implementation(s) but was not included as a zoo node`
+			);
+		}
+	}
+
+	// 2. Every zoo node must come from a catalog node
+	const catNodeIds = new Set(cat.nodes.map((n) => n.id));
+	for (const zooNode of nodes) {
+		if (!catNodeIds.has(zooNode.id)) {
+			throw new Error(`[builder] Zoo node "${zooNode.id}" has no corresponding catalog node`);
+		}
+	}
+
+	// 3. Every catalog relation with both endpoints as zoo nodes must appear as a zoo edge
+	const edgeIds = new Set(edges.map((e) => e.id));
+	for (const rel of cat.relations) {
+		const from = isStrengthRelation(rel) ? rel.weaker : rel.from;
+		const to = isStrengthRelation(rel) ? rel.stronger : rel.to;
+		if (nodeIds.has(from) && nodeIds.has(to) && !edgeIds.has(rel.id)) {
+			throw new Error(
+				`[builder] Catalog relation "${rel.id}" (${from} → ${to}) has valid endpoints but was not included as a zoo edge`
+			);
+		}
+	}
+
+	// 4. Every zoo edge must come from a catalog relation
+	const catRelIds = new Set(cat.relations.map((r) => r.id));
+	for (const edge of edges) {
+		if (!catRelIds.has(edge.id)) {
+			throw new Error(`[builder] Zoo edge "${edge.id}" has no corresponding catalog relation`);
+		}
+	}
 
 	return {
 		schemaVersion: 2,
 		generatedAt: new Date().toISOString(),
-		arithmeticZooSource: 'scripts/logic-catalog.ts',
-		omittedArithmeticKeys: [],
-		arithmeticRawEdges: [],
 		nodes,
-		edges: activeEdges,
-		auditEdges
+		edges
 	};
 }
 

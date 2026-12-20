@@ -21,7 +21,7 @@ export interface ValidationIssue<T = string> {
 	relationId?: T;
 }
 
-export interface FileCacheEntry {
+interface FileCacheEntry {
 	exists: boolean;
 	lines: string[];
 	decls: Map<string, number>; // qualified name -> line
@@ -146,7 +146,7 @@ export function checkDuplicateIds<T extends { id: string }>(
 	for (const item of items) {
 		if (seen.has(item.id)) {
 			collector.error(category, `Duplicate ${label} id: ${item.id}`, {
-				nodeId: item.id as never
+				nodeId: item.id
 			});
 		}
 		seen.add(item.id);
@@ -177,37 +177,6 @@ export function checkLineRange(
 		return false;
 	}
 	return true;
-}
-
-/**
- * Check that a declaration exists in a file.
- */
-export function checkDeclarationExists(
-	declaration: string,
-	filePath: string,
-	entry: FileCacheEntry,
-	collector: ReturnType<typeof createIssueCollector>,
-	category: string,
-	refs?: { nodeId?: string; relationId?: string },
-	lineTolerance = 3,
-	recordedLine?: number
-): void {
-	if (!entry.exists) return;
-
-	const declAtLine = entry.decls.get(declaration);
-	if (declAtLine === undefined) {
-		collector.warning(
-			category,
-			`Declaration "${declaration}" not found in ${filePath} (may be a theorem/lemma not matched by regex)`,
-			refs
-		);
-	} else if (recordedLine !== undefined && Math.abs(declAtLine - recordedLine) > lineTolerance) {
-		collector.warning(
-			category,
-			`Declaration "${declaration}" found at line ${declAtLine}, but catalog records line ${recordedLine} in ${filePath}`,
-			refs
-		);
-	}
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -262,9 +231,9 @@ export function generateReport<T>(
 		for (const issue of categoryIssues) {
 			const icon = issue.severity === 'error' ? '❌' : issue.severity === 'warning' ? '⚠️' : 'ℹ️';
 			const ref = issue.relationId
-				? ` [${issue.relationId}]`
+				? ` [${String(issue.relationId)}]`
 				: issue.nodeId
-					? ` [${issue.nodeId}]`
+					? ` [${String(issue.nodeId)}]`
 					: '';
 			lines.push(`  ${icon}${ref} ${issue.message}`);
 		}

@@ -8,7 +8,7 @@ import { joinURL, withoutLeadingSlash } from 'ufo';
 // Types
 // ─────────────────────────────────────────────────────────────────────────────
 
-export interface RepoMetadata {
+interface RepoMetadata {
 	id: string;
 	rootPath: string;
 	remoteUrl: string;
@@ -16,7 +16,7 @@ export interface RepoMetadata {
 	commit: string;
 }
 
-export type UrlScheme = 'github' | 'local' | 'gitlab' | 'bitbucket';
+type UrlScheme = 'github' | 'local' | 'gitlab' | 'bitbucket';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Path utilities
@@ -26,7 +26,7 @@ export type UrlScheme = 'github' | 'local' | 'gitlab' | 'bitbucket';
  * Validates and cleans a repository-relative file path.
  * Throws if the path contains directory traversal attempts.
  */
-export function cleanRepoPath(filePath: string): string {
+function cleanRepoPath(filePath: string): string {
 	const clean = withoutLeadingSlash(filePath);
 	if (!clean || clean.split('/').includes('..')) {
 		throw new Error(`Invalid repository-relative file path: ${filePath}`);
@@ -43,18 +43,10 @@ export function joinRepoPath(root: string, relative: string): string {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// GitHub URL builders
+// Internal URL builders
 // ─────────────────────────────────────────────────────────────────────────────
 
-/**
- * Builds a GitHub blob URL for a file at a specific line.
- */
-export function githubBlobUrl(
-	remoteUrl: string,
-	ref: string,
-	filePath: string,
-	line?: number
-): string {
+function githubBlobUrl(remoteUrl: string, ref: string, filePath: string, line?: number): string {
 	const clean = cleanRepoPath(filePath);
 	let url = joinURL(remoteUrl, 'blob', ref, clean);
 	if (line !== undefined && line > 0) {
@@ -63,46 +55,7 @@ export function githubBlobUrl(
 	return url;
 }
 
-/**
- * Builds a GitHub blob URL for a file range.
- */
-export function githubBlobRangeUrl(
-	remoteUrl: string,
-	ref: string,
-	filePath: string,
-	startLine: number,
-	endLine?: number
-): string {
-	const clean = cleanRepoPath(filePath);
-	let url = joinURL(remoteUrl, 'blob', ref, clean) + `#L${startLine}`;
-	if (endLine !== undefined && endLine > startLine) {
-		url += `-L${endLine}`;
-	}
-	return url;
-}
-
-/**
- * Resolves the best ref for a repository (commit if detached HEAD, else branch).
- */
-export function resolveRef(repo: Pick<RepoMetadata, 'branch' | 'commit'>): string {
-	const ref = repo.branch === 'HEAD' ? repo.commit : repo.branch;
-	if (!ref) throw new Error('Missing branch/commit for repository');
-	return ref;
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// GitLab URL builders
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Builds a GitLab blob URL for a file at a specific line.
- */
-export function gitlabBlobUrl(
-	remoteUrl: string,
-	ref: string,
-	filePath: string,
-	line?: number
-): string {
+function gitlabBlobUrl(remoteUrl: string, ref: string, filePath: string, line?: number): string {
 	const clean = cleanRepoPath(filePath);
 	let url = joinURL(remoteUrl, '-/blob', ref, clean);
 	if (line !== undefined && line > 0) {
@@ -111,14 +64,7 @@ export function gitlabBlobUrl(
 	return url;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Local file URL builders
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Builds a local file open URL (for IDE integration via query params).
- */
-export function localOpenUrl(endpoint: string, absolutePath: string, line?: number): string {
+function localOpenUrl(endpoint: string, absolutePath: string, line?: number): string {
 	const params = new URLSearchParams();
 	params.set('file', absolutePath);
 	if (line !== undefined && line > 0) {
@@ -131,7 +77,13 @@ export function localOpenUrl(endpoint: string, absolutePath: string, line?: numb
 // Generic URL builder
 // ─────────────────────────────────────────────────────────────────────────────
 
-export interface UrlBuilderConfig {
+export function resolveRef(repo: Pick<RepoMetadata, 'branch' | 'commit'>): string {
+	const ref = repo.branch === 'HEAD' ? repo.commit : repo.branch;
+	if (!ref) throw new Error('Missing branch/commit for repository');
+	return ref;
+}
+
+interface UrlBuilderConfig {
 	scheme: UrlScheme;
 	remoteUrl: string;
 	ref: string;
@@ -164,40 +116,7 @@ export function buildFileUrl(config: UrlBuilderConfig, filePath: string, line?: 
 		}
 		default: {
 			const _exhaustive: never = config.scheme;
-			throw new Error(`Unknown URL scheme: ${_exhaustive}`);
+			throw new Error(`Unknown URL scheme: ${String(_exhaustive)}`);
 		}
 	}
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Query parameter builders
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Builds a URL with query parameters from a record.
- */
-export function withQueryParams(
-	baseUrl: string,
-	params: Record<string, string | number | boolean | undefined>
-): string {
-	const searchParams = new URLSearchParams();
-	for (const [key, value] of Object.entries(params)) {
-		if (value !== undefined && value !== null) {
-			searchParams.set(key, String(value));
-		}
-	}
-	const query = searchParams.toString();
-	return query ? `${baseUrl}?${query}` : baseUrl;
-}
-
-/**
- * Parses query parameters from a URL string.
- */
-export function parseQueryParams(url: string): Record<string, string> {
-	const urlObj = new URL(url, 'http://localhost');
-	const params: Record<string, string> = {};
-	for (const [key, value] of urlObj.searchParams) {
-		params[key] = value;
-	}
-	return params;
 }

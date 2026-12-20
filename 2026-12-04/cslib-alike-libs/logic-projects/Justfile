@@ -1,0 +1,33 @@
+# Justfile for logic-projects
+
+# Full pipeline from clean repo: scan repos, rebuild zoo graph, validate, test, type-check, then dev server
+dev:
+    bun scripts/scan-trees.ts
+    bun scripts/catalog-zoo-builder.ts
+    bun scripts/validate-logic-catalog.ts
+    bunx vitest run
+    bun run check
+    bun run dev
+
+# Run tests only
+test:
+    bunx vitest run
+
+# Validate the logic catalog
+validate:
+    bun scripts/validate-logic-catalog.ts
+
+# Rebuild the zoo graph from catalog
+zoo:
+    bun scripts/catalog-zoo-builder.ts
+
+# Type check
+check-types:
+    bun run check
+
+# Run all checks: scan + zoo + validate + test + type-check
+check: scan zoo validate test check-types
+
+# Scan Lean repos (generates projects-with-logics-dirs-and-files.ts)
+scan:
+    bun scripts/scan-trees.ts

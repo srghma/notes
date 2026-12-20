@@ -1,3 +1,9 @@
+/**
+ * Non-empty string. Enforced at runtime by scripts/validate-logic-catalog.ts.
+ * Use `string` only where an empty string is valid (e.g. optional notes).
+ */
+export type NonEmptyString = string;
+
 export const REPO_IDS = [
 	'CSwL',
 	'Foundation',
@@ -106,7 +112,25 @@ export interface LogicInfoPayload {
 
 export type LinkMode = 'github' | 'antigravity';
 
-export type ZooEdgeType = 'eq' | 'sub' | 'ssub' | 'translation';
+export type ZooEdgeType =
+	| 'eq'
+	| 'sub'
+	| 'ssub'
+	| 'translation'
+	| 'glivenko-translation'
+	| 'conservative-extension'
+	| 'axiomatic-extension'
+	| 'interpretation'
+	| 'formulated-in'
+	| 'specialization'
+	| 'fragment-of'
+	| 'proof-calculus-for'
+	| 'p-simulates'
+	| 'separates'
+	| 'provability-logic-of'
+	| 'assertion-language'
+	| 'algebraic-classification'
+	| 'uses-predicates-over';
 
 export type ZooCluster =
 	| 'arithmetic'
@@ -122,49 +146,39 @@ export type ZooEdgeSource =
 	| 'cslib-hierarchy'
 	| 'cross-library';
 
-export interface LogicZooRawEdge {
-	type: 'eq' | 'sub' | 'ssub';
-	from: string;
-	to: string;
-}
-
 export interface LogicZooNode {
-	id: string;
-	rawKey?: string;
-	label: string;
-	subtitle?: string;
+	id: NonEmptyString;
+	label: NonEmptyString;
+	subtitle: NonEmptyString;
 	family: LogicCategory;
 	cluster: ZooCluster;
 	repos: RepoId[];
-	logicInfoId?: string;
-	sourceNote?: string;
-	goedelIncompleteness?: boolean;
+	sourceNote: NonEmptyString;
+	/** Node kind from the catalog (logic, theory, framework, tool, etc.) */
+	kind: NodeKind;
 }
 
 export interface LogicZooEdge {
-	id: string;
-	from: string;
-	to: string;
+	id: NonEmptyString;
+	from: NonEmptyString;
+	to: NonEmptyString;
 	type: ZooEdgeType;
 	source: ZooEdgeSource;
-	label?: string;
-	note?: string;
+	label: NonEmptyString;
+	note: NonEmptyString;
 	/** Verification status of the relation */
-	status?: 'verified' | 'unverified' | 'rejected';
+	status: RelationStatus;
 	/** Evidence references (file:line) for this relation */
-	evidence?: EvidenceRef[];
+	evidence: EvidenceRef[];
+	/** Literature reference (Wikipedia, paper) for 'literature-only' status edges */
+	reference: string;
 }
 
 export interface LogicZooPayload {
 	schemaVersion: number;
 	generatedAt: string;
-	arithmeticZooSource: string;
-	omittedArithmeticKeys: string[];
-	arithmeticRawEdges: LogicZooRawEdge[];
 	nodes: LogicZooNode[];
 	edges: LogicZooEdge[];
-	/** Unverified and rejected relations, for the audit view. Not shown by default. */
-	auditEdges?: LogicZooEdge[];
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -205,7 +219,9 @@ export type RelationKind =
 	| 'weaker-than'
 	| 'strictly-weaker-than'
 	| 'translation'
+	| 'glivenko-translation'
 	| 'conservative-extension'
+	| 'axiomatic-extension'
 	| 'interpretation'
 	| 'formulated-in'
 	| 'specialization'
@@ -214,37 +230,38 @@ export type RelationKind =
 	| 'p-simulates'
 	| 'separates'
 	| 'provability-logic-of'
-	| 'assertion-language';
+	| 'assertion-language'
+	| 'algebraic-classification'
+	| 'uses-predicates-over';
 
-export type RelationStatus = 'verified' | 'unverified' | 'rejected';
+export type RelationStatus = 'lean-verified' | 'literature-only' | 'unsupported';
 
 export type StrengthRelationKind = 'weaker-than' | 'strictly-weaker-than';
 
-export function isStrengthRelation(kind: RelationKind): kind is StrengthRelationKind {
-	return kind === 'weaker-than' || kind === 'strictly-weaker-than';
+export function isStrengthRelation(
+	rel: CatalogRelation
+): rel is Extract<CatalogRelation, { kind: StrengthRelationKind }> {
+	return rel.kind === 'weaker-than' || rel.kind === 'strictly-weaker-than';
 }
 
 export interface EvidenceRef {
 	repo: RepoId;
-	file: string;
-	declaration: string;
+	file: NonEmptyString;
 	line: number;
 }
 
 export interface Implementation {
 	repo: RepoId;
-	file: string;
-	declaration: string;
+	file: NonEmptyString;
 	line: number;
 	status: ImplementationStatus;
-	reuse?: string;
 	note?: string;
 }
 
 export interface CatalogNode {
-	id: string;
-	label: string;
-	subtitle?: string;
+	id: NonEmptyString;
+	label: NonEmptyString;
+	subtitle: NonEmptyString;
 	kind: NodeKind;
 	language: LanguageClass;
 	family: LogicCategory;
@@ -254,19 +271,26 @@ export interface CatalogNode {
 	notes?: string;
 }
 
-export interface CatalogRelation {
-	id: string;
-	kind: RelationKind;
-	// Strength relations use weaker/stronger; other relations use from/to.
-	weaker?: string;
-	stronger?: string;
-	from?: string;
-	to?: string;
+interface CatalogRelationBase {
+	id: NonEmptyString;
 	evidence: EvidenceRef[];
 	status: RelationStatus;
-	hypotheses?: string;
-	note?: string;
+	note: NonEmptyString;
+	/** Literature reference (Wikipedia, paper) for 'literature-only' status relations. Empty for 'lean-verified' (evidence is the reference). */
+	reference: string;
 }
+
+export type CatalogRelation =
+	| (CatalogRelationBase & {
+			kind: StrengthRelationKind;
+			weaker: NonEmptyString;
+			stronger: NonEmptyString;
+	  })
+	| (CatalogRelationBase & {
+			kind: Exclude<RelationKind, StrengthRelationKind>;
+			from: NonEmptyString;
+			to: NonEmptyString;
+	  });
 
 export interface LogicCatalog {
 	schemaVersion: number;
@@ -296,11 +320,4 @@ export interface ValidationIssue {
 	message: string;
 	nodeId?: string;
 	relationId?: string;
-}
-
-export interface ValidationReport {
-	issues: ValidationIssue[];
-	errorCount: number;
-	warningCount: number;
-	infoCount: number;
 }

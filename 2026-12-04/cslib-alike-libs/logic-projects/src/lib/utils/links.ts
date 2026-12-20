@@ -51,7 +51,7 @@ export function buildFileHref(
 				ref: '',
 				endpoint: '/open-local'
 			},
-			relPath,
+			absolutePath,
 			safeLine
 		);
 	}
@@ -88,7 +88,7 @@ export function handleLocalLinkClick(event: MouseEvent, mode: LinkMode): void {
 		});
 }
 
-export function flattenDirFiles(nodes: DirNode[]): FileEntry[] {
+function flattenDirFiles(nodes: DirNode[]): FileEntry[] {
 	const out: FileEntry[] = [];
 	const seen = new Set<string>();
 	function walk(list: DirNode[]) {

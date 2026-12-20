@@ -30,9 +30,7 @@ import {
 	createIssueCollector,
 	checkDuplicateIds,
 	checkLineRange,
-	checkDeclarationExists,
-	generateReport,
-	type ValidationIssue
+	generateReport
 } from '../src/lib/utils/validation';
 
 // Repo roots. Grammar file paths are relative to the repo root and already
@@ -82,17 +80,6 @@ function checkImplementation(
 	if (!checkLineRange(filePath, impl.line, entry, collector, 'repository', { nodeId })) {
 		return;
 	}
-
-	checkDeclarationExists(
-		impl.declaration,
-		filePath,
-		entry,
-		collector,
-		'repository',
-		{ nodeId },
-		3,
-		impl.line
-	);
 }
 
 function checkEvidence(
@@ -106,14 +93,6 @@ function checkEvidence(
 	if (!checkLineRange(filePath, ev.line, entry, collector, 'missing-evidence', { relationId })) {
 		return;
 	}
-
-	if (ev.declaration && !entry.decls.has(ev.declaration)) {
-		collector.warning(
-			'missing-evidence',
-			`Evidence declaration "${ev.declaration}" not found in ${filePath}`,
-			{ relationId }
-		);
-	}
 }
 
 function checkRelation(
@@ -121,35 +100,16 @@ function checkRelation(
 	nodeMap: Map<string, CatalogNode>,
 	collector: ReturnType<typeof createIssueCollector>
 ): void {
-	// Rejected relations are quarantined — skip all checks
-	if (rel.status === 'rejected') return;
-
 	// Resolve endpoints
-	let endpointA: string | undefined;
-	let endpointB: string | undefined;
+	let endpointA: string;
+	let endpointB: string;
 
-	if (isStrengthRelation(rel.kind)) {
+	if (isStrengthRelation(rel)) {
 		endpointA = rel.weaker;
 		endpointB = rel.stronger;
-		if (!endpointA || !endpointB) {
-			collector.error(
-				'direction',
-				`Strength relation ${rel.id} (${rel.kind}) missing weaker/stronger endpoints (has from=${rel.from}, to=${rel.to})`,
-				{ relationId: rel.id }
-			);
-			return;
-		}
 	} else {
 		endpointA = rel.from;
 		endpointB = rel.to;
-		if (!endpointA || !endpointB) {
-			collector.error(
-				'direction',
-				`Relation ${rel.id} (${rel.kind}) missing from/to endpoints (has weaker=${rel.weaker}, stronger=${rel.stronger})`,
-				{ relationId: rel.id }
-			);
-			return;
-		}
 	}
 
 	const nodeA = nodeMap.get(endpointA);
@@ -172,7 +132,7 @@ function checkRelation(
 	}
 
 	// Kind compatibility for strength relations
-	if (isStrengthRelation(rel.kind) && nodeA && nodeB) {
+	if (isStrengthRelation(rel) && nodeA && nodeB) {
 		if (!STRENGTH_COMPATIBLE_KINDS.has(nodeA.kind) || !STRENGTH_COMPATIBLE_KINDS.has(nodeB.kind)) {
 			collector.error(
 				'compatibility',
@@ -198,10 +158,17 @@ function checkRelation(
 	}
 
 	// Evidence check
-	if (rel.status === 'verified' && rel.evidence.length === 0) {
+	if (rel.status === 'lean-verified' && rel.evidence.length === 0) {
 		collector.error(
 			'missing-evidence',
-			`Relation ${rel.id} (${rel.kind}) is marked "verified" but has no evidence references`,
+			`Relation ${rel.id} (${rel.kind}) is marked "lean-verified" but has no evidence references`,
+			{ relationId: rel.id }
+		);
+	}
+	if (rel.status === 'literature-only' && rel.reference === '') {
+		collector.error(
+			'missing-evidence',
+			`Relation ${rel.id} (${rel.kind}) is marked "literature-only" but has no literature reference`,
 			{ relationId: rel.id }
 		);
 	}
@@ -210,10 +177,9 @@ function checkRelation(
 	}
 
 	// Strictness check
-	if (rel.kind === 'strictly-weaker-than' && rel.status === 'verified') {
+	if (rel.kind === 'strictly-weaker-than' && rel.status === 'lean-verified') {
 		const hasStrictnessNote =
 			rel.note?.toLowerCase().includes('strict') ||
-			rel.hypotheses?.toLowerCase().includes('strict') ||
 			rel.evidence.some((ev) => {
 				const entry = getFileEntry(ev.repo, ev.file);
 				if (!entry.exists) return false;
@@ -239,23 +205,17 @@ function checkCycles(
 	const uf = new UnionFind();
 	for (const id of nodeMap.keys()) uf.add(id);
 	for (const rel of relations) {
-		if (rel.status === 'rejected') continue;
 		if (rel.kind !== 'equivalent') continue;
-		const a = rel.from ?? rel.weaker;
-		const b = rel.to ?? rel.stronger;
-		if (!a || !b) continue;
-		uf.union(a, b);
+		uf.union(rel.from, rel.to);
 	}
 	const find = (x: string) => uf.find(x);
 
 	// Build adjacency from strength relations on contracted graph
 	const adj = new Map<string, Set<string>>();
 	for (const rel of relations) {
-		if (rel.status === 'rejected') continue;
-		if (!isStrengthRelation(rel.kind)) continue;
+		if (!isStrengthRelation(rel)) continue;
 		const w = rel.weaker;
 		const s = rel.stronger;
-		if (!w || !s) continue;
 		const cw = find(w);
 		const cs = find(s);
 		if (cw === cs) {
@@ -303,9 +263,8 @@ function checkDuplicates(
 	// Check for duplicate relations (same kind + endpoints)
 	const relSig = new Set<string>();
 	for (const rel of relations) {
-		const a = rel.weaker ?? rel.from;
-		const b = rel.stronger ?? rel.to;
-		if (!a || !b) continue;
+		const a = isStrengthRelation(rel) ? rel.weaker : rel.from;
+		const b = isStrengthRelation(rel) ? rel.stronger : rel.to;
 		const sig = `${rel.kind}:${a}->${b}`;
 		if (relSig.has(sig)) {
 			collector.warning('duplicate', `Duplicate relation signature: ${sig} (id=${rel.id})`, {
@@ -322,14 +281,13 @@ function checkDirectionConvention(
 	collector: ReturnType<typeof createIssueCollector>
 ): void {
 	for (const rel of relations) {
-		if (!isStrengthRelation(rel.kind)) continue;
-		if (!rel.note) continue;
+		if (!isStrengthRelation(rel)) continue;
 		const noteLower = rel.note.toLowerCase();
 		const extendsMatch = noteLower.match(/(\w+)\s+extends?\s+(\w+)/);
 		if (!extendsMatch) continue;
 
-		const nodeA = nodeMap.get(rel.weaker ?? '');
-		const nodeB = nodeMap.get(rel.stronger ?? '');
+		const nodeA = nodeMap.get(rel.weaker);
+		const nodeB = nodeMap.get(rel.stronger);
 		if (!nodeA || !nodeB) continue;
 
 		const nameA = nodeA.label.toLowerCase();
@@ -348,8 +306,100 @@ function checkDirectionConvention(
 	}
 }
 
+/**
+ * Check direction conventions per relation kind.
+ * Translations follow "embedded ↝ host": the source node is the logic being
+ * embedded, the target is the host logic that receives the embedding.
+ */
+function checkDirectionPerKind(
+	relations: CatalogRelation[],
+	collector: ReturnType<typeof createIssueCollector>
+): void {
+	for (const rel of relations) {
+		if (isStrengthRelation(rel)) continue;
+
+		// Glivenko translation: CPC ↝ IPC (A ↦ ¬¬A embeds classical into intuitionistic)
+		if (rel.kind === 'glivenko-translation') {
+			if (rel.from !== 'cpc' || rel.to !== 'ipc') {
+				collector.error(
+					'direction',
+					`Glivenko translation ${rel.id} must be cpc ↝ ipc (A ↦ ¬¬A), got ${rel.from} → ${rel.to}`,
+					{ relationId: rel.id }
+				);
+			}
+		}
+
+		// Translation kind: check note for direction hints
+		if (rel.kind === 'translation') {
+			const noteLower = rel.note.toLowerCase();
+			// Check for "embeds X into Y" patterns
+			const embedMatch = noteLower.match(/embeds?\s+(\w+)\s+(?:into|in)\s+(\w+)/);
+			if (embedMatch) {
+				const [, embedded, host] = embedMatch;
+				const fromNode = [...rel.from].join('').toLowerCase();
+				const toNode = [...rel.to].join('').toLowerCase();
+				// Simple heuristic: if note says "embeds A into B" but from/to are reversed, warn
+				if (
+					(fromNode.includes(embedded) && toNode.includes(host)) ||
+					(fromNode.includes(host) && toNode.includes(embedded))
+				) {
+					const expectedFrom = fromNode.includes(embedded) ? rel.from : rel.to;
+					const expectedTo = fromNode.includes(embedded) ? rel.to : rel.from;
+					if (rel.from !== expectedFrom || rel.to !== expectedTo) {
+						collector.warning(
+							'direction',
+							`Translation ${rel.id}: note says "embeds ${embedded} into ${host}" but direction is ${rel.from} → ${rel.to}. Expected ${expectedFrom} → ${expectedTo}.`,
+							{ relationId: rel.id }
+						);
+					}
+				}
+			}
+		}
+	}
+}
+
+/**
+ * Check that NonEmptyString fields are actually non-empty.
+ */
+function checkNonEmptyStrings(
+	catalog: LogicCatalog,
+	collector: ReturnType<typeof createIssueCollector>
+): void {
+	const check = (value: string, field: string, id: string, kind: 'node' | 'relation') => {
+		if (value === '') {
+			collector.error('compatibility', `${kind} ${id}: ${field} must be non-empty`, {
+				[kind === 'node' ? 'nodeId' : 'relationId']: id
+			});
+		}
+	};
+
+	for (const node of catalog.nodes) {
+		check(node.id, 'id', node.id, 'node');
+		check(node.label, 'label', node.id, 'node');
+		check(node.subtitle, 'subtitle', node.id, 'node');
+		for (const impl of node.implementations) {
+			check(impl.file, 'file', node.id, 'node');
+		}
+	}
+
+	for (const rel of catalog.relations) {
+		check(rel.id, 'id', rel.id, 'relation');
+		check(rel.note, 'note', rel.id, 'relation');
+		for (const ev of rel.evidence) {
+			check(ev.file, 'file', rel.id, 'relation');
+		}
+		if (isStrengthRelation(rel)) {
+			check(rel.weaker, 'weaker', rel.id, 'relation');
+			check(rel.stronger, 'stronger', rel.id, 'relation');
+		} else {
+			check(rel.from, 'from', rel.id, 'relation');
+			check(rel.to, 'to', rel.id, 'relation');
+		}
+	}
+}
+
 async function main() {
-	const catalogPath = resolve(import.meta.dirname, 'logic-catalog.ts');
+	const catalogPath = resolve(import.meta.dirname, '../src/lib/data/logic-catalog.ts');
 	if (!existsSync(catalogPath)) {
 		console.error(`Catalog not found: ${catalogPath}`);
 		process.exit(1);
@@ -362,6 +412,7 @@ async function main() {
 
 	// Run all checks
 	checkDuplicates(catalog.nodes, catalog.relations, collector);
+	checkNonEmptyStrings(catalog, collector);
 
 	for (const node of catalog.nodes) {
 		for (const impl of node.implementations) {
@@ -375,25 +426,28 @@ async function main() {
 
 	checkCycles(catalog.relations, nodeMap, collector);
 	checkDirectionConvention(catalog.relations, nodeMap, collector);
+	checkDirectionPerKind(catalog.relations, collector);
 
 	// Summary info
-	const unverifiedRels = catalog.relations.filter((r) => r.status === 'unverified');
-	if (unverifiedRels.length > 0) {
+	const unsupportedRels = catalog.relations.filter((r) => r.status === 'unsupported');
+	if (unsupportedRels.length > 0) {
 		collector.info(
 			'missing-evidence',
-			`${unverifiedRels.length}/${catalog.relations.length} relations have no evidence and are marked "unverified". None can appear in the default graph.`
+			`${unsupportedRels.length}/${catalog.relations.length} relations are marked "unsupported". These will not appear in the default graph.`
 		);
 	}
 
 	// Build report
-	const verifiedCount = catalog.relations.filter((r) => r.status === 'verified').length;
-	const unverifiedCount = catalog.relations.filter((r) => r.status === 'unverified').length;
-	const rejectedCount = catalog.relations.filter((r) => r.status === 'rejected').length;
+	const leanVerifiedCount = catalog.relations.filter((r) => r.status === 'lean-verified').length;
+	const literatureOnlyCount = catalog.relations.filter(
+		(r) => r.status === 'literature-only'
+	).length;
+	const unsupportedCount = catalog.relations.filter((r) => r.status === 'unsupported').length;
 	const nodesWithImpls = catalog.nodes.filter((n) => n.implementations.length > 0).length;
 
 	const stats = [
 		`Catalog: ${catalog.nodes.length} nodes, ${catalog.relations.length} relations`,
-		`Relations: ${verifiedCount} verified, ${unverifiedCount} unverified, ${rejectedCount} rejected`,
+		`Relations: ${leanVerifiedCount} lean-verified, ${literatureOnlyCount} literature-only, ${unsupportedCount} unsupported`,
 		`Nodes with implementations: ${nodesWithImpls}/${catalog.nodes.length}`
 	];
 

@@ -13,6 +13,7 @@
 	import rawInfoData from '#lib/data/projects-with-logics-dirs-and-files-info';
 	import rawZooData from '#lib/data/logic-zoo-graph';
 	import { schemaModule } from '#lib/utils/schemas';
+	import { validateAllCrossFile } from '#lib/utils/cross-validation';
 	import type { LinkMode, LogicFamilyInfo, RepoId } from '#lib/data/types';
 	import { REPO_ORDER } from '#lib/utils/links';
 	import LogicMatrixTable from '#lib/components/LogicMatrixTable.svelte';
@@ -26,13 +27,15 @@
 	const infoData = schemaModule.LogicInfoPayload.assert(rawInfoData);
 	const zooData = schemaModule.LogicZooPayload.assert(rawZooData);
 
+	// Cross-file consistency: fail fast if payloads disagree on repos, edges, or ids
+	validateAllCrossFile(treeData, infoData, zooData);
+
 	// Catalog statistics derived from the zoo graph (which is catalog-driven)
 	const catalogStats = $derived({
 		totalNodes: zooData.nodes.length,
 		activeEdges: zooData.edges.length,
-		auditEdges: zooData.auditEdges?.length ?? 0,
-		verifiedEdges: zooData.edges.filter((e) => e.status === 'verified').length,
-		rejectedEdges: zooData.auditEdges?.filter((e) => e.status === 'rejected').length ?? 0
+		verifiedEdges: zooData.edges.filter((e) => e.status === 'lean-verified').length,
+		knownEdges: zooData.edges.filter((e) => e.status === 'literature-only').length
 	});
 
 	let activeTab = $state<'matrix' | 'differences' | 'tree' | 'zoo'>('matrix');
@@ -71,8 +74,8 @@
 						{totalLeanFiles.toLocaleString()} total).
 					</p>
 					<p class="mt-1 text-xs text-zinc-500">
-						Catalog: {catalogStats.totalNodes} nodes · {catalogStats.activeEdges} verified relations ·
-						{catalogStats.auditEdges} quarantined
+						Catalog: {catalogStats.totalNodes} nodes · {catalogStats.verifiedEdges} verified ·
+						{catalogStats.knownEdges} known · {catalogStats.activeEdges} total relations
 					</p>
 				</div>
 
@@ -211,7 +214,7 @@
 		{:else if activeTab === 'tree'}
 			<RepoTreeExplorer {treeData} {infoData} {linkMode} />
 		{:else}
-			<LogicZooGraphVis {zooData} />
+			<LogicZooGraphVis {zooData} {treeData} {linkMode} />
 		{/if}
 	</main>
 

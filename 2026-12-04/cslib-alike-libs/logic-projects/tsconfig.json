@@ -7,6 +7,14 @@
 			"#lib/*": ["./src/lib/*"]
 		}
 	},
-	"include": ["src", "scripts", "vite.config.ts", "prettier.config.js", "eslint.config.js"],
-	"exclude": ["scripts/**/*.test.ts"]
+	"include": [
+		"src",
+		"scripts",
+		"tests",
+		"vite.config.ts",
+		"vitest.config.ts",
+		"prettier.config.js",
+		"eslint.config.js"
+	],
+	"exclude": ["tests/**/*.test.ts"]
 }

@@ -2,10 +2,21 @@
  * Tests for the logic catalog, validator, zoo builder, and layout utilities.
  * Run with: bun test scripts/
  */
-import { describe, expect, test } from 'bun:test';
-import catalog from './logic-catalog';
-import { buildZooPayloadFromCatalog } from './catalog-zoo-builder';
+import { describe, expect, test } from 'vitest';
+import catalog from '../src/lib/data/logic-catalog';
+import { buildZooPayloadFromCatalog } from '../scripts/catalog-zoo-builder';
+import { isStrengthRelation } from '../src/lib/data/types';
 import type { LogicCatalog, LogicZooPayload, ZooCluster } from '../src/lib/data/types';
+import {
+	validateAllCrossFile,
+	validateRepoConsistency,
+	validateZooEdgeEndpoints,
+	validateZooNodeUniqueness,
+	validateZooEdgeUniqueness
+} from '../src/lib/utils/cross-validation';
+import rawTreeData from '../src/lib/data/projects-with-logics-dirs-and-files';
+import rawInfoData from '../src/lib/data/projects-with-logics-dirs-and-files-info';
+import type { ScannedProjectsPayload, LogicInfoPayload } from '../src/lib/data/types';
 
 describe('Logic Catalog', () => {
 	test('has unique node ids', () => {
@@ -29,20 +40,16 @@ describe('Logic Catalog', () => {
 	test('all relation endpoints reference existing nodes', () => {
 		const nodeIds = new Set(catalog.nodes.map((n) => n.id));
 		for (const rel of catalog.relations) {
-			// Skip rejected relations — their endpoints may reference removed nodes
-			if (rel.status === 'rejected') continue;
-			const from = rel.weaker ?? rel.from;
-			const to = rel.stronger ?? rel.to;
-			expect(from).toBeDefined();
-			expect(to).toBeDefined();
-			expect(nodeIds.has(from!)).toBe(true);
-			expect(nodeIds.has(to!)).toBe(true);
+			const from = isStrengthRelation(rel) ? rel.weaker : rel.from;
+			const to = isStrengthRelation(rel) ? rel.stronger : rel.to;
+			expect(nodeIds.has(from)).toBe(true);
+			expect(nodeIds.has(to)).toBe(true);
 		}
 	});
 
-	test('verified relations have evidence', () => {
+	test('lean-verified relations have evidence', () => {
 		for (const rel of catalog.relations) {
-			if (rel.status === 'verified') {
+			if (rel.status === 'lean-verified') {
 				expect(rel.evidence.length).toBeGreaterThan(0);
 			}
 		}
@@ -50,11 +57,9 @@ describe('Logic Catalog', () => {
 
 	test('strength relations use weaker/stronger fields', () => {
 		for (const rel of catalog.relations) {
-			if (rel.kind === 'weaker-than' || rel.kind === 'strictly-weaker-than') {
+			if (isStrengthRelation(rel)) {
 				expect(rel.weaker).toBeDefined();
 				expect(rel.stronger).toBeDefined();
-				expect(rel.from).toBeUndefined();
-				expect(rel.to).toBeUndefined();
 			} else {
 				expect(rel.from).toBeDefined();
 				expect(rel.to).toBeDefined();
@@ -62,11 +67,10 @@ describe('Logic Catalog', () => {
 		}
 	});
 
-	test('no self-loops in non-rejected relations', () => {
+	test('no self-loops in relations', () => {
 		for (const rel of catalog.relations) {
-			if (rel.status === 'rejected') continue;
-			const from = rel.weaker ?? rel.from;
-			const to = rel.stronger ?? rel.to;
+			const from = isStrengthRelation(rel) ? rel.weaker : rel.from;
+			const to = isStrengthRelation(rel) ? rel.stronger : rel.to;
 			expect(from).not.toBe(to);
 		}
 	});
@@ -79,24 +83,20 @@ describe('Zoo Builder', () => {
 		expect(payload.nodes.length).toBeGreaterThan(0);
 	});
 
-	test('only verified relations appear in active edges', () => {
+	test('only lean-verified and literature-only relations appear in active edges', () => {
 		for (const edge of payload.edges) {
-			expect(edge.status).toBe('verified');
+			expect(['lean-verified', 'literature-only']).toContain(edge.status);
 		}
 	});
 
-	test('rejected relations appear in audit edges', () => {
-		const auditEdges = payload.auditEdges ?? [];
-		expect(auditEdges.length).toBeGreaterThan(0);
-		for (const edge of auditEdges) {
-			expect(edge.status).toBe('rejected');
-		}
-	});
-
-	test('active edges have evidence', () => {
+	test('active edges have evidence or reference', () => {
 		for (const edge of payload.edges) {
-			expect(edge.evidence).toBeDefined();
-			expect(edge.evidence!.length).toBeGreaterThan(0);
+			if (edge.status === 'lean-verified') {
+				expect(edge.evidence).toBeDefined();
+				expect(edge.evidence!.length).toBeGreaterThan(0);
+			} else if (edge.status === 'literature-only') {
+				expect(edge.reference).toBeDefined();
+			}
 		}
 	});
 
@@ -131,7 +131,7 @@ describe('Zoo Builder', () => {
 		expect(nodeIds.has('fol-classical')).toBe(true);
 		expect(nodeIds.has('ifol')).toBe(true);
 		expect(nodeIds.has('sol')).toBe(true);
-		expect(nodeIds.has('hol')).toBe(true);
+		// hol removed as pedagogical (audit T4.1)
 	});
 
 	test('every node has a valid cluster', () => {
@@ -150,11 +150,6 @@ describe('Zoo Builder', () => {
 	test('all edges reference existing nodes', () => {
 		const nodeIds = new Set(payload.nodes.map((n) => n.id));
 		for (const edge of payload.edges) {
-			expect(nodeIds.has(edge.from)).toBe(true);
-			expect(nodeIds.has(edge.to)).toBe(true);
-		}
-		const auditEdges = payload.auditEdges ?? [];
-		for (const edge of auditEdges) {
 			expect(nodeIds.has(edge.from)).toBe(true);
 			expect(nodeIds.has(edge.to)).toBe(true);
 		}
@@ -203,41 +198,20 @@ describe('Cluster Mapping', () => {
 	});
 });
 
-describe('Edge Partitioning', () => {
+describe('Edge counts', () => {
 	const payload = buildZooPayloadFromCatalog(catalog);
-
-	test('active and audit edges are disjoint', () => {
-		const activeIds = new Set(payload.edges.map((e) => e.id));
-		const auditIds = new Set((payload.auditEdges ?? []).map((e) => e.id));
-		for (const id of activeIds) {
-			expect(auditIds.has(id)).toBe(false);
-		}
-	});
 
 	test('total edges equal catalog relations with valid endpoints', () => {
 		const nodeIds = new Set(payload.nodes.map((n) => n.id));
 		let expectedCount = 0;
 		for (const rel of catalog.relations) {
-			const from = rel.weaker ?? rel.from;
-			const to = rel.stronger ?? rel.to;
-			if (from && to && nodeIds.has(from) && nodeIds.has(to)) {
+			const from = isStrengthRelation(rel) ? rel.weaker : rel.from;
+			const to = isStrengthRelation(rel) ? rel.stronger : rel.to;
+			if (nodeIds.has(from) && nodeIds.has(to)) {
 				expectedCount++;
 			}
 		}
-		const totalEdges = payload.edges.length + (payload.auditEdges?.length ?? 0);
-		expect(totalEdges).toBe(expectedCount);
-	});
-
-	test('FOL/SOL relations are in audit edges (all rejected)', () => {
-		const folSolIds = new Set(
-			payload.nodes.filter((n) => n.cluster === 'fol-sol-hol').map((n) => n.id)
-		);
-		const auditEdges = payload.auditEdges ?? [];
-		const folSolAuditEdges = auditEdges.filter(
-			(e) => folSolIds.has(e.from) || folSolIds.has(e.to)
-		);
-		// FOL/SOL has rejected relations but no verified ones
-		expect(folSolAuditEdges.length).toBeGreaterThan(0);
+		expect(payload.edges.length).toBe(expectedCount);
 	});
 });
 
@@ -254,14 +228,14 @@ describe('Catalog content invariants', () => {
 		}
 	});
 
-	test('provability nodes have specific declarations', () => {
+	test('provability nodes exist with implementations', () => {
 		const gl = catalog.nodes.find((n) => n.id === 'prov:GL');
 		expect(gl).toBeDefined();
-		expect(gl!.implementations[0].declaration).toBe('Logic.GL');
+		expect(gl!.implementations.length).toBeGreaterThan(0);
 
 		const glBeta = catalog.nodes.find((n) => n.id === 'prov:GLBeta');
 		expect(glBeta).toBeDefined();
-		expect(glBeta!.implementations[0].declaration).toBe('Logic.GLBeta');
+		expect(glBeta!.implementations.length).toBeGreaterThan(0);
 	});
 
 	test('split nodes exist', () => {
@@ -327,5 +301,103 @@ describe('Catalog content invariants', () => {
 		for (const id of removedIds) {
 			expect(nodeIds.has(id)).toBe(false);
 		}
+	});
+});
+
+describe('Cross-file validation', () => {
+	const treeData = rawTreeData as ScannedProjectsPayload;
+	const infoData = rawInfoData as LogicInfoPayload;
+	const zooData = buildZooPayloadFromCatalog(catalog);
+
+	test('real data passes all cross-file checks', () => {
+		expect(() => validateAllCrossFile(treeData, infoData, zooData)).not.toThrow();
+	});
+
+	test('repo consistency: zoo node with unknown repo throws', () => {
+		const badZoo: LogicZooPayload = {
+			...zooData,
+			nodes: [
+				...zooData.nodes,
+				{
+					id: 'test-node',
+					label: 'Test',
+					subtitle: 'Test',
+					family: 'propositional',
+					cluster: 'propositional-linear',
+					repos: ['nonexistent-repo' as never],
+					sourceNote: 'test',
+					kind: 'logic'
+				}
+			]
+		};
+		expect(() => validateRepoConsistency(treeData, infoData, badZoo)).toThrow(/not in treeData/);
+	});
+
+	test('repo consistency: missing repo in treeData throws', () => {
+		const badTree: ScannedProjectsPayload = {
+			...treeData,
+			repos: Object.fromEntries(Object.entries(treeData.repos).filter(([k]) => k !== 'CSwL'))
+		};
+		expect(() => validateRepoConsistency(badTree, infoData, zooData)).toThrow(/missing repo/);
+	});
+
+	test('edge endpoints: dangling from-node throws', () => {
+		const badZoo: LogicZooPayload = {
+			...zooData,
+			edges: [
+				...zooData.edges,
+				{
+					id: 'bad-edge',
+					from: 'nonexistent-node',
+					to: zooData.nodes[0].id,
+					type: 'sub',
+					source: 'cross-library',
+					label: 'sub',
+					note: 'test',
+					status: 'lean-verified',
+					evidence: [],
+					reference: ''
+				}
+			]
+		};
+		expect(() => validateZooEdgeEndpoints(badZoo)).toThrow(/unknown from-node/);
+	});
+
+	test('edge endpoints: dangling to-node throws', () => {
+		const badZoo: LogicZooPayload = {
+			...zooData,
+			edges: [
+				...zooData.edges,
+				{
+					id: 'bad-edge',
+					from: zooData.nodes[0].id,
+					to: 'nonexistent-node',
+					type: 'sub',
+					source: 'cross-library',
+					label: 'sub',
+					note: 'test',
+					status: 'lean-verified',
+					evidence: [],
+					reference: ''
+				}
+			]
+		};
+		expect(() => validateZooEdgeEndpoints(badZoo)).toThrow(/unknown to-node/);
+	});
+
+	test('node uniqueness: duplicate node id throws', () => {
+		const badZoo: LogicZooPayload = {
+			...zooData,
+			nodes: [...zooData.nodes, zooData.nodes[0]]
+		};
+		expect(() => validateZooNodeUniqueness(badZoo)).toThrow(/duplicate zoo node id/);
+	});
+
+	test('edge uniqueness: duplicate edge id throws', () => {
+		const badZoo: LogicZooPayload = {
+			...zooData,
+			edges: [...zooData.edges, zooData.edges[0]]
+		};
+		expect(() => validateZooEdgeUniqueness(badZoo)).toThrow(/duplicate zoo edge id/);
 	});
 });

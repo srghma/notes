@@ -23,7 +23,7 @@
 		REPO_ORDER,
 		buildGrammarHref
 	} from '#lib/utils/links';
-	import { createFuzzySearch, applyFilters, when, matchField } from '#lib/utils/search';
+	import { createFuzzySearch, applyFilters, when } from '#lib/utils/search';
 
 	interface Props {
 		logics: LogicFamilyInfo[];
@@ -59,15 +59,6 @@
 	const categoryMap = $derived(new Map(categories.map((cat) => [cat.id, cat.label])));
 
 	// Build flattened search index for fuzzy search
-	interface SearchItem {
-		id: string;
-		shortName: string;
-		fullName: string;
-		description: string;
-		differences: string;
-		repoText: string;
-	}
-
 	const searchIndex = $derived(
 		logics.map((logic) => ({
 			id: logic.id,

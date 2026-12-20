@@ -3,15 +3,17 @@
 	import { colord } from 'colord';
 	import { Network } from 'vis-network';
 	import { DataSet } from 'vis-data';
-	import type { LogicZooPayload, RepoId } from '#lib/data/types';
-	import { REPO_LABELS, REPO_ORDER } from '#lib/utils/links';
+	import type { LogicZooPayload, RepoId, ScannedProjectsPayload, LinkMode } from '#lib/data/types';
+	import { REPO_LABELS, REPO_ORDER, buildFileHref, handleLocalLinkClick } from '#lib/utils/links';
 	import { createFuzzySearch, applyFilters, when } from '#lib/utils/search';
 
 	interface Props {
 		zooData: LogicZooPayload;
+		treeData: ScannedProjectsPayload;
+		linkMode: LinkMode;
 	}
 
-	let { zooData }: Props = $props();
+	let { zooData, treeData, linkMode }: Props = $props();
 
 	let container: HTMLDivElement;
 	let network: Network | null = null;
@@ -19,7 +21,6 @@
 	// State
 	let selectedCluster = $state<string>('all');
 	let selectedRepo = $state<'all' | RepoId>('all');
-	let showAudit = $state(false);
 	let selectedNodeId = $state<string | null>(null);
 	let search = $state('');
 
@@ -34,14 +35,58 @@
 		alc: '#4c1d95'
 	};
 
+	/** Visual style for each edge type */
+	function edgeStyle(type: string): {
+		color: string;
+		highlight: string;
+		dashed: boolean;
+		width: number;
+	} {
+		switch (type) {
+			case 'eq':
+				return { color: '#64748b', highlight: '#a5b4fc', dashed: false, width: 2 };
+			case 'sub':
+				return { color: '#64748b', highlight: '#a5b4fc', dashed: true, width: 1.5 };
+			case 'ssub':
+				return { color: '#64748b', highlight: '#a5b4fc', dashed: false, width: 1.5 };
+			case 'translation':
+				return { color: '#0284c7', highlight: '#7dd3fc', dashed: true, width: 1.5 };
+			case 'glivenko-translation':
+				return { color: '#0369a1', highlight: '#bae6fd', dashed: true, width: 2 };
+			case 'conservative-extension':
+				return { color: '#059669', highlight: '#6ee7b7', dashed: true, width: 1.5 };
+			case 'axiomatic-extension':
+				return { color: '#047857', highlight: '#a7f3d0', dashed: true, width: 1.5 };
+			case 'interpretation':
+				return { color: '#7c3aed', highlight: '#c4b5fd', dashed: true, width: 1.5 };
+			case 'formulated-in':
+				return { color: '#0891b2', highlight: '#67e8f9', dashed: true, width: 1.5 };
+			case 'specialization':
+				return { color: '#ea580c', highlight: '#fdba74', dashed: true, width: 1.5 };
+			case 'fragment-of':
+				return { color: '#db2777', highlight: '#f9a8d4', dashed: true, width: 1.5 };
+			case 'proof-calculus-for':
+				return { color: '#65a30d', highlight: '#bef264', dashed: true, width: 1.5 };
+			case 'p-simulates':
+				return { color: '#dc2626', highlight: '#fca5a5', dashed: false, width: 2 };
+			case 'separates':
+				return { color: '#dc2626', highlight: '#fca5a5', dashed: true, width: 2 };
+			case 'provability-logic-of':
+				return { color: '#9333ea', highlight: '#d8b4fe', dashed: true, width: 2 };
+			case 'assertion-language':
+				return { color: '#0d9488', highlight: '#5eead4', dashed: true, width: 1.5 };
+			case 'algebraic-classification':
+				return { color: '#be185d', highlight: '#fbcfe8', dashed: true, width: 1.5 };
+			case 'uses-predicates-over':
+				return { color: '#4d7c0f', highlight: '#d9f99d', dashed: true, width: 1.5 };
+			default:
+				return { color: '#64748b', highlight: '#a5b4fc', dashed: false, width: 1.5 };
+		}
+	}
+
 	/** Apply alpha (0-1) to a hex color, returning rgba string */
 	function withAlpha(color: string, alpha: number): string {
 		return colord(color).alpha(alpha).toRgbString();
-	}
-
-	/** Get a lighter/darker variant of a color */
-	function shiftColor(color: string, amount: number): string {
-		return colord(color).lighten(amount).toHex();
 	}
 
 	const CLUSTERS = [
@@ -78,8 +123,7 @@
 		);
 		const visibleNodeIds = new Set(visibleNodes.map((n) => n.id));
 
-		const allEdges = showAudit ? [...zooData.edges, ...(zooData.auditEdges ?? [])] : zooData.edges;
-		const visibleEdges = allEdges.filter(
+		const visibleEdges = zooData.edges.filter(
 			(e) => visibleNodeIds.has(e.from) && visibleNodeIds.has(e.to)
 		);
 
@@ -88,36 +132,46 @@
 
 	// Convert to vis-network format
 	const visNodes = $derived.by(() => {
-		return filteredData.nodes.map((node) => ({
-			id: node.id,
-			label: node.label,
-			title: node.subtitle ?? node.label,
-			color: {
-				background: node.repos[0] ? REPO_COLORS[node.repos[0]] : '#3f3f46',
-				border: '#818cf8',
-				highlight: { background: '#1e1b4b', border: '#818cf8' }
-			},
-			font: { color: '#f4f4f5', size: 14, face: 'system-ui' },
-			shape: 'box' as const,
-			margin: { top: 10, right: 10, bottom: 10, left: 10 }
-		}));
+		return filteredData.nodes.map((node) => {
+			// Framework/tool/pedagogical nodes get a distinct visual style
+			const isMeta =
+				node.kind === 'framework' || node.kind === 'tool' || node.kind === 'pedagogical';
+			return {
+				id: node.id,
+				label: node.label,
+				title: node.subtitle,
+				color: {
+					background: node.repos[0] ? REPO_COLORS[node.repos[0]] : '#3f3f46',
+					border: isMeta ? '#52525b' : '#818cf8',
+					highlight: {
+						background: '#1e1b4b',
+						border: isMeta ? '#71717a' : '#818cf8'
+					}
+				},
+				font: { color: isMeta ? '#a1a1aa' : '#f4f4f5', size: 14, face: 'system-ui' },
+				shape: 'box' as const,
+				margin: { top: 10, right: 10, bottom: 10, left: 10 }
+			};
+		});
 	});
 
 	const visEdges = $derived.by(() => {
 		return filteredData.edges.map((edge) => {
-			const rejected = edge.status === 'rejected';
+			const known = edge.status === 'literature-only';
+			// Distinct visual style per edge type
+			const style = edgeStyle(edge.type);
 			return {
 				id: edge.id,
 				from: edge.from,
 				to: edge.to,
 				arrows: edge.type === 'eq' ? {} : { to: { enabled: true, scaleFactor: 0.5 } },
 				color: {
-					color: rejected ? '#991b1b' : edge.type === 'translation' ? '#0284c7' : '#64748b',
-					highlight: rejected ? '#f87171' : '#a5b4fc'
+					color: known ? '#b45309' : style.color,
+					highlight: known ? '#fbbf24' : style.highlight
 				},
-				dashes: rejected || edge.type === 'sub' || edge.type === 'translation',
-				width: rejected ? 1 : 1.5,
-				label: edge.label ?? '',
+				dashes: known || style.dashed,
+				width: known ? 1.5 : style.width,
+				label: edge.label,
 				font: { size: 10, color: '#94a3b8', align: 'middle' }
 			};
 		});
@@ -191,8 +245,7 @@
 
 	const selectedNodeEdges = $derived.by(() => {
 		if (!selectedNode) return [];
-		const allEdges = showAudit ? [...zooData.edges, ...(zooData.auditEdges ?? [])] : zooData.edges;
-		return allEdges.filter((e) => e.from === selectedNode.id || e.to === selectedNode.id);
+		return zooData.edges.filter((e) => e.from === selectedNode.id || e.to === selectedNode.id);
 	});
 </script>
 
@@ -234,12 +287,6 @@
 				placeholder="Search..."
 				class="w-40 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-100"
 			/>
-
-			<!-- Audit mode -->
-			<label class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-red-400">
-				<input type="checkbox" bind:checked={showAudit} class="accent-red-500" />
-				Audit mode
-			</label>
 		</div>
 
 		<div class="mt-2 text-[11px] text-zinc-500">
@@ -297,26 +344,39 @@
 							{@const otherId = edge.from === selectedNode.id ? edge.to : edge.from}
 							{@const other = zooData.nodes.find((n) => n.id === otherId)}
 							{#if other}
-								<button
-									type="button"
-									onclick={() => (selectedNodeId = other.id)}
-									class="block w-full rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-left text-xs hover:border-indigo-500/50"
-								>
-									<div class="flex items-center gap-1">
+								{@const ev = edge.evidence[0]}
+								{@const evRepo = ev ? treeData.repos[ev.repo] : undefined}
+								<div class="rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs">
+									<button
+										type="button"
+										onclick={() => (selectedNodeId = other.id)}
+										class="flex items-center gap-1 text-left hover:text-indigo-400"
+									>
 										<span class="text-zinc-500">
 											{edge.from === selectedNode.id ? '→' : '←'}
 										</span>
 										<span class="text-zinc-200">{other.label}</span>
-										{#if edge.status === 'rejected'}
-											<span class="rounded bg-red-950 px-1 text-[10px] text-red-400">rejected</span>
+										{#if edge.status === 'literature-only'}
+											<span class="rounded bg-amber-950 px-1 text-[10px] text-amber-400">
+												known
+											</span>
 										{/if}
-									</div>
-									{#if edge.evidence && edge.evidence.length > 0}
-										<div class="mt-0.5 font-mono text-[10px] text-zinc-500">
-											{edge.evidence[0].repo}/{edge.evidence[0].file}:{edge.evidence[0].line}
+									</button>
+									{#if ev}
+										<a
+											href={buildFileHref(evRepo, ev.file, ev.line, linkMode)}
+											onclick={(e) => handleLocalLinkClick(e, linkMode)}
+											class="mt-0.5 block font-mono text-[10px] text-zinc-500 hover:text-indigo-400 hover:underline"
+										>
+											{ev.repo}/{ev.file}:{ev.line}
+										</a>
+									{/if}
+									{#if edge.reference}
+										<div class="mt-0.5 text-[10px] text-amber-500/70">
+											{edge.reference}
 										</div>
 									{/if}
-								</button>
+								</div>
 							{/if}
 						{/each}
 					</div>

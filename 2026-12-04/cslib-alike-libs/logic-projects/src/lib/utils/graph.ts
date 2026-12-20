@@ -1,6 +1,5 @@
 /**
- * Shared graph utilities using graphlib for topological sort and cycle detection,
- * plus a UnionFind (disjoint set) implementation for equivalence classes.
+ * Shared graph utilities: UnionFind for equivalence classes and cycle detection.
  */
 import { Graph, alg } from 'graphlib';
 
@@ -70,36 +69,8 @@ export class UnionFind {
 }
 
 /**
- * Build a directed graph from edges and compute topological sort order.
- * Returns null if the graph has cycles.
- */
-export function topologicalSort(
-	nodes: string[],
-	edges: Array<{ from: string; to: string }>
-): string[] | null {
-	const g = new Graph({ directed: true });
-	g.setNodes(nodes);
-	for (const e of edges) {
-		g.setEdge(e.from, e.to);
-	}
-	if (!alg.isAcyclic(g)) return null;
-	return alg.topsort(g);
-}
-
-/**
- * Check if a directed graph has cycles.
- */
-export function hasCycle(nodes: string[], edges: Array<{ from: string; to: string }>): boolean {
-	const g = new Graph({ directed: true });
-	g.setNodes(nodes);
-	for (const e of edges) {
-		g.setEdge(e.from, e.to);
-	}
-	return !alg.isAcyclic(g);
-}
-
-/**
- * Find all cycles in a directed graph. Returns arrays of node IDs forming each cycle.
+ * Finds all cycles in a directed graph.
+ * Returns an array of cycles, each being a list of node IDs.
  */
 export function findCycles(
 	nodes: string[],
