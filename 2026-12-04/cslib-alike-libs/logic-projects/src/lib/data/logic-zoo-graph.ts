@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:33:11.727Z',
+	generatedAt: '2026-12-20T15:33:28.956Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -1227,6 +1227,42 @@ export default {
 			cluster: 'arithmetic',
 			repos: ['Foundation'],
 			sourceNote: 'Added from audit T1.2 — foundation-zoo-tooling'
+		},
+		{
+			id: 'partial-combinatory-algebra',
+			label: 'PCA',
+			subtitle: 'Partial combinatory algebras and Kleene first models (cslib-frontier)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-combinatory-pca'
+		},
+		{
+			id: 'probabilistic-oracle',
+			label: 'Oracle Comp',
+			subtitle: 'Typed oracle computations and semantics (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-probabilistic-oracle'
+		},
+		{
+			id: 'term-rewriting',
+			label: 'Term Rewriting',
+			subtitle: 'Term rewriting and critical pairs (cslib-frontier)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-rewriting-model-theory'
+		},
+		{
+			id: 'stateful-processes',
+			label: 'Stateful Processes',
+			subtitle: 'Stateful processes and LTS (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-stateful-processes'
 		}
 	],
 	edges: [

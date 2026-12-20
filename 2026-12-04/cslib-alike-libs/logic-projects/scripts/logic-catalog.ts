@@ -3387,6 +3387,91 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	];
 	nodes.push(...missingSystemNodes4);
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// Missing systems batch (part 5): remaining cslib-frontier and cslib systems
+	// (audit T1.2)
+	// ─────────────────────────────────────────────────────────────────────────
+
+	const missingSystemNodes5: CatalogNode[] = [
+		{
+			id: 'partial-combinatory-algebra',
+			label: 'PCA',
+			subtitle: 'Partial combinatory algebras and Kleene first models (cslib-frontier)',
+			kind: 'semantics',
+			language: 'type-theory',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Languages/CombinatoryLogic/PartialCombinatoryAlgebra.lean',
+					declaration: 'PartialCombinatoryAlgebra',
+					line: 100,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — frontier-combinatory-pca'
+		},
+		{
+			id: 'probabilistic-oracle',
+			label: 'Oracle Comp',
+			subtitle: 'Typed oracle computations and semantics (cslib-frontier)',
+			kind: 'semantics',
+			language: 'program',
+			family: 'program-arithmetic',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Languages/Probabilistic/OracleComp.lean',
+					declaration: 'OracleComp',
+					line: 77,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — frontier-probabilistic-oracle'
+		},
+		{
+			id: 'term-rewriting',
+			label: 'Term Rewriting',
+			subtitle: 'Term rewriting and critical pairs (cslib-frontier)',
+			kind: 'framework',
+			language: 'other',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Foundations/TermRewriting/CriticalPair.lean',
+					declaration: 'Rule',
+					line: 77,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — frontier-rewriting-model-theory'
+		},
+		{
+			id: 'stateful-processes',
+			label: 'Stateful Processes',
+			subtitle: 'Stateful processes and LTS (cslib)',
+			kind: 'semantics',
+			language: 'process',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Languages/StatefulProcesses/Basic.lean',
+					declaration: 'Process',
+					line: 72,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — cslib-stateful-processes'
+		}
+	];
+	nodes.push(...missingSystemNodes5);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);
