@@ -13,8 +13,10 @@
  *   - DOWNGRADE: change status from 'verified' to 'unverified'
  */
 import type {
+	CatalogNode,
 	CatalogRelation,
 	EvidenceRef,
+	Implementation,
 	LogicCatalog,
 	RelationStatus
 } from '../src/lib/data/types';
@@ -625,6 +627,450 @@ const CORRECTION_EVIDENCE: ArithmeticEvidence[] = [
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Batch 5: Arithmetic node implementation curation
+// Replace inherited family-row implementations with per-theory curated impls.
+// Based on audit T2.1: which declarations actually exist in each repo.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Map: node id → curated implementations (replaces inherited ones)
+const CURATED_ARITHMETIC_IMPLS: Record<string, Implementation[]> = {
+	'arith:𝗘𝗤 ℒₒᵣ': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Syntax/Classical/Eq.lean',
+			declaration: 'Eq',
+			line: 59,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Basic/Eq.lean',
+			declaration: 'eqAxiom',
+			line: 52,
+			status: 'verified'
+		}
+	],
+	'arith:𝗥₀': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/R0/Basic.lean',
+			declaration: 'R0',
+			line: 28,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/R0/Basic.lean',
+			declaration: 'R0',
+			line: 15,
+			status: 'verified'
+		}
+	],
+	'arith:𝗥': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean',
+			declaration: 'R',
+			line: 31,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗤': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Q/Basic.lean',
+			declaration: 'RobinsonQ',
+			line: 35,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/Q/Basic.lean',
+			declaration: 'RobinsonQ',
+			line: 15,
+			status: 'verified'
+		}
+	],
+	'arith:𝗣𝗔⁻': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/PeanoMinus/Basic.lean',
+			declaration: 'PeanoMinus',
+			line: 57,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/PeanoMinus/Basic.lean',
+			declaration: 'PeanoMinus',
+			line: 35,
+			status: 'verified'
+		}
+	],
+	'arith:𝗜𝗢𝗽𝗲𝗻': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'IOpen',
+			line: 52,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'IOpen',
+			line: 29,
+			status: 'verified'
+		}
+	],
+	'arith:𝗜𝚺₀': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'ISigma',
+			line: 61,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'ISigma',
+			line: 37,
+			status: 'verified'
+		}
+	],
+	'arith:𝗜𝚺₁': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'ISigma',
+			line: 61,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'ISigma',
+			line: 37,
+			status: 'verified'
+		}
+	],
+	'arith:𝗜𝚺2': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'ISigma',
+			line: 61,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'ISigma',
+			line: 37,
+			status: 'verified'
+		}
+	],
+	'arith:𝗜𝚷₁': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'IPi',
+			line: 69,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'IPi',
+			line: 43,
+			status: 'verified'
+		}
+	],
+	'arith:𝗜𝚷2': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'IPi',
+			line: 69,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'IPi',
+			line: 43,
+			status: 'verified'
+		}
+	],
+	'arith:𝗜𝚺⁺₀': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'IBroadSigma',
+			line: 83,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗜𝚺⁺₁': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'IBroadSigma',
+			line: 83,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗣𝗔': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'Peano',
+			line: 99,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'Peano',
+			line: 53,
+			status: 'verified'
+		}
+	],
+	'arith:𝗟𝚺1': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'LSigma',
+			line: 115,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗟𝚺2': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'LSigma',
+			line: 115,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗟𝚷1': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'LPi',
+			line: 119,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗕𝚺0': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'BSigma',
+			line: 147,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗕𝚺₁': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'BSigma',
+			line: 147,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗕𝚺2': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'BSigma',
+			line: 147,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗕𝚷0': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'BPi',
+			line: 153,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗕𝚷1': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+			declaration: 'BPi',
+			line: 153,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗜𝚫₀': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schema/DeltaInduction.lean',
+			declaration: 'IDelta',
+			line: 29,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗜𝚫₁': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schema/DeltaInduction.lean',
+			declaration: 'IDelta',
+			line: 29,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗜𝚫 2': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Schema/DeltaInduction.lean',
+			declaration: 'IDelta',
+			line: 29,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗜𝚺₀ ∪ 𝝮₁': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean',
+			declaration: '_root_.FFL.Omega1',
+			line: 24,
+			status: 'verified'
+		}
+		// pre-855 has only the sentence, not the theory abbrev
+	],
+	'arith:𝗘𝗔': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean',
+			declaration: 'ElementaryArithmetic',
+			line: 25,
+			status: 'verified'
+		}
+		// NOT in pre-855 (audit T2.1)
+	],
+	'arith:𝗧𝗔': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Arithmetic/TA/Basic.lean',
+			declaration: 'FirstOrderTrueArith',
+			line: 8,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Arithmetic/TA/Basic.lean',
+			declaration: 'FirstOrderTrueArith',
+			line: 8,
+			status: 'verified'
+		}
+	],
+	'arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+			declaration: '_root_.FFL.FirstOrder.Theory.Con',
+			line: 64,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+			declaration: '_root_.LO.FirstOrder.Theory.Con',
+			line: 61,
+			status: 'verified'
+		}
+	],
+	'arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Incon 𝗜𝚺₁': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+			declaration: '_root_.FFL.FirstOrder.Theory.Incon',
+			line: 66,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+			declaration: '_root_.LO.FirstOrder.Theory.Incon',
+			line: 63,
+			status: 'verified'
+		}
+	],
+	'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+			declaration: '_root_.FFL.FirstOrder.Theory.Con',
+			line: 64,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+			declaration: '_root_.LO.FirstOrder.Theory.Con',
+			line: 61,
+			status: 'verified'
+		}
+	],
+	'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+			declaration: '_root_.FFL.FirstOrder.Theory.Incon',
+			line: 66,
+			status: 'verified'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+			declaration: '_root_.LO.FirstOrder.Theory.Incon',
+			line: 63,
+			status: 'verified'
+		}
+	],
+	'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+			declaration: '_root_.FFL.FirstOrder.Theory.Con',
+			line: 64,
+			status: 'verified',
+			note: 'Iterated Con/Incon extension, built from Con and Incon abbreviations'
+		},
+		{
+			repo: 'Foundation-pre-855',
+			file: 'Foundation/FirstOrder/Incompleteness/Consistency.lean',
+			declaration: '_root_.LO.FirstOrder.Theory.Con',
+			line: 61,
+			status: 'verified',
+			note: 'Iterated Con/Incon extension, built from Con and Incon abbreviations'
+		}
+	]
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Apply corrections to the base catalog
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -634,6 +1080,15 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	for (const item of [...ARITHMETIC_EVIDENCE, ...PROVABILITY_EVIDENCE, ...UNITY_EVIDENCE, ...CORRECTION_EVIDENCE]) {
 		evidenceMap.set(item.relationId, item.evidence);
 	}
+
+	// Apply curated implementations to arithmetic nodes
+	const nodes: CatalogNode[] = base.nodes.map((node) => {
+		const curated = CURATED_ARITHMETIC_IMPLS[node.id];
+		if (curated) {
+			return { ...node, implementations: curated };
+		}
+		return node;
+	});
 
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
@@ -691,6 +1146,7 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 
 	return {
 		...base,
+		nodes,
 		relations
 	};
 }
