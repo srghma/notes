@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:31:27.409Z',
+	generatedAt: '2026-12-20T15:32:20.846Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -1110,6 +1110,69 @@ export default {
 			cluster: 'propositional-linear',
 			repos: ['cslib-frontier'],
 			sourceNote: 'Added from audit T1.2/T4.1 — frontier proof systems'
+		},
+		{
+			id: 'ccs',
+			label: 'CCS',
+			subtitle: 'Calculus of Communicating Systems (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-ccs'
+		},
+		{
+			id: 'ski',
+			label: 'SKI',
+			subtitle: 'SKI combinatory logic (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-ski'
+		},
+		{
+			id: 'untyped-lambda',
+			label: 'Untyped λ',
+			subtitle: 'Untyped lambda calculus (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-lambda-calculi'
+		},
+		{
+			id: 'stlc',
+			label: 'STLC',
+			subtitle: 'Simply typed lambda calculus (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-lambda-calculi'
+		},
+		{
+			id: 'pts',
+			label: 'PTS',
+			subtitle: 'Pure type systems and lambda cube (cslib-frontier)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-pts'
+		},
+		{
+			id: 'imp',
+			label: 'IMP',
+			subtitle: 'IMP imperative language semantics (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-imp'
+		},
+		{
+			id: 'sql',
+			label: 'SQL',
+			subtitle: 'SQL expression semantics (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-sql'
 		}
 	],
 	edges: [

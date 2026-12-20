@@ -3115,6 +3115,152 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	];
 	nodes.push(...missingSystemNodes2);
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// Missing systems batch (part 3): process calculi, lambda calculi, languages
+	// (audit T1.2)
+	// ─────────────────────────────────────────────────────────────────────────
+
+	const missingSystemNodes3: CatalogNode[] = [
+		// Process calculi (cslib)
+		{
+			id: 'ccs',
+			label: 'CCS',
+			subtitle: 'Calculus of Communicating Systems (cslib)',
+			kind: 'calculus',
+			language: 'process',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Languages/CCS/Basic.lean',
+					declaration: 'Process',
+					line: 44,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — cslib-ccs'
+		},
+		{
+			id: 'ski',
+			label: 'SKI',
+			subtitle: 'SKI combinatory logic (cslib)',
+			kind: 'calculus',
+			language: 'type-theory',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Languages/CombinatoryLogic/Defs.lean',
+					declaration: 'SKI',
+					line: 44,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — cslib-ski'
+		},
+		// Lambda calculi (cslib)
+		{
+			id: 'untyped-lambda',
+			label: 'Untyped λ',
+			subtitle: 'Untyped lambda calculus (cslib)',
+			kind: 'calculus',
+			language: 'type-theory',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Languages/LambdaCalculus/LocallyNameless/Untyped/Basic.lean',
+					declaration: 'Term',
+					line: 35,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — cslib-lambda-calculi'
+		},
+		{
+			id: 'stlc',
+			label: 'STLC',
+			subtitle: 'Simply typed lambda calculus (cslib)',
+			kind: 'calculus',
+			language: 'type-theory',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Languages/LambdaCalculus/LocallyNameless/Stlc/Basic.lean',
+					declaration: 'Typing',
+					line: 51,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — cslib-lambda-calculi'
+		},
+		// Type theory (cslib-frontier)
+		{
+			id: 'pts',
+			label: 'PTS',
+			subtitle: 'Pure type systems and lambda cube (cslib-frontier)',
+			kind: 'calculus',
+			language: 'type-theory',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Languages/LambdaCalculus/PureTypeSystem/Syntax.lean',
+					declaration: 'Term',
+					line: 37,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — frontier-pts'
+		},
+		// Language semantics (cslib-frontier)
+		{
+			id: 'imp',
+			label: 'IMP',
+			subtitle: 'IMP imperative language semantics (cslib-frontier)',
+			kind: 'semantics',
+			language: 'program',
+			family: 'program-arithmetic',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Languages/Imp/Syntax.lean',
+					declaration: 'Stmt',
+					line: 79,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — frontier-imp'
+		},
+		{
+			id: 'sql',
+			label: 'SQL',
+			subtitle: 'SQL expression semantics (cslib-frontier)',
+			kind: 'semantics',
+			language: 'other',
+			family: 'program-arithmetic',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Languages/SQL/Expr.lean',
+					declaration: 'Expr',
+					line: 69,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — frontier-sql'
+		}
+	];
+	nodes.push(...missingSystemNodes3);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);
