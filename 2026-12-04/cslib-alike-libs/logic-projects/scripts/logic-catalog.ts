@@ -1948,6 +1948,151 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	];
 	nodes.push(...foFiniteVarNodes);
 
+	// Split sol → keep sol (full SO) + add fragment nodes
+	// All relations referencing sol are already quarantined.
+	const solNode = nodes.find((n) => n.id === 'sol');
+	if (solNode) {
+		// Curate sol implementations: keep Foundation syntax/LK/Tarski,
+		// cslib-frontier BoundedFormula, pre-855 syntax
+		solNode.implementations = [
+			{
+				repo: 'Foundation',
+				file: 'Foundation/SecondOrder/Syntax/Formula.lean',
+				declaration: 'Semiformula',
+				line: 16,
+				status: 'verified'
+			},
+			{
+				repo: 'Foundation',
+				file: 'Foundation/SecondOrder/LK/Basic.lean',
+				declaration: 'LK.Derivation',
+				line: 53,
+				status: 'verified'
+			},
+			{
+				repo: 'Foundation',
+				file: 'Foundation/SecondOrder/Tarski/Basic.lean',
+				declaration: 'Tarski.Struc',
+				line: 24,
+				status: 'verified'
+			},
+			{
+				repo: 'cslib-frontier',
+				file: 'CslibFrontier/Logics/SecondOrder/Basic.lean',
+				declaration: 'BoundedFormula',
+				line: 78,
+				status: 'verified'
+			},
+			{
+				repo: 'Foundation-pre-855',
+				file: 'Foundation/SecondOrder/Syntax/Formula.lean',
+				declaration: 'Semiformula',
+				line: 15,
+				status: 'verified'
+			}
+		];
+	}
+
+	// Add SOL fragment nodes (audit T4.1)
+	const solFragmentNodes: CatalogNode[] = [
+		{
+			id: 'eso',
+			label: 'ESO',
+			subtitle: 'Existential second-order logic',
+			kind: 'logic',
+			language: 'second-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/Existential.lean',
+					declaration: 'Sentence',
+					line: 124,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from sol — audit T4.1/T2.8'
+		},
+		{
+			id: 'so-lfp',
+			label: 'SO(LFP)',
+			subtitle: 'Second-order logic with least fixed point',
+			kind: 'logic',
+			language: 'second-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/LeastFixedPoint.lean',
+					declaration: 'BoundedFormula',
+					line: 139,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from sol — audit T4.1/T2.8'
+		},
+		{
+			id: 'eso-horn',
+			label: 'ESO-Horn',
+			subtitle: 'Horn fragment of existential second-order logic',
+			kind: 'logic',
+			language: 'second-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/Horn.lean',
+					declaration: 'Sentence',
+					line: 131,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from sol — audit T4.1/T2.8'
+		},
+		{
+			id: 'eso-krom',
+			label: 'ESO-Krom',
+			subtitle: 'Krom fragment of existential second-order logic',
+			kind: 'logic',
+			language: 'second-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/Krom.lean',
+					declaration: 'Sentence',
+					line: 126,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from sol — audit T4.1/T2.8'
+		},
+		{
+			id: 'sigma1-k',
+			label: 'Σ¹ₖ',
+			subtitle: 'Second-order alternation hierarchy',
+			kind: 'logic',
+			language: 'second-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/Alternation.lean',
+					declaration: 'PrefixSentence',
+					line: 83,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from sol — audit T4.1/T2.8'
+		}
+	];
+	nodes.push(...solFragmentNodes);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);

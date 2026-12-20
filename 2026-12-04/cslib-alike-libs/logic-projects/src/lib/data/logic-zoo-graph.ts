@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:20:10.442Z',
+	generatedAt: '2026-12-20T15:21:10.204Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -705,6 +705,51 @@ export default {
 			cluster: 'fol-sol-hol',
 			repos: ['cslib-frontier'],
 			sourceNote: 'Split from fo-finite-var — audit T4.1'
+		},
+		{
+			id: 'eso',
+			label: 'ESO',
+			subtitle: 'Existential second-order logic',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from sol — audit T4.1/T2.8'
+		},
+		{
+			id: 'so-lfp',
+			label: 'SO(LFP)',
+			subtitle: 'Second-order logic with least fixed point',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from sol — audit T4.1/T2.8'
+		},
+		{
+			id: 'eso-horn',
+			label: 'ESO-Horn',
+			subtitle: 'Horn fragment of existential second-order logic',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from sol — audit T4.1/T2.8'
+		},
+		{
+			id: 'eso-krom',
+			label: 'ESO-Krom',
+			subtitle: 'Krom fragment of existential second-order logic',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from sol — audit T4.1/T2.8'
+		},
+		{
+			id: 'sigma1-k',
+			label: 'Σ¹ₖ',
+			subtitle: 'Second-order alternation hierarchy',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from sol — audit T4.1/T2.8'
 		}
 	],
 	edges: [
