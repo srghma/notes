@@ -137,15 +137,14 @@ export function buildZooPayloadFromCatalog(cat: LogicCatalog): LogicZooPayload {
 		arithmeticRawEdges: [],
 		nodes,
 		edges: activeEdges,
-		// New fields for the audit view (not yet consumed by UI)
 		auditEdges
-	} as LogicZooPayload & { auditEdges: LogicZooEdge[] };
+	};
 }
 
 // CLI entry point: generate the zoo graph from the catalog
 if (import.meta.main) {
 	const { writeFileSync } = await import('node:fs');
-	const { join, resolve } = await import('node:path');
+	const { resolve } = await import('node:path');
 	const ZOO_TS_PATH = resolve(import.meta.dirname, '../src/lib/data/logic-zoo-graph.ts');
 
 	const payload = buildZooPayloadFromCatalog(catalog);

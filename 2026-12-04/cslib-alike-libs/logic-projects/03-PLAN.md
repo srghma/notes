@@ -6,16 +6,16 @@ No files were changed during this planning pass. The existing graph work is stag
 
 ### Current structural problems
 
-| Problem | Evidence |
-|---|---|
-| Scanner targets omit parts of the repos, including `Foundation/Zoo` and most unity files | `scripts/scan-trees.ts:35-107` |
-| The declaration scanner is a limited line regex and does not track namespaces | `scripts/scan-trees.ts:110-151` |
-| The generator rewrites a supposedly generated but hand-curated metadata file | `scripts/scan-trees.ts:225-303` |
-| Graph nodes inherit repositories from coarse `logicInfoId` rows | `scripts/logic-zoo-builder.ts:1124-1179` |
-| Manual edges have no Lean evidence or verification status | `scripts/logic-zoo-builder.ts:598-990` |
-| Validation requires every family row to have a node, but does not validate edge evidence or node/edge compatibility | `scripts/logic-zoo-builder.ts:1000-1122` |
-| Strength direction is interpreted differently by the inspector and layout | `src/lib/components/LogicZooGraph.svelte:139-177`; `src/lib/utils/zoo-layout.ts:313-326` |
-| Grammar links can use a moving branch instead of the scanned commit | `src/lib/utils/links.ts:42-48` |
+| Problem                                                                                                             | Evidence                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Scanner targets omit parts of the repos, including `Foundation/Zoo` and most unity files                            | `scripts/scan-trees.ts:35-107`                                                           |
+| The declaration scanner is a limited line regex and does not track namespaces                                       | `scripts/scan-trees.ts:110-151`                                                          |
+| The generator rewrites a supposedly generated but hand-curated metadata file                                        | `scripts/scan-trees.ts:225-303`                                                          |
+| Graph nodes inherit repositories from coarse `logicInfoId` rows                                                     | `scripts/logic-zoo-builder.ts:1124-1179`                                                 |
+| Manual edges have no Lean evidence or verification status                                                           | `scripts/logic-zoo-builder.ts:598-990`                                                   |
+| Validation requires every family row to have a node, but does not validate edge evidence or node/edge compatibility | `scripts/logic-zoo-builder.ts:1000-1122`                                                 |
+| Strength direction is interpreted differently by the inspector and layout                                           | `src/lib/components/LogicZooGraph.svelte:139-177`; `src/lib/utils/zoo-layout.ts:313-326` |
+| Grammar links can use a moving branch instead of the scanned commit                                                 | `src/lib/utils/links.ts:42-48`                                                           |
 
 ## 1. Establish a curated catalog and an explicit ontology
 

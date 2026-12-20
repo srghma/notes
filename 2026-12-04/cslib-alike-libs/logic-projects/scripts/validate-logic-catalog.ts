@@ -23,10 +23,7 @@ import {
 	type LogicCatalog,
 	type RepoId,
 	type ValidationCategory,
-	type ValidationIssue,
-	type ValidationReport,
-	type ScannedProjectsPayload,
-	type FileEntry
+	type ValidationIssue
 } from '../src/lib/data/types';
 
 // Repo roots. Grammar file paths are relative to the repo root and already
@@ -118,7 +115,6 @@ function checkImplementation(
 		return;
 	}
 	// Check that the declaration exists at or near the recorded line
-	const lineContent = entry.lines[impl.line - 1] ?? '';
 	const declAtLine = entry.decls.get(impl.declaration);
 	if (declAtLine === undefined) {
 		// Declaration not found anywhere in the file — check if it's mentioned in a comment
@@ -489,8 +485,6 @@ async function main() {
 
 	// 5. Summary: relations without evidence (info-level, since they're already 'unverified')
 	const unverifiedRels = catalog.relations.filter((r) => r.status === 'unverified');
-	const verifiedRels = catalog.relations.filter((r) => r.status === 'verified');
-	const rejectedRels = catalog.relations.filter((r) => r.status === 'rejected');
 	if (unverifiedRels.length > 0) {
 		issues.push({
 			severity: 'info',
@@ -540,7 +534,6 @@ async function main() {
 	const errorCount = issues.filter((i) => i.severity === 'error').length;
 	const warningCount = issues.filter((i) => i.severity === 'warning').length;
 	const infoCount = issues.filter((i) => i.severity === 'info').length;
-	const report: ValidationReport = { issues, errorCount, warningCount, infoCount };
 
 	// Print report
 	console.log('\n═══════════════════════════════════════════════════════════════════════');

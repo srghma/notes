@@ -17,8 +17,7 @@ import type {
 	CatalogRelation,
 	EvidenceRef,
 	Implementation,
-	LogicCatalog,
-	RelationStatus
+	LogicCatalog
 } from '../src/lib/data/types';
 import baseCatalog from './logic-catalog.generated';
 
@@ -1760,7 +1759,7 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	}
 
 	// Apply curated implementations to nodes
-	let nodes: CatalogNode[] = base.nodes.map((node) => {
+	const nodes: CatalogNode[] = base.nodes.map((node) => {
 		const curated = CURATED_NODE_IMPLS[node.id];
 		if (curated) {
 			return { ...node, implementations: curated };
@@ -2958,7 +2957,7 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 		if (q) {
 			return {
 				...rel,
-				status: 'rejected' as RelationStatus,
+				status: 'rejected',
 				note: `QUARANTINED: ${q.reason} (audit: ${q.auditRef})`
 			};
 		}
@@ -2998,7 +2997,7 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 		if (evidence && evidence.length > 0) {
 			return {
 				...rel,
-				status: 'verified' as RelationStatus,
+				status: 'verified',
 				evidence
 			};
 		}

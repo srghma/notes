@@ -11,7 +11,7 @@
  * After this migration, scripts/logic-catalog.ts should be hand-maintained
  * and this bootstrap script should no longer be needed.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type {
 	CatalogNode,
@@ -24,7 +24,6 @@ import type {
 	NodeKind,
 	LanguageClass,
 	RelationKind,
-	RelationStatus,
 	RepoId
 } from '../src/lib/data/types';
 
@@ -175,17 +174,17 @@ async function main() {
 	});
 
 	// Convert zoo edges to catalog relations
-	const relations: CatalogRelation[] = zoo.edges.map((ze, idx) => {
+	const relations: CatalogRelation[] = zoo.edges.map((ze) => {
 		const kind = mapEdgeType(ze.type);
 		const isStrength = kind === 'weaker-than' || kind === 'strictly-weaker-than';
 		const evidence: EvidenceRef[] = [];
 		// Try to find evidence from the source note or label
 		if (ze.note) {
 			// Parse file:line patterns from notes like "Foundation/ProvabilityLogic/Example.lean:31-32"
-			const match = ze.note.match(/([A-Za-z0-9_\/.-]+\.lean):(\d+)/);
+			const match = ze.note.match(/([A-Za-z0-9_/.-]+\.lean):(\d+)/);
 			if (match) {
 				evidence.push({
-					repo: 'Foundation' as RepoId,
+					repo: 'Foundation',
 					file: match[1],
 					declaration: '',
 					line: parseInt(match[2], 10)
