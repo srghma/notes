@@ -23,7 +23,7 @@
 	import LogicMatrixTable from '#lib/components/LogicMatrixTable.svelte';
 	import LogicDetailDrawer from '#lib/components/LogicDetailDrawer.svelte';
 	import RepoTreeExplorer from '#lib/components/RepoTreeExplorer.svelte';
-	import LogicZooGraph from '#lib/components/LogicZooGraph.svelte';
+	import LogicZooGraphVis from '#lib/components/LogicZooGraphVis.svelte';
 
 	const treeData = rawTreeData as ScannedProjectsPayload;
 	const infoData = rawInfoData as LogicInfoPayload;
@@ -214,7 +214,7 @@
 		{:else if activeTab === 'tree'}
 			<RepoTreeExplorer {treeData} {infoData} {linkMode} />
 		{:else}
-			<LogicZooGraph {zooData} logics={infoData.logics} onSelectLogic={openLogic} />
+			<LogicZooGraphVis {zooData} />
 		{/if}
 	</main>
 
