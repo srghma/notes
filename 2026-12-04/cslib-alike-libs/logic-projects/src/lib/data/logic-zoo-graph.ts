@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:23:56.822Z',
+	generatedAt: '2026-12-20T15:24:49.366Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -447,11 +447,12 @@ export default {
 		},
 		{
 			id: 'modal',
-			label: 'Modal (K, Km, Cube)',
-			subtitle: 'Normal & multimodal logics (K, T, K4, S4, S5)',
+			label: 'Modal Kₘ',
+			subtitle: 'Multimodal propositional modal logic (cslib)',
 			family: 'modal-provability',
 			cluster: 'modal-provability',
-			repos: ['Foundation', 'alc', 'cslib', 'cslib-frontier']
+			repos: ['cslib'],
+			sourceNote: 'Multimodal Kₘ. ALC and HML are specializations (zoo-31/32).'
 		},
 		{
 			id: 'alc',
@@ -911,6 +912,60 @@ export default {
 			cluster: 'arithmetic',
 			repos: ['cslib-frontier'],
 			sourceNote: 'Split from hoare-wp — audit T4.1'
+		},
+		{
+			id: 'modal-cube-k',
+			label: 'K',
+			subtitle: 'Minimal normal modal logic',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'modal-cube-t',
+			label: 'T',
+			subtitle: 'Modal logic with reflexivity (T axiom)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'modal-cube-b',
+			label: 'B',
+			subtitle: 'Modal logic with symmetry (B axiom)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'modal-cube-d',
+			label: 'D',
+			subtitle: 'Modal logic with seriality (D axiom)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'modal-cube-s4',
+			label: 'S4',
+			subtitle: 'Modal logic with reflexivity and transitivity',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1. GMT target for IPC'
+		},
+		{
+			id: 'modal-cube-s5',
+			label: 'S5',
+			subtitle: 'Modal logic with equivalence relation',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1'
 		}
 	],
 	edges: [

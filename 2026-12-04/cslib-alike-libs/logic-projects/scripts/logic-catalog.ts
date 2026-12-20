@@ -2640,6 +2640,155 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	];
 	nodes.push(...hoareWpNodes);
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// Modal batch: curate modal as Kₘ, add cube member nodes (audit T4.1)
+	// zoo-31/32 (alc→modal, hml→modal) are verified specializations — keep
+	// the 'modal' id pointing to multimodal Kₘ.
+	// ─────────────────────────────────────────────────────────────────────────
+
+	// Curate modal → multimodal Kₘ (cslib only)
+	const modalNode = nodes.find((n) => n.id === 'modal');
+	if (modalNode) {
+		modalNode.label = 'Modal Kₘ';
+		modalNode.subtitle = 'Multimodal propositional modal logic (cslib)';
+		modalNode.implementations = [
+			{
+				repo: 'cslib',
+				file: 'Cslib/Logics/Modal/Basic.lean',
+				declaration: 'Proposition',
+				line: 42,
+				status: 'verified'
+			},
+			{
+				repo: 'cslib',
+				file: 'Cslib/Logics/Modal/Semantics.lean',
+				declaration: 'Model',
+				line: 21,
+				status: 'verified'
+			}
+		];
+		modalNode.notes = 'Multimodal Kₘ. ALC and HML are specializations (zoo-31/32).';
+	}
+
+	// Add modal cube member nodes (audit T4.1/T3.3)
+	const modalCubeNodes: CatalogNode[] = [
+		{
+			id: 'modal-cube-k',
+			label: 'K',
+			subtitle: 'Minimal normal modal logic',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					declaration: 'K',
+					line: 30,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'modal-cube-t',
+			label: 'T',
+			subtitle: 'Modal logic with reflexivity (T axiom)',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					declaration: 'T',
+					line: 34,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'modal-cube-b',
+			label: 'B',
+			subtitle: 'Modal logic with symmetry (B axiom)',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					declaration: 'B',
+					line: 38,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'modal-cube-d',
+			label: 'D',
+			subtitle: 'Modal logic with seriality (D axiom)',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					declaration: 'D',
+					line: 55,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'modal-cube-s4',
+			label: 'S4',
+			subtitle: 'Modal logic with reflexivity and transitivity',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					declaration: 'S4',
+					line: 90,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from modal — audit T4.1. GMT target for IPC'
+		},
+		{
+			id: 'modal-cube-s5',
+			label: 'S5',
+			subtitle: 'Modal logic with equivalence relation',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					declaration: 'S5',
+					line: 95,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from modal — audit T4.1'
+		}
+	];
+	nodes.push(...modalCubeNodes);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);
