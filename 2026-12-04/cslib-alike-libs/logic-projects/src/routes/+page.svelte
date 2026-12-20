@@ -29,6 +29,15 @@
 	const infoData = rawInfoData as LogicInfoPayload;
 	const zooData = rawZooData as LogicZooPayload;
 
+	// Catalog statistics derived from the zoo graph (which is catalog-driven)
+	const catalogStats = $derived({
+		totalNodes: zooData.nodes.length,
+		activeEdges: zooData.edges.length,
+		auditEdges: zooData.auditEdges?.length ?? 0,
+		verifiedEdges: zooData.edges.filter((e) => e.status === 'verified').length,
+		rejectedEdges: zooData.auditEdges?.filter((e) => e.status === 'rejected').length ?? 0
+	});
+
 	let activeTab = $state<'matrix' | 'differences' | 'tree' | 'zoo'>('matrix');
 	let linkMode = $state<LinkMode>('github');
 	let selectedLogic = $state<LogicFamilyInfo | null>(null);
@@ -63,6 +72,10 @@
 						architectural differences across 8 repository snapshots ({totalLogicFiles} logic files out
 						of
 						{totalLeanFiles.toLocaleString()} total).
+					</p>
+					<p class="mt-1 text-xs text-zinc-500">
+						Catalog: {catalogStats.totalNodes} nodes · {catalogStats.activeEdges} verified relations ·{' '}
+						{catalogStats.auditEdges} quarantined
 					</p>
 				</div>
 
