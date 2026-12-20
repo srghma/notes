@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	"schemaVersion": 2,
-	"generatedAt": "2026-12-20T21:01:32.404Z",
+	"generatedAt": "2026-12-20T21:03:12.402Z",
 	"nodes": [
 		{
 			"id": "arith:𝗕𝚺0",
@@ -3381,7 +3381,7 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "CLL extends MELL with additive connectives (&, ⊕).",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
 			"reference": "CLL = MELL + additives (&, ⊕) — standard linear logic hierarchy"
 		},
@@ -3585,7 +3585,7 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "FO(LFP) is definable in SOL; full SOL captures NP.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
 			"reference": "FO(LFP) ⊂ SOL — descriptive complexity theory (Immerman, 1999)"
 		},
@@ -3597,7 +3597,7 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "WordMSO restricts SOL to unary predicates over finite words.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
 			"reference": "MSO is the monadic fragment of SOL — true by definition"
 		},
@@ -3609,7 +3609,7 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "TreeMSO restricts SOL to unary predicates over finite trees.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
 			"reference": "MSO is the monadic fragment of SOL — true by definition"
 		},
@@ -3621,7 +3621,7 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "S2S restricts SOL to unary predicates over infinite binary trees.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
 			"reference": "MSO is the monadic fragment of SOL — true by definition"
 		},
@@ -3633,7 +3633,7 @@ export default {
 			"source": "cross-library",
 			"label": "translation",
 			"note": "Finite words embed into finite trees as unary chains.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
 			"reference": "Finite words embed into finite trees as unary chains — standard construction"
 		},
@@ -3645,7 +3645,7 @@ export default {
 			"source": "cross-library",
 			"label": "translation",
 			"note": "Finite binary trees interpret inside the infinite binary tree of S2S.",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
 			"reference": "Finite binary trees interpret inside the infinite binary tree — standard construction"
 		},
@@ -3753,7 +3753,7 @@ export default {
 			"source": "cross-library",
 			"label": "strictly-weaker-than",
 			"note": "FO is strictly more expressive than modal logic (bisimulation-invariant fragment).",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
 			"reference": "van Benthem: modal logic is the bisimulation-invariant fragment of FO — strictly weaker"
 		},
@@ -3777,7 +3777,7 @@ export default {
 			"source": "cross-library",
 			"label": "translation",
 			"note": "Over ω-traces, LTL has the expressive power of first-order order logic FO[<].",
-			"status": "unverified",
+			"status": "literature-only",
 			"evidence": [],
 			"reference": "Kamp's theorem (1968) — LTL ≡ FO[<] over ω-words"
 		},
