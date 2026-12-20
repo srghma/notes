@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:27:25.581Z',
+	generatedAt: '2026-12-20T15:31:27.409Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -1038,6 +1038,78 @@ export default {
 			cluster: 'fol-sol-hol',
 			repos: ['Foundation'],
 			sourceNote: 'Added from audit T1.2 — foundation-z2-aca0. Notation 𝗔𝗖𝗔₀'
+		},
+		{
+			id: 'coherence-space',
+			label: 'Coherence Spaces',
+			subtitle: 'Coherence spaces and stable functions (pre-855)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['Foundation-pre-855'],
+			sourceNote: 'Added from audit T1.2 — pre855-coherence-space'
+		},
+		{
+			id: 'girard-quantale',
+			label: 'Girard Quantale',
+			subtitle: 'Girard quantales for linear logic (unity)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-girard-quantale'
+		},
+		{
+			id: 'star-autonomous',
+			label: '*-Autonomous',
+			subtitle: '*-autonomous categories (unity)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-star-autonomous'
+		},
+		{
+			id: 'relevance-r',
+			label: 'R→',
+			subtitle: "Church's implicational relevance logic (unity)",
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-relevance-r'
+		},
+		{
+			id: 'relevance-lr',
+			label: 'LR→',
+			subtitle: 'LR→ sequent calculus for relevance logic (unity)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-relevance-lr'
+		},
+		{
+			id: 'sugihara-matrix',
+			label: 'Sugihara Matrix',
+			subtitle: 'Three-element Sugihara matrix semantics (unity)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-sugihara'
+		},
+		{
+			id: 'resolution',
+			label: 'Resolution',
+			subtitle: 'Resolution proof system for propositional logic',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2/T4.1 — frontier proof systems'
+		},
+		{
+			id: 'extended-frege',
+			label: 'Extended Frege',
+			subtitle: 'Extended Frege proof system',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2/T4.1 — frontier proof systems'
 		}
 	],
 	edges: [

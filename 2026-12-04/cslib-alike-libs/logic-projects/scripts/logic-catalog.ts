@@ -2951,6 +2951,170 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	];
 	nodes.push(...missingSystemNodes);
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// Missing systems batch (part 2): semantics, relevance logic, proof systems
+	// (audit T1.2)
+	// ─────────────────────────────────────────────────────────────────────────
+
+	const missingSystemNodes2: CatalogNode[] = [
+		// Denotational semantics
+		{
+			id: 'coherence-space',
+			label: 'Coherence Spaces',
+			subtitle: 'Coherence spaces and stable functions (pre-855)',
+			kind: 'semantics',
+			language: 'other',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/Semantics/CoherenceSpace/Basic.lean',
+					declaration: 'CoherenceSpace',
+					line: 17,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — pre855-coherence-space'
+		},
+		{
+			id: 'girard-quantale',
+			label: 'Girard Quantale',
+			subtitle: 'Girard quantales for linear logic (unity)',
+			kind: 'semantics',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Semantics/GirardQuantale.lean',
+					declaration: 'CommQuantale',
+					line: 45,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — unity-girard-quantale'
+		},
+		{
+			id: 'star-autonomous',
+			label: '*-Autonomous',
+			subtitle: '*-autonomous categories (unity)',
+			kind: 'semantics',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Semantics/StarAutonomous.lean',
+					declaration: 'StarAutonomous',
+					line: 49,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — unity-star-autonomous'
+		},
+		// Relevance logic (unity)
+		{
+			id: 'relevance-r',
+			label: 'R→',
+			subtitle: "Church's implicational relevance logic (unity)",
+			kind: 'logic',
+			language: 'propositional',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Relevance/Church.lean',
+					declaration: 'Relevance.Formula',
+					line: 33,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — unity-relevance-r'
+		},
+		{
+			id: 'relevance-lr',
+			label: 'LR→',
+			subtitle: 'LR→ sequent calculus for relevance logic (unity)',
+			kind: 'calculus',
+			language: 'propositional',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Relevance/Sequent.lean',
+					declaration: 'LR',
+					line: 43,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — unity-relevance-lr'
+		},
+		{
+			id: 'sugihara-matrix',
+			label: 'Sugihara Matrix',
+			subtitle: 'Three-element Sugihara matrix semantics (unity)',
+			kind: 'semantics',
+			language: 'many-valued',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Relevance/Sugihara.lean',
+					declaration: 'sugiharaImp',
+					line: 33,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — unity-sugihara'
+		},
+		// Proof systems (cslib-frontier)
+		{
+			id: 'resolution',
+			label: 'Resolution',
+			subtitle: 'Resolution proof system for propositional logic',
+			kind: 'proof-system',
+			language: 'propositional',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Resolution.lean',
+					declaration: 'Clause.resolvent',
+					line: 66,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2/T4.1 — frontier proof systems'
+		},
+		{
+			id: 'extended-frege',
+			label: 'Extended Frege',
+			subtitle: 'Extended Frege proof system',
+			kind: 'proof-system',
+			language: 'propositional',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/ExtendedFrege.lean',
+					declaration: 'IsProof',
+					line: 95,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2/T4.1 — frontier proof systems'
+		}
+	];
+	nodes.push(...missingSystemNodes2);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);
