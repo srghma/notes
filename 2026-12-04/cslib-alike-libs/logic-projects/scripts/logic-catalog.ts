@@ -2171,6 +2171,215 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	];
 	nodes.push(...wordMsoFragmentNodes);
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// Linear logic batch: split cll, mll, mell (audit T4.1)
+	// All relations referencing these nodes are already quarantined.
+	// ill/ille/cll-neg are kept as-is (clean unity-only nodes with verified
+	// translation relations zoo-3/13/14/15).
+	// ─────────────────────────────────────────────────────────────────────────
+
+	// Split cll → cll-cslib, cll-phase, cll-pre855, cll-unity-llk
+	const cllIdx = nodes.findIndex((n) => n.id === 'cll');
+	if (cllIdx >= 0) {
+		nodes.splice(cllIdx, 1);
+	}
+	const cllNodes: CatalogNode[] = [
+		{
+			id: 'cll-cslib',
+			label: 'CLL (cslib)',
+			subtitle: 'Classical linear logic (cslib)',
+			kind: 'logic',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/LinearLogic/CLL/Basic.lean',
+					declaration: 'Proposition',
+					line: 29,
+					status: 'verified'
+				},
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/LinearLogic/CLL/Basic.lean',
+					declaration: 'Sequent',
+					line: 169,
+					status: 'verified'
+				},
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/LinearLogic/CLL/CutElimination.lean',
+					declaration: 'CutFreeProof',
+					line: 20,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from cll — audit T4.1'
+		},
+		{
+			id: 'cll-phase',
+			label: 'CLL Phase Semantics',
+			subtitle: 'Phase semantics for classical linear logic (cslib)',
+			kind: 'semantics',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/LinearLogic/CLL/PhaseSemantics/Basic.lean',
+					declaration: 'PhaseSpace',
+					line: 69,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from cll — audit T4.1'
+		},
+		{
+			id: 'cll-pre855',
+			label: 'LL-FO (pre-855)',
+			subtitle: 'First-order linear logic (Foundation-pre-855)',
+			kind: 'logic',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/LinearLogic/LL/FirstOrder/Formula.lean',
+					declaration: 'Semiformula',
+					line: 16,
+					status: 'verified'
+				},
+				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/LinearLogic/LL/FirstOrder/Calculus.lean',
+					declaration: 'Sequent',
+					line: 14,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from cll — audit T4.1. First-order LL₀/LK¹, distinct from propositional CLL'
+		},
+		{
+			id: 'cll-unity-llk',
+			label: 'CLL (unity LLK)',
+			subtitle: 'Classical linear logic with LLK calculus (unity of logic)',
+			kind: 'logic',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Formulas.lean',
+					declaration: 'CLL.Formula',
+					line: 144,
+					status: 'verified'
+				},
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Calculi.lean',
+					declaration: 'LLK',
+					line: 235,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from cll — audit T4.1'
+		}
+	];
+	nodes.push(...cllNodes);
+
+	// Split mll → mll-cslib, mll-pre855, mll-goi
+	const mllIdx = nodes.findIndex((n) => n.id === 'mll');
+	if (mllIdx >= 0) {
+		nodes.splice(mllIdx, 1);
+	}
+	const mllNodes: CatalogNode[] = [
+		{
+			id: 'mll-cslib',
+			label: 'MLL (cslib)',
+			subtitle: 'Multiplicative linear logic fragment of CLL (cslib)',
+			kind: 'logic',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/LinearLogic/CLL/MLL.lean',
+					declaration: 'Proposition.IsMLL',
+					line: 37,
+					status: 'verified'
+				},
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/LinearLogic/CLL/MLL.lean',
+					declaration: 'Proof.IsMLL',
+					line: 100,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from mll — audit T4.1. MLL as fragment of CLL'
+		},
+		{
+			id: 'mll-pre855',
+			label: 'MLL (pre-855)',
+			subtitle: 'Multiplicative linear logic (Foundation-pre-855)',
+			kind: 'logic',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/LinearLogic/MLL/Propositional.lean',
+					declaration: 'Formula',
+					line: 14,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from mll — audit T4.1. Separate syntax/calculus'
+		},
+		{
+			id: 'mll-goi',
+			label: 'MLL GoI',
+			subtitle: 'Geometry of interaction semantics for MLL (pre-855)',
+			kind: 'semantics',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/LinearLogic/MLL/GoI.lean',
+					declaration: 'Project',
+					line: 24,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from mll — audit T4.1. GoI semantics, not a logic'
+		}
+	];
+	nodes.push(...mllNodes);
+
+	// Fix mell: remove cslib impl (no dedicated MELL fragment per audit T1.1)
+	const mellNode = nodes.find((n) => n.id === 'mell');
+	if (mellNode) {
+		mellNode.implementations = [
+			{
+				repo: 'Foundation-pre-855',
+				file: 'Foundation/LinearLogic/MELL/Propositional.lean',
+				declaration: 'Formula',
+				line: 14,
+				status: 'verified'
+			}
+		];
+		mellNode.notes =
+			'Only pre-855 has a dedicated MELL fragment. cslib has full CLL syntax only (audit T1.1).';
+	}
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);

@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:22:03.200Z',
+	generatedAt: '2026-12-20T15:22:54.032Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -404,28 +404,14 @@ export default {
 			sourceNote: 'Unity of Logic Diagram'
 		},
 		{
-			id: 'mll',
-			label: 'MLL',
-			subtitle: 'Multiplicative Linear Logic (⊗, ⅋, 1, ⊥)',
-			family: 'linear',
-			cluster: 'propositional-linear',
-			repos: ['cslib', 'Foundation-pre-855']
-		},
-		{
 			id: 'mell',
 			label: 'MELL',
 			subtitle: 'Multiplicative Exponential Linear Logic (+ !, ?)',
 			family: 'linear',
 			cluster: 'propositional-linear',
-			repos: ['cslib', 'Foundation-pre-855']
-		},
-		{
-			id: 'cll',
-			label: 'CLL (LLK)',
-			subtitle: 'Full Propositional Classical Linear Logic (+ &, ⊕)',
-			family: 'linear',
-			cluster: 'propositional-linear',
-			repos: ['cslib', 'Foundation-pre-855', 'unity-of-logic']
+			repos: ['Foundation-pre-855'],
+			sourceNote:
+				'Only pre-855 has a dedicated MELL fragment. cslib has full CLL syntax only (audit T1.1).'
 		},
 		{
 			id: 'k3',
@@ -777,6 +763,70 @@ export default {
 			cluster: 'fol-sol-hol',
 			repos: ['cslib-frontier'],
 			sourceNote: 'Split from word-mso — audit T4.1/T2.8. S1S ↔ ω-regular'
+		},
+		{
+			id: 'cll-cslib',
+			label: 'CLL (cslib)',
+			subtitle: 'Classical linear logic (cslib)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['cslib'],
+			sourceNote: 'Split from cll — audit T4.1'
+		},
+		{
+			id: 'cll-phase',
+			label: 'CLL Phase Semantics',
+			subtitle: 'Phase semantics for classical linear logic (cslib)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['cslib'],
+			sourceNote: 'Split from cll — audit T4.1'
+		},
+		{
+			id: 'cll-pre855',
+			label: 'LL-FO (pre-855)',
+			subtitle: 'First-order linear logic (Foundation-pre-855)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['Foundation-pre-855'],
+			sourceNote:
+				'Split from cll — audit T4.1. First-order LL₀/LK¹, distinct from propositional CLL'
+		},
+		{
+			id: 'cll-unity-llk',
+			label: 'CLL (unity LLK)',
+			subtitle: 'Classical linear logic with LLK calculus (unity of logic)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Split from cll — audit T4.1'
+		},
+		{
+			id: 'mll-cslib',
+			label: 'MLL (cslib)',
+			subtitle: 'Multiplicative linear logic fragment of CLL (cslib)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['cslib'],
+			sourceNote: 'Split from mll — audit T4.1. MLL as fragment of CLL'
+		},
+		{
+			id: 'mll-pre855',
+			label: 'MLL (pre-855)',
+			subtitle: 'Multiplicative linear logic (Foundation-pre-855)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['Foundation-pre-855'],
+			sourceNote: 'Split from mll — audit T4.1. Separate syntax/calculus'
+		},
+		{
+			id: 'mll-goi',
+			label: 'MLL GoI',
+			subtitle: 'Geometry of interaction semantics for MLL (pre-855)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['Foundation-pre-855'],
+			sourceNote: 'Split from mll — audit T4.1. GoI semantics, not a logic'
 		}
 	],
 	edges: [
