@@ -46,8 +46,11 @@ const REPO_ROOTS: Record<RepoId, string> = {
 	'unity-of-logic': UNITY_LOGIC_REPO_ROOT
 };
 
+// Match Lean declaration names including Unicode subscript/superscript chars.
+// [A-Za-z0-9_.'] covers ASCII; \u2070-\u209F covers sub/superscripts;
+// \u1D62 is Latin subscript small letter i (used in Semiformulaᵢ etc.)
 const DECL_RE =
-	/^(?:@\[[^\]]+\]\s*)*(?:private\s+|protected\s+|noncomputable\s+)*(inductive|structure|class|abbrev|def|theorem|lemma)\s+([A-Za-z0-9_.']+)/;
+	/^(?:@\[[^\]]+\]\s*)*(?:private\s+|protected\s+|noncomputable\s+)*(inductive|structure|class|abbrev|def|theorem|lemma)\s+([A-Za-z0-9_.'\u2070-\u209F\u1D62-\u1D7F]+)/;
 
 interface FileCacheEntry {
 	exists: boolean;

@@ -627,13 +627,13 @@ const CORRECTION_EVIDENCE: ArithmeticEvidence[] = [
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Batch 5: Arithmetic node implementation curation
-// Replace inherited family-row implementations with per-theory curated impls.
-// Based on audit T2.1: which declarations actually exist in each repo.
+// Batch 5: Node implementation curation
+// Replace inherited family-row implementations with per-node curated impls.
+// Based on audit T1.1/T2.1: which declarations actually exist in each repo.
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Map: node id → curated implementations (replaces inherited ones)
-const CURATED_ARITHMETIC_IMPLS: Record<string, Implementation[]> = {
+const CURATED_NODE_IMPLS: Record<string, Implementation[]> = {
 	'arith:𝗘𝗤 ℒₒᵣ': [
 		{
 			repo: 'Foundation',
@@ -1067,6 +1067,71 @@ const CURATED_ARITHMETIC_IMPLS: Record<string, Implementation[]> = {
 			status: 'verified',
 			note: 'Iterated Con/Incon extension, built from Con and Incon abbreviations'
 		}
+	],
+
+	// ─────────────────────────────────────────────────────────────────────────
+	// Non-arithmetic nodes: cpc, ipc, ifol, fol-classical
+	// Fixes: pre-855 declaration name differences (HilbertProof vs Hilbert.Proof,
+	// HeytingSemantics vs Heyting.Model, IntKripke vs Kripke.Mod) and missing
+	// pre-855 ifol Formula/Deduction implementations.
+	// ─────────────────────────────────────────────────────────────────────────
+
+	'cpc': [
+		{ repo: 'CSwL', file: 'CSwL/Logic/PL.lean', declaration: 'Formula', line: 53, status: 'pedagogical' },
+		{ repo: 'CSwL', file: 'CSwL/Logic/Proof.lean', declaration: 'double', line: 56, status: 'pedagogical' },
+		{ repo: 'Foundation', file: 'Foundation/Propositional/Formula/Basic.lean', declaration: 'Formula', line: 13, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/Propositional/Entailment/Cl.lean', declaration: 'DNE', line: 11, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/Propositional/Hilbert/Basic.lean', declaration: 'Hilbert.Proof', line: 35, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/Propositional/LK/Basic.lean', declaration: 'LK.Derivation', line: 12, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/Propositional/Boolean/Tait.lean', declaration: 'consistentTheory', line: 64, status: 'verified' },
+		{ repo: 'cslib', file: 'Cslib/Logics/Propositional/Defs.lean', declaration: 'Proposition', line: 43, status: 'verified' },
+		{ repo: 'cslib', file: 'Cslib/Logics/Propositional/NaturalDeduction/Basic.lean', declaration: 'Derivation', line: 93, status: 'verified' },
+		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/Propositional/Semantics.lean', declaration: 'eval', line: 47, status: 'verified' },
+		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/Propositional/CNF.lean', declaration: 'CNF', line: 67, status: 'verified' },
+		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/Propositional/DNF.lean', declaration: 'DNF', line: 50, status: 'verified' },
+		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Formula/Basic.lean', declaration: 'Formula', line: 13, status: 'verified' },
+		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Entailment/Cl.lean', declaration: 'DNE', line: 11, status: 'verified' },
+		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Hilbert/Basic.lean', declaration: 'HilbertProof', line: 35, status: 'verified' },
+		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Boolean/Tait.lean', declaration: 'consistentTheory', line: 64, status: 'verified' },
+		{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Formulas.lean', declaration: 'CL.Formula', line: 40, status: 'verified' },
+		{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Calculi.lean', declaration: 'LK', line: 57, status: 'verified' }
+	],
+
+	'ipc': [
+		{ repo: 'Foundation', file: 'Foundation/Propositional/Entailment/Int.lean', declaration: 'Int', line: 64, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/Propositional/Heyting/Semantics.lean', declaration: 'Heyting.Model', line: 43, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/Propositional/Dialectica/Basic.lean', declaration: 'Realizable', line: 40, status: 'verified' },
+		{ repo: 'cslib', file: 'Cslib/Logics/Propositional/Defs.lean', declaration: 'IPL', line: 91, status: 'verified' },
+		{ repo: 'cslib', file: 'Cslib/Logics/Propositional/NaturalDeduction/Basic.lean', declaration: 'Derivation', line: 93, status: 'verified' },
+		{ repo: 'cslib-frontier', file: 'CslibFrontier/Foundations/Logic/IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean', declaration: 'IPCProvable', line: 188, status: 'verified' },
+		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/Propositional/Semantics.lean', declaration: 'eval', line: 47, status: 'verified' },
+		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Entailment/Int.lean', declaration: 'Int', line: 71, status: 'verified' },
+		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Heyting/Semantics.lean', declaration: 'HeytingSemantics', line: 40, status: 'verified' },
+		{ repo: 'Foundation-pre-855', file: 'Foundation/Propositional/Dialectica/Basic.lean', declaration: 'Realizable', line: 38, status: 'verified' },
+		{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Formulas.lean', declaration: 'IL.Formula', line: 59, status: 'verified' },
+		{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Calculi.lean', declaration: 'LJ', line: 92, status: 'verified' }
+	],
+
+	'ifol': [
+		{ repo: 'Foundation', file: 'Foundation/FirstOrder/Syntax/Intuitionistic/Formula.lean', declaration: 'Semiformulaᵢ', line: 20, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/FirstOrder/LJ/Basic.lean', declaration: 'Derivation', line: 46, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/FirstOrder/Kripke/Intuitionistic.lean', declaration: 'Kripke.Mod', line: 295, status: 'verified' },
+		{ repo: 'Foundation-pre-855', file: 'Foundation/FirstOrder/Intuitionistic/Formula.lean', declaration: 'Semiformulaᵢ', line: 18, status: 'verified' },
+		{ repo: 'Foundation-pre-855', file: 'Foundation/FirstOrder/Intuitionistic/Deduction.lean', declaration: 'Intuitionistic', line: 41, status: 'verified' },
+		{ repo: 'Foundation-pre-855', file: 'Foundation/FirstOrder/Kripke/Intuitionistic.lean', declaration: 'IntKripke', line: 262, status: 'verified' }
+	],
+
+	'fol-classical': [
+		{ repo: 'CSwL', file: 'CSwL/Logic/FOL.lean', declaration: 'Variable', line: 45, status: 'pedagogical' },
+		{ repo: 'CSwL', file: 'CSwL/ModelChecking.lean', declaration: 'DET', line: 101, status: 'pedagogical' },
+		{ repo: 'Foundation', file: 'Foundation/FirstOrder/Syntax/Classical/Formula.lean', declaration: 'Semiformula', line: 28, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/FirstOrder/LK/Basic.lean', declaration: 'LK.Derivation', line: 60, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/FirstOrder/Tarski/Model.lean', declaration: 'Model', line: 15, status: 'verified' },
+		{ repo: 'Foundation', file: 'Foundation/FirstOrder/Kripke/Classical.lean', declaration: 'WeaklyForces', line: 21, status: 'verified' },
+		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/FirstOrder/Basic.lean', declaration: 'atVar', line: 93, status: 'verified' },
+		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/FirstOrder/EhrenfeuchtFraisse/Basic.lean', declaration: 'PartialIso', line: 87, status: 'verified' },
+		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/FirstOrder/Locality/Gaifman.lean', declaration: 'gaifmanGraph', line: 83, status: 'verified' },
+		{ repo: 'cslib-frontier', file: 'CslibFrontier/Logics/FirstOrder/Trakhtenbrot/Sentence.lean', declaration: 'singleRel', line: 107, status: 'verified' }
 	]
 };
 
@@ -1081,9 +1146,9 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 		evidenceMap.set(item.relationId, item.evidence);
 	}
 
-	// Apply curated implementations to arithmetic nodes
+	// Apply curated implementations to nodes
 	const nodes: CatalogNode[] = base.nodes.map((node) => {
-		const curated = CURATED_ARITHMETIC_IMPLS[node.id];
+		const curated = CURATED_NODE_IMPLS[node.id];
 		if (curated) {
 			return { ...node, implementations: curated };
 		}
