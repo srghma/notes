@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:16:54.668Z',
+	generatedAt: '2026-12-20T15:18:58.268Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -649,6 +649,15 @@ export default {
 			family: 'program-arithmetic',
 			cluster: 'arithmetic',
 			repos: ['cslib-frontier']
+		},
+		{
+			id: 'prov:GLBeta',
+			label: 'GLβ',
+			subtitle: 'GL with β-rule (cofinite X)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['Foundation'],
+			sourceNote: 'Added in provability/modal batch — audit T1.1'
 		}
 	],
 	edges: [

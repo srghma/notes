@@ -1671,6 +1671,75 @@ const CURATED_NODE_IMPLS: Record<string, Implementation[]> = {
 			line: 107,
 			status: 'verified'
 		}
+	],
+
+	// ─────────────────────────────────────────────────────────────────────────
+	// Provability logic nodes — each gets its specific declaration
+	// (audit T1.1: split every logic; T2.7: evidence for each)
+	// ─────────────────────────────────────────────────────────────────────────
+
+	'prov:GL': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/ProvabilityLogic/GL/Basic.lean',
+			declaration: 'Logic.GL',
+			line: 17,
+			status: 'verified'
+		}
+	],
+	'prov:GLPlusBoxBot1': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/ProvabilityLogic/GLPlusBoxBot/Basic.lean',
+			declaration: 'Logic.GLPlusBoxBot',
+			line: 26,
+			status: 'verified'
+		}
+	],
+	'prov:GLAlpha0': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/ProvabilityLogic/GLAlpha/Basic.lean',
+			declaration: 'Logic.GLAlpha',
+			line: 20,
+			status: 'verified'
+		}
+	],
+	'prov:A': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/ProvabilityLogic/A/Basic.lean',
+			declaration: 'Logic.A',
+			line: 27,
+			status: 'verified'
+		}
+	],
+	'prov:D': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/ProvabilityLogic/D/Basic.lean',
+			declaration: 'Logic.D',
+			line: 20,
+			status: 'verified'
+		}
+	],
+	'prov:S': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/ProvabilityLogic/S/Basic.lean',
+			declaration: 'Logic.S',
+			line: 23,
+			status: 'verified'
+		}
+	],
+	'prov:Grz': [
+		{
+			repo: 'Foundation',
+			file: 'Foundation/ProvabilityLogic/Grz/Basic.lean',
+			declaration: 'Logic.Grz',
+			line: 16,
+			status: 'verified'
+		}
 	]
 };
 
@@ -1691,13 +1760,36 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	}
 
 	// Apply curated implementations to nodes
-	const nodes: CatalogNode[] = base.nodes.map((node) => {
+	let nodes: CatalogNode[] = base.nodes.map((node) => {
 		const curated = CURATED_NODE_IMPLS[node.id];
 		if (curated) {
 			return { ...node, implementations: curated };
 		}
 		return node;
 	});
+
+	// Add missing GLβ node (audit T1.1/T2.7: GLβ is defined but not in the graph)
+	if (!nodes.some((n) => n.id === 'prov:GLBeta')) {
+		nodes.push({
+			id: 'prov:GLBeta',
+			label: 'GLβ',
+			subtitle: 'GL with β-rule (cofinite X)',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/GLBeta/Basic.lean',
+					declaration: 'Logic.GLBeta',
+					line: 24,
+					status: 'verified'
+				}
+			],
+			notes: 'Added in provability/modal batch — audit T1.1'
+		});
+	}
 
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
