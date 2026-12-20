@@ -1791,6 +1791,163 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 		});
 	}
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// FO/SO batch: split merged nodes (audit T4.1)
+	// All relations referencing these nodes are already quarantined.
+	// ─────────────────────────────────────────────────────────────────────────
+
+	// Split fo-lfp-tc → fo-lfp, fo-ifp, fo-pfp, fo-tc, fo-dtc
+	const foLfpTcIdx = nodes.findIndex((n) => n.id === 'fo-lfp-tc');
+	if (foLfpTcIdx >= 0) {
+		nodes.splice(foLfpTcIdx, 1);
+	}
+	const foOperatorNodes: CatalogNode[] = [
+		{
+			id: 'fo-lfp',
+			label: 'FO(LFP)',
+			subtitle: 'First-order logic with least fixed point operator',
+			kind: 'logic',
+			language: 'first-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/LeastFixedPoint.lean',
+					declaration: 'Formula',
+					line: 72,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from fo-lfp-tc — audit T4.1'
+		},
+		{
+			id: 'fo-ifp',
+			label: 'FO(IFP)',
+			subtitle: 'First-order logic with inflationary fixed point operator',
+			kind: 'logic',
+			language: 'first-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/InflationaryFixedPoint.lean',
+					declaration: 'Formula',
+					line: 78,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from fo-lfp-tc — audit T4.1'
+		},
+		{
+			id: 'fo-pfp',
+			label: 'FO(PFP)',
+			subtitle: 'First-order logic with partial fixed point operator',
+			kind: 'logic',
+			language: 'first-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/PartialFixedPoint.lean',
+					declaration: 'Formula',
+					line: 78,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from fo-lfp-tc — audit T4.1'
+		},
+		{
+			id: 'fo-tc',
+			label: 'FO(TC)',
+			subtitle: 'First-order logic with transitive closure operator',
+			kind: 'logic',
+			language: 'first-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/TransitiveClosure.lean',
+					declaration: 'shape',
+					line: 86,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from fo-lfp-tc — audit T4.1'
+		},
+		{
+			id: 'fo-dtc',
+			label: 'FO(DTC)',
+			subtitle: 'First-order logic with deterministic transitive closure',
+			kind: 'logic',
+			language: 'first-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/DeterministicTransitiveClosure.lean',
+					declaration: 'toTC',
+					line: 191,
+					status: 'verified',
+					note: 'FO(DTC) reuses FO(TC) syntax with DTC.interpretation'
+				}
+			],
+			notes: 'Split from fo-lfp-tc — audit T4.1'
+		}
+	];
+	nodes.push(...foOperatorNodes);
+
+	// Split fo-finite-var → fo-k, c-k
+	const foFiniteVarIdx = nodes.findIndex((n) => n.id === 'fo-finite-var');
+	if (foFiniteVarIdx >= 0) {
+		nodes.splice(foFiniteVarIdx, 1);
+	}
+	const foFiniteVarNodes: CatalogNode[] = [
+		{
+			id: 'fo-k',
+			label: 'FOᵏ',
+			subtitle: 'First-order logic with k variables',
+			kind: 'logic',
+			language: 'first-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/FiniteVariable/Basic.lean',
+					declaration: 'GenFormula',
+					line: 97,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from fo-finite-var — audit T4.1'
+		},
+		{
+			id: 'c-k',
+			label: 'Cᵏ',
+			subtitle: 'Counting logic with k variables',
+			kind: 'logic',
+			language: 'first-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/FiniteVariable/Counting.lean',
+					declaration: 'CountingFormula',
+					line: 102,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from fo-finite-var — audit T4.1'
+		}
+	];
+	nodes.push(...foFiniteVarNodes);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);

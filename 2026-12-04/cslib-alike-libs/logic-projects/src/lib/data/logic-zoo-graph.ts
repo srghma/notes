@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:18:58.268Z',
+	generatedAt: '2026-12-20T15:20:10.442Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -563,28 +563,12 @@ export default {
 			repos: ['Foundation', 'Foundation-pre-855']
 		},
 		{
-			id: 'fo-finite-var',
-			label: 'FO^k / C^k',
-			subtitle: 'k-variable & counting FOL (FO² decidable; FO³+ expresses Q)',
-			family: 'first-second-order',
-			cluster: 'fol-sol-hol',
-			repos: ['cslib-frontier']
-		},
-		{
 			id: 'fol-classical',
 			label: 'FOL (Classical)',
 			subtitle: 'Classical First-Order Logic (complete; with Q/PA triggers G1/G2)',
 			family: 'first-second-order',
 			cluster: 'fol-sol-hol',
 			repos: ['CSwL', 'Foundation', 'cslib-frontier']
-		},
-		{
-			id: 'fo-lfp-tc',
-			label: 'FO(LFP / TC)',
-			subtitle: 'FOL with least fixed-point & transitive closure (P on ordered)',
-			family: 'first-second-order',
-			cluster: 'fol-sol-hol',
-			repos: ['cslib-frontier']
 		},
 		{
 			id: 'word-mso',
@@ -658,6 +642,69 @@ export default {
 			cluster: 'modal-provability',
 			repos: ['Foundation'],
 			sourceNote: 'Added in provability/modal batch — audit T1.1'
+		},
+		{
+			id: 'fo-lfp',
+			label: 'FO(LFP)',
+			subtitle: 'First-order logic with least fixed point operator',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-lfp-tc — audit T4.1'
+		},
+		{
+			id: 'fo-ifp',
+			label: 'FO(IFP)',
+			subtitle: 'First-order logic with inflationary fixed point operator',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-lfp-tc — audit T4.1'
+		},
+		{
+			id: 'fo-pfp',
+			label: 'FO(PFP)',
+			subtitle: 'First-order logic with partial fixed point operator',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-lfp-tc — audit T4.1'
+		},
+		{
+			id: 'fo-tc',
+			label: 'FO(TC)',
+			subtitle: 'First-order logic with transitive closure operator',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-lfp-tc — audit T4.1'
+		},
+		{
+			id: 'fo-dtc',
+			label: 'FO(DTC)',
+			subtitle: 'First-order logic with deterministic transitive closure',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-lfp-tc — audit T4.1'
+		},
+		{
+			id: 'fo-k',
+			label: 'FOᵏ',
+			subtitle: 'First-order logic with k variables',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-finite-var — audit T4.1'
+		},
+		{
+			id: 'c-k',
+			label: 'Cᵏ',
+			subtitle: 'Counting logic with k variables',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-finite-var — audit T4.1'
 		}
 	],
 	edges: [
@@ -1103,393 +1150,5 @@ export default {
 			note: 'Proven in Foundation/ProvabilityLogic/D/Basic.lean: D ⪱ S. [DOWNGRADED: only non-strict inclusion proved — audit T3.2]'
 		}
 	],
-	auditEdges: [
-		{
-			id: 'zoo-2',
-			from: 'mpc',
-			to: 'ile',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: Proved statement is LJm→INC conservativity, not MPC→ILE. Replace with il-ljm → inc (conservative-extension). (audit: T3.2 zoo-2: wrong source system)'
-		},
-		{
-			id: 'zoo-4',
-			from: 'mll',
-			to: 'mell',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: No dedicated cslib MELL fragment predicate found. Split by repository first. (audit: T3.2 zoo-4: unsupported as merged)'
-		},
-		{
-			id: 'zoo-5',
-			from: 'mell',
-			to: 'cll',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: No dedicated cslib MELL predicate. Full CLL syntax is not a MELL fragment. (audit: T3.2 zoo-5: unsupported as merged)'
-		},
-		{
-			id: 'zoo-6',
-			from: 'cll-neg',
-			to: 'cll',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: Unity CLC is separate from LLK. Only CLLneg.T → ILLe translation exists. Use translation to ill-extended. (audit: T2.5/T3.2 zoo-6: wrong system)'
-		},
-		{
-			id: 'zoo-7',
-			from: 'k3',
-			to: 'cpc',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: No K3-consequence→CPC inclusion theorem found. K3 has no tautologies but no bridge proved. (audit: T3.2 zoo-7: unsupported)'
-		},
-		{
-			id: 'zoo-8',
-			from: 'lp-fde',
-			to: 'cpc',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: LP/FDE matrices are merged. Split per matrix before asserting CPC inclusion. (audit: T3.2 zoo-8: wrong-kind/merged)'
-		},
-		{
-			id: 'zoo-9',
-			from: 'boolean-clones',
-			to: 'cpc',
-			type: 'sub',
-			source: 'cross-library',
-			label: 'weaker-than',
-			note: 'QUARANTINED: Boolean clones are operation algebras, not sublogics of CPC. Use algebraic-classification edge instead. (audit: T3.2 zoo-9: wrong-kind)'
-		},
-		{
-			id: 'zoo-10',
-			from: 'boolean-clones',
-			to: 'polymorphism',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: Strength relation between two frameworks (boolean-clones → polymorphism). Use specialization edge. (audit: T3.2 zoo-10: wrong-kind)'
-		},
-		{
-			id: 'zoo-11',
-			from: 'prop-proof-complexity',
-			to: 'cpc',
-			type: 'sub',
-			source: 'cross-library',
-			label: 'weaker-than',
-			note: 'QUARANTINED: Proof systems are not sublogics of CPC. Use per-calculus proof-calculus-for edges. (audit: T3.2 zoo-11: wrong-kind)'
-		},
-		{
-			id: 'zoo-12',
-			from: 'cpc',
-			to: 'qbf',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: QBF is separate inductive. Only CNF embedding found, not general inclusion. (audit: T3.2 zoo-12: unsupported as general inclusion)'
-		},
-		{
-			id: 'zoo-18',
-			from: 'ipc',
-			to: 'ifol',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: No propositional-fragment theorem between IPC and IFOL found. Use fragment-of after adding embedding. (audit: T3.2 zoo-18: unsupported)'
-		},
-		{
-			id: 'zoo-19',
-			from: 'cpc',
-			to: 'fol-classical',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: No CPC-fragment theorem between CPC and FOL found. (audit: T3.2 zoo-19: unsupported)'
-		},
-		{
-			id: 'zoo-20',
-			from: 'ifol',
-			to: 'fol-classical',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: Intuitionistic and classical FOL syntax are separate. Use axiomatic-extension only after bridge. (audit: T3.2 zoo-20: unsupported)'
-		},
-		{
-			id: 'zoo-21',
-			from: 'fo-finite-var',
-			to: 'fol-classical',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: FOᵏ→FO is translation, not sublogic. FOᵏ→Cᵏ is separate. Strictness unverified. (audit: T3.2 zoo-21: wrong-kind)'
-		},
-		{
-			id: 'zoo-22',
-			from: 'fol-classical',
-			to: 'fo-lfp-tc',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: Merged FO(LFP/TC) node hides different expressive powers. Split by operator. (audit: T3.2 zoo-22: wrong-kind for merged node)'
-		},
-		{
-			id: 'zoo-23',
-			from: 'fo-lfp-tc',
-			to: 'sol',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: ESO→SO and SO→SO(LFP) proved, not FO(LFP/TC)→SOL directly. Add definability translation. (audit: T3.2 zoo-23: unsupported as drawn)'
-		},
-		{
-			id: 'zoo-24',
-			from: 'word-mso',
-			to: 'sol',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: No word-MSO→SOL bridge found. Monadic.lean concerns monadic ESO, not full bridge. (audit: T3.2 zoo-24: unsupported)'
-		},
-		{
-			id: 'zoo-25',
-			from: 'tree-mso',
-			to: 'sol',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: No SOL embedding for TreeMSO found. (audit: T3.2 zoo-25: unsupported)'
-		},
-		{
-			id: 'zoo-26',
-			from: 's2s',
-			to: 'sol',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: S2S explicitly distinct from finite TreeMSO. No SOL bridge found. (audit: T3.2 zoo-26: unsupported)'
-		},
-		{
-			id: 'zoo-27',
-			from: 'word-mso',
-			to: 'tree-mso',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: No unary-chain translation from WordMSO to TreeMSO found. (audit: T3.2 zoo-27: unverified)'
-		},
-		{
-			id: 'zoo-28',
-			from: 'tree-mso',
-			to: 's2s',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: No finite-subtree translation from TreeMSO to S2S found. (audit: T3.2 zoo-28: unverified)'
-		},
-		{
-			id: 'zoo-29',
-			from: 'sol',
-			to: 'hol',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: CSwL HOL is pedagogical. No compiled SOL→HOL bridge found. (audit: T3.2 zoo-29: wrong-kind/unsupported)'
-		},
-		{
-			id: 'zoo-30',
-			from: 'cpc',
-			to: 'modal',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: No CPC inclusion theorem for modal logic found. Use K-over-CPC axiomatic-extension after adding one. (audit: T3.2 zoo-30: unsupported)'
-		},
-		{
-			id: 'zoo-33',
-			from: 'modal',
-			to: 'btl',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: BTL proposition is alias of modal proposition. Direction is reversed: use BTL→modal specialization. (audit: T3.2 zoo-33: wrong direction)'
-		},
-		{
-			id: 'zoo-34',
-			from: 'modal',
-			to: 'fol-classical',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: Only CSwL documentation claim found. No Lean standard translation theorem. (audit: T3.2 zoo-34: unsupported)'
-		},
-		{
-			id: 'zoo-35',
-			from: 'modal',
-			to: 'fo-finite-var',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: FiniteVariable translates FOᵏ→FO, not modal→FO². Only documentation claim exists. (audit: T3.2 zoo-35: unsupported)'
-		},
-		{
-			id: 'zoo-36',
-			from: 'btl',
-			to: 'fol-classical',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: No standard-translation theorem for BTL found. (audit: T3.2 zoo-36: unsupported)'
-		},
-		{
-			id: 'zoo-37',
-			from: 'ltl',
-			to: 'word-mso',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: LTL is over ωSequence, WordMSO FO[<] is over finite List words. Different domains. (audit: T3.2 zoo-37: wrong domain)'
-		},
-		{
-			id: 'zoo-38',
-			from: 'ltl',
-			to: 'fol-classical',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: Only documentation claim for Kamp theorem. No Lean translation found. (audit: T3.2 zoo-38: unsupported)'
-		},
-		{
-			id: 'zoo-39',
-			from: 'sea-battle',
-			to: 'btl',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: SeaBattle is Battleship grammar/game, not future contingents. Not a temporal logic. (audit: T3.2 zoo-39: wrong)'
-		},
-		{
-			id: 'zoo-40',
-			from: 'modal',
-			to: 'prov:GL',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: GL is K4+Löb, not extension of every multimodal Kₘ. Add K4 node first. (audit: T3.2 zoo-40: wrong target)'
-		},
-		{
-			id: 'zoo-41',
-			from: 'modal',
-			to: 'prov:Grz',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: Grz is 4+T+Grz, not generic modal extension. Add S4 node first. (audit: T3.2 zoo-41: wrong target)'
-		},
-		{
-			id: 'zoo-47',
-			from: 'ipc',
-			to: 'prov:Grz',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: Formal GMT result is IPC→S4, not IPC→Grz. Grz GMT theorem not found. (audit: T3.2 zoo-47: wrong target/partial)'
-		},
-		{
-			id: 'zoo-48',
-			from: 'fol-classical',
-			to: 'arith:𝗘𝗤 ℒₒᵣ',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: EQ is a theory in arbitrary FOL language. Use "EQ formulated-in fol-classical", not FOL→EQ translation. (audit: T3.2 zoo-48: wrong direction/kind)'
-		},
-		{
-			id: 'zoo-49',
-			from: 'bounded-arith-vpv',
-			to: 'arith:𝗜𝚺₀ ∪ 𝝮₁',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: No formal relation between VPV and IΣ₀+Ω₁ found. KPT file explicitly disclaims PV/PV₁ connection. (audit: T2.3/T3.2 zoo-49: unsupported)'
-		},
-		{
-			id: 'zoo-50',
-			from: 'bounded-arith-vpv',
-			to: 'sol',
-			type: 'ssub',
-			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QUARANTINED: VPV is two-sorted bounded arithmetic, not a fragment of SOL. No bridge proved. (audit: T2.3/T3.2 zoo-50: wrong-kind, unsupported)'
-		},
-		{
-			id: 'zoo-51',
-			from: 'fol-classical',
-			to: 'real-arithmetic',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: RealArithmetic is polynomial formulas, not full FOL ℝ. No Tarski–Seidenberg theorem found. (audit: T3.2 zoo-51: wrong direction/unsupported)'
-		},
-		{
-			id: 'zoo-52',
-			from: 'fol-classical',
-			to: 'hoare-wp',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: Hoare/WP assertions are arbitrary state predicates, not FOL formulas. Use assertion-language edge. (audit: T3.2 zoo-52: wrong-kind)'
-		},
-		{
-			id: 'zoo-53',
-			from: 'hol',
-			to: 'hoare-wp',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: No HOL import/translation for Hoare/WP. CSwL HOL is pedagogical. (audit: T3.2 zoo-53: wrong-kind/unsupported)'
-		},
-		{
-			id: 'zoo-54',
-			from: 'prov:GL',
-			to: 'arith:𝗣𝗔',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: Proved relation is PL(PA) ≊ GL, not a plain translation. Use provability-logic-of edge. (audit: T3.2 zoo-54: wrong-kind)'
-		},
-		{
-			id: 'zoo-55',
-			from: 'prov:S',
-			to: 'arith:𝗧𝗔',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: Proved relation is PL(PA,TA) ≊ S, not S→TA translation. Use provability-logic-of edge. (audit: T3.2 zoo-55: wrong-kind)'
-		},
-		{
-			id: 'zoo-56',
-			from: 'prov:GLAlpha0',
-			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: Proved relation is PL(PA,PA+Con) ≊ GLα{0}. Use relative-provability-logic edge. (audit: T3.2 zoo-56: wrong-kind)'
-		},
-		{
-			id: 'zoo-57',
-			from: 'prov:GLPlusBoxBot1',
-			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'QUARANTINED: Proved relation is PL(PA∪Incon PA) ≊ GL+□⊥1. Use relative-provability-logic edge. (audit: T3.2 zoo-57: wrong-kind)'
-		}
-	]
+	auditEdges: []
 } satisfies LogicZooPayload;

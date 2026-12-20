@@ -98,6 +98,8 @@ export function buildZooPayloadFromCatalog(cat: LogicCatalog): LogicZooPayload {
 	const auditEdges: LogicZooEdge[] = [];
 
 	for (const rel of cat.relations) {
+		// Skip rejected relations — their endpoints may reference removed nodes
+		if (rel.status === 'rejected') continue;
 		const from = rel.weaker ?? rel.from;
 		const to = rel.stronger ?? rel.to;
 		if (!from || !to) continue;

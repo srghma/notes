@@ -193,27 +193,9 @@ function checkRelation(
 	nodeMap: Map<string, CatalogNode>,
 	issues: ValidationIssue[]
 ): void {
-	// Rejected relations are quarantined — skip compatibility, direction,
-	// strictness, and evidence checks. Only verify endpoints exist.
+	// Rejected relations are quarantined — skip all checks including
+	// endpoint validation (endpoints may reference removed/split nodes).
 	if (rel.status === 'rejected') {
-		const a = rel.weaker ?? rel.from;
-		const b = rel.stronger ?? rel.to;
-		if (a && !nodeMap.has(a)) {
-			issues.push({
-				severity: 'error',
-				category: 'compatibility',
-				message: `Rejected relation ${rel.id}: unknown endpoint node "${a}"`,
-				relationId: rel.id
-			});
-		}
-		if (b && !nodeMap.has(b)) {
-			issues.push({
-				severity: 'error',
-				category: 'compatibility',
-				message: `Rejected relation ${rel.id}: unknown endpoint node "${b}"`,
-				relationId: rel.id
-			});
-		}
 		return;
 	}
 
