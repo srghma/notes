@@ -35,7 +35,8 @@
 		totalNodes: zooData.nodes.length,
 		activeEdges: zooData.edges.length,
 		verifiedEdges: zooData.edges.filter((e) => e.status === 'lean-verified').length,
-		knownEdges: zooData.edges.filter((e) => e.status === 'literature-only').length
+		knownEdges: zooData.edges.filter((e) => e.status === 'literature-only').length,
+		unverifiedEdges: zooData.edges.filter((e) => e.status === 'unverified').length
 	});
 
 	let activeTab = $state<'matrix' | 'differences' | 'tree' | 'zoo'>('matrix');

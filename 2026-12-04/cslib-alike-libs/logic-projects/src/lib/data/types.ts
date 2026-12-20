@@ -17,7 +17,17 @@ export const REPO_IDS = [
 
 export type RepoId = (typeof REPO_IDS)[number];
 
-export type DeclKind = 'inductive' | 'structure' | 'class' | 'abbrev' | 'def' | 'theorem' | 'lemma';
+export type DeclKind =
+	| 'inductive'
+	| 'structure'
+	| 'class'
+	| 'abbrev'
+	| 'def'
+	| 'theorem'
+	| 'lemma'
+	| 'instance'
+	| 'opaque'
+	| 'axiom';
 
 export interface DeclHit {
 	line: number;
@@ -234,7 +244,7 @@ export type RelationKind =
 	| 'algebraic-classification'
 	| 'uses-predicates-over';
 
-export type RelationStatus = 'lean-verified' | 'literature-only' | 'unsupported';
+export type RelationStatus = 'lean-verified' | 'literature-only' | 'unverified' | 'unsupported';
 
 export type StrengthRelationKind = 'weaker-than' | 'strictly-weaker-than';
 
@@ -267,7 +277,10 @@ export interface CatalogNode {
 	family: LogicCategory;
 	cluster: ZooCluster;
 	implementations: Implementation[];
-	goedelIncompleteness?: boolean;
+	/** Theory is essentially undecidable (interprets Q / has undecidable theoremhood). Verified. */
+	essentiallyUndecidable?: boolean;
+	/** Gödel's first incompleteness theorem applies (theory is r.e., consistent, interprets Q). */
+	g1Applicable?: boolean;
 	notes?: string;
 }
 

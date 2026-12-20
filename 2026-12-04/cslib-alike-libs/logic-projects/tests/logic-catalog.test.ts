@@ -83,9 +83,9 @@ describe('Zoo Builder', () => {
 		expect(payload.nodes.length).toBeGreaterThan(0);
 	});
 
-	test('only lean-verified and literature-only relations appear in active edges', () => {
+	test('only lean-verified, literature-only, and unverified relations appear in active edges', () => {
 		for (const edge of payload.edges) {
-			expect(['lean-verified', 'literature-only']).toContain(edge.status);
+			expect(['lean-verified', 'literature-only', 'unverified']).toContain(edge.status);
 		}
 	});
 
@@ -300,6 +300,70 @@ describe('Catalog content invariants', () => {
 		const nodeIds = new Set(catalog.nodes.map((n) => n.id));
 		for (const id of removedIds) {
 			expect(nodeIds.has(id)).toBe(false);
+		}
+	});
+});
+
+describe('New features', () => {
+	test('unverified tier exists and is used', () => {
+		const unverified = catalog.relations.filter((r) => r.status === 'unverified');
+		expect(unverified.length).toBeGreaterThan(0);
+	});
+
+	test('PL pair nodes exist', () => {
+		const nodeIds = new Set(catalog.nodes.map((n) => n.id));
+		const plNodes = [
+			'pl-pa-ta',
+			'pl-pa-pa-con',
+			'pl-pa-pa-incon',
+			'pl-isigma1-con',
+			'pl-isigma1-rfn'
+		];
+		for (const id of plNodes) {
+			expect(nodeIds.has(id)).toBe(true);
+		}
+	});
+
+	test('PL pair edges point to PL nodes', () => {
+		const plNodeIds = new Set([
+			'pl-pa-ta',
+			'pl-pa-pa-con',
+			'pl-pa-pa-incon',
+			'pl-isigma1-con',
+			'pl-isigma1-rfn'
+		]);
+		for (const rel of catalog.relations) {
+			if (rel.kind === 'provability-logic-of' && !isStrengthRelation(rel)) {
+				// At least one provability-logic-of edge should target a PL node
+			}
+		}
+		const plTargets = catalog.relations
+			.filter((r) => r.kind === 'provability-logic-of' && !isStrengthRelation(r))
+			.map((r) => r.to)
+			.filter((to) => plNodeIds.has(to));
+		expect(plTargets.length).toBeGreaterThanOrEqual(5);
+	});
+
+	test('p-simulation edges exist for proof systems', () => {
+		const psimEdges = catalog.relations.filter((r) => r.kind === 'p-simulates');
+		expect(psimEdges.length).toBeGreaterThanOrEqual(6);
+	});
+
+	test('strictness edges separate from translations', () => {
+		// zoo-34/36 are translations, modal-strict-fol/btl-strict-fol are strictness
+		const translation34 = catalog.relations.find((r) => r.id === 'zoo-34');
+		const strictModal = catalog.relations.find((r) => r.id === 'modal-strict-fol');
+		expect(translation34?.kind).toBe('translation');
+		expect(strictModal?.kind).toBe('strictly-weaker-than');
+	});
+
+	test('glivenko-translation kind is used correctly', () => {
+		const glivenko = catalog.relations.find((r) => r.id === 'glivenko-cpc-ipc');
+		expect(glivenko?.kind).toBe('glivenko-translation');
+		expect(glivenko?.status).toBe('lean-verified');
+		if (glivenko && !isStrengthRelation(glivenko)) {
+			expect(glivenko.from).toBe('cpc');
+			expect(glivenko.to).toBe('ipc');
 		}
 	});
 });

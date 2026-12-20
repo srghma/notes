@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T19:29:23.147Z',
+	generatedAt: '2026-12-20T20:16:39.346Z',
 	nodes: [
 		{
 			id: 'arith:𝗕𝚺0',
@@ -102,7 +102,8 @@ export default {
 			family: 'program-arithmetic',
 			cluster: 'arithmetic',
 			repos: ['Foundation', 'Foundation-pre-855'],
-			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			sourceNote:
+				'Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 applicability unverified — needs [T.Δ₁] [R₀ ⪯ T] [T.SoundOnHierarchy Σ 1] hypotheses (audit T2).',
 			kind: 'theory'
 		},
 		{
@@ -173,6 +174,56 @@ export default {
 			cluster: 'arithmetic',
 			repos: ['Foundation', 'Foundation-pre-855'],
 			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'pl-pa-ta',
+			label: 'PL(PA, TA)',
+			subtitle: 'Relative provability logic of TA over PA',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Theory pair for relative provability logic',
+			kind: 'theory'
+		},
+		{
+			id: 'pl-pa-pa-con',
+			label: 'PL(PA, PA+Con)',
+			subtitle: 'Relative provability logic of PA+Con over PA',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Theory pair for relative provability logic',
+			kind: 'theory'
+		},
+		{
+			id: 'pl-pa-pa-incon',
+			label: 'PL(PA, PA+Incon)',
+			subtitle: 'Relative provability logic of PA+Incon over PA',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Theory pair for relative provability logic',
+			kind: 'theory'
+		},
+		{
+			id: 'pl-isigma1-con',
+			label: 'PL(IΣ₁, IΣ₁+Conω)',
+			subtitle: 'Relative provability logic of IΣ₁+Conω over IΣ₁',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Theory pair for relative provability logic',
+			kind: 'theory'
+		},
+		{
+			id: 'pl-isigma1-rfn',
+			label: 'PL(IΣ₁, IΣ₁+RfnΣ₁)',
+			subtitle: 'Relative provability logic of IΣ₁+RfnΣ₁ over IΣ₁',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Theory pair for relative provability logic',
 			kind: 'theory'
 		},
 		{
@@ -443,6 +494,26 @@ export default {
 			kind: 'logic'
 		},
 		{
+			id: 'il-ljm',
+			label: 'LJᵐ (IL.LJm)',
+			subtitle: 'Minimal logic LJ without right weakening (unity)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit — unity minimal logic',
+			kind: 'calculus'
+		},
+		{
+			id: 'inc',
+			label: 'INC',
+			subtitle: 'Intuitionistic Linear Calculus for ILᵉ (unity)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit — unity INC calculus',
+			kind: 'calculus'
+		},
+		{
 			id: 'cll-neg',
 			label: 'CLL⁻ (CLC)',
 			subtitle: 'Classical Linear Logic without Polarities',
@@ -644,9 +715,29 @@ export default {
 			kind: 'theory'
 		},
 		{
-			id: 'real-arithmetic',
-			label: 'RealArith / ETR',
-			subtitle: 'Existential & First-Order Theory of (ℝ, +, ·, <) (decidable)',
+			id: 'real-polynomial',
+			label: 'Polynomial Terms over ℝ',
+			subtitle: 'Polynomial arithmetic terms over the reals',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'theory'
+		},
+		{
+			id: 'real-etr',
+			label: 'ETR (Existential Theory of Reals)',
+			subtitle: 'Existential first-order theory of (ℝ, +, ·, <)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'theory'
+		},
+		{
+			id: 'real-fo',
+			label: 'Full FO Theory of ℝ',
+			subtitle: 'Full first-order theory of (ℝ, +, ·, <) (decidable)',
 			family: 'program-arithmetic',
 			cluster: 'arithmetic',
 			repos: ['cslib-frontier'],
@@ -1012,6 +1103,16 @@ export default {
 			cluster: 'modal-provability',
 			repos: ['cslib'],
 			sourceNote: 'Split from modal — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-k4',
+			label: 'K4',
+			subtitle: 'Modal logic with transitivity (4 axiom: □A → □□A)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Added for GL target — audit safety batch. K4 = K + transitivity',
 			kind: 'logic'
 		},
 		{
@@ -1657,6 +1758,306 @@ export default {
 	],
 	edges: [
 		{
+			id: 'omega1-weaker-isigma0-omega1',
+			from: 'arith:𝝮₁',
+			to: 'arith:𝗜𝚺₀ ∪ 𝝮₁',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Ω₁ is weaker than IΣ₀ extended with Ω₁.',
+			status: 'unverified',
+			evidence: [],
+			reference: ''
+		},
+		{
+			id: 'real-etr-fragment-real-fo',
+			from: 'real-etr',
+			to: 'real-fo',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'ETR is the existential fragment of the full FO theory of ℝ.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
+					line: 63
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'real-polynomial-fragment-etr',
+			from: 'real-polynomial',
+			to: 'real-etr',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'Polynomial terms form the basis of ETR formulas.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
+					line: 45
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'vpv-formulated-arith',
+			from: 'bounded-arith-vpv',
+			to: 'fol-classical',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'VPV is a two-sorted bounded arithmetic theory formulated in first-order arithmetic.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/BoundedArithmetic/VPV.lean',
+					line: 15
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'pc-for-cutting-planes',
+			from: 'cutting-planes',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Cutting Planes is a proof calculus for propositional unsatisfiability.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/CuttingPlanes.lean',
+					line: 482
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'pc-for-nullstellensatz',
+			from: 'nullstellensatz',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Nullstellensatz is a proof calculus for propositional unsatisfiability.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/Nullstellensatz/Proof.lean',
+					line: 1
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'pc-for-polynomial-calculus',
+			from: 'polynomial-calculus',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Polynomial Calculus is a proof calculus for propositional unsatisfiability.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/Proof.lean',
+					line: 102
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'pc-for-pseudo-boolean',
+			from: 'pseudo-boolean',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Pseudo-Boolean is a proof calculus for propositional unsatisfiability.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/PseudoBoolean.lean',
+					line: 66
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'pc-for-sum-of-squares',
+			from: 'sum-of-squares',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Sum of Squares is a proof calculus for propositional unsatisfiability.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/SumOfSquares/Basic.lean',
+					line: 93
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'pg-translation-cpc',
+			from: 'cpc',
+			to: 'plaisted-greenbaum',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Plaisted–Greenbaum CNF transformation from CPC formulas to equisatisfiable CNF.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/PlaistedGreenbaumCNF.lean',
+					line: 111
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'pc-for-redundancy',
+			from: 'redundancy',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Redundancy (LRAT/RUP) is a proof calculus for propositional unsatisfiability.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Redundancy/Basic.lean',
+					line: 87
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'psim-cdcl-resolution',
+			from: 'cdcl',
+			to: 'resolution',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'CDCL p-simulates resolution (CDCLSimulation.lean:506-548).',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Resolution/CDCLSimulation.lean',
+					line: 506
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'psim-resolution-cdcl',
+			from: 'resolution',
+			to: 'cdcl',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'Resolution p-simulates CDCL (CDCL.lean:646-652).',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Resolution/CDCL.lean',
+					line: 646
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'psim-ef-frege',
+			from: 'extended-frege',
+			to: 'frege',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'Extended Frege p-simulates Frege (EF.proofSystem.PSimulates Frege.proofSystem).',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/ExtendedFrege/CookReckhow.lean',
+					line: 474
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'psim-ls-resolution',
+			from: 'ls',
+			to: 'resolution',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'Lovász–Schrijver p-simulates resolution (LovaszSchrijver.lean:637-666).',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/LovaszSchrijver.lean',
+					line: 637
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'psim-pcr-resolution',
+			from: 'pcr',
+			to: 'resolution',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'PCR p-simulates resolution (PolynomialCalculus/Resolution.lean:259-267).',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/Resolution.lean',
+					line: 259
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'psim-ips-ef',
+			from: 'ips',
+			to: 'extended-frege',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'IPS p-simulates Extended Frege (IPS/ExtendedFrege.lean:1897-1943).',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/IPS/ExtendedFrege.lean',
+					line: 1897
+				}
+			],
+			reference: ''
+		},
+		{
 			id: 'arith-0',
 			from: 'arith:𝗕𝚺0',
 			to: 'arith:𝗕𝚺₁',
@@ -2285,7 +2686,7 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'IPC extends MPC with ex falso quodlibet (⊥ → A).',
+			note: 'IPC extends MPC with ex falso quodlibet (⊥ → A). Non-strict inclusion proved; strictness theorem not found in Lean.',
 			status: 'lean-verified',
 			evidence: [
 				{
@@ -2303,7 +2704,7 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'CPC extends IPC with Excluded Middle / Double-Negation Elimination.',
+			note: 'CPC extends IPC with Excluded Middle / Double-Negation Elimination. Non-strict inclusion proved; strictness theorem not found in Lean.',
 			status: 'lean-verified',
 			evidence: [
 				{
@@ -2345,9 +2746,9 @@ export default {
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
 			note: 'MELL extends MLL with exponentials (!, ?).',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
-			reference: 'MELL = MLL + exponentials (!, ?) — standard linear logic hierarchy'
+			reference: ''
 		},
 		{
 			id: 'zoo-5',
@@ -2357,7 +2758,7 @@ export default {
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
 			note: 'CLL extends MELL with additive connectives (&, ⊕).',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
 			reference: 'CLL = MELL + additives (&, ⊕) — standard linear logic hierarchy'
 		},
@@ -2365,14 +2766,19 @@ export default {
 			id: 'zoo-12',
 			from: 'cpc',
 			to: 'qbf',
-			type: 'ssub',
+			type: 'fragment-of',
 			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'QBF extends CPC with Boolean quantifiers ∀p, ∃p. Quantifier-free fragment embeds via ofCNF (QBF.lean:344,429). Strictness known from complexity theory.',
-			status: 'literature-only',
-			evidence: [],
-			reference:
-				'Wikipedia: Quantified Boolean formula (PSPACE-complete); CPC satisfiability is NP-complete'
+			label: 'fragment-of',
+			note: 'CPC is the quantifier-free fragment of QBF, embedded via ofCNF (QBF.lean:340-344,420-433).',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/QBF.lean',
+					line: 340
+				}
+			],
+			reference: ''
 		},
 		{
 			id: 'zoo-13',
@@ -2465,6 +2871,24 @@ export default {
 			reference: ''
 		},
 		{
+			id: 'unity-ljm-inc-conservative',
+			from: 'il-ljm',
+			to: 'inc',
+			type: 'conservative-extension',
+			source: 'cross-library',
+			label: 'conservative-extension',
+			note: 'INC is a conservative extension of minimal logic LJᵐ (incConservativeMin).',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/INCConservative.lean',
+					line: 466
+				}
+			],
+			reference: ''
+		},
+		{
 			id: 'zoo-18',
 			from: 'ipc',
 			to: 'ifol',
@@ -2472,9 +2896,9 @@ export default {
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
 			note: 'IFOL extends IPC with first-order terms and quantifiers.',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
-			reference: 'IPC is the propositional fragment of IFOL — true by definition'
+			reference: ''
 		},
 		{
 			id: 'zoo-19',
@@ -2484,9 +2908,9 @@ export default {
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
 			note: 'FOL extends CPC with first-order terms, equality, and quantifiers.',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
-			reference: 'CPC is the propositional fragment of FOL — true by definition'
+			reference: ''
 		},
 		{
 			id: 'zoo-20',
@@ -2501,17 +2925,34 @@ export default {
 			reference: 'Intuitionistic logic is strictly weaker than classical — standard result'
 		},
 		{
-			id: 'zoo-22',
+			id: 'zoo-22a',
+			from: 'fol-classical',
+			to: 'fo-tc',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'FO ⊂ FO(TC) — transitive closure strictly extends FO (proved in Lean).',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/TransitiveClosure/Expressiveness.lean',
+					line: 64
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'zoo-22b',
 			from: 'fol-classical',
 			to: 'fo-lfp',
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'FO(LFP) adds fixed-point operators; reachability is not FO-definable.',
+			note: 'FO ⊂ FO(LFP) — least fixed-point logic strictly extends FO.',
 			status: 'literature-only',
 			evidence: [],
-			reference:
-				'FO ⊂ FO(LFP) — fixed-point logic strictly extends first-order logic (Immerman, 1999)'
+			reference: 'Immerman–Vardi: FO(LFP) = P on ordered finite structures'
 		},
 		{
 			id: 'zoo-23',
@@ -2521,7 +2962,7 @@ export default {
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
 			note: 'FO(LFP) is definable in SOL; full SOL captures NP.',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
 			reference: 'FO(LFP) ⊂ SOL — descriptive complexity theory (Immerman, 1999)'
 		},
@@ -2533,7 +2974,7 @@ export default {
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
 			note: 'WordMSO restricts SOL to unary predicates over finite words.',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
 			reference: 'MSO is the monadic fragment of SOL — true by definition'
 		},
@@ -2545,7 +2986,7 @@ export default {
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
 			note: 'TreeMSO restricts SOL to unary predicates over finite trees.',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
 			reference: 'MSO is the monadic fragment of SOL — true by definition'
 		},
@@ -2557,7 +2998,7 @@ export default {
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
 			note: 'S2S restricts SOL to unary predicates over infinite binary trees.',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
 			reference: 'MSO is the monadic fragment of SOL — true by definition'
 		},
@@ -2569,7 +3010,7 @@ export default {
 			source: 'cross-library',
 			label: 'translation',
 			note: 'Finite words embed into finite trees as unary chains.',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
 			reference: 'Finite words embed into finite trees as unary chains — standard construction'
 		},
@@ -2581,7 +3022,7 @@ export default {
 			source: 'cross-library',
 			label: 'translation',
 			note: 'Finite binary trees interpret inside the infinite binary tree of S2S.',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
 			reference:
 				'Finite binary trees interpret inside the infinite binary tree — standard construction'
@@ -2594,9 +3035,9 @@ export default {
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
 			note: 'Normal modal logic K extends CPC with □ and ◇.',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
-			reference: 'Modal logic K = CPC + modal operators □,◇ — true by definition'
+			reference: ''
 		},
 		{
 			id: 'zoo-31',
@@ -2650,9 +3091,9 @@ export default {
 			id: 'zoo-34',
 			from: 'modal-cube-k',
 			to: 'fol-classical',
-			type: 'ssub',
+			type: 'translation',
 			source: 'cross-library',
-			label: 'strictly-weaker-than',
+			label: 'translation',
 			note: 'Via the Standard Translation, modal logic is the bisimulation-invariant fragment of FOL.',
 			status: 'literature-only',
 			evidence: [],
@@ -2674,13 +3115,38 @@ export default {
 			id: 'zoo-36',
 			from: 'btl',
 			to: 'fol-classical',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'BTL embeds into FO² over a binary accessibility relation.',
+			status: 'unverified',
+			evidence: [],
+			reference: ''
+		},
+		{
+			id: 'modal-strict-fol',
+			from: 'modal-cube-k',
+			to: 'fol-classical',
 			type: 'ssub',
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
-			note: 'BTL embeds into FO² over a binary accessibility relation.',
-			status: 'literature-only',
+			note: 'FO is strictly more expressive than modal logic (bisimulation-invariant fragment).',
+			status: 'unverified',
 			evidence: [],
-			reference: 'Standard Translation for tense logic — BTL embeds into FO² over binary relation'
+			reference:
+				'van Benthem: modal logic is the bisimulation-invariant fragment of FO — strictly weaker'
+		},
+		{
+			id: 'btl-strict-fol',
+			from: 'btl',
+			to: 'fol-classical',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'strictly-weaker-than',
+			note: 'FO is strictly more expressive than tense logic BTL.',
+			status: 'unverified',
+			evidence: [],
+			reference: ''
 		},
 		{
 			id: 'zoo-38',
@@ -2690,33 +3156,33 @@ export default {
 			source: 'cross-library',
 			label: 'translation',
 			note: 'Over ω-traces, LTL has the expressive power of first-order order logic FO[<].',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
 			reference: "Kamp's theorem (1968) — LTL ≡ FO[<] over ω-words"
 		},
 		{
 			id: 'zoo-40',
-			from: 'modal-cube-k',
+			from: 'modal-cube-k4',
 			to: 'prov:GL',
-			type: 'ssub',
+			type: 'axiomatic-extension',
 			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'GL extends K4 (and thus K) with Löb axiom □(□A → A) → □A.',
+			label: 'axiomatic-extension',
+			note: 'GL is K4 extended with the Löb axiom.',
 			status: 'literature-only',
 			evidence: [],
-			reference: 'GL = K4 + Löb axiom; K ⊂ K4 ⊂ GL — standard modal logic hierarchy'
+			reference: 'GL = K4 + Löb axiom □(□A → A) → □A — standard modal logic'
 		},
 		{
 			id: 'zoo-41',
 			from: 'modal-cube-s4',
 			to: 'prov:Grz',
-			type: 'ssub',
+			type: 'axiomatic-extension',
 			source: 'cross-library',
-			label: 'strictly-weaker-than',
-			note: 'Grz extends S4 with Grzegorczyk axiom □(□(A → □A) → A) → A.',
+			label: 'axiomatic-extension',
+			note: 'Grz is S4 extended with the Grzegorczyk axiom.',
 			status: 'literature-only',
 			evidence: [],
-			reference: 'Grz = S4 + Grzegorczyk axiom; S4 ⊂ Grz — standard modal logic hierarchy'
+			reference: 'Grz = S4 + Grzegorczyk axiom □(□(A → □A) → A) → A — standard modal logic'
 		},
 		{
 			id: 'zoo-42',
@@ -2784,7 +3250,7 @@ export default {
 			type: 'sub',
 			source: 'cross-library',
 			label: 'weaker-than',
-			note: 'Proven in Foundation/ProvabilityLogic/A/Basic.lean: A ⪱ D.',
+			note: 'Non-strict A ⪯ D proved in A/Basic.lean:107-108. Strictness (A ⪱ D) requires [Inhabited α] (A/Basic.lean:131-132).',
 			status: 'lean-verified',
 			evidence: [
 				{
@@ -2827,27 +3293,15 @@ export default {
 		},
 		{
 			id: 'zoo-51',
-			from: 'real-arithmetic',
+			from: 'real-fo',
 			to: 'fol-classical',
 			type: 'formulated-in',
 			source: 'cross-library',
 			label: 'formulated-in',
-			note: 'RealArithmetic (ETR) is formulated in classical FOL over ℝ.',
+			note: 'Full FO theory of ℝ is formulated in classical FOL over ℝ.',
 			status: 'literature-only',
 			evidence: [],
 			reference: 'Real closed field theory is formulated in FOL over (ℝ, +, ·, <)'
-		},
-		{
-			id: 'zoo-52',
-			from: 'hoare',
-			to: 'fol-classical',
-			type: 'assertion-language',
-			source: 'cross-library',
-			label: 'assertion-language',
-			note: 'Hoare logic assertions are state predicates, not FOL formulas.',
-			status: 'literature-only',
-			evidence: [],
-			reference: 'Hoare assertions use arbitrary state predicates over Lean Prop'
 		},
 		{
 			id: 'zoo-54',
@@ -2870,11 +3324,11 @@ export default {
 		{
 			id: 'zoo-55',
 			from: 'prov:S',
-			to: 'arith:𝗧𝗔',
+			to: 'pl-pa-ta',
 			type: 'provability-logic-of',
 			source: 'cross-library',
 			label: 'provability-logic-of',
-			note: 'Provability logic of PA relative to True Arithmetic TA is S.',
+			note: 'Relative provability logic: PL(PA, TA) ≊ S.',
 			status: 'lean-verified',
 			evidence: [
 				{
@@ -2888,11 +3342,11 @@ export default {
 		{
 			id: 'zoo-56',
 			from: 'prov:GLAlpha0',
-			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔',
+			to: 'pl-pa-pa-con',
 			type: 'provability-logic-of',
 			source: 'cross-library',
 			label: 'provability-logic-of',
-			note: 'Proven in Foundation/ProvabilityLogic/Example.lean.',
+			note: 'Relative provability logic: PL(PA, PA+Con) ≊ GLα{0}.',
 			status: 'lean-verified',
 			evidence: [
 				{
@@ -2906,17 +3360,53 @@ export default {
 		{
 			id: 'zoo-57',
 			from: 'prov:GLPlusBoxBot1',
-			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔',
+			to: 'pl-pa-pa-incon',
 			type: 'provability-logic-of',
 			source: 'cross-library',
 			label: 'provability-logic-of',
-			note: 'Proven in Foundation/ProvabilityLogic/Example.lean.',
+			note: 'Relative provability logic: PL(PA∪Incon PA) ≊ GL+□⊥1.',
 			status: 'lean-verified',
 			evidence: [
 				{
 					repo: 'Foundation',
 					file: 'Foundation/ProvabilityLogic/Example.lean',
 					line: 34
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'pl-isigma1-con-edge',
+			from: 'prov:A',
+			to: 'pl-isigma1-con',
+			type: 'provability-logic-of',
+			source: 'cross-library',
+			label: 'provability-logic-of',
+			note: 'Relative provability logic: PL(IΣ₁, IΣ₁+Conω) ≊ A.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 1
+				}
+			],
+			reference: ''
+		},
+		{
+			id: 'pl-isigma1-rfn-edge',
+			from: 'prov:D',
+			to: 'pl-isigma1-rfn',
+			type: 'provability-logic-of',
+			source: 'cross-library',
+			label: 'provability-logic-of',
+			note: 'Relative provability logic: PL(IΣ₁, IΣ₁+RfnΣ₁) ≊ D.',
+			status: 'lean-verified',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 1
 				}
 			],
 			reference: ''
@@ -3225,18 +3715,6 @@ export default {
 			status: 'literature-only',
 			evidence: [],
 			reference: 'Wikipedia: S2S (monadic second-order theory of two successors)'
-		},
-		{
-			id: 'modal-translation-fol',
-			from: 'modal-cube-k',
-			to: 'fol-classical',
-			type: 'translation',
-			source: 'cross-library',
-			label: 'translation',
-			note: 'Modal → FOL standard translation — only documentation claim in CSwL, no Lean theorem (audit T3.3)',
-			status: 'literature-only',
-			evidence: [],
-			reference: 'Wikipedia: Modal logic (standard translation, van Benthem)'
 		},
 		{
 			id: 'ltl-translation-s1s',
@@ -4338,9 +4816,9 @@ export default {
 			source: 'cross-library',
 			label: 'strictly-weaker-than',
 			note: 'ACA₀ ⊂ Z₂: Z₂ has full comprehension',
-			status: 'literature-only',
+			status: 'unverified',
 			evidence: [],
-			reference: 'ACA₀ ⊂ Z₂ — second-order arithmetic hierarchy'
+			reference: ''
 		},
 		{
 			id: 'star-autonomous-ill',

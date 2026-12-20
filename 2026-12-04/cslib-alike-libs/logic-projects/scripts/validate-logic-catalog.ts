@@ -429,6 +429,13 @@ async function main() {
 	checkDirectionPerKind(catalog.relations, collector);
 
 	// Summary info
+	const unverifiedRels = catalog.relations.filter((r) => r.status === 'unverified');
+	if (unverifiedRels.length > 0) {
+		collector.info(
+			'missing-evidence',
+			`${unverifiedRels.length}/${catalog.relations.length} relations are marked "unverified" (no Lean proof, no literature source checked). Show under unverified toggle.`
+		);
+	}
 	const unsupportedRels = catalog.relations.filter((r) => r.status === 'unsupported');
 	if (unsupportedRels.length > 0) {
 		collector.info(
@@ -442,12 +449,13 @@ async function main() {
 	const literatureOnlyCount = catalog.relations.filter(
 		(r) => r.status === 'literature-only'
 	).length;
+	const unverifiedCount = catalog.relations.filter((r) => r.status === 'unverified').length;
 	const unsupportedCount = catalog.relations.filter((r) => r.status === 'unsupported').length;
 	const nodesWithImpls = catalog.nodes.filter((n) => n.implementations.length > 0).length;
 
 	const stats = [
 		`Catalog: ${catalog.nodes.length} nodes, ${catalog.relations.length} relations`,
-		`Relations: ${leanVerifiedCount} lean-verified, ${literatureOnlyCount} literature-only, ${unsupportedCount} unsupported`,
+		`Relations: ${leanVerifiedCount} lean-verified, ${literatureOnlyCount} literature-only, ${unverifiedCount} unverified, ${unsupportedCount} unsupported`,
 		`Nodes with implementations: ${nodesWithImpls}/${catalog.nodes.length}`
 	];
 

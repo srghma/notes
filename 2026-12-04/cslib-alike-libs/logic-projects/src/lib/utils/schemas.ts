@@ -16,7 +16,8 @@ const schemas = type.scope({
 	// ─────────────────────────────────────────────────────────────────────────
 	RepoId:
 		"'CSwL' | 'Foundation' | 'Foundation-pre-855' | 'alc' | 'cslib' | 'cslib-frontier' | 'manyvalued' | 'unity-of-logic'",
-	DeclKind: "'inductive' | 'structure' | 'class' | 'abbrev' | 'def' | 'theorem' | 'lemma'",
+	DeclKind:
+		"'inductive' | 'structure' | 'class' | 'abbrev' | 'def' | 'theorem' | 'lemma' | 'instance' | 'opaque' | 'axiom'",
 	LogicCategory:
 		"'propositional' | 'linear' | 'first-second-order' | 'modal-provability' | 'temporal-process' | 'many-valued' | 'program-arithmetic'",
 	ImplStatus: "'complete' | 'partial' | 'todo' | 'removed' | 'pedagogical'",
@@ -132,7 +133,7 @@ const schemas = type.scope({
 		source: 'ZooEdgeSource',
 		label: 'string',
 		note: 'string',
-		status: "'lean-verified' | 'literature-only' | 'unsupported'",
+		status: "'lean-verified' | 'literature-only' | 'unverified' | 'unsupported'",
 		evidence: 'EvidenceRef[]',
 		reference: 'string'
 	},
@@ -148,7 +149,7 @@ const schemas = type.scope({
 	// ─────────────────────────────────────────────────────────────────────────
 	NodeKind:
 		"'logic' | 'theory' | 'calculus' | 'proof-system' | 'semantics' | 'framework' | 'pedagogical' | 'tool'",
-	RelationStatus: "'lean-verified' | 'literature-only' | 'unsupported'"
+	RelationStatus: "'lean-verified' | 'literature-only' | 'unverified' | 'unsupported'"
 });
 
 // Export the module with all schemas

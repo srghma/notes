@@ -22,7 +22,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -41,7 +42,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -60,7 +62,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -79,7 +82,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -104,7 +108,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -123,7 +128,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -148,7 +154,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -167,7 +174,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -216,8 +224,9 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
-			notes: 'Foundation/Zoo/arithmetic.json'
+			essentiallyUndecidable: true,
+			notes:
+				'Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 applicability unverified — needs [T.Δ₁] [R₀ ⪯ T] [T.SoundOnHierarchy Σ 1] hypotheses (audit T2).'
 		},
 		{
 			id: 'arith:𝗜𝗢𝗽𝗲𝗻',
@@ -241,7 +250,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -266,7 +276,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -285,7 +296,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -304,7 +316,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -323,7 +336,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -348,7 +362,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -373,8 +388,104 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
+		},
+		{
+			id: 'pl-pa-ta',
+			label: 'PL(PA, TA)',
+			subtitle: 'Relative provability logic of TA over PA',
+			kind: 'theory',
+			language: 'arithmetic',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 59,
+					status: 'verified',
+					note: 'PL(PA,TA) ≊ S'
+				}
+			],
+			notes: 'Theory pair for relative provability logic'
+		},
+		{
+			id: 'pl-pa-pa-con',
+			label: 'PL(PA, PA+Con)',
+			subtitle: 'Relative provability logic of PA+Con over PA',
+			kind: 'theory',
+			language: 'arithmetic',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 56,
+					status: 'verified',
+					note: 'PL(PA,PA+Con) ≊ GLα{0}'
+				}
+			],
+			notes: 'Theory pair for relative provability logic'
+		},
+		{
+			id: 'pl-pa-pa-incon',
+			label: 'PL(PA, PA+Incon)',
+			subtitle: 'Relative provability logic of PA+Incon over PA',
+			kind: 'theory',
+			language: 'arithmetic',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 34,
+					status: 'verified',
+					note: 'PL(PA∪Incon PA) ≊ GL+□⊥1'
+				}
+			],
+			notes: 'Theory pair for relative provability logic'
+		},
+		{
+			id: 'pl-isigma1-con',
+			label: 'PL(IΣ₁, IΣ₁+Conω)',
+			subtitle: 'Relative provability logic of IΣ₁+Conω over IΣ₁',
+			kind: 'theory',
+			language: 'arithmetic',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 1,
+					status: 'verified',
+					note: 'PL(IΣ₁, IΣ₁+Conω) ≊ A'
+				}
+			],
+			notes: 'Theory pair for relative provability logic'
+		},
+		{
+			id: 'pl-isigma1-rfn',
+			label: 'PL(IΣ₁, IΣ₁+RfnΣ₁)',
+			subtitle: 'Relative provability logic of IΣ₁+RfnΣ₁ over IΣ₁',
+			kind: 'theory',
+			language: 'arithmetic',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 1,
+					status: 'verified',
+					note: 'PL(IΣ₁, IΣ₁+RfnΣ₁) ≊ D'
+				}
+			],
+			notes: 'Theory pair for relative provability logic'
 		},
 		{
 			id: 'arith:𝗜𝚺⁺₀',
@@ -392,7 +503,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -417,7 +529,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -442,7 +555,6 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: false,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -467,7 +579,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -486,7 +599,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -505,7 +619,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -524,7 +639,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -549,7 +665,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -568,7 +685,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -587,7 +705,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -606,7 +725,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -625,7 +745,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -644,7 +765,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -664,7 +786,8 @@ export const catalog: LogicCatalog = {
 					note: 'Iterated Con/Incon extension, built from Con and Incon abbreviations'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -689,7 +812,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -714,7 +838,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -733,7 +858,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true,
+			essentiallyUndecidable: true,
+			g1Applicable: true,
 			notes: 'Foundation/Zoo/arithmetic.json'
 		},
 		{
@@ -1109,6 +1235,44 @@ export const catalog: LogicCatalog = {
 			notes: 'Unity of Logic Diagram'
 		},
 		{
+			id: 'il-ljm',
+			label: 'LJᵐ (IL.LJm)',
+			subtitle: 'Minimal logic LJ without right weakening (unity)',
+			kind: 'calculus',
+			language: 'propositional',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Semantics/Heyting.lean',
+					line: 92,
+					status: 'verified',
+					note: 'Minimal logic LJᵐ — LJ without right weakening'
+				}
+			],
+			notes: 'Added from audit — unity minimal logic'
+		},
+		{
+			id: 'inc',
+			label: 'INC',
+			subtitle: 'Intuitionistic Linear Calculus for ILᵉ (unity)',
+			kind: 'calculus',
+			language: 'linear',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Calculi.lean',
+					line: 334,
+					status: 'verified',
+					note: 'INC sequent calculus for ILᵉ'
+				}
+			],
+			notes: 'Added from audit — unity INC calculus'
+		},
+		{
 			id: 'cll-neg',
 			label: 'CLL⁻ (CLC)',
 			subtitle: 'Classical Linear Logic without Polarities',
@@ -1432,7 +1596,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true
+			essentiallyUndecidable: true,
+			g1Applicable: true
 		},
 		{
 			id: 'fol-classical',
@@ -1504,7 +1669,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true
+			essentiallyUndecidable: true,
+			g1Applicable: true
 		},
 		{
 			id: 'word-mso',
@@ -1599,7 +1765,8 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				}
 			],
-			goedelIncompleteness: true
+			essentiallyUndecidable: true,
+			g1Applicable: true
 		},
 		{
 			id: 'bounded-arith-vpv',
@@ -1618,12 +1785,13 @@ export const catalog: LogicCatalog = {
 					note: 'Cook–Nguyen two-sorted bounded arithmetic'
 				}
 			],
-			goedelIncompleteness: true
+			essentiallyUndecidable: true,
+			g1Applicable: true
 		},
 		{
-			id: 'real-arithmetic',
-			label: 'RealArith / ETR',
-			subtitle: 'Existential & First-Order Theory of (ℝ, +, ·, <) (decidable)',
+			id: 'real-polynomial',
+			label: 'Polynomial Terms over ℝ',
+			subtitle: 'Polynomial arithmetic terms over the reals',
 			kind: 'theory',
 			language: 'arithmetic',
 			family: 'program-arithmetic',
@@ -1635,13 +1803,42 @@ export const catalog: LogicCatalog = {
 					line: 45,
 					status: 'verified',
 					note: 'Polynomial/arithmetic terms over the reals'
-				},
+				}
+			]
+		},
+		{
+			id: 'real-etr',
+			label: 'ETR (Existential Theory of Reals)',
+			subtitle: 'Existential first-order theory of (ℝ, +, ·, <)',
+			kind: 'theory',
+			language: 'arithmetic',
+			family: 'program-arithmetic',
+			cluster: 'fol-sol-hol',
+			implementations: [
 				{
 					repo: 'cslib-frontier',
 					file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
 					line: 63,
 					status: 'verified',
-					note: 'First-order real arithmetic formulas & solution sets'
+					note: 'Existential formulas & solution sets over ℝ'
+				}
+			]
+		},
+		{
+			id: 'real-fo',
+			label: 'Full FO Theory of ℝ',
+			subtitle: 'Full first-order theory of (ℝ, +, ·, <) (decidable)',
+			kind: 'theory',
+			language: 'arithmetic',
+			family: 'program-arithmetic',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
+					line: 63,
+					status: 'verified',
+					note: 'Full first-order real arithmetic formulas'
 				}
 			]
 		},
@@ -2323,6 +2520,24 @@ export const catalog: LogicCatalog = {
 				}
 			],
 			notes: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'modal-cube-k4',
+			label: 'K4',
+			subtitle: 'Modal logic with transitivity (4 axiom: □A → □□A)',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 30,
+					status: 'verified'
+				}
+			],
+			notes: 'Added for GL target — audit safety batch. K4 = K + transitivity'
 		},
 		{
 			id: 'modal-cube-t',
@@ -3481,6 +3696,272 @@ export const catalog: LogicCatalog = {
 	],
 	relations: [
 		{
+			id: 'omega1-weaker-isigma0-omega1',
+			kind: 'weaker-than',
+			evidence: [],
+			status: 'unverified',
+			reference: '',
+			note: 'Ω₁ is weaker than IΣ₀ extended with Ω₁.',
+			weaker: 'arith:𝝮₁',
+			stronger: 'arith:𝗜𝚺₀ ∪ 𝝮₁'
+		},
+		{
+			id: 'real-etr-fragment-real-fo',
+			kind: 'fragment-of',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
+					line: 63
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'ETR is the existential fragment of the full FO theory of ℝ.',
+			from: 'real-etr',
+			to: 'real-fo'
+		},
+		{
+			id: 'real-polynomial-fragment-etr',
+			kind: 'fragment-of',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
+					line: 45
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Polynomial terms form the basis of ETR formulas.',
+			from: 'real-polynomial',
+			to: 'real-etr'
+		},
+		{
+			id: 'vpv-formulated-arith',
+			kind: 'formulated-in',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/BoundedArithmetic/VPV.lean',
+					line: 15
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'VPV is a two-sorted bounded arithmetic theory formulated in first-order arithmetic.',
+			from: 'bounded-arith-vpv',
+			to: 'fol-classical'
+		},
+		{
+			id: 'pc-for-cutting-planes',
+			kind: 'proof-calculus-for',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/CuttingPlanes.lean',
+					line: 482
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Cutting Planes is a proof calculus for propositional unsatisfiability.',
+			from: 'cutting-planes',
+			to: 'cpc'
+		},
+		{
+			id: 'pc-for-nullstellensatz',
+			kind: 'proof-calculus-for',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/Nullstellensatz/Proof.lean',
+					line: 1
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Nullstellensatz is a proof calculus for propositional unsatisfiability.',
+			from: 'nullstellensatz',
+			to: 'cpc'
+		},
+		{
+			id: 'pc-for-polynomial-calculus',
+			kind: 'proof-calculus-for',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/Proof.lean',
+					line: 102
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Polynomial Calculus is a proof calculus for propositional unsatisfiability.',
+			from: 'polynomial-calculus',
+			to: 'cpc'
+		},
+		{
+			id: 'pc-for-pseudo-boolean',
+			kind: 'proof-calculus-for',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/PseudoBoolean.lean',
+					line: 66
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Pseudo-Boolean is a proof calculus for propositional unsatisfiability.',
+			from: 'pseudo-boolean',
+			to: 'cpc'
+		},
+		{
+			id: 'pc-for-sum-of-squares',
+			kind: 'proof-calculus-for',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/SumOfSquares/Basic.lean',
+					line: 93
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Sum of Squares is a proof calculus for propositional unsatisfiability.',
+			from: 'sum-of-squares',
+			to: 'cpc'
+		},
+		{
+			id: 'pg-translation-cpc',
+			kind: 'translation',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/PlaistedGreenbaumCNF.lean',
+					line: 111
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Plaisted–Greenbaum CNF transformation from CPC formulas to equisatisfiable CNF.',
+			from: 'cpc',
+			to: 'plaisted-greenbaum'
+		},
+		{
+			id: 'pc-for-redundancy',
+			kind: 'proof-calculus-for',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Redundancy/Basic.lean',
+					line: 87
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Redundancy (LRAT/RUP) is a proof calculus for propositional unsatisfiability.',
+			from: 'redundancy',
+			to: 'cpc'
+		},
+		{
+			id: 'psim-cdcl-resolution',
+			kind: 'p-simulates',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Resolution/CDCLSimulation.lean',
+					line: 506
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'CDCL p-simulates resolution (CDCLSimulation.lean:506-548).',
+			from: 'cdcl',
+			to: 'resolution'
+		},
+		{
+			id: 'psim-resolution-cdcl',
+			kind: 'p-simulates',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Resolution/CDCL.lean',
+					line: 646
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Resolution p-simulates CDCL (CDCL.lean:646-652).',
+			from: 'resolution',
+			to: 'cdcl'
+		},
+		{
+			id: 'psim-ef-frege',
+			kind: 'p-simulates',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/ExtendedFrege/CookReckhow.lean',
+					line: 474
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Extended Frege p-simulates Frege (EF.proofSystem.PSimulates Frege.proofSystem).',
+			from: 'extended-frege',
+			to: 'frege'
+		},
+		{
+			id: 'psim-ls-resolution',
+			kind: 'p-simulates',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/LovaszSchrijver.lean',
+					line: 637
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Lovász–Schrijver p-simulates resolution (LovaszSchrijver.lean:637-666).',
+			from: 'ls',
+			to: 'resolution'
+		},
+		{
+			id: 'psim-pcr-resolution',
+			kind: 'p-simulates',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/Resolution.lean',
+					line: 259
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'PCR p-simulates resolution (PolynomialCalculus/Resolution.lean:259-267).',
+			from: 'pcr',
+			to: 'resolution'
+		},
+		{
+			id: 'psim-ips-ef',
+			kind: 'p-simulates',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/IPS/ExtendedFrege.lean',
+					line: 1897
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'IPS p-simulates Extended Frege (IPS/ExtendedFrege.lean:1897-1943).',
+			from: 'ips',
+			to: 'extended-frege'
+		},
+		{
 			id: 'arith-0',
 			kind: 'equivalent',
 			evidence: [
@@ -4047,7 +4528,7 @@ export const catalog: LogicCatalog = {
 			],
 			status: 'lean-verified',
 			reference: '',
-			note: 'IPC extends MPC with ex falso quodlibet (⊥ → A).',
+			note: 'IPC extends MPC with ex falso quodlibet (⊥ → A). Non-strict inclusion proved; strictness theorem not found in Lean.',
 			weaker: 'mpc',
 			stronger: 'ipc'
 		},
@@ -4068,7 +4549,7 @@ export const catalog: LogicCatalog = {
 			],
 			status: 'lean-verified',
 			reference: '',
-			note: 'CPC extends IPC with Excluded Middle / Double-Negation Elimination.',
+			note: 'CPC extends IPC with Excluded Middle / Double-Negation Elimination. Non-strict inclusion proved; strictness theorem not found in Lean.',
 			weaker: 'ipc',
 			stronger: 'cpc'
 		},
@@ -4092,8 +4573,8 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-4',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'literature-only',
-			reference: 'MELL = MLL + exponentials (!, ?) — standard linear logic hierarchy',
+			status: 'unverified',
+			reference: '',
 			note: 'MELL extends MLL with exponentials (!, ?).',
 			weaker: 'mll-cslib',
 			stronger: 'mell'
@@ -4102,7 +4583,7 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-5',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'literature-only',
+			status: 'unverified',
 			reference: 'CLL = MELL + additives (&, ⊕) — standard linear logic hierarchy',
 			note: 'CLL extends MELL with additive connectives (&, ⊕).',
 			weaker: 'mell',
@@ -4110,14 +4591,19 @@ export const catalog: LogicCatalog = {
 		},
 		{
 			id: 'zoo-12',
-			kind: 'strictly-weaker-than',
-			evidence: [],
-			status: 'literature-only',
-			reference:
-				'Wikipedia: Quantified Boolean formula (PSPACE-complete); CPC satisfiability is NP-complete',
-			note: 'QBF extends CPC with Boolean quantifiers ∀p, ∃p. Quantifier-free fragment embeds via ofCNF (QBF.lean:344,429). Strictness known from complexity theory.',
-			weaker: 'cpc',
-			stronger: 'qbf'
+			kind: 'fragment-of',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/QBF.lean',
+					line: 340
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'CPC is the quantifier-free fragment of QBF, embedded via ofCNF (QBF.lean:340-344,420-433).',
+			from: 'cpc',
+			to: 'qbf'
 		},
 		{
 			id: 'zoo-13',
@@ -4200,11 +4686,27 @@ export const catalog: LogicCatalog = {
 			to: 'cll-neg'
 		},
 		{
+			id: 'unity-ljm-inc-conservative',
+			kind: 'conservative-extension',
+			evidence: [
+				{
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/INCConservative.lean',
+					line: 466
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'INC is a conservative extension of minimal logic LJᵐ (incConservativeMin).',
+			from: 'il-ljm',
+			to: 'inc'
+		},
+		{
 			id: 'zoo-18',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'literature-only',
-			reference: 'IPC is the propositional fragment of IFOL — true by definition',
+			status: 'unverified',
+			reference: '',
 			note: 'IFOL extends IPC with first-order terms and quantifiers.',
 			weaker: 'ipc',
 			stronger: 'ifol'
@@ -4213,8 +4715,8 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-19',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'literature-only',
-			reference: 'CPC is the propositional fragment of FOL — true by definition',
+			status: 'unverified',
+			reference: '',
 			note: 'FOL extends CPC with first-order terms, equality, and quantifiers.',
 			weaker: 'cpc',
 			stronger: 'fol-classical'
@@ -4230,13 +4732,28 @@ export const catalog: LogicCatalog = {
 			stronger: 'fol-classical'
 		},
 		{
-			id: 'zoo-22',
+			id: 'zoo-22a',
+			kind: 'strictly-weaker-than',
+			evidence: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/TransitiveClosure/Expressiveness.lean',
+					line: 64
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'FO ⊂ FO(TC) — transitive closure strictly extends FO (proved in Lean).',
+			weaker: 'fol-classical',
+			stronger: 'fo-tc'
+		},
+		{
+			id: 'zoo-22b',
 			kind: 'strictly-weaker-than',
 			evidence: [],
 			status: 'literature-only',
-			reference:
-				'FO ⊂ FO(LFP) — fixed-point logic strictly extends first-order logic (Immerman, 1999)',
-			note: 'FO(LFP) adds fixed-point operators; reachability is not FO-definable.',
+			reference: 'Immerman–Vardi: FO(LFP) = P on ordered finite structures',
+			note: 'FO ⊂ FO(LFP) — least fixed-point logic strictly extends FO.',
 			weaker: 'fol-classical',
 			stronger: 'fo-lfp'
 		},
@@ -4244,7 +4761,7 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-23',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'literature-only',
+			status: 'unverified',
 			reference: 'FO(LFP) ⊂ SOL — descriptive complexity theory (Immerman, 1999)',
 			note: 'FO(LFP) is definable in SOL; full SOL captures NP.',
 			weaker: 'fo-lfp',
@@ -4254,7 +4771,7 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-24',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'literature-only',
+			status: 'unverified',
 			reference: 'MSO is the monadic fragment of SOL — true by definition',
 			note: 'WordMSO restricts SOL to unary predicates over finite words.',
 			weaker: 'word-mso',
@@ -4264,7 +4781,7 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-25',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'literature-only',
+			status: 'unverified',
 			reference: 'MSO is the monadic fragment of SOL — true by definition',
 			note: 'TreeMSO restricts SOL to unary predicates over finite trees.',
 			weaker: 'tree-mso',
@@ -4274,7 +4791,7 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-26',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'literature-only',
+			status: 'unverified',
 			reference: 'MSO is the monadic fragment of SOL — true by definition',
 			note: 'S2S restricts SOL to unary predicates over infinite binary trees.',
 			weaker: 's2s',
@@ -4284,7 +4801,7 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-27',
 			kind: 'translation',
 			evidence: [],
-			status: 'literature-only',
+			status: 'unverified',
 			reference: 'Finite words embed into finite trees as unary chains — standard construction',
 			note: 'Finite words embed into finite trees as unary chains.',
 			from: 'word-mso',
@@ -4294,7 +4811,7 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-28',
 			kind: 'translation',
 			evidence: [],
-			status: 'literature-only',
+			status: 'unverified',
 			reference:
 				'Finite binary trees interpret inside the infinite binary tree — standard construction',
 			note: 'Finite binary trees interpret inside the infinite binary tree of S2S.',
@@ -4305,8 +4822,8 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-30',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'literature-only',
-			reference: 'Modal logic K = CPC + modal operators □,◇ — true by definition',
+			status: 'unverified',
+			reference: '',
 			note: 'Normal modal logic K extends CPC with □ and ◇.',
 			weaker: 'cpc',
 			stronger: 'modal-cube-k'
@@ -4355,13 +4872,13 @@ export const catalog: LogicCatalog = {
 		},
 		{
 			id: 'zoo-34',
-			kind: 'strictly-weaker-than',
+			kind: 'translation',
 			evidence: [],
 			status: 'literature-only',
 			reference: 'Standard Translation (van Benthem) — modal logic embeds into FOL',
 			note: 'Via the Standard Translation, modal logic is the bisimulation-invariant fragment of FOL.',
-			weaker: 'modal-cube-k',
-			stronger: 'fol-classical'
+			from: 'modal-cube-k',
+			to: 'fol-classical'
 		},
 		{
 			id: 'zoo-35',
@@ -4375,11 +4892,32 @@ export const catalog: LogicCatalog = {
 		},
 		{
 			id: 'zoo-36',
+			kind: 'translation',
+			evidence: [],
+			status: 'unverified',
+			reference: '',
+			note: 'BTL embeds into FO² over a binary accessibility relation.',
+			from: 'btl',
+			to: 'fol-classical'
+		},
+		{
+			id: 'modal-strict-fol',
 			kind: 'strictly-weaker-than',
 			evidence: [],
-			status: 'literature-only',
-			reference: 'Standard Translation for tense logic — BTL embeds into FO² over binary relation',
-			note: 'BTL embeds into FO² over a binary accessibility relation.',
+			status: 'unverified',
+			reference:
+				'van Benthem: modal logic is the bisimulation-invariant fragment of FO — strictly weaker',
+			note: 'FO is strictly more expressive than modal logic (bisimulation-invariant fragment).',
+			weaker: 'modal-cube-k',
+			stronger: 'fol-classical'
+		},
+		{
+			id: 'btl-strict-fol',
+			kind: 'strictly-weaker-than',
+			evidence: [],
+			status: 'unverified',
+			reference: '',
+			note: 'FO is strictly more expressive than tense logic BTL.',
 			weaker: 'btl',
 			stronger: 'fol-classical'
 		},
@@ -4387,7 +4925,7 @@ export const catalog: LogicCatalog = {
 			id: 'zoo-38',
 			kind: 'translation',
 			evidence: [],
-			status: 'literature-only',
+			status: 'unverified',
 			reference: "Kamp's theorem (1968) — LTL ≡ FO[<] over ω-words",
 			note: 'Over ω-traces, LTL has the expressive power of first-order order logic FO[<].',
 			from: 'ltl',
@@ -4395,23 +4933,23 @@ export const catalog: LogicCatalog = {
 		},
 		{
 			id: 'zoo-40',
-			kind: 'strictly-weaker-than',
+			kind: 'axiomatic-extension',
 			evidence: [],
 			status: 'literature-only',
-			reference: 'GL = K4 + Löb axiom; K ⊂ K4 ⊂ GL — standard modal logic hierarchy',
-			note: 'GL extends K4 (and thus K) with Löb axiom □(□A → A) → □A.',
-			weaker: 'modal-cube-k',
-			stronger: 'prov:GL'
+			reference: 'GL = K4 + Löb axiom □(□A → A) → □A — standard modal logic',
+			note: 'GL is K4 extended with the Löb axiom.',
+			from: 'modal-cube-k4',
+			to: 'prov:GL'
 		},
 		{
 			id: 'zoo-41',
-			kind: 'strictly-weaker-than',
+			kind: 'axiomatic-extension',
 			evidence: [],
 			status: 'literature-only',
-			reference: 'Grz = S4 + Grzegorczyk axiom; S4 ⊂ Grz — standard modal logic hierarchy',
-			note: 'Grz extends S4 with Grzegorczyk axiom □(□(A → □A) → A) → A.',
-			weaker: 'modal-cube-s4',
-			stronger: 'prov:Grz'
+			reference: 'Grz = S4 + Grzegorczyk axiom □(□(A → □A) → A) → A — standard modal logic',
+			note: 'Grz is S4 extended with the Grzegorczyk axiom.',
+			from: 'modal-cube-s4',
+			to: 'prov:Grz'
 		},
 		{
 			id: 'zoo-42',
@@ -4478,7 +5016,7 @@ export const catalog: LogicCatalog = {
 			],
 			status: 'lean-verified',
 			reference: '',
-			note: 'Proven in Foundation/ProvabilityLogic/A/Basic.lean: A ⪱ D.',
+			note: 'Non-strict A ⪯ D proved in A/Basic.lean:107-108. Strictness (A ⪱ D) requires [Inhabited α] (A/Basic.lean:131-132).',
 			weaker: 'prov:A',
 			stronger: 'prov:D'
 		},
@@ -4514,18 +5052,8 @@ export const catalog: LogicCatalog = {
 			evidence: [],
 			status: 'literature-only',
 			reference: 'Real closed field theory is formulated in FOL over (ℝ, +, ·, <)',
-			note: 'RealArithmetic (ETR) is formulated in classical FOL over ℝ.',
-			from: 'real-arithmetic',
-			to: 'fol-classical'
-		},
-		{
-			id: 'zoo-52',
-			kind: 'assertion-language',
-			evidence: [],
-			status: 'literature-only',
-			reference: 'Hoare assertions use arbitrary state predicates over Lean Prop',
-			note: 'Hoare logic assertions are state predicates, not FOL formulas.',
-			from: 'hoare',
+			note: 'Full FO theory of ℝ is formulated in classical FOL over ℝ.',
+			from: 'real-fo',
 			to: 'fol-classical'
 		},
 		{
@@ -4556,9 +5084,9 @@ export const catalog: LogicCatalog = {
 			],
 			status: 'lean-verified',
 			reference: '',
-			note: 'Provability logic of PA relative to True Arithmetic TA is S.',
+			note: 'Relative provability logic: PL(PA, TA) ≊ S.',
 			from: 'prov:S',
-			to: 'arith:𝗧𝗔'
+			to: 'pl-pa-ta'
 		},
 		{
 			id: 'zoo-56',
@@ -4572,9 +5100,9 @@ export const catalog: LogicCatalog = {
 			],
 			status: 'lean-verified',
 			reference: '',
-			note: 'Proven in Foundation/ProvabilityLogic/Example.lean.',
+			note: 'Relative provability logic: PL(PA, PA+Con) ≊ GLα{0}.',
 			from: 'prov:GLAlpha0',
-			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔'
+			to: 'pl-pa-pa-con'
 		},
 		{
 			id: 'zoo-57',
@@ -4588,9 +5116,41 @@ export const catalog: LogicCatalog = {
 			],
 			status: 'lean-verified',
 			reference: '',
-			note: 'Proven in Foundation/ProvabilityLogic/Example.lean.',
+			note: 'Relative provability logic: PL(PA∪Incon PA) ≊ GL+□⊥1.',
 			from: 'prov:GLPlusBoxBot1',
-			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔'
+			to: 'pl-pa-pa-incon'
+		},
+		{
+			id: 'pl-isigma1-con-edge',
+			kind: 'provability-logic-of',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 1
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Relative provability logic: PL(IΣ₁, IΣ₁+Conω) ≊ A.',
+			from: 'prov:A',
+			to: 'pl-isigma1-con'
+		},
+		{
+			id: 'pl-isigma1-rfn-edge',
+			kind: 'provability-logic-of',
+			evidence: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 1
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'Relative provability logic: PL(IΣ₁, IΣ₁+RfnΣ₁) ≊ D.',
+			from: 'prov:D',
+			to: 'pl-isigma1-rfn'
 		},
 		{
 			id: 'glivenko-cpc-ipc',
@@ -4856,16 +5416,6 @@ export const catalog: LogicCatalog = {
 			status: 'literature-only',
 			reference: 'Wikipedia: S2S (monadic second-order theory of two successors)',
 			note: 'S2S → SOL — no bridge theorem in Lean, standard result (audit T3.3)'
-		},
-		{
-			id: 'modal-translation-fol',
-			kind: 'translation',
-			from: 'modal-cube-k',
-			to: 'fol-classical',
-			evidence: [],
-			status: 'literature-only',
-			reference: 'Wikipedia: Modal logic (standard translation, van Benthem)',
-			note: 'Modal → FOL standard translation — only documentation claim in CSwL, no Lean theorem (audit T3.3)'
 		},
 		{
 			id: 'ltl-translation-s1s',
@@ -5801,8 +6351,8 @@ export const catalog: LogicCatalog = {
 			weaker: 'aca0',
 			stronger: 'z2',
 			evidence: [],
-			status: 'literature-only',
-			reference: 'ACA₀ ⊂ Z₂ — second-order arithmetic hierarchy',
+			status: 'unverified',
+			reference: '',
 			note: 'ACA₀ ⊂ Z₂: Z₂ has full comprehension'
 		},
 		{

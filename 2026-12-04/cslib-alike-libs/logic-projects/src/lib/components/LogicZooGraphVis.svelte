@@ -158,6 +158,7 @@
 	const visEdges = $derived.by(() => {
 		return filteredData.edges.map((edge) => {
 			const known = edge.status === 'literature-only';
+			const unverified = edge.status === 'unverified';
 			// Distinct visual style per edge type
 			const style = edgeStyle(edge.type);
 			return {
@@ -166,11 +167,11 @@
 				to: edge.to,
 				arrows: edge.type === 'eq' ? {} : { to: { enabled: true, scaleFactor: 0.5 } },
 				color: {
-					color: known ? '#b45309' : style.color,
-					highlight: known ? '#fbbf24' : style.highlight
+					color: unverified ? '#6b7280' : known ? '#b45309' : style.color,
+					highlight: unverified ? '#9ca3af' : known ? '#fbbf24' : style.highlight
 				},
-				dashes: known || style.dashed,
-				width: known ? 1.5 : style.width,
+				dashes: unverified || known || style.dashed,
+				width: unverified ? 1 : known ? 1.5 : style.width,
 				label: edge.label,
 				font: { size: 10, color: '#94a3b8', align: 'middle' }
 			};
@@ -358,7 +359,11 @@
 										<span class="text-zinc-200">{other.label}</span>
 										{#if edge.status === 'literature-only'}
 											<span class="rounded bg-amber-950 px-1 text-[10px] text-amber-400">
-												known
+												literature
+											</span>
+										{:else if edge.status === 'unverified'}
+											<span class="rounded bg-zinc-800 px-1 text-[10px] text-zinc-400">
+												unverified
 											</span>
 										{/if}
 									</button>
