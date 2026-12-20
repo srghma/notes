@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:21:10.204Z',
+	generatedAt: '2026-12-20T15:22:03.200Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -750,6 +750,33 @@ export default {
 			cluster: 'fol-sol-hol',
 			repos: ['cslib-frontier'],
 			sourceNote: 'Split from sol — audit T4.1/T2.8'
+		},
+		{
+			id: 'finite-word-fo',
+			label: 'FO[<]',
+			subtitle: 'First-order logic over finite words with order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from word-mso — audit T4.1/T2.8'
+		},
+		{
+			id: 'star-free',
+			label: 'Star-free',
+			subtitle: 'Star-free regular expressions over finite words',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from word-mso — audit T4.1/T2.8. McNaughton-Papert: FO[<] ↔ star-free'
+		},
+		{
+			id: 's1s',
+			label: 'S1S',
+			subtitle: 'Monadic second-order theory of one successor (ω-words)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from word-mso — audit T4.1/T2.8. S1S ↔ ω-regular'
 		}
 	],
 	edges: [

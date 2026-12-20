@@ -2093,6 +2093,84 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	];
 	nodes.push(...solFragmentNodes);
 
+	// Split word-mso → keep word-mso (finite words) + add fragments
+	// All relations referencing word-mso are already quarantined.
+	const wordMsoNode = nodes.find((n) => n.id === 'word-mso');
+	if (wordMsoNode) {
+		// Remove Monadic.lean impl (it's about monadic ESO, not word MSO)
+		wordMsoNode.implementations = [
+			{
+				repo: 'cslib-frontier',
+				file: 'CslibFrontier/Logics/SecondOrder/WordMSO/Basic.lean',
+				declaration: 'Formula',
+				line: 76,
+				status: 'verified'
+			}
+		];
+	}
+
+	// Add WordMSO fragment nodes (audit T4.1/T2.8)
+	const wordMsoFragmentNodes: CatalogNode[] = [
+		{
+			id: 'finite-word-fo',
+			label: 'FO[<]',
+			subtitle: 'First-order logic over finite words with order',
+			kind: 'logic',
+			language: 'first-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/WordMSO/FirstOrder.lean',
+					declaration: 'WordRel',
+					line: 66,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from word-mso — audit T4.1/T2.8'
+		},
+		{
+			id: 'star-free',
+			label: 'Star-free',
+			subtitle: 'Star-free regular expressions over finite words',
+			kind: 'logic',
+			language: 'other',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Computability/Languages/StarFree.lean',
+					declaration: 'StarFreeExpression',
+					line: 73,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from word-mso — audit T4.1/T2.8. McNaughton-Papert: FO[<] ↔ star-free'
+		},
+		{
+			id: 's1s',
+			label: 'S1S',
+			subtitle: 'Monadic second-order theory of one successor (ω-words)',
+			kind: 'logic',
+			language: 'second-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/WordMSO/BuchiOmega.lean',
+					declaration: 'OmegaDefinable',
+					line: 520,
+					status: 'verified'
+				}
+			],
+			notes: 'Split from word-mso — audit T4.1/T2.8. S1S ↔ ω-regular'
+		}
+	];
+	nodes.push(...wordMsoFragmentNodes);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);
