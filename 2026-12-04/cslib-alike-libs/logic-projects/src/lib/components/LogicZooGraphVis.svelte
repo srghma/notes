@@ -139,16 +139,156 @@
 		return { nodes: visibleNodes, edges: visibleEdges };
 	});
 
+	// Custom layout: compute ranks from strength edges only (sub/ssub), eq on same rank
+	// Translations and other edge types do NOT affect rank. Isolated nodes get a separate lane.
+	const layoutPositions = $derived.by(() => {
+		const nodes = filteredData.nodes;
+		const edges = filteredData.edges;
+		const nodeIds = new Set(nodes.map((n) => n.id));
+
+		// Build union-find for eq classes (nodes connected by eq are on same rank)
+		const parent = new Map<string, string>();
+		for (const n of nodes) parent.set(n.id, n.id);
+		function find(x: string): string {
+			let root = x;
+			while (parent.get(root) !== root) root = parent.get(root)!;
+			while (parent.get(x) !== root) {
+				const next = parent.get(x)!;
+				parent.set(x, root);
+				x = next;
+			}
+			return root;
+		}
+		function union(a: string, b: string) {
+			const ra = find(a);
+			const rb = find(b);
+			if (ra !== rb) parent.set(ra, rb);
+		}
+
+		// Union eq edges
+		for (const e of edges) {
+			if (e.type === 'eq' && nodeIds.has(e.from) && nodeIds.has(e.to)) {
+				union(e.from, e.to);
+			}
+		}
+
+		// Build strength graph between eq-classes (sub = weaker→stronger, ssub = strict)
+		// Rank: stronger logics have higher rank (weaker at bottom in UD mode)
+		const classNodes = new Map<string, string[]>();
+		for (const n of nodes) {
+			const root = find(n.id);
+			if (!classNodes.has(root)) classNodes.set(root, []);
+			classNodes.get(root)!.push(n.id);
+		}
+
+		// Build edges between classes
+		const classAdj = new Map<string, Set<string>>();
+		const classInDegree = new Map<string, number>();
+		for (const root of classNodes.keys()) {
+			classAdj.set(root, new Set());
+			classInDegree.set(root, 0);
+		}
+		for (const e of edges) {
+			if ((e.type === 'sub' || e.type === 'ssub') && nodeIds.has(e.from) && nodeIds.has(e.to)) {
+				const fromRoot = find(e.from);
+				const toRoot = find(e.to);
+				if (fromRoot !== toRoot && !classAdj.get(fromRoot)!.has(toRoot)) {
+					classAdj.get(fromRoot)!.add(toRoot);
+					classInDegree.set(toRoot, (classInDegree.get(toRoot) || 0) + 1);
+				}
+			}
+		}
+
+		// Topological sort to compute ranks (longest path from sources)
+		// Sources (in-degree 0) = weakest logics, get rank 0
+		const rank = new Map<string, number>();
+		const queue: string[] = [];
+		for (const [root, deg] of classInDegree) {
+			if (deg === 0) {
+				rank.set(root, 0);
+				queue.push(root);
+			}
+		}
+		while (queue.length > 0) {
+			const curr = queue.shift()!;
+			const currRank = rank.get(curr)!;
+			for (const next of classAdj.get(curr)!) {
+				rank.set(next, Math.max(rank.get(next) || 0, currRank + 1));
+				classInDegree.set(next, classInDegree.get(next)! - 1);
+				if (classInDegree.get(next) === 0) queue.push(next);
+			}
+		}
+		// Any remaining classes (cycles) get rank 0
+		for (const root of classNodes.keys()) {
+			if (!rank.has(root)) rank.set(root, 0);
+		}
+
+		// Group nodes by rank
+		const rankGroups = new Map<number, string[]>();
+		const isolated: string[] = [];
+		const connectedClassRoots = new Set<string>();
+		for (const e of edges) {
+			if ((e.type === 'sub' || e.type === 'ssub') && nodeIds.has(e.from) && nodeIds.has(e.to)) {
+				connectedClassRoots.add(find(e.from));
+				connectedClassRoots.add(find(e.to));
+			}
+		}
+
+		for (const n of nodes) {
+			const root = find(n.id);
+			const r = rank.get(root)!;
+			if (!rankGroups.has(r)) rankGroups.set(r, []);
+			rankGroups.get(r)!.push(n.id);
+			// Check if this class has any strength edges
+			if (
+				!connectedClassRoots.has(root) &&
+				classAdj.get(root)!.size === 0 &&
+				classInDegree.get(root) === 0
+			) {
+				// Truly isolated (no strength edges at all)
+				const idx = isolated.indexOf(n.id);
+				if (idx === -1) isolated.push(n.id);
+			}
+		}
+
+		// Compute positions
+		const LEVEL_SEP = 180;
+		const NODE_SEP = 120;
+		const positions = new Map<string, { x: number; y: number }>();
+
+		const sortedRanks = [...rankGroups.keys()].sort((a, b) => a - b);
+		const maxRank = sortedRanks.length > 0 ? Math.max(...sortedRanks) : 0;
+		for (const r of sortedRanks) {
+			const group = rankGroups.get(r)!;
+			// Check if this rank is the isolated lane
+			const isIsolatedRank = group.every((id) => isolated.includes(id));
+			// In UD mode: rank 0 (weakest) at top → y = (maxRank - r) * LEVEL_SEP
+			// In DU mode: rank 0 (weakest) at bottom → y = r * LEVEL_SEP
+			// We compute base positions for UD, then flip for DU in visNodes
+			const y = isIsolatedRank ? -(sortedRanks.length + 1) * LEVEL_SEP : (maxRank - r) * LEVEL_SEP;
+			group.forEach((id, i) => {
+				positions.set(id, { x: i * NODE_SEP, y });
+			});
+		}
+
+		return positions;
+	});
+
 	// Convert to vis-network format
 	const visNodes = $derived.by(() => {
 		return filteredData.nodes.map((node) => {
 			// Framework/tool/pedagogical nodes get a distinct visual style
 			const isMeta =
 				node.kind === 'framework' || node.kind === 'tool' || node.kind === 'pedagogical';
+			const pos = layoutPositions.get(node.id) || { x: 0, y: 0 };
+			// Base positions are for UD (rank 0/weakest at top). Flip for DU.
+			const y = layoutDirection === 'DU' ? -pos.y : pos.y;
 			return {
 				id: node.id,
 				label: node.label,
 				title: node.subtitle,
+				x: pos.x,
+				y,
 				color: {
 					background: node.repos[0] ? REPO_COLORS[node.repos[0]] : '#3f3f46',
 					border: isMeta ? '#52525b' : '#818cf8',
@@ -191,13 +331,7 @@
 		const options = {
 			layout: {
 				hierarchical: {
-					enabled: true,
-					direction: 'UD',
-					sortMethod: 'hubsize',
-					levelSeparation: 150,
-					nodeSpacing: 100,
-					// Ensure isolated nodes are visible
-					blocking: false
+					enabled: false
 				}
 			},
 			physics: {
@@ -244,9 +378,6 @@
 		const nodesData = new DataSet(visNodes);
 		const edgesData = new DataSet(visEdges);
 		network.setData({ nodes: nodesData, edges: edgesData });
-		network.setOptions({
-			layout: { hierarchical: { direction: layoutDirection } }
-		});
 		if (selectedNodeId) {
 			network.selectNodes([selectedNodeId]);
 		}

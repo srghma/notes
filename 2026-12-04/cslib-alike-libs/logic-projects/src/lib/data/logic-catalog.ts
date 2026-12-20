@@ -2615,11 +2615,29 @@ export const catalog: LogicCatalog = {
 				{
 					repo: 'cslib',
 					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
-					line: 30,
+					line: 42,
 					status: 'verified'
 				}
 			],
 			notes: 'Added for GL target — audit safety batch. K4 = K + transitivity'
+		},
+		{
+			id: 'modal-cube-k5',
+			label: 'K5',
+			subtitle: 'Modal logic with euclidean relation (5 axiom: ◇A → □◇A)',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 46,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from cslib Cube.lean — audit beam check'
 		},
 		{
 			id: 'modal-cube-t',
@@ -2710,6 +2728,132 @@ export const catalog: LogicCatalog = {
 				}
 			],
 			notes: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'modal-cube-k45',
+			label: 'K45',
+			subtitle: 'Modal logic with transitivity and euclidean relation',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 50,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from cslib Cube.lean — audit beam check'
+		},
+		{
+			id: 'modal-cube-d4',
+			label: 'D4',
+			subtitle: 'Modal logic with seriality and transitivity',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 59,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from cslib Cube.lean — audit beam check'
+		},
+		{
+			id: 'modal-cube-d5',
+			label: 'D5',
+			subtitle: 'Modal logic with seriality and euclidean relation',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 64,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from cslib Cube.lean — audit beam check'
+		},
+		{
+			id: 'modal-cube-d45',
+			label: 'D45',
+			subtitle: 'Modal logic with seriality, transitivity, and euclidean relation',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 69,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from cslib Cube.lean — audit beam check'
+		},
+		{
+			id: 'modal-cube-db',
+			label: 'DB',
+			subtitle: 'Modal logic with seriality and symmetry',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 75,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from cslib Cube.lean — audit beam check'
+		},
+		{
+			id: 'modal-cube-tb',
+			label: 'TB',
+			subtitle: 'Modal logic with reflexivity and symmetry',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 80,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from cslib Cube.lean — audit beam check'
+		},
+		{
+			id: 'modal-cube-kb5',
+			label: 'KB5',
+			subtitle: 'Modal logic with symmetry and euclidean relation',
+			kind: 'logic',
+			language: 'modal',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 85,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from cslib Cube.lean — audit beam check'
 		},
 		{
 			id: 'bst',
@@ -3828,6 +3972,16 @@ export const catalog: LogicCatalog = {
 			to: 'cx-pspace'
 		},
 		{
+			id: 'sigma1k-captures-ph',
+			kind: 'captures',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Σ¹ₖ captures level k of PH — standard descriptive complexity',
+			note: 'The second-order alternation hierarchy Σ¹ₖ captures the Polynomial Hierarchy.',
+			from: 'sigma1-k',
+			to: 'cx-ph'
+		},
+		{
 			id: 'omega1-weaker-isigma0-omega1',
 			kind: 'weaker-than',
 			evidence: [],
@@ -4665,6 +4819,17 @@ export const catalog: LogicCatalog = {
 			stronger: 'ipc'
 		},
 		{
+			id: 'zoo-0-strict',
+			kind: 'strictly-weaker-than',
+			evidence: [],
+			status: 'literature-only',
+			reference:
+				'MPC is strictly weaker than IPC — IPC proves ex falso quodlibet (⊥ → A), MPC does not. Standard result.',
+			note: 'Strictness: IPC ⊬ MPC (ex falso quodlibet is intuitionistically but not minimally valid)',
+			weaker: 'mpc',
+			stronger: 'ipc'
+		},
+		{
 			id: 'zoo-1',
 			kind: 'weaker-than',
 			evidence: [
@@ -4682,6 +4847,17 @@ export const catalog: LogicCatalog = {
 			status: 'lean-verified',
 			reference: '',
 			note: 'CPC extends IPC with Excluded Middle / Double-Negation Elimination. Non-strict inclusion proved; strictness theorem not found in Lean.',
+			weaker: 'ipc',
+			stronger: 'cpc'
+		},
+		{
+			id: 'zoo-1-strict',
+			kind: 'strictly-weaker-than',
+			evidence: [],
+			status: 'literature-only',
+			reference:
+				'IPC is strictly weaker than CPC — CPC proves excluded middle (A ∨ ¬A), IPC does not. Standard result.',
+			note: 'Strictness: CPC ⊬ IPC (excluded middle is classically but not intuitionistically valid)',
 			weaker: 'ipc',
 			stronger: 'cpc'
 		},
@@ -5402,6 +5578,38 @@ export const catalog: LogicCatalog = {
 			note: 'D ⊆ T (proved, audit T2.8)'
 		},
 		{
+			id: 'modal-k-weaker-k4',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-k',
+			stronger: 'modal-cube-k4',
+			evidence: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 116
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'K ⊆ K4 (proved, audit beam check)'
+		},
+		{
+			id: 'modal-k-weaker-k5',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-k',
+			stronger: 'modal-cube-k5',
+			evidence: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 119
+				}
+			],
+			status: 'lean-verified',
+			reference: '',
+			note: 'K ⊆ K5 (proved, audit beam check)'
+		},
+		{
 			id: 'eso-fragment-sol',
 			kind: 'fragment-of',
 			from: 'eso',
@@ -5478,6 +5686,116 @@ export const catalog: LogicCatalog = {
 			status: 'literature-only',
 			reference: 'Wikipedia: Modal logic (cube of modal logics)',
 			note: 'K ⊆ S5 — transitive closure of proved edges, not yet proved in Lean'
+		},
+		{
+			id: 'modal-d-weaker-d4',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-d',
+			stronger: 'modal-cube-d4',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'D ⊆ D4 — adding transitivity (4 axiom)'
+		},
+		{
+			id: 'modal-d-weaker-d5',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-d',
+			stronger: 'modal-cube-d5',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'D ⊆ D5 — adding euclidean (5 axiom)'
+		},
+		{
+			id: 'modal-d-weaker-db',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-d',
+			stronger: 'modal-cube-db',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'D ⊆ DB — adding symmetry (B axiom)'
+		},
+		{
+			id: 'modal-t-weaker-tb',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-t',
+			stronger: 'modal-cube-tb',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'T ⊆ TB — adding symmetry (B axiom)'
+		},
+		{
+			id: 'modal-k4-weaker-s4',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-k4',
+			stronger: 'modal-cube-s4',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'K4 ⊆ S4 — adding reflexivity (T axiom)'
+		},
+		{
+			id: 'modal-k4-weaker-k45',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-k4',
+			stronger: 'modal-cube-k45',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'K4 ⊆ K45 — adding euclidean (5 axiom)'
+		},
+		{
+			id: 'modal-b-weaker-tb',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-b',
+			stronger: 'modal-cube-tb',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'B ⊆ TB — adding reflexivity (T axiom)'
+		},
+		{
+			id: 'modal-d4-weaker-d45',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-d4',
+			stronger: 'modal-cube-d45',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'D4 ⊆ D45 — adding euclidean (5 axiom)'
+		},
+		{
+			id: 'modal-d5-weaker-d45',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-d5',
+			stronger: 'modal-cube-d45',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'D5 ⊆ D45 — adding transitivity (4 axiom)'
+		},
+		{
+			id: 'modal-b-weaker-kb5',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-b',
+			stronger: 'modal-cube-kb5',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'B ⊆ KB5 — adding euclidean (5 axiom)'
+		},
+		{
+			id: 'modal-k5-weaker-kb5',
+			kind: 'weaker-than',
+			weaker: 'modal-cube-k5',
+			stronger: 'modal-cube-kb5',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Wikipedia: Modal logic (cube of modal logics)',
+			note: 'K5 ⊆ KB5 — adding symmetry (B axiom)'
 		},
 		{
 			id: 'modal-s4-weaker-grz',
