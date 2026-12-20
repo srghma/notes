@@ -46,25 +46,9 @@ export interface RepoTree {
 	logicRoots: DirNode[];
 }
 
-export interface HolSearchMatch {
-	repoId: RepoId;
-	file: string;
-	line: number;
-	terms: string[];
-	snippet: string;
-}
-
-export interface HolSearchResult {
-	query: string;
-	searchedAt: string;
-	searchedFileCount: number;
-	matches: HolSearchMatch[];
-}
-
 export interface ScannedProjectsPayload {
 	generatedAt: string;
 	sourceRoot: string;
-	holSearch: HolSearchResult;
 	repos: Record<RepoId, RepoTree>;
 }
 

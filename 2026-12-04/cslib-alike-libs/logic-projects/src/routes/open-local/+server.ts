@@ -17,17 +17,17 @@ function isWithin(root: string, file: string): boolean {
 
 export const GET: RequestHandler = async ({ url }) => {
 	for (const key of url.searchParams.keys()) {
-		if (key !== 'file' && key !== 'line') throw error(400, `Unexpected query parameter: ${key}`);
+		if (key !== 'file' && key !== 'line') error(400, `Unexpected query parameter: ${key}`);
 	}
 	const requestedFile = url.searchParams.get('file');
 	const lineText = url.searchParams.get('line');
 	if (!requestedFile || !lineText || !isAbsolute(requestedFile)) {
-		throw error(400, 'Expected an absolute file path and a positive line number.');
+		error(400, 'Expected an absolute file path and a positive line number.');
 	}
-	if (!/^[1-9][0-9]*$/.test(lineText)) throw error(400, `Invalid line number: ${lineText}`);
+	if (!/^[1-9][0-9]*$/.test(lineText)) error(400, `Invalid line number: ${lineText}`);
 	const line = Number(lineText);
 	if (!Number.isSafeInteger(line))
-		throw error(400, `Line number is outside the safe integer range: ${lineText}`);
+		error(400, `Line number is outside the safe integer range: ${lineText}`);
 
 	const configuredRoots = [
 		resolve(LEAN_PROJECTS_ROOT),
@@ -39,17 +39,17 @@ export const GET: RequestHandler = async ({ url }) => {
 	try {
 		file = realpathSync(resolve(requestedFile));
 	} catch {
-		throw error(404, `File does not exist: ${requestedFile}`);
+		error(404, `File does not exist: ${requestedFile}`);
 	}
-	if (!statSync(file).isFile()) throw error(400, `Not a regular file: ${file}`);
+	if (!statSync(file).isFile()) error(400, `Not a regular file: ${file}`);
 	const roots = configuredRoots.map((root) => realpathSync(root));
 	if (!roots.some((root) => isWithin(root, file))) {
-		throw error(403, 'Refusing to open a file outside the configured project roots.');
+		error(403, 'Refusing to open a file outside the configured project roots.');
 	}
 	try {
 		accessSync(ide, constants.X_OK);
 	} catch {
-		throw error(500, `Antigravity executable is not executable: ${ide}`);
+		error(500, `Antigravity executable is not executable: ${ide}`);
 	}
 
 	await new Promise<void>((resolveSpawn, rejectSpawn) => {

@@ -129,10 +129,6 @@
 						bun run scripts/scan-trees.ts
 					</code>
 					<span>· {treeData.generatedAt.slice(0, 10)}</span>
-					<span>
-						· HOL: {treeData.holSearch.matches.length} explicit match(es) / {treeData.holSearch.searchedFileCount.toLocaleString()}
-						source files
-					</span>
 				</div>
 			</div>
 		</div>

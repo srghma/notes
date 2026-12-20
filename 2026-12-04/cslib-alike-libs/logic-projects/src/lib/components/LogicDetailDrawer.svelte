@@ -125,7 +125,7 @@
 											href={buildGrammarHref(repo, grammar, linkMode)}
 											onclick={(event) => handleLocalLinkClick(event, linkMode)}
 											target={linkMode === 'github' ? '_blank' : undefined}
-											rel={linkMode === 'github' ? 'noreferrer' : undefined}
+											rel={linkMode === 'github' ? 'external noreferrer' : 'external'}
 											class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-indigo-600/50 bg-indigo-950/40 px-2.5 py-1.5 text-xs font-medium text-indigo-200 hover:bg-indigo-900/50"
 										>
 											Open L{grammar.line}
@@ -153,7 +153,7 @@
 												href={buildFileHref(repo, f.relPath, f.decls[0]?.line ?? 1, linkMode)}
 												onclick={(event) => handleLocalLinkClick(event, linkMode)}
 												target={linkMode === 'github' ? '_blank' : undefined}
-												rel={linkMode === 'github' ? 'noreferrer' : undefined}
+												rel={linkMode === 'github' ? 'external noreferrer' : 'external'}
 												class="flex min-w-0 items-center gap-1.5 font-mono text-zinc-300 hover:text-indigo-300"
 											>
 												<FileCode class="h-3 w-3 shrink-0 text-zinc-500" />

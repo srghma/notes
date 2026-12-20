@@ -284,7 +284,7 @@
 													{href}
 													onclick={(event) => handleLocalLinkClick(event, linkMode)}
 													target={linkMode === 'github' ? '_blank' : undefined}
-													rel={linkMode === 'github' ? 'noreferrer' : undefined}
+													rel={linkMode === 'github' ? 'external noreferrer' : 'external'}
 													title={`${grammar.kind} ${grammar.symbol} — ${grammar.gist} (${grammar.file}:${grammar.line})`}
 													class="group flex items-start justify-between gap-1.5 rounded-md border border-zinc-800 bg-zinc-950/80 px-2 py-1 text-[11px] text-zinc-200 transition-colors hover:border-indigo-500/60 hover:bg-indigo-950/30"
 												>
