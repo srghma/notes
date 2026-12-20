@@ -3472,6 +3472,148 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	];
 	nodes.push(...missingSystemNodes5);
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// Missing systems batch (part 6): remaining proof systems and frameworks
+	// (audit T1.2)
+	// ─────────────────────────────────────────────────────────────────────────
+
+	const missingSystemNodes6: CatalogNode[] = [
+		{
+			id: 'sazonov',
+			label: 'Sazonov',
+			subtitle: 'Sazonov universal theory of finite words (cslib-frontier)',
+			kind: 'theory',
+			language: 'arithmetic',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/BoundedArithmetic/Sazonov.lean',
+					declaration: 'language',
+					line: 75,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — frontier-sazonov'
+		},
+		{
+			id: 'line-proof',
+			label: 'Line Proofs',
+			subtitle: 'Generic line proof framework (cslib-frontier)',
+			kind: 'proof-system',
+			language: 'propositional',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/LineProof.lean',
+					declaration: 'LineProof',
+					line: 79,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — frontier-line-proof'
+		},
+		{
+			id: 'parity-system',
+			label: 'Parity System',
+			subtitle: 'Parity equations and derivations (cslib-frontier)',
+			kind: 'proof-system',
+			language: 'propositional',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/ParitySystem.lean',
+					declaration: 'ParitySystem',
+					line: 69,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — frontier-parity-system'
+		},
+		{
+			id: 'stabbing-planes',
+			label: 'Stabbing Planes',
+			subtitle: 'Stabbing planes proof system (cslib-frontier)',
+			kind: 'proof-system',
+			language: 'propositional',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/StabbingPlanes.lean',
+					declaration: 'Tree',
+					line: 136,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — frontier-stabbing-planes'
+		},
+		{
+			id: 'choreography',
+			label: 'Choreography',
+			subtitle: 'Choreography process model (cslib)',
+			kind: 'semantics',
+			language: 'process',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Languages/Mech/Choreography/Basic.lean',
+					declaration: 'Choreography',
+					line: 63,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — cslib-choreography'
+		},
+		{
+			id: 'inference-framework',
+			label: 'Inference Systems',
+			subtitle: 'Generic inference systems framework (cslib)',
+			kind: 'framework',
+			language: 'other',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			implementations: [
+				{
+					repo: 'cslib',
+					file: 'Cslib/Foundations/Logic/InferenceSystem/Defs.lean',
+					declaration: 'InferenceSystem',
+					line: 31,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — cslib-inference-framework'
+		},
+		{
+			id: 'separation-replacement',
+			label: 'Separation & Replacement',
+			subtitle: 'Set theory axiom schemata (Foundation)',
+			kind: 'theory',
+			language: 'set-theory',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/SetTheory/Schemata.lean',
+					declaration: 'Separation',
+					line: 31,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-sep-repl'
+		}
+	];
+	nodes.push(...missingSystemNodes6);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);
