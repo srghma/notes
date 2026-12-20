@@ -105,3 +105,58 @@ export interface LogicInfoPayload {
 }
 
 export type LinkMode = 'github' | 'antigravity';
+
+export type ZooEdgeType = 'eq' | 'sub' | 'ssub' | 'translation';
+
+export type ZooCluster =
+	| 'arithmetic'
+	| 'propositional-linear'
+	| 'fol-sol-hol'
+	| 'modal-provability'
+	| 'temporal-manyvalued';
+
+export type ZooEdgeSource =
+	| 'arithmetic.json'
+	| 'foundation-provability'
+	| 'unity-of-logic'
+	| 'cslib-hierarchy'
+	| 'cross-library';
+
+export interface LogicZooRawEdge {
+	type: 'eq' | 'sub' | 'ssub';
+	from: string;
+	to: string;
+}
+
+export interface LogicZooNode {
+	id: string;
+	rawKey?: string;
+	label: string;
+	subtitle?: string;
+	family: LogicCategory;
+	cluster: ZooCluster;
+	repos: RepoId[];
+	logicInfoId?: string;
+	sourceNote?: string;
+	goedelIncompleteness?: boolean;
+}
+
+export interface LogicZooEdge {
+	id: string;
+	from: string;
+	to: string;
+	type: ZooEdgeType;
+	source: ZooEdgeSource;
+	label?: string;
+	note?: string;
+}
+
+export interface LogicZooPayload {
+	schemaVersion: number;
+	generatedAt: string;
+	arithmeticZooSource: string;
+	omittedArithmeticKeys: string[];
+	arithmeticRawEdges: LogicZooRawEdge[];
+	nodes: LogicZooNode[];
+	edges: LogicZooEdge[];
+}

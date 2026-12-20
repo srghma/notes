@@ -1,11 +1,21 @@
 <script lang="ts">
-	import { Layers, FolderTree, GitBranch, Code2, ExternalLink, RefreshCw } from '@lucide/svelte';
+	import {
+		Layers,
+		FolderTree,
+		GitBranch,
+		Network,
+		Code2,
+		ExternalLink,
+		RefreshCw
+	} from '@lucide/svelte';
 	import rawTreeData from '#lib/data/projects-with-logics-dirs-and-files';
 	import rawInfoData from '#lib/data/projects-with-logics-dirs-and-files-info';
+	import rawZooData from '#lib/data/logic-zoo-graph';
 	import type {
 		LinkMode,
 		LogicFamilyInfo,
 		LogicInfoPayload,
+		LogicZooPayload,
 		RepoId,
 		ScannedProjectsPayload
 	} from '#lib/data/types';
@@ -13,11 +23,13 @@
 	import LogicMatrixTable from '#lib/components/LogicMatrixTable.svelte';
 	import LogicDetailDrawer from '#lib/components/LogicDetailDrawer.svelte';
 	import RepoTreeExplorer from '#lib/components/RepoTreeExplorer.svelte';
+	import LogicZooGraph from '#lib/components/LogicZooGraph.svelte';
 
 	const treeData = rawTreeData as ScannedProjectsPayload;
 	const infoData = rawInfoData as LogicInfoPayload;
+	const zooData = rawZooData as LogicZooPayload;
 
-	let activeTab = $state<'matrix' | 'differences' | 'tree'>('matrix');
+	let activeTab = $state<'matrix' | 'differences' | 'tree' | 'zoo'>('matrix');
 	let linkMode = $state<LinkMode>('github');
 	let selectedLogic = $state<LogicFamilyInfo | null>(null);
 	let selectedRepo = $state<RepoId | undefined>(undefined);
@@ -40,7 +52,7 @@
 
 <div class="min-h-screen bg-zinc-950 text-zinc-100">
 	<header class="border-b border-zinc-800 bg-zinc-900/50">
-		<div class="mx-auto max-w-[1600px] px-4 py-5 sm:px-6">
+		<div class="w-full px-4 py-5 sm:px-6">
 			<div class="flex flex-wrap items-start justify-between gap-4">
 				<div>
 					<h1 class="text-xl font-bold tracking-tight text-zinc-100 sm:text-2xl">
@@ -120,6 +132,17 @@
 						<FolderTree class="h-3.5 w-3.5" />
 						Scanned Tree Explorer
 					</button>
+					<button
+						type="button"
+						onclick={() => (activeTab = 'zoo')}
+						class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors {activeTab ===
+						'zoo'
+							? 'bg-zinc-800 text-zinc-100'
+							: 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'}"
+					>
+						<Network class="h-3.5 w-3.5" />
+						Logic Zoo Graph ({zooData.nodes.length})
+					</button>
 				</div>
 
 				<div class="flex items-center gap-2 text-[11px] text-zinc-500">
@@ -134,7 +157,7 @@
 		</div>
 	</header>
 
-	<main class="mx-auto max-w-[1600px] px-4 py-6 sm:px-6">
+	<main class="w-full px-4 py-6 sm:px-6">
 		{#if activeTab === 'matrix'}
 			<LogicMatrixTable
 				logics={infoData.logics}
@@ -175,8 +198,10 @@
 					</div>
 				{/each}
 			</div>
-		{:else}
+		{:else if activeTab === 'tree'}
 			<RepoTreeExplorer {treeData} {infoData} {linkMode} />
+		{:else}
+			<LogicZooGraph {zooData} logics={infoData.logics} onSelectLogic={openLogic} />
 		{/if}
 	</main>
 

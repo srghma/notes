@@ -3,7 +3,7 @@ import type { LogicInfoPayload } from './types';
 
 export default {
 	schemaVersion: 1,
-	updatedAt: '2026-12-20T11:30:55.974Z',
+	updatedAt: '2026-12-20T12:00:36.057Z',
 	categories: [
 		{
 			id: 'propositional',
@@ -717,6 +717,132 @@ export default {
 			}
 		},
 		{
+			id: 'boolean-clones',
+			shortName: 'Boolean Clones',
+			fullName: "Boolean Clones & Post's Lattice",
+			family: 'propositional',
+			description:
+				"Functional clones of Boolean operations closed under composition and projection, and Post's lattice classification.",
+			differences:
+				"Unique to cslib-frontier; formalizes BooleanClone, Post's complete classification of all Boolean clones, and affine/monotone/self-dual clones.",
+			repos: {
+				CSwL: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				Foundation: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'Foundation-pre-855': {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				alc: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				cslib: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'cslib-frontier': {
+					present: true,
+					dirs: ['CslibFrontier/Logics/BooleanClone'],
+					status: 'complete',
+					note: "Post's lattice in CslibFrontier/Logics/BooleanClone",
+					grammars: [
+						{
+							label: 'BooleanClone',
+							symbol: 'BooleanClone',
+							kind: 'structure',
+							file: 'CslibFrontier/Logics/BooleanClone/Basic.lean',
+							line: 41,
+							gist: "Boolean clone closed under projection and composition (Post's lattice)"
+						}
+					]
+				},
+				manyvalued: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'unity-of-logic': {
+					present: false,
+					dirs: [],
+					grammars: []
+				}
+			}
+		},
+		{
+			id: 'polymorphism',
+			shortName: 'Polymorphism',
+			fullName: 'Relational Polymorphisms & CSP Algebras',
+			family: 'propositional',
+			description:
+				'Operations preserving relations (primitive-positive formulas), symmetric polymorphisms for basic LP / width-1 CSPs, and universal algebra.',
+			differences:
+				'Unique to cslib-frontier; formalizes IsPolymorphism, symmetric algebras, symmetric absorption, and subdirect products.',
+			repos: {
+				CSwL: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				Foundation: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'Foundation-pre-855': {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				alc: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				cslib: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'cslib-frontier': {
+					present: true,
+					dirs: ['CslibFrontier/Logics/Polymorphism'],
+					status: 'complete',
+					note: 'Relational polymorphisms and symmetric CSP algebras in CslibFrontier/Logics/Polymorphism(.lean)',
+					grammars: [
+						{
+							label: 'IsPolymorphism',
+							symbol: 'IsPolymorphism',
+							kind: 'def',
+							file: 'CslibFrontier/Logics/Polymorphism.lean',
+							line: 50,
+							gist: 'Operation preserving a relation R (CSP polymorphism)'
+						}
+					]
+				},
+				manyvalued: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'unity-of-logic': {
+					present: false,
+					dirs: [],
+					grammars: []
+				}
+			}
+		},
+		{
 			id: 'cll',
 			shortName: 'CLL',
 			fullName: 'Classical Linear Logic',
@@ -1326,14 +1452,14 @@ export default {
 			}
 		},
 		{
-			id: 'fo-lfp-k',
-			shortName: 'FO(LFP/TC/k)',
-			fullName: 'First-Order + Fixed Points / Transitive Closure / Finite-Variable',
+			id: 'fo-lfp-tc',
+			shortName: 'FO(LFP/TC)',
+			fullName: 'First-Order Logic with Fixed Points & Transitive Closure',
 			family: 'first-second-order',
 			description:
-				'Extensions of FOL with least/inflationary/partial fixed points, transitive closure, and k-variable counting fragments.',
+				'Extensions of FOL with least/inflationary/partial fixed points and transitive closure operators.',
 			differences:
-				'Unique to cslib-frontier for descriptive complexity (Immerman–Vardi, Abiteboul–Vianu, Weisfeiler–Leman).',
+				'Unique to cslib-frontier for descriptive complexity (Immerman–Vardi, Abiteboul–Vianu).',
 			repos: {
 				CSwL: {
 					present: false,
@@ -1357,10 +1483,7 @@ export default {
 				},
 				'cslib-frontier': {
 					present: true,
-					dirs: [
-						'CslibFrontier/Logics/FirstOrder/Operator',
-						'CslibFrontier/Logics/FirstOrder/FiniteVariable'
-					],
+					dirs: ['CslibFrontier/Logics/FirstOrder/Operator'],
 					status: 'complete',
 					grammars: [
 						{
@@ -1378,7 +1501,61 @@ export default {
 							file: 'CslibFrontier/Logics/FirstOrder/Operator/TransitiveClosure.lean',
 							line: 86,
 							gist: 'Transitive closure operator extension FO(TC)'
-						},
+						}
+					]
+				},
+				manyvalued: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'Foundation-pre-855': {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'unity-of-logic': {
+					present: false,
+					dirs: [],
+					grammars: []
+				}
+			}
+		},
+		{
+			id: 'fo-finite-var',
+			shortName: 'FO^k / C^k',
+			fullName: 'Finite-Variable & Counting First-Order Logic',
+			family: 'first-second-order',
+			description:
+				'k-variable fragments of FOL (FO^k) and counting quantifier extensions (C^k) with Ehrenfeucht–Fraïssé / Weisfeiler–Leman games.',
+			differences:
+				'Unique to cslib-frontier; formalizes finite-variable and counting-quantifier equivalence.',
+			repos: {
+				CSwL: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				Foundation: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				alc: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				cslib: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'cslib-frontier': {
+					present: true,
+					dirs: ['CslibFrontier/Logics/FirstOrder/FiniteVariable'],
+					status: 'complete',
+					grammars: [
 						{
 							label: 'FO^k / C^k',
 							symbol: 'GenFormula',
@@ -1600,14 +1777,14 @@ export default {
 			}
 		},
 		{
-			id: 'mso-s2s',
-			shortName: 'MSO / S2S',
-			fullName: 'Monadic Second-Order Logic (Words, Trees, S2S)',
+			id: 'word-mso',
+			shortName: 'WordMSO',
+			fullName: 'Monadic Second-Order Logic on Finite Words',
 			family: 'first-second-order',
 			description:
-				'Second-order logic restricted to unary (set) quantifiers over finite words, finite trees, and infinite binary trees.',
+				'Monadic second-order logic over finite words, with Büchi–Elgot–Trakhtenbrot automata equivalence and star-free FO.',
 			differences:
-				"Unique to cslib-frontier; includes Büchi–Elgot–Trakhtenbrot (WordMSO), TreeMSO, and Rabin's tree theorem / decidability of S2S.",
+				'Unique to cslib-frontier; formalizes WordMSO and general monadic restriction IsMonadic.',
 			repos: {
 				CSwL: {
 					present: false,
@@ -1631,11 +1808,7 @@ export default {
 				},
 				'cslib-frontier': {
 					present: true,
-					dirs: [
-						'CslibFrontier/Logics/SecondOrder/WordMSO',
-						'CslibFrontier/Logics/SecondOrder/TreeMSO',
-						'CslibFrontier/Logics/SecondOrder'
-					],
+					dirs: ['CslibFrontier/Logics/SecondOrder/WordMSO'],
 					status: 'complete',
 					grammars: [
 						{
@@ -1653,7 +1826,59 @@ export default {
 							file: 'CslibFrontier/Logics/SecondOrder/WordMSO/Basic.lean',
 							line: 76,
 							gist: 'MSO over finite words (automata equivalence & star-free FO)'
-						},
+						}
+					]
+				},
+				manyvalued: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'Foundation-pre-855': {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'unity-of-logic': {
+					present: false,
+					dirs: [],
+					grammars: []
+				}
+			}
+		},
+		{
+			id: 'tree-mso',
+			shortName: 'TreeMSO',
+			fullName: 'Monadic Second-Order Logic on Finite Trees',
+			family: 'first-second-order',
+			description: 'Monadic second-order logic over finite trees and tree-automata compilation.',
+			differences: 'Unique to cslib-frontier; formalizes TreeMSO.',
+			repos: {
+				CSwL: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				Foundation: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				alc: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				cslib: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'cslib-frontier': {
+					present: true,
+					dirs: ['CslibFrontier/Logics/SecondOrder/TreeMSO'],
+					status: 'complete',
+					grammars: [
 						{
 							label: 'TreeMSO Formula',
 							symbol: 'Formula',
@@ -1661,7 +1886,60 @@ export default {
 							file: 'CslibFrontier/Logics/SecondOrder/TreeMSO/Basic.lean',
 							line: 77,
 							gist: 'MSO over finite trees & tree-automata compilation'
-						},
+						}
+					]
+				},
+				manyvalued: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'Foundation-pre-855': {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'unity-of-logic': {
+					present: false,
+					dirs: [],
+					grammars: []
+				}
+			}
+		},
+		{
+			id: 's2s',
+			shortName: 'S2S',
+			fullName: 'Monadic Second-Order Logic of Two Successors (S2S)',
+			family: 'first-second-order',
+			description:
+				"Monadic second-order logic over infinite binary trees and Rabin's tree theorem / decidability.",
+			differences: "Unique to cslib-frontier; formalizes S2S and Rabin's decidability theorem.",
+			repos: {
+				CSwL: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				Foundation: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				alc: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				cslib: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'cslib-frontier': {
+					present: true,
+					dirs: ['CslibFrontier/Logics/SecondOrder'],
+					status: 'complete',
+					grammars: [
 						{
 							label: 'S2S Formula',
 							symbol: 'Formula',
@@ -2518,14 +2796,14 @@ export default {
 			}
 		},
 		{
-			id: 'bounded-real-arith',
-			shortName: 'VPV / RealArith',
-			fullName: 'Bounded Arithmetic (VPV) & First-Order Real Arithmetic',
+			id: 'bounded-arith-vpv',
+			shortName: 'VPV',
+			fullName: 'Two-Sorted Bounded Arithmetic (VPV)',
 			family: 'program-arithmetic',
 			description:
-				'Cook–Nguyen two-sorted bounded arithmetic VPV and existential/quantified real arithmetic syntax & solution sets.',
+				'Cook–Nguyen two-sorted bounded arithmetic VPV for polynomial-time reasoning, plus Sazonov bounded arithmetic.',
 			differences:
-				'cslib-frontier formalizes VPV, Sazonov, and RealArithmetic as standalone logic modules; Foundation formalizes first-order Peano/Robinson/bounded arithmetic theories (Q, PA, IΣ₁, R₀) inside Foundation/FirstOrder/Arithmetic.',
+				'cslib-frontier formalizes VPV and Sazonov as standalone logic modules; Foundation formalizes first-order Peano/Robinson/bounded arithmetic theories (Q, PA, IΣ₁, R₀) inside Foundation/FirstOrder/Arithmetic.',
 			repos: {
 				CSwL: {
 					present: false,
@@ -2560,7 +2838,7 @@ export default {
 				},
 				'cslib-frontier': {
 					present: true,
-					dirs: ['CslibFrontier/Logics/BoundedArithmetic', 'CslibFrontier/Logics/RealArithmetic'],
+					dirs: ['CslibFrontier/Logics/BoundedArithmetic'],
 					status: 'complete',
 					grammars: [
 						{
@@ -2570,22 +2848,6 @@ export default {
 							file: 'CslibFrontier/Logics/BoundedArithmetic/VPV.lean',
 							line: 1,
 							gist: 'Cook–Nguyen two-sorted bounded arithmetic theory VPV'
-						},
-						{
-							label: 'RealArith Term',
-							symbol: 'Term',
-							kind: 'inductive',
-							file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
-							line: 45,
-							gist: 'Polynomial/arithmetic terms over the reals'
-						},
-						{
-							label: 'RealArith Formula',
-							symbol: 'Formula',
-							kind: 'inductive',
-							file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
-							line: 63,
-							gist: 'First-order real arithmetic formulas & solution sets'
 						}
 					]
 				},
@@ -2609,6 +2871,76 @@ export default {
 							gist: 'First-order arithmetic in Foundation (pre-#855)'
 						}
 					]
+				},
+				'unity-of-logic': {
+					present: false,
+					dirs: [],
+					grammars: []
+				}
+			}
+		},
+		{
+			id: 'real-arithmetic',
+			shortName: 'RealArith / ETR',
+			fullName: 'Existential & First-Order Real Arithmetic',
+			family: 'program-arithmetic',
+			description:
+				'Existential theory of the reals (ETR) and first-order real arithmetic syntax, circuit equations, and solution sets.',
+			differences:
+				'Unique to cslib-frontier; formalizes RealArithmetic terms, formulas, gate polynomials, and modular evaluation.',
+			repos: {
+				CSwL: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				Foundation: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'Foundation-pre-855': {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				alc: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				cslib: {
+					present: false,
+					dirs: [],
+					grammars: []
+				},
+				'cslib-frontier': {
+					present: true,
+					dirs: ['CslibFrontier/Logics/RealArithmetic'],
+					status: 'complete',
+					grammars: [
+						{
+							label: 'RealArith Term',
+							symbol: 'Term',
+							kind: 'inductive',
+							file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
+							line: 45,
+							gist: 'Polynomial/arithmetic terms over the reals'
+						},
+						{
+							label: 'RealArith Formula',
+							symbol: 'Formula',
+							kind: 'inductive',
+							file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
+							line: 63,
+							gist: 'First-order real arithmetic formulas & solution sets'
+						}
+					]
+				},
+				manyvalued: {
+					present: false,
+					dirs: [],
+					grammars: []
 				},
 				'unity-of-logic': {
 					present: false,
