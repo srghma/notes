@@ -23,6 +23,7 @@
 		REPO_ORDER,
 		buildGrammarHref
 	} from '#lib/utils/links';
+	import { createFuzzySearch, applyFilters, when, matchField } from '#lib/utils/search';
 
 	interface Props {
 		logics: LogicFamilyInfo[];
@@ -57,36 +58,61 @@
 
 	const categoryMap = $derived(new Map(categories.map((cat) => [cat.id, cat.label])));
 
+	// Build flattened search index for fuzzy search
+	interface SearchItem {
+		id: string;
+		shortName: string;
+		fullName: string;
+		description: string;
+		differences: string;
+		repoText: string;
+	}
+
+	const searchIndex = $derived(
+		logics.map((logic) => ({
+			id: logic.id,
+			shortName: logic.shortName,
+			fullName: logic.fullName,
+			description: logic.description,
+			differences: logic.differences,
+			repoText: REPO_ORDER.flatMap((r) => {
+				const cell = logic.repos[r];
+				if (!cell) return [];
+				return [
+					cell.note ?? '',
+					...cell.dirs,
+					...cell.grammars.flatMap((g) => [g.label, g.symbol, g.file, g.gist])
+				];
+			}).join(' ')
+		}))
+	);
+
+	const fuzzySearch = $derived(
+		createFuzzySearch({
+			items: searchIndex,
+			keys: [
+				{ name: 'shortName', weight: 3 },
+				{ name: 'fullName', weight: 2 },
+				{ name: 'description', weight: 1 },
+				{ name: 'differences', weight: 1 },
+				{ name: 'repoText', weight: 1 }
+			],
+			threshold: 0.3
+		})
+	);
+
 	const filteredLogics = $derived.by(() => {
-		const q = search.trim().toLowerCase();
-		return logics.filter((logic) => {
-			if (selectedCategory !== 'all' && logic.family !== selectedCategory) return false;
-			if (onlyOverlapping) {
-				const count = REPO_ORDER.filter((r) => logic.repos[r]?.present).length;
-				if (count < 2) return false;
-			}
-			if (!q) return true;
+		const matchedIds = fuzzySearch.searchIds(search);
+		const candidates = logics.filter((l) => matchedIds.has(l.id));
 
-			const hay = [
-				logic.shortName,
-				logic.fullName,
-				logic.description,
-				logic.differences,
-				...REPO_ORDER.flatMap((r) => {
-					const cell = logic.repos[r];
-					if (!cell) return [];
-					return [
-						cell.note ?? '',
-						...cell.dirs,
-						...cell.grammars.flatMap((g) => [g.label, g.symbol, g.file, g.gist])
-					];
-				})
-			]
-				.join(' ')
-				.toLowerCase();
-
-			return hay.includes(q);
-		});
+		return applyFilters(
+			candidates,
+			when(selectedCategory !== 'all', (l: LogicFamilyInfo) => l.family === selectedCategory),
+			when(onlyOverlapping, (l: LogicFamilyInfo) => {
+				const count = REPO_ORDER.filter((r) => l.repos[r]?.present).length;
+				return count >= 2;
+			})
+		);
 	});
 
 	function countPresent(logic: LogicFamilyInfo): number {

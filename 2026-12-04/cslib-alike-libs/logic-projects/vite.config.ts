@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
 	plugins: [
-		precompile.vite(),
+		precompile.vite({ runtime: 'arktype' }),
 		tailwindcss(),
 		sveltekit({
 			compilerOptions: {

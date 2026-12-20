@@ -13,6 +13,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { buildMap, filterMap, partition, mapValues } from '../src/lib/utils/transforms';
 import type {
 	CatalogNode,
 	CatalogRelation,
@@ -130,31 +131,31 @@ async function main() {
 	const info = infoMod.default;
 
 	// Build a map from logicInfoId -> implementations (from grammar links)
-	const implMap = new Map<string, Implementation[]>();
-	for (const logic of info.logics) {
-		const impls: Implementation[] = [];
-		for (const repoId of Object.keys(logic.repos) as RepoId[]) {
-			const cell = logic.repos[repoId];
-			if (!cell.present) continue;
-			for (const grammar of cell.grammars) {
-				if (grammar.kind === 'doc') continue;
-				impls.push({
-					repo: repoId,
-					file: grammar.file,
-					declaration: grammar.symbol,
-					line: grammar.line,
-					status:
-						cell.status === 'pedagogical'
-							? 'pedagogical'
-							: cell.status === 'complete'
-								? 'verified'
-								: 'partial',
-					note: grammar.gist
-				});
-			}
-		}
-		implMap.set(logic.id, impls);
-	}
+	const implMap = buildMap(
+		info.logics,
+		(logic) => logic.id,
+		(logic) =>
+			filterMap(
+				Object.entries(logic.repos),
+				([, cell]) => cell.present,
+				([repoId, cell]) =>
+					cell.grammars
+						.filter((g) => g.kind !== 'doc')
+						.map((grammar) => ({
+							repo: repoId as RepoId,
+							file: grammar.file,
+							declaration: grammar.symbol,
+							line: grammar.line,
+							status:
+								cell.status === 'pedagogical'
+									? ('pedagogical' as const)
+									: cell.status === 'complete'
+										? ('verified' as const)
+										: ('partial' as const),
+							note: grammar.gist
+						}))
+			).flat()
+	);
 
 	// Convert zoo nodes to catalog nodes
 	const nodes: CatalogNode[] = zoo.nodes.map((zn) => {

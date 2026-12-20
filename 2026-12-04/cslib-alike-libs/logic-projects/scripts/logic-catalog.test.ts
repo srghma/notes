@@ -1,10 +1,11 @@
 /**
- * Tests for the logic catalog, validator, and zoo builder.
+ * Tests for the logic catalog, validator, zoo builder, and layout utilities.
  * Run with: bun test scripts/
  */
 import { describe, expect, test } from 'bun:test';
 import catalog from './logic-catalog';
 import { buildZooPayloadFromCatalog } from './catalog-zoo-builder';
+import type { LogicCatalog, LogicZooPayload, ZooCluster } from '../src/lib/data/types';
 
 describe('Logic Catalog', () => {
 	test('has unique node ids', () => {
@@ -103,6 +104,140 @@ describe('Zoo Builder', () => {
 		for (const node of payload.nodes) {
 			expect(node.repos.length).toBeGreaterThan(0);
 		}
+	});
+
+	test('all clusters have nodes', () => {
+		const expectedClusters: ZooCluster[] = [
+			'arithmetic',
+			'propositional-linear',
+			'fol-sol-hol',
+			'modal-provability',
+			'temporal-manyvalued'
+		];
+		const clusterCounts = new Map<ZooCluster, number>();
+		for (const node of payload.nodes) {
+			clusterCounts.set(node.cluster, (clusterCounts.get(node.cluster) ?? 0) + 1);
+		}
+		for (const cluster of expectedClusters) {
+			expect(clusterCounts.get(cluster)).toBeGreaterThan(0);
+		}
+	});
+
+	test('FOL/SOL cluster has nodes', () => {
+		const folSolNodes = payload.nodes.filter((n) => n.cluster === 'fol-sol-hol');
+		expect(folSolNodes.length).toBeGreaterThan(0);
+		// Verify specific known FOL/SOL nodes exist
+		const nodeIds = new Set(folSolNodes.map((n) => n.id));
+		expect(nodeIds.has('fol-classical')).toBe(true);
+		expect(nodeIds.has('ifol')).toBe(true);
+		expect(nodeIds.has('sol')).toBe(true);
+		expect(nodeIds.has('hol')).toBe(true);
+	});
+
+	test('every node has a valid cluster', () => {
+		const validClusters: ZooCluster[] = [
+			'arithmetic',
+			'propositional-linear',
+			'fol-sol-hol',
+			'modal-provability',
+			'temporal-manyvalued'
+		];
+		for (const node of payload.nodes) {
+			expect(validClusters).toContain(node.cluster);
+		}
+	});
+
+	test('all edges reference existing nodes', () => {
+		const nodeIds = new Set(payload.nodes.map((n) => n.id));
+		for (const edge of payload.edges) {
+			expect(nodeIds.has(edge.from)).toBe(true);
+			expect(nodeIds.has(edge.to)).toBe(true);
+		}
+		const auditEdges = payload.auditEdges ?? [];
+		for (const edge of auditEdges) {
+			expect(nodeIds.has(edge.from)).toBe(true);
+			expect(nodeIds.has(edge.to)).toBe(true);
+		}
+	});
+});
+
+describe('Cluster Mapping', () => {
+	const payload = buildZooPayloadFromCatalog(catalog);
+
+	test('first-second-order family maps to fol-sol-hol cluster', () => {
+		const folSolCatalogNodes = catalog.nodes.filter((n) => n.family === 'first-second-order');
+		expect(folSolCatalogNodes.length).toBeGreaterThan(0);
+
+		for (const catNode of folSolCatalogNodes) {
+			const zooNode = payload.nodes.find((n) => n.id === catNode.id);
+			if (zooNode) {
+				expect(zooNode.cluster).toBe('fol-sol-hol');
+			}
+		}
+	});
+
+	test('program-arithmetic family maps to arithmetic cluster', () => {
+		const arithCatalogNodes = catalog.nodes.filter((n) => n.family === 'program-arithmetic');
+		expect(arithCatalogNodes.length).toBeGreaterThan(0);
+
+		for (const catNode of arithCatalogNodes) {
+			const zooNode = payload.nodes.find((n) => n.id === catNode.id);
+			if (zooNode) {
+				expect(zooNode.cluster).toBe('arithmetic');
+			}
+		}
+	});
+
+	test('propositional and linear families map to propositional-linear cluster', () => {
+		const propLinearNodes = catalog.nodes.filter(
+			(n) => n.family === 'propositional' || n.family === 'linear'
+		);
+		expect(propLinearNodes.length).toBeGreaterThan(0);
+
+		for (const catNode of propLinearNodes) {
+			const zooNode = payload.nodes.find((n) => n.id === catNode.id);
+			if (zooNode) {
+				expect(zooNode.cluster).toBe('propositional-linear');
+			}
+		}
+	});
+});
+
+describe('Edge Partitioning', () => {
+	const payload = buildZooPayloadFromCatalog(catalog);
+
+	test('active and audit edges are disjoint', () => {
+		const activeIds = new Set(payload.edges.map((e) => e.id));
+		const auditIds = new Set((payload.auditEdges ?? []).map((e) => e.id));
+		for (const id of activeIds) {
+			expect(auditIds.has(id)).toBe(false);
+		}
+	});
+
+	test('total edges equal catalog relations with valid endpoints', () => {
+		const nodeIds = new Set(payload.nodes.map((n) => n.id));
+		let expectedCount = 0;
+		for (const rel of catalog.relations) {
+			const from = rel.weaker ?? rel.from;
+			const to = rel.stronger ?? rel.to;
+			if (from && to && nodeIds.has(from) && nodeIds.has(to)) {
+				expectedCount++;
+			}
+		}
+		const totalEdges = payload.edges.length + (payload.auditEdges?.length ?? 0);
+		expect(totalEdges).toBe(expectedCount);
+	});
+
+	test('FOL/SOL relations are in audit edges (all rejected)', () => {
+		const folSolIds = new Set(
+			payload.nodes.filter((n) => n.cluster === 'fol-sol-hol').map((n) => n.id)
+		);
+		const auditEdges = payload.auditEdges ?? [];
+		const folSolAuditEdges = auditEdges.filter(
+			(e) => folSolIds.has(e.from) || folSolIds.has(e.to)
+		);
+		// FOL/SOL has rejected relations but no verified ones
+		expect(folSolAuditEdges.length).toBeGreaterThan(0);
 	});
 });
 

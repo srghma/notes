@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { format } from 'date-fns';
 	import {
 		Layers,
 		FolderTree,
@@ -11,23 +12,19 @@
 	import rawTreeData from '#lib/data/projects-with-logics-dirs-and-files';
 	import rawInfoData from '#lib/data/projects-with-logics-dirs-and-files-info';
 	import rawZooData from '#lib/data/logic-zoo-graph';
-	import type {
-		LinkMode,
-		LogicFamilyInfo,
-		LogicInfoPayload,
-		LogicZooPayload,
-		RepoId,
-		ScannedProjectsPayload
-	} from '#lib/data/types';
+	import { schemaModule } from '#lib/utils/schemas';
+	import type { LinkMode, LogicFamilyInfo, RepoId } from '#lib/data/types';
 	import { REPO_ORDER } from '#lib/utils/links';
 	import LogicMatrixTable from '#lib/components/LogicMatrixTable.svelte';
 	import LogicDetailDrawer from '#lib/components/LogicDetailDrawer.svelte';
 	import RepoTreeExplorer from '#lib/components/RepoTreeExplorer.svelte';
 	import LogicZooGraphVis from '#lib/components/LogicZooGraphVis.svelte';
 
-	const treeData = rawTreeData as ScannedProjectsPayload;
-	const infoData = rawInfoData as LogicInfoPayload;
-	const zooData = rawZooData as LogicZooPayload;
+	// Runtime validation of data payloads using arktype
+	// Use the exported module to help the build plugin understand the types
+	const treeData = schemaModule.ScannedProjectsPayload.assert(rawTreeData);
+	const infoData = schemaModule.LogicInfoPayload.assert(rawInfoData);
+	const zooData = schemaModule.LogicZooPayload.assert(rawZooData);
 
 	// Catalog statistics derived from the zoo graph (which is catalog-driven)
 	const catalogStats = $derived({
@@ -164,7 +161,7 @@
 					<code class="rounded bg-zinc-900 px-1.5 py-0.5 text-zinc-300">
 						bun run scripts/scan-trees.ts
 					</code>
-					<span>· {treeData.generatedAt.slice(0, 10)}</span>
+					<span>· {format(new Date(treeData.generatedAt), 'yyyy-MM-dd')}</span>
 				</div>
 			</div>
 		</div>

@@ -8,6 +8,7 @@ import {
 	type RepoTree,
 	type ScannedProjectsPayload
 } from '#lib/data/types';
+import { buildFileUrl, resolveRef, joinRepoPath } from '#lib/utils/urls';
 
 export const REPO_ORDER: readonly RepoId[] = REPO_IDS;
 
@@ -21,24 +22,6 @@ export const REPO_LABELS: Record<RepoId, string> = {
 	manyvalued: 'manyvalued',
 	'unity-of-logic': 'Unity of Logic'
 };
-
-function localOpenHref(repo: RepoTree | undefined, file: string, line: number): string {
-	if (!repo?.rootPath) throw new Error('Cannot open a local file without a repository root path.');
-	const root = repo.rootPath.replace(/[/\\]+$/, '');
-	const clean = file.replace(/^[/\\]+/, '');
-	if (!clean || clean.split('/').includes('..'))
-		throw new Error(`Invalid repository-relative file path: ${file}`);
-	const absoluteFile = `${root}/${clean}`;
-	return `/open-local?file=${encodeURIComponent(absoluteFile)}&line=${line}`;
-}
-
-function githubBlobHref(repo: RepoTree | undefined, file: string, line: number): string {
-	if (!repo) throw new Error('Cannot build GitHub link without repository metadata.');
-	if (!repo.remoteUrl) throw new Error(`Missing remoteUrl for repository ${repo.id}.`);
-	const ref = repo.branch === 'HEAD' ? repo.commit : repo.branch;
-	if (!ref) throw new Error(`Missing branch/commit for repository ${repo.id}.`);
-	return `${repo.remoteUrl}/blob/${ref}/${file}#L${line}`;
-}
 
 export function buildGrammarHref(
 	repo: RepoTree | undefined,
@@ -54,10 +37,37 @@ export function buildFileHref(
 	line = 1,
 	mode: LinkMode = 'github'
 ): string {
-	const clean = relPath.replace(/^[/\\]+/, '');
 	const safeLine = Math.max(1, line);
-	if (mode === 'antigravity') return localOpenHref(repo, clean, safeLine);
-	return githubBlobHref(repo, clean, safeLine);
+
+	if (mode === 'antigravity') {
+		if (!repo?.rootPath) {
+			throw new Error('Cannot open a local file without a repository root path.');
+		}
+		const absolutePath = joinRepoPath(repo.rootPath, relPath);
+		return buildFileUrl(
+			{
+				scheme: 'local',
+				remoteUrl: repo.rootPath,
+				ref: '',
+				endpoint: '/open-local'
+			},
+			relPath,
+			safeLine
+		);
+	}
+
+	if (!repo) throw new Error('Cannot build GitHub link without repository metadata.');
+	if (!repo.remoteUrl) throw new Error(`Missing remoteUrl for repository ${repo.id}.`);
+
+	return buildFileUrl(
+		{
+			scheme: 'github',
+			remoteUrl: repo.remoteUrl,
+			ref: resolveRef(repo)
+		},
+		relPath,
+		safeLine
+	);
 }
 
 export function handleLocalLinkClick(event: MouseEvent, mode: LinkMode): void {

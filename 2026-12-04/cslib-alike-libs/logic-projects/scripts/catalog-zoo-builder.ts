@@ -23,6 +23,7 @@ import type {
 	RepoId,
 	ZooEdgeType
 } from '../src/lib/data/types';
+import { partition, filterMap } from '../src/lib/utils/transforms';
 import catalog from './logic-catalog';
 
 // Map new relation kinds to old ZooEdgeType for UI compatibility
@@ -47,8 +48,10 @@ function mapRelationKindToEdgeType(kind: CatalogRelation['kind']): ZooEdgeType {
 		case 'p-simulates':
 		case 'separates':
 			return 'sub';
-		default:
-			return 'translation';
+		default: {
+			const _exhaustive: never = kind;
+			throw new Error(`Unhandled relation kind: ${_exhaustive}`);
+		}
 	}
 }
 
@@ -93,41 +96,43 @@ export function buildZooPayloadFromCatalog(cat: LogicCatalog): LogicZooPayload {
 
 	const nodeIds = new Set(nodes.map((n) => n.id));
 
-	// Build active edges — only verified relations with valid endpoints
-	const activeEdges: LogicZooEdge[] = [];
-	const auditEdges: LogicZooEdge[] = [];
-
-	for (const rel of cat.relations) {
-		const from = rel.weaker ?? rel.from;
-		const to = rel.stronger ?? rel.to;
-		if (!from || !to) continue;
-		// For rejected relations, endpoints may reference removed nodes —
-		// only include in audit if both endpoints still exist
-		if (!nodeIds.has(from) || !nodeIds.has(to)) {
-			if (rel.status === 'rejected') continue; // can't show audit edge with missing endpoint
-			continue;
-		}
-
-		const edgeType = mapRelationKindToEdgeType(rel.kind);
-		const baseEdge: LogicZooEdge = {
-			id: rel.id,
-			from,
-			to,
-			type: edgeType,
-			source: 'cross-library',
-			label: rel.kind,
-			note: rel.note,
-			status: rel.status,
-			evidence: rel.evidence
-		};
-
-		if (rel.status === 'verified') {
-			activeEdges.push(baseEdge);
-		} else {
-			// unverified or rejected → audit collection
-			auditEdges.push(baseEdge);
-		}
+	// Build edges — partition verified (active) vs unverified/rejected (audit)
+	// Only include relations with valid endpoints that exist in the node set
+	interface EdgeWithStatus {
+		edge: LogicZooEdge;
+		status: 'verified' | 'unverified' | 'rejected';
 	}
+
+	const edgesWithStatus: EdgeWithStatus[] = filterMap(
+		cat.relations,
+		(rel) => {
+			const from = rel.weaker ?? rel.from;
+			const to = rel.stronger ?? rel.to;
+			return from !== undefined && to !== undefined && nodeIds.has(from) && nodeIds.has(to);
+		},
+		(rel): EdgeWithStatus => {
+			const from = rel.weaker ?? rel.from;
+			const to = rel.stronger ?? rel.to;
+			return {
+				edge: {
+					id: rel.id,
+					from: from!,
+					to: to!,
+					type: mapRelationKindToEdgeType(rel.kind),
+					source: 'cross-library',
+					label: rel.kind,
+					note: rel.note,
+					status: rel.status,
+					evidence: rel.evidence
+				},
+				status: rel.status
+			};
+		}
+	);
+
+	const [active, audit] = partition(edgesWithStatus, (x) => x.status === 'verified');
+	const activeEdges = active.map((x) => x.edge);
+	const auditEdges = audit.map((x) => x.edge);
 
 	return {
 		schemaVersion: 2,

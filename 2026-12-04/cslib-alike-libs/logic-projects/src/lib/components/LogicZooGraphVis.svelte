@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { colord } from 'colord';
 	import { Network } from 'vis-network';
 	import { DataSet } from 'vis-data';
 	import type { LogicZooPayload, RepoId } from '#lib/data/types';
 	import { REPO_LABELS, REPO_ORDER } from '#lib/utils/links';
+	import { createFuzzySearch, applyFilters, when } from '#lib/utils/search';
 
 	interface Props {
 		zooData: LogicZooPayload;
@@ -32,6 +34,16 @@
 		alc: '#4c1d95'
 	};
 
+	/** Apply alpha (0-1) to a hex color, returning rgba string */
+	function withAlpha(color: string, alpha: number): string {
+		return colord(color).alpha(alpha).toRgbString();
+	}
+
+	/** Get a lighter/darker variant of a color */
+	function shiftColor(color: string, amount: number): string {
+		return colord(color).lighten(amount).toHex();
+	}
+
 	const CLUSTERS = [
 		{ id: 'all', label: 'All' },
 		{ id: 'arithmetic', label: 'Arithmetic' },
@@ -41,21 +53,29 @@
 		{ id: 'temporal-manyvalued', label: 'Temporal/Many-valued' }
 	];
 
+	// Build fuzzy search
+	const fuzzySearch = $derived(
+		createFuzzySearch({
+			items: zooData.nodes,
+			keys: [
+				{ name: 'label', weight: 3 },
+				{ name: 'subtitle', weight: 2 },
+				{ name: 'id', weight: 1 }
+			],
+			threshold: 0.3
+		})
+	);
+
 	// Filter nodes and edges based on state
 	const filteredData = $derived.by(() => {
-		const visibleNodes = zooData.nodes.filter((node) => {
-			if (selectedCluster !== 'all' && node.cluster !== selectedCluster) return false;
-			if (selectedRepo !== 'all' && !node.repos.includes(selectedRepo)) return false;
-			if (search) {
-				const q = search.toLowerCase();
-				if (
-					!node.label.toLowerCase().includes(q) &&
-					!(node.subtitle?.toLowerCase().includes(q) ?? false)
-				)
-					return false;
-			}
-			return true;
-		});
+		const matchedIds = fuzzySearch.searchIds(search);
+		const candidateNodes = zooData.nodes.filter((n) => matchedIds.has(n.id));
+
+		const visibleNodes = applyFilters(
+			candidateNodes,
+			when(selectedCluster !== 'all', (n) => n.cluster === selectedCluster),
+			when(selectedRepo !== 'all', (n) => n.repos.includes(selectedRepo as RepoId))
+		);
 		const visibleNodeIds = new Set(visibleNodes.map((n) => n.id));
 
 		const allEdges = showAudit ? [...zooData.edges, ...(zooData.auditEdges ?? [])] : zooData.edges;
@@ -109,9 +129,11 @@
 				hierarchical: {
 					enabled: true,
 					direction: 'UD',
-					sortMethod: 'directed',
+					sortMethod: 'hubsize',
 					levelSeparation: 150,
-					nodeSpacing: 100
+					nodeSpacing: 100,
+					// Ensure isolated nodes are visible
+					blocking: false
 				}
 			},
 			physics: {
@@ -257,7 +279,7 @@
 						{#each selectedNode.repos as r (r)}
 							<span
 								class="rounded px-2 py-0.5 text-[11px]"
-								style="background: {REPO_COLORS[r]}44; color: #e4e4e7"
+								style="background: {withAlpha(REPO_COLORS[r], 0.27)}; color: #e4e4e7"
 							>
 								{REPO_LABELS[r]}
 							</span>

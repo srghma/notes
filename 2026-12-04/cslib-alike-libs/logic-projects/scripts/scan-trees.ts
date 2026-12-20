@@ -11,6 +11,7 @@ import {
 	type RepoTree,
 	type ScannedProjectsPayload
 } from '../src/lib/data/types';
+import { LEAN_DECL_RE, LEAN_NAMESPACE_RE, LEAN_END_RE } from '../src/lib/utils/regexps';
 
 const SOURCE_ROOT = resolve(LEAN_PROJECTS_ROOT);
 const FOUNDATION_PRE_855_DIR = resolve(FOUNDATION_PRE_855_ROOT);
@@ -100,12 +101,6 @@ const REPO_SPECS: RepoSpec[] = [
 	}
 ];
 
-// Declaration regex with Unicode subscript support and extended decl kinds.
-// Matches: inductive, structure, class, abbrev, def, theorem, lemma
-const DECL_RE =
-	/^(?:@\[[^\]]+\]\s*)*(?:private\s+|protected\s+|noncomputable\s+)*(inductive|structure|class|abbrev|def|theorem|lemma)\s+([A-Za-z0-9_.'\u2070-\u209F\u1D62-\u1D7F]+)/;
-const NAMESPACE_RE = /^namespace\s+([A-Za-z0-9_.]+)/;
-const END_RE = /^end\b/;
 const SKIP_DIRS = new Set(['.git', '.lake', 'node_modules', 'target', 'dist', 'build', '.direnv']);
 
 function runGit(repoDir: string, args: string[]): string {
@@ -152,17 +147,17 @@ function parseLeanFile(repoDir: string, absPath: string): FileEntry {
 		if (!trimmed) continue;
 
 		// Track namespaces
-		const nsMatch = NAMESPACE_RE.exec(trimmed);
+		const nsMatch = LEAN_NAMESPACE_RE.exec(trimmed);
 		if (nsMatch) {
 			namespace = nsMatch[1];
 			continue;
 		}
-		if (END_RE.test(trimmed)) {
+		if (LEAN_END_RE.test(trimmed)) {
 			namespace = '';
 			continue;
 		}
 
-		const match = DECL_RE.exec(trimmed);
+		const match = LEAN_DECL_RE.exec(trimmed);
 		if (match) {
 			const name = match[2];
 			const qualified = namespace ? `${namespace}.${name}` : name;

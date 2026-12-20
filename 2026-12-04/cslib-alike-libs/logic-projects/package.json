@@ -30,6 +30,7 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.5",
+		"@types/graphlib": "^2.1.12",
 		"@types/node": "^26.6.12",
 		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
@@ -47,8 +48,14 @@
 	},
 	"dependencies": {
 		"@lucide/svelte": "^1.92.0",
+		"arktype": "^3.0.11",
 		"clsx": "^2.1.1",
+		"colord": "^2.14.1",
+		"date-fns": "^4.4.0",
+		"fuse.js": "^7.5.0",
+		"graphlib": "^2.1.8",
 		"tailwind-merge": "^3.7.3",
+		"ufo": "^1.6.4",
 		"vis-data": "^8.0.6",
 		"vis-network": "^10.3.1"
 	}
