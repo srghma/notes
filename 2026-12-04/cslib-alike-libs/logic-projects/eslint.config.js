@@ -10,6 +10,11 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
+	{
+		// Ignore test files from ESLint entirely — they use bun:test
+		// which is not resolvable by the TypeScript project service
+		ignores: ['**/*.test.ts']
+	},
 	js.configs.recommended,
 	ts.configs.recommendedTypeChecked,
 	svelte.configs.recommended,
@@ -23,7 +28,10 @@ export default defineConfig(
 		rules: {
 			// typescript-eslint strongly recommend that you do not use the no-undef lint rule on TypeScript projects.
 			// see: https://typescript-eslint.io/troubleshooting/faqs/eslint/#i-get-errors-from-the-no-undef-rule-about-global-variables-not-being-defined-even-though-there-are-no-typescript-errors
-			'no-undef': 'off'
+			'no-undef': 'off',
+			// External URLs (GitHub/file links) are not SvelteKit routes —
+			// the no-navigation-without-resolve rule is a false positive here
+			'svelte/no-navigation-without-resolve': 'off'
 		}
 	},
 	{
@@ -40,16 +48,5 @@ export default defineConfig(
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
 		rules: {}
-	},
-	{
-		// Bun test files: disable type-checked rules since bun:test types
-		// are not resolvable by the TypeScript ESLint project service
-		files: ['**/*.test.ts'],
-		rules: {
-			'@typescript-eslint/no-unsafe-call': 'off',
-			'@typescript-eslint/no-unsafe-member-access': 'off',
-			'@typescript-eslint/no-unsafe-assignment': 'off',
-			'@typescript-eslint/no-unused-vars': 'off'
-		}
 	}
 );

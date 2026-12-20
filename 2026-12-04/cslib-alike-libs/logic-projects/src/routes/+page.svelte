@@ -74,7 +74,7 @@
 						{totalLeanFiles.toLocaleString()} total).
 					</p>
 					<p class="mt-1 text-xs text-zinc-500">
-						Catalog: {catalogStats.totalNodes} nodes · {catalogStats.activeEdges} verified relations ·{' '}
+						Catalog: {catalogStats.totalNodes} nodes · {catalogStats.activeEdges} verified relations ·
 						{catalogStats.auditEdges} quarantined
 					</p>
 				</div>
