@@ -23,6 +23,9 @@
 	let selectedRepo = $state<'all' | RepoId>('all');
 	let selectedNodeId = $state<string | null>(null);
 	let search = $state('');
+	let showLeanVerified = $state(true);
+	let showLiteratureOnly = $state(true);
+	let showUnverified = $state(true);
 
 	const REPO_COLORS: Record<RepoId, string> = {
 		Foundation: '#1e3a8a',
@@ -124,7 +127,12 @@
 		const visibleNodeIds = new Set(visibleNodes.map((n) => n.id));
 
 		const visibleEdges = zooData.edges.filter(
-			(e) => visibleNodeIds.has(e.from) && visibleNodeIds.has(e.to)
+			(e) =>
+				visibleNodeIds.has(e.from) &&
+				visibleNodeIds.has(e.to) &&
+				(e.status === 'lean-verified' ? showLeanVerified : true) &&
+				(e.status === 'literature-only' ? showLiteratureOnly : true) &&
+				(e.status === 'unverified' ? showUnverified : true)
 		);
 
 		return { nodes: visibleNodes, edges: visibleEdges };
@@ -288,6 +296,22 @@
 				placeholder="Search..."
 				class="w-40 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-100"
 			/>
+
+			<!-- Edge status toggles -->
+			<div class="flex gap-2 text-[10px]">
+				<label class="flex cursor-pointer items-center gap-1">
+					<input type="checkbox" bind:checked={showLeanVerified} class="accent-indigo-500" />
+					<span class="text-zinc-300">verified</span>
+				</label>
+				<label class="flex cursor-pointer items-center gap-1">
+					<input type="checkbox" bind:checked={showLiteratureOnly} class="accent-amber-500" />
+					<span class="text-amber-400">literature</span>
+				</label>
+				<label class="flex cursor-pointer items-center gap-1">
+					<input type="checkbox" bind:checked={showUnverified} class="accent-zinc-500" />
+					<span class="text-zinc-400">unverified</span>
+				</label>
+			</div>
 		</div>
 
 		<div class="mt-2 text-[11px] text-zinc-500">
