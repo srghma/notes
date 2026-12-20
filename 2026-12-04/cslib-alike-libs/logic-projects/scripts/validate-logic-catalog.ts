@@ -198,6 +198,30 @@ function checkRelation(
 	nodeMap: Map<string, CatalogNode>,
 	issues: ValidationIssue[]
 ): void {
+	// Rejected relations are quarantined — skip compatibility, direction,
+	// strictness, and evidence checks. Only verify endpoints exist.
+	if (rel.status === 'rejected') {
+		const a = rel.weaker ?? rel.from;
+		const b = rel.stronger ?? rel.to;
+		if (a && !nodeMap.has(a)) {
+			issues.push({
+				severity: 'error',
+				category: 'compatibility',
+				message: `Rejected relation ${rel.id}: unknown endpoint node "${a}"`,
+				relationId: rel.id
+			});
+		}
+		if (b && !nodeMap.has(b)) {
+			issues.push({
+				severity: 'error',
+				category: 'compatibility',
+				message: `Rejected relation ${rel.id}: unknown endpoint node "${b}"`,
+				relationId: rel.id
+			});
+		}
+		return;
+	}
+
 	// Resolve endpoints
 	let weakerId: string | undefined;
 	let strongerId: string | undefined;
@@ -349,6 +373,7 @@ function checkCycles(
 		return cur;
 	};
 	for (const rel of relations) {
+		if (rel.status === 'rejected') continue;
 		if (rel.kind !== 'equivalent') continue;
 		const a = rel.from ?? rel.weaker;
 		const b = rel.to ?? rel.stronger;
@@ -361,6 +386,7 @@ function checkCycles(
 	// Build adjacency from strength relations on contracted graph
 	const adj = new Map<string, Set<string>>();
 	for (const rel of relations) {
+		if (rel.status === 'rejected') continue;
 		if (!isStrengthRelation(rel.kind)) continue;
 		const w = rel.weaker;
 		const s = rel.stronger;
@@ -458,10 +484,9 @@ function checkDuplicates(
 }
 
 async function main() {
-	const catalogPath = resolve(import.meta.dirname, 'logic-catalog.generated.ts');
+	const catalogPath = resolve(import.meta.dirname, 'logic-catalog.ts');
 	if (!existsSync(catalogPath)) {
 		console.error(`Catalog not found: ${catalogPath}`);
-		console.error('Run scripts/build-catalog.ts first to bootstrap the catalog.');
 		process.exit(1);
 	}
 	const mod = (await import(catalogPath)) as { default: LogicCatalog };

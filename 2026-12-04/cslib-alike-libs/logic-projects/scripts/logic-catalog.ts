@@ -1,0 +1,711 @@
+/**
+ * Hand-maintained logic catalog.
+ *
+ * This file layers corrections on top of the auto-generated base catalog
+ * (scripts/logic-catalog.generated.ts). The base is a one-time migration
+ * from the old generated data; corrections below are curated manually
+ * based on the audit in 02-AUDIT.md.
+ *
+ * Correction types:
+ *   - QUARANTINE: mark relations as 'rejected' with a reason
+ *   - EVIDENCE: attach EvidenceRef entries and mark 'verified'
+ *   - REDIRECT: change relation kind or endpoints
+ *   - DOWNGRADE: change status from 'verified' to 'unverified'
+ */
+import type {
+	CatalogRelation,
+	EvidenceRef,
+	LogicCatalog,
+	RelationStatus
+} from '../src/lib/data/types';
+import baseCatalog from './logic-catalog.generated';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Batch 1: Safety quarantine — clearly wrong or unsupported relations
+// ─────────────────────────────────────────────────────────────────────────────
+
+interface Quarantine {
+	relationId: string;
+	reason: string;
+	auditRef: string;
+}
+
+const QUARANTINE: Quarantine[] = [
+	// Wrong-kind strength relations (validator errors)
+	{
+		relationId: 'zoo-9',
+		reason: 'Boolean clones are operation algebras, not sublogics of CPC. Use algebraic-classification edge instead.',
+		auditRef: 'T3.2 zoo-9: wrong-kind'
+	},
+	{
+		relationId: 'zoo-10',
+		reason: 'Strength relation between two frameworks (boolean-clones → polymorphism). Use specialization edge.',
+		auditRef: 'T3.2 zoo-10: wrong-kind'
+	},
+	{
+		relationId: 'zoo-11',
+		reason: 'Proof systems are not sublogics of CPC. Use per-calculus proof-calculus-for edges.',
+		auditRef: 'T3.2 zoo-11: wrong-kind'
+	},
+	{
+		relationId: 'zoo-50',
+		reason: 'VPV is two-sorted bounded arithmetic, not a fragment of SOL. No bridge proved.',
+		auditRef: 'T2.3/T3.2 zoo-50: wrong-kind, unsupported'
+	},
+
+	// Wrong source/target system
+	{
+		relationId: 'zoo-2',
+		reason: 'Proved statement is LJm→INC conservativity, not MPC→ILE. Replace with il-ljm → inc (conservative-extension).',
+		auditRef: 'T3.2 zoo-2: wrong source system'
+	},
+	{
+		relationId: 'zoo-6',
+		reason: 'Unity CLC is separate from LLK. Only CLLneg.T → ILLe translation exists. Use translation to ill-extended.',
+		auditRef: 'T2.5/T3.2 zoo-6: wrong system'
+	},
+	{
+		relationId: 'zoo-29',
+		reason: 'CSwL HOL is pedagogical. No compiled SOL→HOL bridge found.',
+		auditRef: 'T3.2 zoo-29: wrong-kind/unsupported'
+	},
+	{
+		relationId: 'zoo-39',
+		reason: 'SeaBattle is Battleship grammar/game, not future contingents. Not a temporal logic.',
+		auditRef: 'T3.2 zoo-39: wrong'
+	},
+
+	// Unsupported VPV edges
+	{
+		relationId: 'zoo-49',
+		reason: 'No formal relation between VPV and IΣ₀+Ω₁ found. KPT file explicitly disclaims PV/PV₁ connection.',
+		auditRef: 'T2.3/T3.2 zoo-49: unsupported'
+	},
+
+	// Wrong-kind program logic edges
+	{
+		relationId: 'zoo-52',
+		reason: 'Hoare/WP assertions are arbitrary state predicates, not FOL formulas. Use assertion-language edge.',
+		auditRef: 'T3.2 zoo-52: wrong-kind'
+	},
+	{
+		relationId: 'zoo-53',
+		reason: 'No HOL import/translation for Hoare/WP. CSwL HOL is pedagogical.',
+		auditRef: 'T3.2 zoo-53: wrong-kind/unsupported'
+	},
+
+	// Wrong-kind provability→arithmetic edges (should be provability-logic-of)
+	{
+		relationId: 'zoo-54',
+		reason: 'Proved relation is PL(PA) ≊ GL, not a plain translation. Use provability-logic-of edge.',
+		auditRef: 'T3.2 zoo-54: wrong-kind'
+	},
+	{
+		relationId: 'zoo-55',
+		reason: 'Proved relation is PL(PA,TA) ≊ S, not S→TA translation. Use provability-logic-of edge.',
+		auditRef: 'T3.2 zoo-55: wrong-kind'
+	},
+	{
+		relationId: 'zoo-56',
+		reason: 'Proved relation is PL(PA,PA+Con) ≊ GLα{0}. Use relative-provability-logic edge.',
+		auditRef: 'T3.2 zoo-56: wrong-kind'
+	},
+	{
+		relationId: 'zoo-57',
+		reason: 'Proved relation is PL(PA∪Incon PA) ≊ GL+□⊥1. Use relative-provability-logic edge.',
+		auditRef: 'T3.2 zoo-57: wrong-kind'
+	},
+
+	// Unsupported cross-repo inclusions
+	{
+		relationId: 'zoo-18',
+		reason: 'No propositional-fragment theorem between IPC and IFOL found. Use fragment-of after adding embedding.',
+		auditRef: 'T3.2 zoo-18: unsupported'
+	},
+	{
+		relationId: 'zoo-19',
+		reason: 'No CPC-fragment theorem between CPC and FOL found.',
+		auditRef: 'T3.2 zoo-19: unsupported'
+	},
+	{
+		relationId: 'zoo-20',
+		reason: 'Intuitionistic and classical FOL syntax are separate. Use axiomatic-extension only after bridge.',
+		auditRef: 'T3.2 zoo-20: unsupported'
+	},
+	{
+		relationId: 'zoo-24',
+		reason: 'No word-MSO→SOL bridge found. Monadic.lean concerns monadic ESO, not full bridge.',
+		auditRef: 'T3.2 zoo-24: unsupported'
+	},
+	{
+		relationId: 'zoo-25',
+		reason: 'No SOL embedding for TreeMSO found.',
+		auditRef: 'T3.2 zoo-25: unsupported'
+	},
+	{
+		relationId: 'zoo-26',
+		reason: 'S2S explicitly distinct from finite TreeMSO. No SOL bridge found.',
+		auditRef: 'T3.2 zoo-26: unsupported'
+	},
+	{
+		relationId: 'zoo-27',
+		reason: 'No unary-chain translation from WordMSO to TreeMSO found.',
+		auditRef: 'T3.2 zoo-27: unverified'
+	},
+	{
+		relationId: 'zoo-28',
+		reason: 'No finite-subtree translation from TreeMSO to S2S found.',
+		auditRef: 'T3.2 zoo-28: unverified'
+	},
+
+	// Unsupported modal→FOL standard translation
+	{
+		relationId: 'zoo-34',
+		reason: 'Only CSwL documentation claim found. No Lean standard translation theorem.',
+		auditRef: 'T3.2 zoo-34: unsupported'
+	},
+	{
+		relationId: 'zoo-35',
+		reason: 'FiniteVariable translates FOᵏ→FO, not modal→FO². Only documentation claim exists.',
+		auditRef: 'T3.2 zoo-35: unsupported'
+	},
+	{
+		relationId: 'zoo-36',
+		reason: 'No standard-translation theorem for BTL found.',
+		auditRef: 'T3.2 zoo-36: unsupported'
+	},
+	{
+		relationId: 'zoo-38',
+		reason: 'Only documentation claim for Kamp theorem. No Lean translation found.',
+		auditRef: 'T3.2 zoo-38: unsupported'
+	},
+
+	// Wrong target for provability logics
+	{
+		relationId: 'zoo-40',
+		reason: 'GL is K4+Löb, not extension of every multimodal Kₘ. Add K4 node first.',
+		auditRef: 'T3.2 zoo-40: wrong target'
+	},
+	{
+		relationId: 'zoo-41',
+		reason: 'Grz is 4+T+Grz, not generic modal extension. Add S4 node first.',
+		auditRef: 'T3.2 zoo-41: wrong target'
+	},
+	{
+		relationId: 'zoo-47',
+		reason: 'Formal GMT result is IPC→S4, not IPC→Grz. Grz GMT theorem not found.',
+		auditRef: 'T3.2 zoo-47: wrong target/partial'
+	},
+
+	// Wrong direction/kind arithmetic edges
+	{
+		relationId: 'zoo-48',
+		reason: 'EQ is a theory in arbitrary FOL language. Use "EQ formulated-in fol-classical", not FOL→EQ translation.',
+		auditRef: 'T3.2 zoo-48: wrong direction/kind'
+	},
+	{
+		relationId: 'zoo-51',
+		reason: 'RealArithmetic is polynomial formulas, not full FOL ℝ. No Tarski–Seidenberg theorem found.',
+		auditRef: 'T3.2 zoo-51: wrong direction/unsupported'
+	},
+
+	// Wrong domain LTL edges
+	{
+		relationId: 'zoo-37',
+		reason: 'LTL is over ωSequence, WordMSO FO[<] is over finite List words. Different domains.',
+		auditRef: 'T3.2 zoo-37: wrong domain'
+	},
+
+	// Unsupported merged linear logic edges
+	{
+		relationId: 'zoo-4',
+		reason: 'No dedicated cslib MELL fragment predicate found. Split by repository first.',
+		auditRef: 'T3.2 zoo-4: unsupported as merged'
+	},
+	{
+		relationId: 'zoo-5',
+		reason: 'No dedicated cslib MELL predicate. Full CLL syntax is not a MELL fragment.',
+		auditRef: 'T3.2 zoo-5: unsupported as merged'
+	},
+	{
+		relationId: 'zoo-7',
+		reason: 'No K3-consequence→CPC inclusion theorem found. K3 has no tautologies but no bridge proved.',
+		auditRef: 'T3.2 zoo-7: unsupported'
+	},
+	{
+		relationId: 'zoo-8',
+		reason: 'LP/FDE matrices are merged. Split per matrix before asserting CPC inclusion.',
+		auditRef: 'T3.2 zoo-8: wrong-kind/merged'
+	},
+	{
+		relationId: 'zoo-12',
+		reason: 'QBF is separate inductive. Only CNF embedding found, not general inclusion.',
+		auditRef: 'T3.2 zoo-12: unsupported as general inclusion'
+	},
+	{
+		relationId: 'zoo-21',
+		reason: 'FOᵏ→FO is translation, not sublogic. FOᵏ→Cᵏ is separate. Strictness unverified.',
+		auditRef: 'T3.2 zoo-21: wrong-kind'
+	},
+	{
+		relationId: 'zoo-22',
+		reason: 'Merged FO(LFP/TC) node hides different expressive powers. Split by operator.',
+		auditRef: 'T3.2 zoo-22: wrong-kind for merged node'
+	},
+	{
+		relationId: 'zoo-23',
+		reason: 'ESO→SO and SO→SO(LFP) proved, not FO(LFP/TC)→SOL directly. Add definability translation.',
+		auditRef: 'T3.2 zoo-23: unsupported as drawn'
+	},
+	{
+		relationId: 'zoo-30',
+		reason: 'No CPC inclusion theorem for modal logic found. Use K-over-CPC axiomatic-extension after adding one.',
+		auditRef: 'T3.2 zoo-30: unsupported'
+	},
+	{
+		relationId: 'zoo-33',
+		reason: 'BTL proposition is alias of modal proposition. Direction is reversed: use BTL→modal specialization.',
+		auditRef: 'T3.2 zoo-33: wrong direction'
+	}
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Batch 2: Arithmetic edges — attach evidence from audit T3.1
+// All 34 arithmetic edges are marked "correct" in the audit.
+// ─────────────────────────────────────────────────────────────────────────────
+
+interface ArithmeticEvidence {
+	relationId: string;
+	evidence: EvidenceRef[];
+}
+
+const ARITHMETIC_EVIDENCE: ArithmeticEvidence[] = [
+	{
+		relationId: 'arith-0',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 24 }
+		]
+	},
+	{
+		relationId: 'arith-1',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 30 }
+		]
+	},
+	{
+		relationId: 'arith-2',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 22 }
+		]
+	},
+	{
+		relationId: 'arith-3',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 28 }
+		]
+	},
+	{
+		relationId: 'arith-4',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 20 }
+		]
+	},
+	{
+		relationId: 'arith-5',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean', declaration: '', line: 74 }
+		]
+	},
+	{
+		relationId: 'arith-6',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/R0/Basic.lean', declaration: '', line: 34 }
+		]
+	},
+	{
+		relationId: 'arith-7',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean', declaration: '', line: 749 }
+		]
+	},
+	{
+		relationId: 'arith-8',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 58 }
+		]
+	},
+	{
+		relationId: 'arith-9',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Schema/DeltaInduction.lean', declaration: '', line: 104 }
+		]
+	},
+	{
+		relationId: 'arith-10',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 56 }
+		]
+	},
+	{
+		relationId: 'arith-11',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 38 }
+		]
+	},
+	{
+		relationId: 'arith-12',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 60 }
+		]
+	},
+	{
+		relationId: 'arith-13',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 52 }
+		]
+	},
+	{
+		relationId: 'arith-14',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 32 }
+		]
+	},
+	{
+		relationId: 'arith-15',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean', declaration: '', line: 153 }
+		]
+	},
+	{
+		relationId: 'arith-16',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean', declaration: '', line: 71 }
+		]
+	},
+	{
+		relationId: 'arith-17',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 54 }
+		]
+	},
+	{
+		relationId: 'arith-18',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 34 }
+		]
+	},
+	{
+		relationId: 'arith-19',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 36 }
+		]
+	},
+	{
+		relationId: 'arith-20',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 15 },
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Second.lean', declaration: '', line: 35 }
+		]
+	},
+	{
+		relationId: 'arith-21',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 19 },
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Second.lean', declaration: '', line: 40 }
+		]
+	},
+	{
+		relationId: 'arith-22',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 17 }
+		]
+	},
+	{
+		relationId: 'arith-23',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 42 }
+		]
+	},
+	{
+		relationId: 'arith-24',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 40 }
+		]
+	},
+	{
+		relationId: 'arith-25',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Examples.lean', declaration: '', line: 44 }
+		]
+	},
+	{
+		relationId: 'arith-26',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 21 }
+		]
+	},
+	{
+		relationId: 'arith-27',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 25 }
+		]
+	},
+	{
+		relationId: 'arith-28',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 27 }
+		]
+	},
+	{
+		relationId: 'arith-29',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Incompleteness/Examples.lean', declaration: '', line: 23 }
+		]
+	},
+	{
+		relationId: 'arith-30',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean', declaration: '', line: 286 }
+		]
+	},
+	{
+		relationId: 'arith-31',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/PeanoMinus/Basic.lean', declaration: '', line: 576 }
+		]
+	},
+	{
+		relationId: 'arith-32',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean', declaration: '', line: 111 }
+		]
+	},
+	{
+		relationId: 'arith-33',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean', declaration: '', line: 117 }
+		]
+	}
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Batch 3: Provability edges — from audit T2.7 and T3.2
+// ─────────────────────────────────────────────────────────────────────────────
+
+const PROVABILITY_EVIDENCE: ArithmeticEvidence[] = [
+	// Correct strict inclusions
+	{
+		relationId: 'zoo-42',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/Example.lean', declaration: '', line: 31 },
+			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/GLPlusBoxBot/Basic.lean', declaration: '', line: 54 }
+		]
+	},
+	{
+		relationId: 'zoo-43',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/Example.lean', declaration: '', line: 43 }
+		]
+	},
+	{
+		relationId: 'zoo-44',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/Example.lean', declaration: '', line: 51 }
+		]
+	},
+	// Non-strict only — strictness requires [Inhabited α]
+	{
+		relationId: 'zoo-45',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/A/Basic.lean', declaration: '', line: 107 }
+		]
+	},
+	{
+		relationId: 'zoo-46',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/ProvabilityLogic/D/Basic.lean', declaration: '', line: 38 }
+		]
+	}
+];
+
+// Relations that should be DOWNGRADED from ssub to sub (non-strict only)
+const DOWNGRADE_TO_NON_STRICT = new Set(['zoo-45', 'zoo-46', 'zoo-0', 'zoo-1']);
+
+// Relations that should change from strength kind to non-strength kind
+const RECLASSIFY_KIND: Record<string, { kind: string; note: string }> = {
+	'zoo-3': {
+		kind: 'translation',
+		note: 'Conservativity proved only for ι=false. Use translation edge + separate conditional conservativity edge. (audit T3.2 zoo-3)'
+	},
+	'zoo-31': {
+		kind: 'specialization',
+		note: 'ALC is a notational variant reusing cslib Kₘ. Use specialization, not strength. (audit T3.2 zoo-31)'
+	},
+	'zoo-32': {
+		kind: 'specialization',
+		note: 'HML is action-indexed modal alias. Use specialization, not strength. (audit T3.2 zoo-32)'
+	}
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Batch 4: Unity translations — from audit T2.4 and T3.2
+// ─────────────────────────────────────────────────────────────────────────────
+
+const UNITY_EVIDENCE: ArithmeticEvidence[] = [
+	{
+		relationId: 'zoo-13',
+		evidence: [
+			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'IL.girard', line: 99 }
+		]
+	},
+	{
+		relationId: 'zoo-14',
+		evidence: [
+			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'ILe.T', line: 75 }
+		]
+	},
+	{
+		relationId: 'zoo-15',
+		evidence: [
+			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'CLLneg.T', line: 129 }
+		]
+	},
+	{
+		relationId: 'zoo-16',
+		evidence: [
+			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'CL.Twn', line: 142 }
+		]
+	},
+	{
+		relationId: 'zoo-17',
+		evidence: [
+			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'CL.Tbang', line: 88 }
+		]
+	}
+];
+
+// Evidence for downgraded/reclassified relations
+const CORRECTION_EVIDENCE: ArithmeticEvidence[] = [
+	// zoo-0: mpc → ipc non-strict (only weakerThan_of_le proved)
+	{
+		relationId: 'zoo-0',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/Propositional/Hilbert/Basic.lean', declaration: '', line: 89 }
+		]
+	},
+	// zoo-1: ipc → cpc non-strict
+	{
+		relationId: 'zoo-1',
+		evidence: [
+			{ repo: 'Foundation', file: 'Foundation/Propositional/Hilbert/Basic.lean', declaration: '', line: 89 },
+			{ repo: 'cslib', file: 'Cslib/Logics/Propositional/Defs.lean', declaration: '', line: 91 }
+		]
+	},
+	// zoo-31: alc → modal specialization
+	{
+		relationId: 'zoo-31',
+		evidence: [
+			{ repo: 'alc', file: 'Alc/Basic.lean', declaration: '', line: 14 }
+		]
+	},
+	// zoo-32: hml → modal specialization
+	{
+		relationId: 'zoo-32',
+		evidence: [
+			{ repo: 'cslib', file: 'Cslib/Logics/HML/Basic.lean', declaration: '', line: 68 }
+		]
+	},
+	// zoo-3: ill → ille translation (ILL.embed)
+	{
+		relationId: 'zoo-3',
+		evidence: [
+			{ repo: 'unity-of-logic', file: 'RequestProject/Logics/Translations.lean', declaration: 'ILL.embed', line: 50 }
+		]
+	}
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Apply corrections to the base catalog
+// ─────────────────────────────────────────────────────────────────────────────
+
+function applyCorrections(base: LogicCatalog): LogicCatalog {
+	const quarantineMap = new Map(QUARANTINE.map((q) => [q.relationId, q]));
+	const evidenceMap = new Map<string, EvidenceRef[]>();
+	for (const item of [...ARITHMETIC_EVIDENCE, ...PROVABILITY_EVIDENCE, ...UNITY_EVIDENCE, ...CORRECTION_EVIDENCE]) {
+		evidenceMap.set(item.relationId, item.evidence);
+	}
+
+	const relations: CatalogRelation[] = base.relations.map((rel) => {
+		// 1. Quarantine
+		const q = quarantineMap.get(rel.id);
+		if (q) {
+			return {
+				...rel,
+				status: 'rejected' as RelationStatus,
+				note: `QUARANTINED: ${q.reason} (audit: ${q.auditRef})`
+			};
+		}
+
+		// 2. Reclassify kind (strength → non-strength)
+		const reclass = RECLASSIFY_KIND[rel.id];
+		if (reclass) {
+			const evidence = evidenceMap.get(rel.id) ?? [];
+			return {
+				...rel,
+				kind: reclass.kind as CatalogRelation['kind'],
+				// Move from weaker/stronger to from/to
+				weaker: undefined,
+				stronger: undefined,
+				from: rel.weaker ?? rel.from,
+				to: rel.stronger ?? rel.to,
+				status: evidence.length > 0 ? 'verified' : 'unverified',
+				evidence,
+				note: reclass.note
+			};
+		}
+
+		// 3. Downgrade strict → non-strict
+		if (DOWNGRADE_TO_NON_STRICT.has(rel.id) && rel.kind === 'strictly-weaker-than') {
+			const evidence = evidenceMap.get(rel.id) ?? [];
+			return {
+				...rel,
+				kind: 'weaker-than',
+				status: evidence.length > 0 ? 'verified' : 'unverified',
+				evidence,
+				note: `${rel.note ?? ''} [DOWNGRADED: only non-strict inclusion proved — audit T3.2]`
+			};
+		}
+
+		// 4. Attach evidence
+		const evidence = evidenceMap.get(rel.id);
+		if (evidence && evidence.length > 0) {
+			return {
+				...rel,
+				status: 'verified' as RelationStatus,
+				evidence
+			};
+		}
+
+		return rel;
+	});
+
+	return {
+		...base,
+		relations
+	};
+}
+
+const catalog = applyCorrections(baseCatalog);
+
+export default catalog;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Summary
+// ─────────────────────────────────────────────────────────────────────────────
+
+const rejectedCount = catalog.relations.filter((r) => r.status === 'rejected').length;
+const verifiedCount = catalog.relations.filter((r) => r.status === 'verified').length;
+const unverifiedCount = catalog.relations.filter((r) => r.status === 'unverified').length;
+
+console.log(`[catalog] ${catalog.nodes.length} nodes, ${catalog.relations.length} relations`);
+console.log(`[catalog] verified=${verifiedCount} unverified=${unverifiedCount} rejected=${rejectedCount}`);
