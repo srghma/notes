@@ -11,7 +11,7 @@ export const REPO_IDS = [
 
 export type RepoId = (typeof REPO_IDS)[number];
 
-export type DeclKind = 'inductive' | 'structure' | 'class' | 'abbrev' | 'def';
+export type DeclKind = 'inductive' | 'structure' | 'class' | 'abbrev' | 'def' | 'theorem' | 'lemma';
 
 export interface DeclHit {
 	line: number;

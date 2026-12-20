@@ -2,15 +2,11 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { FOUNDATION_PRE_855_ROOT, LEAN_PROJECTS_ROOT, UNITY_LOGIC_REPO_ROOT } from '../src/config';
-import { buildLogicZooPayload } from './logic-zoo-builder';
 import {
-	REPO_IDS,
 	type DeclHit,
 	type DeclKind,
 	type DirNode,
 	type FileEntry,
-	type LogicInfoPayload,
-	type LogicZooRawEdge,
 	type RepoId,
 	type RepoTree,
 	type ScannedProjectsPayload
@@ -21,9 +17,6 @@ const FOUNDATION_PRE_855_DIR = resolve(FOUNDATION_PRE_855_ROOT);
 const UNITY_LOGIC_REPO_DIR = resolve(UNITY_LOGIC_REPO_ROOT);
 const DATA_DIR = resolve(import.meta.dirname, '../src/lib/data');
 const TREE_TS_PATH = join(DATA_DIR, 'projects-with-logics-dirs-and-files.ts');
-const INFO_TS_PATH = join(DATA_DIR, 'projects-with-logics-dirs-and-files-info.ts');
-const ZOO_TS_PATH = join(DATA_DIR, 'logic-zoo-graph.ts');
-const ARITHMETIC_ZOO_JSON_PATH = join(SOURCE_ROOT, 'Foundation/Zoo/arithmetic.json');
 
 interface RepoSpec {
 	id: RepoId;
@@ -107,8 +100,12 @@ const REPO_SPECS: RepoSpec[] = [
 	}
 ];
 
+// Declaration regex with Unicode subscript support and extended decl kinds.
+// Matches: inductive, structure, class, abbrev, def, theorem, lemma
 const DECL_RE =
-	/^(?:@\[[^\]]+\]\s*)*(?:private\s+|protected\s+|noncomputable\s+)*(inductive|structure|class|abbrev|def)\s+([A-Za-z0-9_.']+)/;
+	/^(?:@\[[^\]]+\]\s*)*(?:private\s+|protected\s+|noncomputable\s+)*(inductive|structure|class|abbrev|def|theorem|lemma)\s+([A-Za-z0-9_.'\u2070-\u209F\u1D62-\u1D7F]+)/;
+const NAMESPACE_RE = /^namespace\s+([A-Za-z0-9_.]+)/;
+const END_RE = /^end\b/;
 const SKIP_DIRS = new Set(['.git', '.lake', 'node_modules', 'target', 'dist', 'build', '.direnv']);
 
 function runGit(repoDir: string, args: string[]): string {
@@ -142,11 +139,41 @@ function parseLeanFile(repoDir: string, absPath: string): FileEntry {
 	const raw = readFileSync(absPath, 'utf8');
 	const lines = raw.split(/\r?\n/);
 	const decls: DeclHit[] = [];
+	let namespace = '';
+
 	for (let i = 0; i < lines.length; i += 1) {
-		const match = DECL_RE.exec(lines[i].trim());
-		if (!match) continue;
-		decls.push({ line: i + 1, kind: match[1] as DeclKind, name: match[2] });
+		let line = lines[i];
+
+		// Strip line comments
+		const commentIdx = line.indexOf('--');
+		if (commentIdx >= 0) line = line.slice(0, commentIdx);
+
+		const trimmed = line.trim();
+		if (!trimmed) continue;
+
+		// Track namespaces
+		const nsMatch = NAMESPACE_RE.exec(trimmed);
+		if (nsMatch) {
+			namespace = nsMatch[1];
+			continue;
+		}
+		if (END_RE.test(trimmed)) {
+			namespace = '';
+			continue;
+		}
+
+		const match = DECL_RE.exec(trimmed);
+		if (match) {
+			const name = match[2];
+			const qualified = namespace ? `${namespace}.${name}` : name;
+			decls.push({ line: i + 1, kind: match[1] as DeclKind, name: qualified });
+			// Also index unqualified name for backward compatibility
+			if (qualified !== name) {
+				decls.push({ line: i + 1, kind: match[1] as DeclKind, name });
+			}
+		}
 	}
+
 	return {
 		name: basename(absPath),
 		relPath: relative(repoDir, absPath).replace(/\\/g, '/'),
@@ -250,78 +277,7 @@ function scanRepo(spec: RepoSpec): RepoTree {
 	};
 }
 
-async function syncInfoMetadata(payload: ScannedProjectsPayload): Promise<LogicInfoPayload> {
-	if (!existsSync(INFO_TS_PATH)) throw new Error(`Logic metadata is missing: ${INFO_TS_PATH}`);
-	const mod = (await import(INFO_TS_PATH)) as { default: LogicInfoPayload };
-	const info = structuredClone(mod.default);
-	let updatedLines = 0;
-	let missingFiles = 0;
-	const fileIndex = new Map<RepoId, Map<string, FileEntry>>();
-	for (const repoId of REPO_IDS) {
-		const repo = payload.repos[repoId];
-		if (!repo) throw new Error(`Scanner omitted required repository ${repoId}`);
-		fileIndex.set(repoId, collectFilesFromTree(repo.logicRoots));
-	}
-
-	for (const logic of info.logics) {
-		for (const repoId of REPO_IDS) {
-			const cell = logic.repos[repoId];
-			if (!cell) throw new Error(`Missing repo cell ${logic.id}/${repoId} in logic metadata`);
-			const files = fileIndex.get(repoId)!;
-			for (const grammar of cell.grammars) {
-				const file = files.get(grammar.file);
-				if (!file) {
-					console.warn(`[sync-warn] ${logic.id}/${repoId}: missing file ${grammar.file}`);
-					missingFiles += 1;
-					continue;
-				}
-				if (grammar.kind === 'doc') continue;
-				const declaration =
-					file.decls.find((decl) => decl.name === grammar.symbol && decl.kind === grammar.kind) ??
-					file.decls.find(
-						(decl) => decl.name === grammar.symbol || decl.name.endsWith(`.${grammar.symbol}`)
-					);
-				if (declaration && declaration.line !== grammar.line) {
-					console.log(
-						`[sync] ${logic.id}/${repoId} ${grammar.file}: ${grammar.symbol} L${grammar.line} -> L${declaration.line}`
-					);
-					grammar.line = declaration.line;
-					updatedLines += 1;
-				}
-			}
-		}
-	}
-	if (updatedLines > 0) info.updatedAt = new Date().toISOString();
-	writeFileSync(
-		INFO_TS_PATH,
-		`// This file is auto-generated by scripts/scan-trees.ts. Do not edit manually.\nimport type { LogicInfoPayload } from './types';\n\nexport default ${JSON.stringify(info, null, '\t')} satisfies LogicInfoPayload;\n`,
-		'utf8'
-	);
-	console.log(
-		`[sync] verified info TS (line updates=${updatedLines}, missing files=${missingFiles})`
-	);
-	return info;
-}
-
-function generateZooGraph(info: LogicInfoPayload): void {
-	if (!existsSync(ARITHMETIC_ZOO_JSON_PATH)) {
-		throw new Error(`Arithmetic zoo JSON not found: ${ARITHMETIC_ZOO_JSON_PATH}`);
-	}
-	const rawArithmeticEdges = JSON.parse(
-		readFileSync(ARITHMETIC_ZOO_JSON_PATH, 'utf8')
-	) as LogicZooRawEdge[];
-	const zoo = buildLogicZooPayload(rawArithmeticEdges, info, ARITHMETIC_ZOO_JSON_PATH);
-	writeFileSync(
-		ZOO_TS_PATH,
-		`// This file is auto-generated by scripts/scan-trees.ts. Do not edit manually.\nimport type { LogicZooPayload } from './types';\n\nexport default ${JSON.stringify(zoo, null, '\t')} satisfies LogicZooPayload;\n`,
-		'utf8'
-	);
-	console.log(
-		`[zoo] ${ZOO_TS_PATH} (nodes=${zoo.nodes.length}, edges=${zoo.edges.length}, arithRaw=${zoo.arithmeticRawEdges.length})`
-	);
-}
-
-async function main(): Promise<void> {
+function main(): void {
 	for (const [name, path] of [
 		['LEAN_PROJECTS_ROOT', SOURCE_ROOT],
 		['FOUNDATION_PRE_855_ROOT', FOUNDATION_PRE_855_DIR],
@@ -349,15 +305,11 @@ async function main(): Promise<void> {
 		'utf8'
 	);
 	console.log(`[write] ${TREE_TS_PATH}`);
-	const info = await syncInfoMetadata(payload);
-	generateZooGraph(info);
-	execFileSync(
-		'./node_modules/.bin/prettier',
-		['--write', TREE_TS_PATH, INFO_TS_PATH, ZOO_TS_PATH],
-		{
-			stdio: 'inherit'
-		}
-	);
+	// Note: The hand-curated info file is NOT rewritten by this scanner.
+	// The zoo graph is generated separately by scripts/catalog-zoo-builder.ts.
+	execFileSync('./node_modules/.bin/prettier', ['--write', TREE_TS_PATH], {
+		stdio: 'inherit'
+	});
 }
 
-await main();
+main();
