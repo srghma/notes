@@ -1769,6 +1769,88 @@ export const catalog: LogicCatalog = {
 			g1Applicable: true
 		},
 		{
+			id: 'cx-p',
+			label: 'P',
+			subtitle: 'Polynomial-time complexity class',
+			kind: 'framework',
+			language: 'description',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/LeastFixedPoint.lean',
+					line: 68,
+					status: 'verified',
+					note: 'FO(LFP) captures P on ordered finite structures (Immerman–Vardi)'
+				}
+			],
+			notes: 'Descriptive complexity class'
+		},
+		{
+			id: 'cx-np',
+			label: 'NP',
+			subtitle: 'Nondeterministic polynomial-time complexity class',
+			kind: 'framework',
+			language: 'description',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/Basic.lean',
+					line: 78,
+					status: 'verified',
+					note: 'ESO captures NP (Fagin)'
+				}
+			],
+			notes: 'Descriptive complexity class'
+		},
+		{
+			id: 'cx-pspace',
+			label: 'PSPACE',
+			subtitle: 'Polynomial-space complexity class',
+			kind: 'framework',
+			language: 'description',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [],
+			notes: 'Descriptive complexity class — FO(PFP) captures PSPACE'
+		},
+		{
+			id: 'cx-nl',
+			label: 'NL',
+			subtitle: 'Nondeterministic log-space complexity class',
+			kind: 'framework',
+			language: 'description',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [],
+			notes: 'Descriptive complexity class — FO(TC) captures NL'
+		},
+		{
+			id: 'cx-l',
+			label: 'L',
+			subtitle: 'Log-space complexity class',
+			kind: 'framework',
+			language: 'description',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [],
+			notes: 'Descriptive complexity class — FO(DTC) captures L'
+		},
+		{
+			id: 'cx-ph',
+			label: 'PH',
+			subtitle: 'Polynomial hierarchy',
+			kind: 'framework',
+			language: 'description',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [],
+			notes: 'Descriptive complexity class — Σ¹ₖ captures level k of PH'
+		},
+		{
 			id: 'bounded-arith-vpv',
 			label: 'VPV',
 			subtitle: 'Cook–Nguyen two-sorted bounded arithmetic (P-time reasoning)',
@@ -3695,6 +3777,56 @@ export const catalog: LogicCatalog = {
 		}
 	],
 	relations: [
+		{
+			id: 'follfp-captures-p',
+			kind: 'captures',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Immerman–Vardi: FO(LFP) = P on ordered finite structures',
+			note: 'FO(LFP) captures P on ordered finite structures.',
+			from: 'fo-lfp',
+			to: 'cx-p'
+		},
+		{
+			id: 'eso-captures-np',
+			kind: 'captures',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Fagin: ESO = NP on finite structures',
+			note: 'Existential second-order logic captures NP.',
+			from: 'eso',
+			to: 'cx-np'
+		},
+		{
+			id: 'fotc-captures-nl',
+			kind: 'captures',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Immerman: FO(TC) = NL on ordered finite structures',
+			note: 'FO with transitive closure captures NL.',
+			from: 'fo-tc',
+			to: 'cx-nl'
+		},
+		{
+			id: 'fodtc-captures-l',
+			kind: 'captures',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Immerman: FO(DTC) = L on ordered finite structures',
+			note: 'FO with deterministic transitive closure captures L.',
+			from: 'fo-dtc',
+			to: 'cx-l'
+		},
+		{
+			id: 'fopfp-captures-pspace',
+			kind: 'captures',
+			evidence: [],
+			status: 'literature-only',
+			reference: 'Immerman: FO(PFP) = PSPACE on ordered finite structures',
+			note: 'FO with partial fixed point captures PSPACE.',
+			from: 'fo-pfp',
+			to: 'cx-pspace'
+		},
 		{
 			id: 'omega1-weaker-isigma0-omega1',
 			kind: 'weaker-than',

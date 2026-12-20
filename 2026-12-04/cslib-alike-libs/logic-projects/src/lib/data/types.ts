@@ -140,7 +140,8 @@ export type ZooEdgeType =
 	| 'provability-logic-of'
 	| 'assertion-language'
 	| 'algebraic-classification'
-	| 'uses-predicates-over';
+	| 'uses-predicates-over'
+	| 'captures';
 
 export type ZooCluster =
 	| 'arithmetic'
@@ -242,7 +243,8 @@ export type RelationKind =
 	| 'provability-logic-of'
 	| 'assertion-language'
 	| 'algebraic-classification'
-	| 'uses-predicates-over';
+	| 'uses-predicates-over'
+	| 'captures';
 
 export type RelationStatus = 'lean-verified' | 'literature-only' | 'unverified' | 'unsupported';
 

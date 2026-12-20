@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T20:16:39.346Z',
+	generatedAt: '2026-12-20T20:23:17.570Z',
 	nodes: [
 		{
 			id: 'arith:𝗕𝚺0',
@@ -703,6 +703,66 @@ export default {
 			repos: ['Foundation', 'cslib-frontier', 'Foundation-pre-855'],
 			sourceNote: '',
 			kind: 'logic'
+		},
+		{
+			id: 'cx-p',
+			label: 'P',
+			subtitle: 'Polynomial-time complexity class',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Descriptive complexity class',
+			kind: 'framework'
+		},
+		{
+			id: 'cx-np',
+			label: 'NP',
+			subtitle: 'Nondeterministic polynomial-time complexity class',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Descriptive complexity class',
+			kind: 'framework'
+		},
+		{
+			id: 'cx-pspace',
+			label: 'PSPACE',
+			subtitle: 'Polynomial-space complexity class',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: [],
+			sourceNote: 'Descriptive complexity class — FO(PFP) captures PSPACE',
+			kind: 'framework'
+		},
+		{
+			id: 'cx-nl',
+			label: 'NL',
+			subtitle: 'Nondeterministic log-space complexity class',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: [],
+			sourceNote: 'Descriptive complexity class — FO(TC) captures NL',
+			kind: 'framework'
+		},
+		{
+			id: 'cx-l',
+			label: 'L',
+			subtitle: 'Log-space complexity class',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: [],
+			sourceNote: 'Descriptive complexity class — FO(DTC) captures L',
+			kind: 'framework'
+		},
+		{
+			id: 'cx-ph',
+			label: 'PH',
+			subtitle: 'Polynomial hierarchy',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: [],
+			sourceNote: 'Descriptive complexity class — Σ¹ₖ captures level k of PH',
+			kind: 'framework'
 		},
 		{
 			id: 'bounded-arith-vpv',
@@ -1757,6 +1817,66 @@ export default {
 		}
 	],
 	edges: [
+		{
+			id: 'follfp-captures-p',
+			from: 'fo-lfp',
+			to: 'cx-p',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'FO(LFP) captures P on ordered finite structures.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Immerman–Vardi: FO(LFP) = P on ordered finite structures'
+		},
+		{
+			id: 'eso-captures-np',
+			from: 'eso',
+			to: 'cx-np',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'Existential second-order logic captures NP.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Fagin: ESO = NP on finite structures'
+		},
+		{
+			id: 'fotc-captures-nl',
+			from: 'fo-tc',
+			to: 'cx-nl',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'FO with transitive closure captures NL.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Immerman: FO(TC) = NL on ordered finite structures'
+		},
+		{
+			id: 'fodtc-captures-l',
+			from: 'fo-dtc',
+			to: 'cx-l',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'FO with deterministic transitive closure captures L.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Immerman: FO(DTC) = L on ordered finite structures'
+		},
+		{
+			id: 'fopfp-captures-pspace',
+			from: 'fo-pfp',
+			to: 'cx-pspace',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'FO with partial fixed point captures PSPACE.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Immerman: FO(PFP) = PSPACE on ordered finite structures'
+		},
 		{
 			id: 'omega1-weaker-isigma0-omega1',
 			from: 'arith:𝝮₁',

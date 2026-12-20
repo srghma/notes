@@ -22,7 +22,7 @@ const schemas = type.scope({
 		"'propositional' | 'linear' | 'first-second-order' | 'modal-provability' | 'temporal-process' | 'many-valued' | 'program-arithmetic'",
 	ImplStatus: "'complete' | 'partial' | 'todo' | 'removed' | 'pedagogical'",
 	ZooEdgeType:
-		"'eq' | 'sub' | 'ssub' | 'translation' | 'glivenko-translation' | 'conservative-extension' | 'axiomatic-extension' | 'interpretation' | 'formulated-in' | 'specialization' | 'fragment-of' | 'proof-calculus-for' | 'p-simulates' | 'separates' | 'provability-logic-of' | 'assertion-language' | 'algebraic-classification' | 'uses-predicates-over'",
+		"'eq' | 'sub' | 'ssub' | 'translation' | 'glivenko-translation' | 'conservative-extension' | 'axiomatic-extension' | 'interpretation' | 'formulated-in' | 'specialization' | 'fragment-of' | 'proof-calculus-for' | 'p-simulates' | 'separates' | 'provability-logic-of' | 'assertion-language' | 'algebraic-classification' | 'uses-predicates-over' | 'captures'",
 	ZooCluster:
 		"'arithmetic' | 'propositional-linear' | 'fol-sol-hol' | 'modal-provability' | 'temporal-manyvalued'",
 	ZooEdgeSource:

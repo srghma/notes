@@ -62,6 +62,8 @@ function mapRelationKindToEdgeType(kind: CatalogRelation['kind']): ZooEdgeType {
 			return 'algebraic-classification';
 		case 'uses-predicates-over':
 			return 'uses-predicates-over';
+		case 'captures':
+			return 'captures';
 		default: {
 			const _exhaustive: never = kind;
 			throw new Error(`Unhandled relation kind: ${String(_exhaustive)}`);
@@ -95,9 +97,9 @@ function reposFromImpls(impls: { repo: RepoId }[]): RepoId[] {
 }
 
 export function buildZooPayloadFromCatalog(cat: LogicCatalog): LogicZooPayload {
-	// Build nodes — only include nodes that have at least one verified/pedagogical impl
+	// Build nodes — include nodes that have implementations OR are framework nodes
 	const nodes: LogicZooNode[] = cat.nodes
-		.filter((n) => n.implementations.length > 0)
+		.filter((n) => n.implementations.length > 0 || n.kind === 'framework')
 		.map((n) => ({
 			id: n.id,
 			label: n.label,
