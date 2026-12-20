@@ -3,7 +3,7 @@ import type { LogicZooPayload } from './types';
 
 export default {
 	schemaVersion: 2,
-	generatedAt: '2026-12-20T15:24:49.366Z',
+	generatedAt: '2026-12-20T15:25:42.588Z',
 	arithmeticZooSource: 'scripts/logic-catalog.ts',
 	omittedArithmeticKeys: [],
 	arithmeticRawEdges: [],
@@ -966,6 +966,78 @@ export default {
 			cluster: 'modal-provability',
 			repos: ['cslib'],
 			sourceNote: 'Split from modal — audit T4.1'
+		},
+		{
+			id: 'bst',
+			label: 'BST',
+			subtitle: 'Basic set theory (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-bst'
+		},
+		{
+			id: 'zermelo',
+			label: 'Z',
+			subtitle: 'Zermelo set theory (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-z-zc'
+		},
+		{
+			id: 'zf',
+			label: 'ZF',
+			subtitle: 'Zermelo–Fraenkel set theory (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-zf-zfc'
+		},
+		{
+			id: 'zfc',
+			label: 'ZFC',
+			subtitle: 'Zermelo–Fraenkel with Choice (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-zf-zfc'
+		},
+		{
+			id: 'zermelo-pre855',
+			label: 'Z (pre-855)',
+			subtitle: 'Zermelo set theory (Foundation-pre-855)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation-pre-855'],
+			sourceNote: 'Added from audit T1.2 — pre855-set-theories'
+		},
+		{
+			id: 'zf-pre855',
+			label: 'ZF (pre-855)',
+			subtitle: 'Zermelo–Fraenkel set theory (Foundation-pre-855)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation-pre-855'],
+			sourceNote: 'Added from audit T1.2 — pre855-set-theories'
+		},
+		{
+			id: 'z2',
+			label: 'Z₂',
+			subtitle: 'Second-order arithmetic (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-z2-aca0. Notation 𝗭₂'
+		},
+		{
+			id: 'aca0',
+			label: 'ACA₀',
+			subtitle: 'Arithmetical comprehension (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-z2-aca0. Notation 𝗔𝗖𝗔₀'
 		}
 	],
 	edges: [

@@ -2789,6 +2789,169 @@ function applyCorrections(base: LogicCatalog): LogicCatalog {
 	];
 	nodes.push(...modalCubeNodes);
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// Missing systems batch (audit T1.2): set theories + second-order arithmetic
+	// ─────────────────────────────────────────────────────────────────────────
+
+	const missingSystemNodes: CatalogNode[] = [
+		// Set theories — Foundation
+		{
+			id: 'bst',
+			label: 'BST',
+			subtitle: 'Basic set theory (Foundation)',
+			kind: 'theory',
+			language: 'set-theory',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/SetTheory/BST/Basic.lean',
+					declaration: 'BasicSetTheory',
+					line: 40,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-bst'
+		},
+		{
+			id: 'zermelo',
+			label: 'Z',
+			subtitle: 'Zermelo set theory (Foundation)',
+			kind: 'theory',
+			language: 'set-theory',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/SetTheory/Z/Basic.lean',
+					declaration: 'Zermelo',
+					line: 26,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-z-zc'
+		},
+		{
+			id: 'zf',
+			label: 'ZF',
+			subtitle: 'Zermelo–Fraenkel set theory (Foundation)',
+			kind: 'theory',
+			language: 'set-theory',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/SetTheory/ZF/Basic.lean',
+					declaration: 'ZermeloFraenkel',
+					line: 18,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-zf-zfc'
+		},
+		{
+			id: 'zfc',
+			label: 'ZFC',
+			subtitle: 'Zermelo–Fraenkel with Choice (Foundation)',
+			kind: 'theory',
+			language: 'set-theory',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/SetTheory/ZF/Basic.lean',
+					declaration: 'ZermeloFraenkelChoice',
+					line: 45,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-zf-zfc'
+		},
+		// Set theories — Foundation-pre-855
+		{
+			id: 'zermelo-pre855',
+			label: 'Z (pre-855)',
+			subtitle: 'Zermelo set theory (Foundation-pre-855)',
+			kind: 'theory',
+			language: 'set-theory',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/FirstOrder/SetTheory/Basic/Axioms.lean',
+					declaration: 'Zermelo',
+					line: 69,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — pre855-set-theories'
+		},
+		{
+			id: 'zf-pre855',
+			label: 'ZF (pre-855)',
+			subtitle: 'Zermelo–Fraenkel set theory (Foundation-pre-855)',
+			kind: 'theory',
+			language: 'set-theory',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/FirstOrder/SetTheory/Basic/Axioms.lean',
+					declaration: 'ZermeloFraenkel',
+					line: 96,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — pre855-set-theories'
+		},
+		// Second-order arithmetic — Foundation
+		{
+			id: 'z2',
+			label: 'Z₂',
+			subtitle: 'Second-order arithmetic (Foundation)',
+			kind: 'theory',
+			language: 'second-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/SecondOrder/Arithmetic/Z2.lean',
+					declaration: 'Arithmetic',
+					line: 20,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-z2-aca0. Notation 𝗭₂'
+		},
+		{
+			id: 'aca0',
+			label: 'ACA₀',
+			subtitle: 'Arithmetical comprehension (Foundation)',
+			kind: 'theory',
+			language: 'second-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'Foundation',
+					file: 'Foundation/SecondOrder/Arithmetic/ACA0.lean',
+					declaration: 'ArithmeticalComprehensionAxiom',
+					line: 17,
+					status: 'verified'
+				}
+			],
+			notes: 'Added from audit T1.2 — foundation-z2-aca0. Notation 𝗔𝗖𝗔₀'
+		}
+	];
+	nodes.push(...missingSystemNodes);
+
 	const relations: CatalogRelation[] = base.relations.map((rel) => {
 		// 1. Quarantine
 		const q = quarantineMap.get(rel.id);
