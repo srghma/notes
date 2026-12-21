@@ -32,7 +32,7 @@ def main : IO Unit := do
   if !valid then
     throw (IO.userError "Database validation failed")
   -- Run catalog validation
-  let validationResult ← CatalogueCreator.validateCatalog dbPath
+  let validationResult ← CatalogueCreator.validateCatalog dbPath dataDirectory
   if validationResult.hasErrors then
     throw (IO.userError "Catalog validation failed with errors")
   IO.println "Pipeline complete"

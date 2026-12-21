@@ -275,12 +275,47 @@ def checkCitationStructure (db : SQLite) : IO (List ValidationIssue) := do
     | _ => pure ()
   return issues
 
--- ═══════════════════════════════════════════════════════════════════════
+/-- Check that logics-rules files match logic IDs bidirectionally. -/
+def checkLogicsRulesFiles (db : SQLite) (inputDirectory : System.FilePath) : IO (List ValidationIssue) := do
+  -- Get all logic labels from the database
+  let dbLabels ← queryRows db "SELECT label FROM logics ORDER BY label"
+  let dbLabelSet := dbLabels.foldl (fun acc row =>
+    match row with
+    | [label] => acc.insert label
+    | _ => acc
+  ) ({} : Std.HashSet String)
+
+  -- Get all .md files in data/logics-rules/
+  let rulesDir := inputDirectory / "logics-rules"
+  let mut fileLabels := {} : Std.HashSet String
+  if ← System.FilePath.isDir rulesDir then
+    let entries ← System.readDir rulesDir
+    for entry in entries do
+      let fname := entry.fileName.toString
+      if fname.endsWith ".md" then
+        -- Convert filename back to logic ID by replacing underscores
+        let idFromName := fname.dropRight 3 |>.replace "_" " "
+        fileLabels := fileLabels.insert idFromName
+
+  let mut issues : List ValidationIssue := []
+
+  -- Check for files without matching logic IDs
+  for label in fileLabels do
+    if !dbLabelSet.contains label then
+      issues := { severity := "error", category := "logics-rules-mismatch", message := s!"File exists for non-existent logic: '{label}'" } :: issues
+
+  -- Check for logic IDs without corresponding files
+  for label in dbLabelSet do
+    if !fileLabels.contains label then
+      issues := { severity := "error", category := "logics-rules-mismatch", message := s!"Missing logics-rules file for logic: '{label}'" } :: issues
+
+  return issues
+
 -- Main validation entry point
 -- ═══════════════════════════════════════════════════════════════════════
 
 /-- Run all validation checks. -/
-def validateCatalog (dbPath : System.FilePath) : IO ValidationResult := do
+def validateCatalog (dbPath : System.FilePath) (inputDirectory : System.FilePath) : IO ValidationResult := do
   let db ← SQLite.open dbPath
   let mut result : ValidationResult := { issues := [] }
   
@@ -299,7 +334,8 @@ def validateCatalog (dbPath : System.FilePath) : IO ValidationResult := do
   let translationDir ← checkTranslationDirection db
   let citationStruct ← checkCitationStructure db
   
-  result := { issues := leanVerifiedNoEvidence ++ literatureNoRef ++ missingImpls ++ cycles ++ nodeKindCompat ++ langMixing ++ strictnessProv ++ evidenceStrength ++ directionConv ++ translationDir ++ citationStruct ++ result.issues }
+  let logicsRulesCheck ← checkLogicsRulesFiles db inputDirectory
+  result := { issues := leanVerifiedNoEvidence ++ literatureNoRef ++ missingImpls ++ cycles ++ nodeKindCompat ++ langMixing ++ strictnessProv ++ evidenceStrength ++ directionConv ++ translationDir ++ citationStruct ++ logicsRulesCheck ++ result.issues }
   
   -- Summary info
   let totalRelations ← queryScalarInt db "SELECT COUNT(*) FROM relations"
