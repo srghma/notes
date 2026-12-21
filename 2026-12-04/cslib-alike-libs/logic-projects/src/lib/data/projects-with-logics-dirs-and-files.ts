@@ -2,7 +2,7 @@
 import type { ScannedProjectsPayload } from './types';
 
 export default {
-	generatedAt: '2026-12-20T22:21:59.001Z',
+	generatedAt: '2026-12-21T08:25:06.344Z',
 	sourceRoot: '/home/srghma/projects/lean-projects-that-can-have-linear-logics',
 	repos: {
 		CSwL: {
@@ -134591,7 +134591,7 @@ export default {
 			branch: 'main',
 			commit: '8279282593a9',
 			totalLeanFiles: 401,
-			logicFileCount: 25,
+			logicFileCount: 32,
 			logicRoots: [
 				{
 					name: 'Logics',
@@ -141090,6 +141090,1288 @@ export default {
 							dirs: []
 						}
 					]
+				},
+				{
+					name: '(root-logic-files)',
+					relPath: 'Cslib',
+					fileCount: 7,
+					files: [
+						{
+							name: 'Basic.lean',
+							relPath: 'Cslib/Languages/CCS/Basic.lean',
+							lineCount: 203,
+							decls: [
+								{
+									line: 37,
+									kind: 'inductive',
+									name: 'Cslib.CCS.Act'
+								},
+								{
+									line: 37,
+									kind: 'inductive',
+									name: 'Act'
+								},
+								{
+									line: 44,
+									kind: 'inductive',
+									name: 'Cslib.CCS.Process'
+								},
+								{
+									line: 44,
+									kind: 'inductive',
+									name: 'Process'
+								},
+								{
+									line: 103,
+									kind: 'inductive',
+									name: 'Act.IsVisible'
+								},
+								{
+									line: 103,
+									kind: 'inductive',
+									name: 'IsVisible'
+								},
+								{
+									line: 109,
+									kind: 'theorem',
+									name: 'Act.isVisible_neq_'
+								},
+								{
+									line: 109,
+									kind: 'theorem',
+									name: 'isVisible_neq_'
+								},
+								{
+									line: 114,
+									kind: 'inductive',
+									name: 'Act.Co'
+								},
+								{
+									line: 114,
+									kind: 'inductive',
+									name: 'Co'
+								},
+								{
+									line: 120,
+									kind: 'theorem',
+									name: 'Act.Co.symm'
+								},
+								{
+									line: 120,
+									kind: 'theorem',
+									name: 'Co.symm'
+								},
+								{
+									line: 124,
+									kind: 'theorem',
+									name: 'Act.co_isVisible'
+								},
+								{
+									line: 124,
+									kind: 'theorem',
+									name: 'co_isVisible'
+								},
+								{
+									line: 128,
+									kind: 'def',
+									name: 'Act.isCo'
+								},
+								{
+									line: 128,
+									kind: 'def',
+									name: 'isCo'
+								},
+								{
+									line: 133,
+									kind: 'theorem',
+									name: 'Act.isCo_iff'
+								},
+								{
+									line: 133,
+									kind: 'theorem',
+									name: 'isCo_iff'
+								},
+								{
+									line: 144,
+									kind: 'inductive',
+									name: 'Context'
+								},
+								{
+									line: 156,
+									kind: 'def',
+									name: 'Context.fill'
+								},
+								{
+									line: 170,
+									kind: 'theorem',
+									name: 'context_fill_def'
+								},
+								{
+									line: 175,
+									kind: 'theorem',
+									name: 'Context.complete'
+								}
+							]
+						},
+						{
+							name: 'Defs.lean',
+							relPath: 'Cslib/Languages/CombinatoryLogic/Defs.lean',
+							lineCount: 132,
+							decls: [
+								{
+									line: 44,
+									kind: 'inductive',
+									name: 'Cslib.SKI'
+								},
+								{
+									line: 44,
+									kind: 'inductive',
+									name: 'SKI'
+								},
+								{
+									line: 61,
+									kind: 'def',
+									name: 'SKI.applyList'
+								},
+								{
+									line: 61,
+									kind: 'def',
+									name: 'applyList'
+								},
+								{
+									line: 63,
+									kind: 'lemma',
+									name: 'SKI.applyList_concat'
+								},
+								{
+									line: 63,
+									kind: 'lemma',
+									name: 'applyList_concat'
+								},
+								{
+									line: 68,
+									kind: 'def',
+									name: 'SKI.size'
+								},
+								{
+									line: 68,
+									kind: 'def',
+									name: 'size'
+								},
+								{
+									line: 78,
+									kind: 'inductive',
+									name: 'SKI.Red'
+								},
+								{
+									line: 78,
+									kind: 'inductive',
+									name: 'Red'
+								},
+								{
+									line: 93,
+									kind: 'lemma',
+									name: 'SKI.Red.ne'
+								},
+								{
+									line: 93,
+									kind: 'lemma',
+									name: 'Red.ne'
+								},
+								{
+									line: 100,
+									kind: 'theorem',
+									name: 'SKI.MRed.S'
+								},
+								{
+									line: 100,
+									kind: 'theorem',
+									name: 'MRed.S'
+								},
+								{
+									line: 101,
+									kind: 'theorem',
+									name: 'SKI.MRed.K'
+								},
+								{
+									line: 101,
+									kind: 'theorem',
+									name: 'MRed.K'
+								},
+								{
+									line: 102,
+									kind: 'theorem',
+									name: 'SKI.MRed.I'
+								},
+								{
+									line: 102,
+									kind: 'theorem',
+									name: 'MRed.I'
+								},
+								{
+									line: 104,
+									kind: 'theorem',
+									name: 'SKI.MRed.head'
+								},
+								{
+									line: 104,
+									kind: 'theorem',
+									name: 'MRed.head'
+								},
+								{
+									line: 107,
+									kind: 'theorem',
+									name: 'SKI.MRed.tail'
+								},
+								{
+									line: 107,
+									kind: 'theorem',
+									name: 'MRed.tail'
+								},
+								{
+									line: 110,
+									kind: 'lemma',
+									name: 'SKI.parallel_mRed'
+								},
+								{
+									line: 110,
+									kind: 'lemma',
+									name: 'parallel_mRed'
+								},
+								{
+									line: 114,
+									kind: 'lemma',
+									name: 'SKI.parallel_red'
+								},
+								{
+									line: 114,
+									kind: 'lemma',
+									name: 'parallel_red'
+								},
+								{
+									line: 117,
+									kind: 'theorem',
+									name: 'SKI.join_mRed_head'
+								},
+								{
+									line: 117,
+									kind: 'theorem',
+									name: 'join_mRed_head'
+								},
+								{
+									line: 123,
+									kind: 'theorem',
+									name: 'SKI.join_mRed_tail'
+								},
+								{
+									line: 123,
+									kind: 'theorem',
+									name: 'join_mRed_tail'
+								}
+							]
+						},
+						{
+							name: 'Basic.lean',
+							relPath: 'Cslib/Languages/LambdaCalculus/LocallyNameless/Untyped/Basic.lean',
+							lineCount: 146,
+							decls: [
+								{
+									line: 35,
+									kind: 'inductive',
+									name: 'LambdaCalculus.LocallyNameless.Untyped.Term'
+								},
+								{
+									line: 35,
+									kind: 'inductive',
+									name: 'Term'
+								},
+								{
+									line: 50,
+									kind: 'def',
+									name: 'Term.openRec'
+								},
+								{
+									line: 50,
+									kind: 'def',
+									name: 'openRec'
+								},
+								{
+									line: 59,
+									kind: 'lemma',
+									name: 'Term.openRec_bvar'
+								},
+								{
+									line: 59,
+									kind: 'lemma',
+									name: 'openRec_bvar'
+								},
+								{
+									line: 61,
+									kind: 'lemma',
+									name: 'Term.openRec_fvar'
+								},
+								{
+									line: 61,
+									kind: 'lemma',
+									name: 'openRec_fvar'
+								},
+								{
+									line: 63,
+									kind: 'lemma',
+									name: 'Term.openRec_app'
+								},
+								{
+									line: 63,
+									kind: 'lemma',
+									name: 'openRec_app'
+								},
+								{
+									line: 65,
+									kind: 'lemma',
+									name: 'Term.openRec_abs'
+								},
+								{
+									line: 65,
+									kind: 'lemma',
+									name: 'openRec_abs'
+								},
+								{
+									line: 69,
+									kind: 'def',
+									name: "Term.open'"
+								},
+								{
+									line: 69,
+									kind: 'def',
+									name: "open'"
+								},
+								{
+									line: 76,
+									kind: 'def',
+									name: 'Term.closeRec'
+								},
+								{
+									line: 76,
+									kind: 'def',
+									name: 'closeRec'
+								},
+								{
+									line: 89,
+									kind: 'def',
+									name: 'Term.close'
+								},
+								{
+									line: 89,
+									kind: 'def',
+									name: 'close'
+								},
+								{
+									line: 96,
+									kind: 'def',
+									name: 'Term.subst'
+								},
+								{
+									line: 96,
+									kind: 'def',
+									name: 'subst'
+								},
+								{
+									line: 104,
+									kind: 'instance',
+									name: 'Term.instHasSubstitutionTerm'
+								},
+								{
+									line: 104,
+									kind: 'instance',
+									name: 'instHasSubstitutionTerm'
+								},
+								{
+									line: 109,
+									kind: 'def',
+									name: 'Term.fv'
+								},
+								{
+									line: 109,
+									kind: 'def',
+									name: 'fv'
+								},
+								{
+									line: 119,
+									kind: 'lemma',
+									name: 'Term.closeRec_bvar'
+								},
+								{
+									line: 119,
+									kind: 'lemma',
+									name: 'closeRec_bvar'
+								},
+								{
+									line: 121,
+									kind: 'lemma',
+									name: 'Term.closeRec_fvar'
+								},
+								{
+									line: 121,
+									kind: 'lemma',
+									name: 'closeRec_fvar'
+								},
+								{
+									line: 123,
+									kind: 'lemma',
+									name: 'Term.closeRec_app'
+								},
+								{
+									line: 123,
+									kind: 'lemma',
+									name: 'closeRec_app'
+								},
+								{
+									line: 125,
+									kind: 'lemma',
+									name: 'Term.closeRec_abs'
+								},
+								{
+									line: 125,
+									kind: 'lemma',
+									name: 'closeRec_abs'
+								},
+								{
+									line: 129,
+									kind: 'lemma',
+									name: 'Term.subst_bvar'
+								},
+								{
+									line: 129,
+									kind: 'lemma',
+									name: 'subst_bvar'
+								},
+								{
+									line: 131,
+									kind: 'lemma',
+									name: 'Term.subst_fvar'
+								},
+								{
+									line: 131,
+									kind: 'lemma',
+									name: 'subst_fvar'
+								},
+								{
+									line: 133,
+									kind: 'lemma',
+									name: 'Term.subst_app'
+								},
+								{
+									line: 133,
+									kind: 'lemma',
+									name: 'subst_app'
+								},
+								{
+									line: 135,
+									kind: 'lemma',
+									name: 'Term.subst_abs'
+								},
+								{
+									line: 135,
+									kind: 'lemma',
+									name: 'subst_abs'
+								},
+								{
+									line: 137,
+									kind: 'lemma',
+									name: 'Term.subst_def'
+								},
+								{
+									line: 137,
+									kind: 'lemma',
+									name: 'subst_def'
+								}
+							]
+						},
+						{
+							name: 'Basic.lean',
+							relPath: 'Cslib/Languages/LambdaCalculus/LocallyNameless/Stlc/Basic.lean',
+							lineCount: 130,
+							decls: [
+								{
+									line: 39,
+									kind: 'inductive',
+									name: 'LambdaCalculus.LocallyNameless.Stlc.Ty'
+								},
+								{
+									line: 39,
+									kind: 'inductive',
+									name: 'Ty'
+								},
+								{
+									line: 51,
+									kind: 'inductive',
+									name: 'LambdaCalculus.LocallyNameless.Stlc.Typing'
+								},
+								{
+									line: 51,
+									kind: 'inductive',
+									name: 'Typing'
+								},
+								{
+									line: 70,
+									kind: 'theorem',
+									name: 'Typing.perm'
+								},
+								{
+									line: 70,
+									kind: 'theorem',
+									name: 'perm'
+								},
+								{
+									line: 76,
+									kind: 'lemma',
+									name: 'Typing.weaken_aux'
+								},
+								{
+									line: 76,
+									kind: 'lemma',
+									name: 'weaken_aux'
+								},
+								{
+									line: 83,
+									kind: 'lemma',
+									name: 'Typing.weaken'
+								},
+								{
+									line: 83,
+									kind: 'lemma',
+									name: 'weaken'
+								},
+								{
+									line: 89,
+									kind: 'lemma',
+									name: 'Typing.lc'
+								},
+								{
+									line: 89,
+									kind: 'lemma',
+									name: 'lc'
+								},
+								{
+									line: 99,
+									kind: 'lemma',
+									name: 'Typing.subst_aux'
+								},
+								{
+									line: 99,
+									kind: 'lemma',
+									name: 'subst_aux'
+								},
+								{
+									line: 116,
+									kind: 'lemma',
+									name: 'Typing.typing_subst_head'
+								},
+								{
+									line: 116,
+									kind: 'lemma',
+									name: 'typing_subst_head'
+								},
+								{
+									line: 121,
+									kind: 'theorem',
+									name: 'Typing.preservation_open'
+								},
+								{
+									line: 121,
+									kind: 'theorem',
+									name: 'preservation_open'
+								}
+							]
+						},
+						{
+							name: 'Basic.lean',
+							relPath: 'Cslib/Languages/StatefulProcesses/Basic.lean',
+							lineCount: 191,
+							decls: [
+								{
+									line: 61,
+									kind: 'inductive',
+									name: 'Cslib.StatefulProcesses.Prefix'
+								},
+								{
+									line: 61,
+									kind: 'inductive',
+									name: 'Prefix'
+								},
+								{
+									line: 72,
+									kind: 'inductive',
+									name: 'Cslib.StatefulProcesses.Process'
+								},
+								{
+									line: 72,
+									kind: 'inductive',
+									name: 'Process'
+								},
+								{
+									line: 152,
+									kind: 'inductive',
+									name: 'Act'
+								},
+								{
+									line: 162,
+									kind: 'def',
+									name: 'Act.isInternal'
+								},
+								{
+									line: 167,
+									kind: 'abbrev',
+									name: 'Prefix.toAct'
+								},
+								{
+									line: 175,
+									kind: 'inductive',
+									name: 'Process.Tr'
+								},
+								{
+									line: 184,
+									kind: 'def',
+									name: 'Process.lts'
+								}
+							]
+						},
+						{
+							name: 'Basic.lean',
+							relPath: 'Cslib/Languages/Mech/Choreography/Basic.lean',
+							lineCount: 139,
+							decls: [
+								{
+									line: 54,
+									kind: 'inductive',
+									name: 'Cslib.Languages.Mech.Prefix'
+								},
+								{
+									line: 54,
+									kind: 'inductive',
+									name: 'Prefix'
+								},
+								{
+									line: 63,
+									kind: 'inductive',
+									name: 'Cslib.Languages.Mech.Choreography'
+								},
+								{
+									line: 63,
+									kind: 'inductive',
+									name: 'Choreography'
+								},
+								{
+									line: 125,
+									kind: 'def',
+									name: 'Cslib.Languages.Mech.Prefix.pn'
+								},
+								{
+									line: 125,
+									kind: 'def',
+									name: 'Prefix.pn'
+								},
+								{
+									line: 130,
+									kind: 'def',
+									name: 'Cslib.Languages.Mech.Choreography.pn'
+								},
+								{
+									line: 130,
+									kind: 'def',
+									name: 'Choreography.pn'
+								}
+							]
+						},
+						{
+							name: 'Basic.lean',
+							relPath: 'Cslib/Foundations/RelationAlgebra/Basic.lean',
+							lineCount: 371,
+							decls: [
+								{
+									line: 38,
+									kind: 'class',
+									name: 'Cslib.RelationAlgebra'
+								},
+								{
+									line: 38,
+									kind: 'class',
+									name: 'RelationAlgebra'
+								},
+								{
+									line: 47,
+									kind: 'class',
+									name: 'Cslib.CompleteRelationAlgebra'
+								},
+								{
+									line: 47,
+									kind: 'class',
+									name: 'CompleteRelationAlgebra'
+								},
+								{
+									line: 50,
+									kind: 'class',
+									name: 'Cslib.CompleteAtomicRelationAlgebra'
+								},
+								{
+									line: 50,
+									kind: 'class',
+									name: 'CompleteAtomicRelationAlgebra'
+								},
+								{
+									line: 57,
+									kind: 'def',
+									name: 'RelationAlgebra.ofTarski'
+								},
+								{
+									line: 57,
+									kind: 'def',
+									name: 'ofTarski'
+								},
+								{
+									line: 90,
+									kind: 'theorem',
+									name: 'RelationAlgebra.star_mono'
+								},
+								{
+									line: 90,
+									kind: 'theorem',
+									name: 'star_mono'
+								},
+								{
+									line: 96,
+									kind: 'def',
+									name: 'RelationAlgebra.starOrderIso'
+								},
+								{
+									line: 96,
+									kind: 'def',
+									name: 'starOrderIso'
+								},
+								{
+									line: 101,
+									kind: 'theorem',
+									name: 'RelationAlgebra.star_bot'
+								},
+								{
+									line: 101,
+									kind: 'theorem',
+									name: 'star_bot'
+								},
+								{
+									line: 104,
+									kind: 'theorem',
+									name: 'RelationAlgebra.star_le_star_iff'
+								},
+								{
+									line: 104,
+									kind: 'theorem',
+									name: 'star_le_star_iff'
+								},
+								{
+									line: 107,
+									kind: 'theorem',
+									name: 'RelationAlgebra.star_lt_star_iff'
+								},
+								{
+									line: 107,
+									kind: 'theorem',
+									name: 'star_lt_star_iff'
+								},
+								{
+									line: 110,
+									kind: 'theorem',
+									name: 'RelationAlgebra.le_star_iff'
+								},
+								{
+									line: 110,
+									kind: 'theorem',
+									name: 'le_star_iff'
+								},
+								{
+									line: 113,
+									kind: 'theorem',
+									name: 'RelationAlgebra.star_inf'
+								},
+								{
+									line: 113,
+									kind: 'theorem',
+									name: 'star_inf'
+								},
+								{
+									line: 116,
+									kind: 'theorem',
+									name: 'RelationAlgebra.star_compl'
+								},
+								{
+									line: 116,
+									kind: 'theorem',
+									name: 'star_compl'
+								},
+								{
+									line: 120,
+									kind: 'theorem',
+									name: 'RelationAlgebra.star_sdiff'
+								},
+								{
+									line: 120,
+									kind: 'theorem',
+									name: 'star_sdiff'
+								},
+								{
+									line: 124,
+									kind: 'theorem',
+									name: 'RelationAlgebra.star_sSup'
+								},
+								{
+									line: 124,
+									kind: 'theorem',
+									name: 'star_sSup'
+								},
+								{
+									line: 127,
+									kind: 'theorem',
+									name: 'RelationAlgebra.mul_sup'
+								},
+								{
+									line: 127,
+									kind: 'theorem',
+									name: 'mul_sup'
+								},
+								{
+									line: 137,
+									kind: 'theorem',
+									name: 'RelationAlgebra.inf_mul_le'
+								},
+								{
+									line: 137,
+									kind: 'theorem',
+									name: 'inf_mul_le'
+								},
+								{
+									line: 141,
+									kind: 'theorem',
+									name: 'RelationAlgebra.mul_inf_le'
+								},
+								{
+									line: 141,
+									kind: 'theorem',
+									name: 'mul_inf_le'
+								},
+								{
+									line: 146,
+									kind: 'theorem',
+									name: 'RelationAlgebra.isAtom_star_iff'
+								},
+								{
+									line: 146,
+									kind: 'theorem',
+									name: 'isAtom_star_iff'
+								},
+								{
+									line: 149,
+									kind: 'theorem',
+									name: 'RelationAlgebra.left_modular'
+								},
+								{
+									line: 149,
+									kind: 'theorem',
+									name: 'left_modular'
+								},
+								{
+									line: 158,
+									kind: 'theorem',
+									name: 'RelationAlgebra.right_modular'
+								},
+								{
+									line: 158,
+									kind: 'theorem',
+									name: 'right_modular'
+								},
+								{
+									line: 162,
+									kind: 'lemma',
+									name: 'RelationAlgebra.le_mul_star_mul'
+								},
+								{
+									line: 162,
+									kind: 'lemma',
+									name: 'le_mul_star_mul'
+								},
+								{
+									line: 167,
+									kind: 'theorem',
+									name: 'RelationAlgebra.mul_le_compl_right'
+								},
+								{
+									line: 167,
+									kind: 'theorem',
+									name: 'mul_le_compl_right'
+								},
+								{
+									line: 172,
+									kind: 'theorem',
+									name: 'RelationAlgebra.mul_le_compl_left'
+								},
+								{
+									line: 172,
+									kind: 'theorem',
+									name: 'mul_le_compl_left'
+								},
+								{
+									line: 176,
+									kind: 'theorem',
+									name: 'RelationAlgebra.mul_le_compl_star_tfae'
+								},
+								{
+									line: 176,
+									kind: 'theorem',
+									name: 'mul_le_compl_star_tfae'
+								},
+								{
+									line: 192,
+									kind: 'lemma',
+									name: 'RelationAlgebra.leftMulResidual_eq'
+								},
+								{
+									line: 192,
+									kind: 'lemma',
+									name: 'leftMulResidual_eq'
+								},
+								{
+									line: 194,
+									kind: 'lemma',
+									name: 'RelationAlgebra.rightMulResidual_eq'
+								},
+								{
+									line: 194,
+									kind: 'lemma',
+									name: 'rightMulResidual_eq'
+								},
+								{
+									line: 197,
+									kind: 'theorem',
+									name: 'RelationAlgebra.star_leftMulResidual'
+								},
+								{
+									line: 197,
+									kind: 'theorem',
+									name: 'star_leftMulResidual'
+								},
+								{
+									line: 201,
+									kind: 'theorem',
+									name: 'RelationAlgebra.star_rightMulResidual'
+								},
+								{
+									line: 201,
+									kind: 'theorem',
+									name: 'star_rightMulResidual'
+								},
+								{
+									line: 205,
+									kind: 'theorem',
+									name: 'RelationAlgebra.inf_star_mul_ne_bot'
+								},
+								{
+									line: 205,
+									kind: 'theorem',
+									name: 'inf_star_mul_ne_bot'
+								},
+								{
+									line: 208,
+									kind: 'theorem',
+									name: 'RelationAlgebra.atom_cycle_left'
+								},
+								{
+									line: 208,
+									kind: 'theorem',
+									name: 'atom_cycle_left'
+								},
+								{
+									line: 213,
+									kind: 'theorem',
+									name: 'RelationAlgebra.atom_cycle_left_iff'
+								},
+								{
+									line: 213,
+									kind: 'theorem',
+									name: 'atom_cycle_left_iff'
+								},
+								{
+									line: 218,
+									kind: 'theorem',
+									name: 'RelationAlgebra.exists_atom_le_mul_right'
+								},
+								{
+									line: 218,
+									kind: 'theorem',
+									name: 'exists_atom_le_mul_right'
+								},
+								{
+									line: 225,
+									kind: 'theorem',
+									name: 'RelationAlgebra.exists_atom_le_mul_left'
+								},
+								{
+									line: 225,
+									kind: 'theorem',
+									name: 'exists_atom_le_mul_left'
+								},
+								{
+									line: 232,
+									kind: 'def',
+									name: 'RelationAlgebra.IsIntegral'
+								},
+								{
+									line: 232,
+									kind: 'def',
+									name: 'IsIntegral'
+								},
+								{
+									line: 234,
+									kind: 'lemma',
+									name: 'RelationAlgebra.IsIntegral.one_ne_bot'
+								},
+								{
+									line: 234,
+									kind: 'lemma',
+									name: 'IsIntegral.one_ne_bot'
+								},
+								{
+									line: 237,
+									kind: 'lemma',
+									name: 'RelationAlgebra.IsIntegral.nontrivial'
+								},
+								{
+									line: 237,
+									kind: 'lemma',
+									name: 'IsIntegral.nontrivial'
+								},
+								{
+									line: 240,
+									kind: 'lemma',
+									name: 'RelationAlgebra.one_eq_bot_iff'
+								},
+								{
+									line: 240,
+									kind: 'lemma',
+									name: 'one_eq_bot_iff'
+								},
+								{
+									line: 246,
+									kind: 'def',
+									name: 'RelationAlgebra.identityAtoms'
+								},
+								{
+									line: 246,
+									kind: 'def',
+									name: 'identityAtoms'
+								},
+								{
+									line: 249,
+									kind: 'def',
+									name: 'RelationAlgebra.symmetricDiversityAtoms'
+								},
+								{
+									line: 249,
+									kind: 'def',
+									name: 'symmetricDiversityAtoms'
+								},
+								{
+									line: 254,
+									kind: 'def',
+									name: 'RelationAlgebra.nonsymmetricDiversityAtoms'
+								},
+								{
+									line: 254,
+									kind: 'def',
+									name: 'nonsymmetricDiversityAtoms'
+								},
+								{
+									line: 257,
+									kind: 'theorem',
+									name: 'RelationAlgebra._root_.IsAtom.le_compl_iff'
+								},
+								{
+									line: 257,
+									kind: 'theorem',
+									name: '_root_.IsAtom.le_compl_iff'
+								},
+								{
+									line: 262,
+									kind: 'theorem',
+									name: 'RelationAlgebra.le_compl_one_of_mem_nonsymmetricDiversityAtoms'
+								},
+								{
+									line: 262,
+									kind: 'theorem',
+									name: 'le_compl_one_of_mem_nonsymmetricDiversityAtoms'
+								},
+								{
+									line: 279,
+									kind: 'theorem',
+									name: 'RelationAlgebra.disjoint_identityAtoms_symmetricDiversityAtoms'
+								},
+								{
+									line: 279,
+									kind: 'theorem',
+									name: 'disjoint_identityAtoms_symmetricDiversityAtoms'
+								},
+								{
+									line: 286,
+									kind: 'theorem',
+									name: 'RelationAlgebra.disjoint_identityAtoms_nonsymmetricDiversityAtoms'
+								},
+								{
+									line: 286,
+									kind: 'theorem',
+									name: 'disjoint_identityAtoms_nonsymmetricDiversityAtoms'
+								},
+								{
+									line: 293,
+									kind: 'theorem',
+									name: 'RelationAlgebra.disjoint_symmetricDiversityAtoms_nonsymmetricDiversityAtoms'
+								},
+								{
+									line: 293,
+									kind: 'theorem',
+									name: 'disjoint_symmetricDiversityAtoms_nonsymmetricDiversityAtoms'
+								},
+								{
+									line: 299,
+									kind: 'theorem',
+									name: 'RelationAlgebra.setOf_isAtom_eq'
+								},
+								{
+									line: 299,
+									kind: 'theorem',
+									name: 'setOf_isAtom_eq'
+								},
+								{
+									line: 303,
+									kind: 'theorem',
+									name: 'RelationAlgebra.identityAtoms_eq_of_isIntegral'
+								},
+								{
+									line: 303,
+									kind: 'theorem',
+									name: 'identityAtoms_eq_of_isIntegral'
+								},
+								{
+									line: 311,
+									kind: 'theorem',
+									name: 'RelationAlgebra.even_ncard_nonsymmetricDiversityAtoms'
+								},
+								{
+									line: 311,
+									kind: 'theorem',
+									name: 'even_ncard_nonsymmetricDiversityAtoms'
+								},
+								{
+									line: 319,
+									kind: 'theorem',
+									name: 'RelationAlgebra.ncard_setOf_isAtom'
+								},
+								{
+									line: 319,
+									kind: 'theorem',
+									name: 'ncard_setOf_isAtom'
+								},
+								{
+									line: 324,
+									kind: 'theorem',
+									name: 'RelationAlgebra.ncard_setOf_isAtom_of_isIntegral'
+								},
+								{
+									line: 324,
+									kind: 'theorem',
+									name: 'ncard_setOf_isAtom_of_isIntegral'
+								},
+								{
+									line: 352,
+									kind: 'theorem',
+									name: 'RelationAlgebra._root_.SetRel.mul_eq_comp'
+								},
+								{
+									line: 352,
+									kind: 'theorem',
+									name: '_root_.SetRel.mul_eq_comp'
+								},
+								{
+									line: 354,
+									kind: 'theorem',
+									name: 'RelationAlgebra._root_.SetRel.one_eq_id'
+								},
+								{
+									line: 354,
+									kind: 'theorem',
+									name: '_root_.SetRel.one_eq_id'
+								},
+								{
+									line: 356,
+									kind: 'theorem',
+									name: 'RelationAlgebra._root_.SetRel.star_eq_inv'
+								},
+								{
+									line: 356,
+									kind: 'theorem',
+									name: '_root_.SetRel.star_eq_inv'
+								},
+								{
+									line: 358,
+									kind: 'theorem',
+									name: 'RelationAlgebra._root_.SetRel.mem_mul'
+								},
+								{
+									line: 358,
+									kind: 'theorem',
+									name: '_root_.SetRel.mem_mul'
+								},
+								{
+									line: 360,
+									kind: 'theorem',
+									name: 'RelationAlgebra._root_.SetRel.mem_one'
+								},
+								{
+									line: 360,
+									kind: 'theorem',
+									name: '_root_.SetRel.mem_one'
+								},
+								{
+									line: 362,
+									kind: 'theorem',
+									name: 'RelationAlgebra._root_.SetRel.mem_star'
+								},
+								{
+									line: 362,
+									kind: 'theorem',
+									name: '_root_.SetRel.mem_star'
+								},
+								{
+									line: 364,
+									kind: 'theorem',
+									name: 'RelationAlgebra._root_.SetRel.mem_leftMulResidual'
+								},
+								{
+									line: 364,
+									kind: 'theorem',
+									name: '_root_.SetRel.mem_leftMulResidual'
+								},
+								{
+									line: 367,
+									kind: 'theorem',
+									name: 'RelationAlgebra._root_.SetRel.mem_rightMulResidual'
+								},
+								{
+									line: 367,
+									kind: 'theorem',
+									name: '_root_.SetRel.mem_rightMulResidual'
+								}
+							]
+						}
+					],
+					dirs: []
 				}
 			]
 		},
@@ -141101,7 +142383,7 @@ export default {
 			branch: 'main',
 			commit: '2ea1689559e8',
 			totalLeanFiles: 22775,
-			logicFileCount: 841,
+			logicFileCount: 848,
 			logicRoots: [
 				{
 					name: 'Logics',
@@ -341693,7 +342975,7 @@ export default {
 				{
 					name: '(root-logic-files)',
 					relPath: 'CslibFrontier',
-					fileCount: 4,
+					fileCount: 11,
 					files: [
 						{
 							name: 'Hoare.lean',
@@ -342235,6 +343517,2070 @@ export default {
 									line: 172,
 									kind: 'theorem',
 									name: 'loop'
+								}
+							]
+						},
+						{
+							name: 'StarFree.lean',
+							relPath: 'CslibFrontier/Computability/Languages/StarFree.lean',
+							lineCount: 323,
+							decls: [
+								{
+									line: 73,
+									kind: 'inductive',
+									name: 'Cslib.Language.StarFreeExpression'
+								},
+								{
+									line: 73,
+									kind: 'inductive',
+									name: 'StarFreeExpression'
+								},
+								{
+									line: 88,
+									kind: 'def',
+									name: "StarFreeExpression.matches'"
+								},
+								{
+									line: 88,
+									kind: 'def',
+									name: "matches'"
+								},
+								{
+									line: 95,
+									kind: 'theorem',
+									name: "StarFreeExpression.matches'_zero"
+								},
+								{
+									line: 95,
+									kind: 'theorem',
+									name: "matches'_zero"
+								},
+								{
+									line: 97,
+									kind: 'theorem',
+									name: "StarFreeExpression.matches'_char"
+								},
+								{
+									line: 97,
+									kind: 'theorem',
+									name: "matches'_char"
+								},
+								{
+									line: 99,
+									kind: 'theorem',
+									name: "StarFreeExpression.matches'_plus"
+								},
+								{
+									line: 99,
+									kind: 'theorem',
+									name: "matches'_plus"
+								},
+								{
+									line: 102,
+									kind: 'theorem',
+									name: "StarFreeExpression.matches'_compl"
+								},
+								{
+									line: 102,
+									kind: 'theorem',
+									name: "matches'_compl"
+								},
+								{
+									line: 105,
+									kind: 'theorem',
+									name: "StarFreeExpression.matches'_comp"
+								},
+								{
+									line: 105,
+									kind: 'theorem',
+									name: "matches'_comp"
+								},
+								{
+									line: 109,
+									kind: 'def',
+									name: 'StarFreeExpression.matchEpsilon'
+								},
+								{
+									line: 109,
+									kind: 'def',
+									name: 'matchEpsilon'
+								},
+								{
+									line: 116,
+									kind: 'theorem',
+									name: 'StarFreeExpression.matchEpsilon_iff'
+								},
+								{
+									line: 116,
+									kind: 'theorem',
+									name: 'matchEpsilon_iff'
+								},
+								{
+									line: 132,
+									kind: 'theorem',
+									name: "StarFreeExpression.isRegular_matches'"
+								},
+								{
+									line: 132,
+									kind: 'theorem',
+									name: "isRegular_matches'"
+								},
+								{
+									line: 140,
+									kind: 'def',
+									name: 'StarFreeExpression.letters'
+								},
+								{
+									line: 140,
+									kind: 'def',
+									name: 'letters'
+								},
+								{
+									line: 147,
+									kind: 'theorem',
+									name: 'StarFreeExpression.letters_finite'
+								},
+								{
+									line: 147,
+									kind: 'theorem',
+									name: 'letters_finite'
+								},
+								{
+									line: 156,
+									kind: 'theorem',
+									name: 'StarFreeExpression.replicate_mem_or_notMem'
+								},
+								{
+									line: 156,
+									kind: 'theorem',
+									name: 'replicate_mem_or_notMem'
+								},
+								{
+									line: 183,
+									kind: 'def',
+									name: 'IsStarFree'
+								},
+								{
+									line: 188,
+									kind: 'theorem',
+									name: 'IsStarFree.zero'
+								},
+								{
+									line: 188,
+									kind: 'theorem',
+									name: 'zero'
+								},
+								{
+									line: 190,
+									kind: 'theorem',
+									name: 'IsStarFree.char'
+								},
+								{
+									line: 190,
+									kind: 'theorem',
+									name: 'char'
+								},
+								{
+									line: 192,
+									kind: 'theorem',
+									name: 'IsStarFree.add'
+								},
+								{
+									line: 192,
+									kind: 'theorem',
+									name: 'add'
+								},
+								{
+									line: 198,
+									kind: 'theorem',
+									name: 'IsStarFree.compl'
+								},
+								{
+									line: 198,
+									kind: 'theorem',
+									name: 'compl'
+								},
+								{
+									line: 202,
+									kind: 'theorem',
+									name: 'IsStarFree.mul'
+								},
+								{
+									line: 202,
+									kind: 'theorem',
+									name: 'mul'
+								},
+								{
+									line: 209,
+									kind: 'theorem',
+									name: 'IsStarFree.top'
+								},
+								{
+									line: 209,
+									kind: 'theorem',
+									name: 'top'
+								},
+								{
+									line: 214,
+									kind: 'theorem',
+									name: 'IsStarFree.inf'
+								},
+								{
+									line: 214,
+									kind: 'theorem',
+									name: 'inf'
+								},
+								{
+									line: 223,
+									kind: 'theorem',
+									name: 'IsStarFree.iSup'
+								},
+								{
+									line: 223,
+									kind: 'theorem',
+									name: 'iSup'
+								},
+								{
+									line: 233,
+									kind: 'theorem',
+									name: 'IsStarFree.iInf'
+								},
+								{
+									line: 233,
+									kind: 'theorem',
+									name: 'iInf'
+								},
+								{
+									line: 239,
+									kind: 'theorem',
+									name: 'IsStarFree.isRegular'
+								},
+								{
+									line: 239,
+									kind: 'theorem',
+									name: 'isRegular'
+								},
+								{
+									line: 244,
+									kind: 'theorem',
+									name: 'IsStarFree.setOf_forall_mem'
+								},
+								{
+									line: 244,
+									kind: 'theorem',
+									name: 'setOf_forall_mem'
+								},
+								{
+									line: 265,
+									kind: 'theorem',
+									name: 'IsStarFree.setOf_length_eq_one'
+								},
+								{
+									line: 265,
+									kind: 'theorem',
+									name: 'setOf_length_eq_one'
+								},
+								{
+									line: 272,
+									kind: 'theorem',
+									name: 'IsStarFree.one'
+								},
+								{
+									line: 272,
+									kind: 'theorem',
+									name: 'one'
+								},
+								{
+									line: 285,
+									kind: 'theorem',
+									name: 'IsStarFree.singleton'
+								},
+								{
+									line: 285,
+									kind: 'theorem',
+									name: 'singleton'
+								},
+								{
+									line: 298,
+									kind: 'theorem',
+									name: 'IsStarFree.of_finite'
+								},
+								{
+									line: 298,
+									kind: 'theorem',
+									name: 'of_finite'
+								},
+								{
+									line: 310,
+									kind: 'theorem',
+									name: 'not_isStarFree_one'
+								},
+								{
+									line: 318,
+									kind: 'theorem',
+									name: 'isStarFree_one_iff'
+								}
+							]
+						},
+						{
+							name: 'Syntax.lean',
+							relPath: 'CslibFrontier/Languages/LambdaCalculus/PureTypeSystem/Syntax.lean',
+							lineCount: 208,
+							decls: [
+								{
+									line: 37,
+									kind: 'inductive',
+									name: 'Cslib.LambdaCalculus.PureTypeSystem.Term'
+								},
+								{
+									line: 37,
+									kind: 'inductive',
+									name: 'Term'
+								},
+								{
+									line: 55,
+									kind: 'def',
+									name: 'Term.liftRen'
+								},
+								{
+									line: 55,
+									kind: 'def',
+									name: 'liftRen'
+								},
+								{
+									line: 60,
+									kind: 'def',
+									name: 'Term.rename'
+								},
+								{
+									line: 60,
+									kind: 'def',
+									name: 'rename'
+								},
+								{
+									line: 68,
+									kind: 'def',
+									name: 'Term.liftSub'
+								},
+								{
+									line: 68,
+									kind: 'def',
+									name: 'liftSub'
+								},
+								{
+									line: 73,
+									kind: 'def',
+									name: 'Term.subst'
+								},
+								{
+									line: 73,
+									kind: 'def',
+									name: 'subst'
+								},
+								{
+									line: 81,
+									kind: 'def',
+									name: 'Term.instantiate'
+								},
+								{
+									line: 81,
+									kind: 'def',
+									name: 'instantiate'
+								},
+								{
+									line: 84,
+									kind: 'theorem',
+									name: 'Term.liftRen_zero'
+								},
+								{
+									line: 84,
+									kind: 'theorem',
+									name: 'liftRen_zero'
+								},
+								{
+									line: 86,
+									kind: 'theorem',
+									name: 'Term.liftRen_succ'
+								},
+								{
+									line: 86,
+									kind: 'theorem',
+									name: 'liftRen_succ'
+								},
+								{
+									line: 89,
+									kind: 'theorem',
+									name: 'Term.liftSub_zero'
+								},
+								{
+									line: 89,
+									kind: 'theorem',
+									name: 'liftSub_zero'
+								},
+								{
+									line: 91,
+									kind: 'theorem',
+									name: 'Term.liftSub_succ'
+								},
+								{
+									line: 91,
+									kind: 'theorem',
+									name: 'liftSub_succ'
+								},
+								{
+									line: 94,
+									kind: 'theorem',
+									name: 'Term.liftRen_id'
+								},
+								{
+									line: 94,
+									kind: 'theorem',
+									name: 'liftRen_id'
+								},
+								{
+									line: 98,
+									kind: 'theorem',
+									name: 'Term.liftRen_comp'
+								},
+								{
+									line: 98,
+									kind: 'theorem',
+									name: 'liftRen_comp'
+								},
+								{
+									line: 102,
+									kind: 'theorem',
+									name: 'Term.rename_id'
+								},
+								{
+									line: 102,
+									kind: 'theorem',
+									name: 'rename_id'
+								},
+								{
+									line: 109,
+									kind: 'theorem',
+									name: 'Term.rename_rename'
+								},
+								{
+									line: 109,
+									kind: 'theorem',
+									name: 'rename_rename'
+								},
+								{
+									line: 117,
+									kind: 'theorem',
+									name: 'Term.liftSub_bvar'
+								},
+								{
+									line: 117,
+									kind: 'theorem',
+									name: 'liftSub_bvar'
+								},
+								{
+									line: 121,
+									kind: 'theorem',
+									name: 'Term.subst_bvar'
+								},
+								{
+									line: 121,
+									kind: 'theorem',
+									name: 'subst_bvar'
+								},
+								{
+									line: 128,
+									kind: 'theorem',
+									name: 'Term.subst_rename'
+								},
+								{
+									line: 128,
+									kind: 'theorem',
+									name: 'subst_rename'
+								},
+								{
+									line: 141,
+									kind: 'theorem',
+									name: 'Term.rename_subst'
+								},
+								{
+									line: 141,
+									kind: 'theorem',
+									name: 'rename_subst'
+								},
+								{
+									line: 157,
+									kind: 'theorem',
+									name: 'Term.subst_liftSub_rename'
+								},
+								{
+									line: 157,
+									kind: 'theorem',
+									name: 'subst_liftSub_rename'
+								},
+								{
+									line: 162,
+									kind: 'theorem',
+									name: 'Term.subst_subst'
+								},
+								{
+									line: 162,
+									kind: 'theorem',
+									name: 'subst_subst'
+								},
+								{
+									line: 178,
+									kind: 'theorem',
+									name: 'Term.subst_eq_rename'
+								},
+								{
+									line: 178,
+									kind: 'theorem',
+									name: 'subst_eq_rename'
+								},
+								{
+									line: 182,
+									kind: 'theorem',
+									name: 'Term.instantiate_rename_succ'
+								},
+								{
+									line: 182,
+									kind: 'theorem',
+									name: 'instantiate_rename_succ'
+								},
+								{
+									line: 187,
+									kind: 'theorem',
+									name: 'Term.rename_instantiate'
+								},
+								{
+									line: 187,
+									kind: 'theorem',
+									name: 'rename_instantiate'
+								},
+								{
+									line: 195,
+									kind: 'theorem',
+									name: 'Term.subst_instantiate'
+								},
+								{
+									line: 195,
+									kind: 'theorem',
+									name: 'subst_instantiate'
+								}
+							]
+						},
+						{
+							name: 'Syntax.lean',
+							relPath: 'CslibFrontier/Languages/Imp/Syntax.lean',
+							lineCount: 396,
+							decls: [
+								{
+									line: 43,
+									kind: 'inductive',
+									name: 'Cslib.Languages.Imp.AExp'
+								},
+								{
+									line: 43,
+									kind: 'inductive',
+									name: 'AExp'
+								},
+								{
+									line: 62,
+									kind: 'inductive',
+									name: 'Cslib.Languages.Imp.BExp'
+								},
+								{
+									line: 62,
+									kind: 'inductive',
+									name: 'BExp'
+								},
+								{
+									line: 79,
+									kind: 'inductive',
+									name: 'Cslib.Languages.Imp.Stmt'
+								},
+								{
+									line: 79,
+									kind: 'inductive',
+									name: 'Stmt'
+								},
+								{
+									line: 92,
+									kind: 'def',
+									name: 'Cslib.Languages.Imp.Stmt.noop'
+								},
+								{
+									line: 92,
+									kind: 'def',
+									name: 'Stmt.noop'
+								},
+								{
+									line: 99,
+									kind: 'def',
+									name: 'Cslib.Languages.Imp.encodeAExp'
+								},
+								{
+									line: 99,
+									kind: 'def',
+									name: 'encodeAExp'
+								},
+								{
+									line: 110,
+									kind: 'def',
+									name: 'Cslib.Languages.Imp.decodeAExp'
+								},
+								{
+									line: 110,
+									kind: 'def',
+									name: 'decodeAExp'
+								},
+								{
+									line: 126,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.decodeAExp_encodeAExp'
+								},
+								{
+									line: 126,
+									kind: 'theorem',
+									name: 'decodeAExp_encodeAExp'
+								},
+								{
+									line: 146,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.encodeAExp_decodeAExp'
+								},
+								{
+									line: 146,
+									kind: 'theorem',
+									name: 'encodeAExp_decodeAExp'
+								},
+								{
+									line: 166,
+									kind: 'instance',
+									name: 'Cslib.Languages.Imp.instDenumerableAExp'
+								},
+								{
+									line: 166,
+									kind: 'instance',
+									name: 'instDenumerableAExp'
+								},
+								{
+									line: 175,
+									kind: 'def',
+									name: 'Cslib.Languages.Imp.encodeBExp'
+								},
+								{
+									line: 175,
+									kind: 'def',
+									name: 'encodeBExp'
+								},
+								{
+									line: 185,
+									kind: 'def',
+									name: 'Cslib.Languages.Imp.decodeBExp'
+								},
+								{
+									line: 185,
+									kind: 'def',
+									name: 'decodeBExp'
+								},
+								{
+									line: 200,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.decodeBExp_encodeBExp'
+								},
+								{
+									line: 200,
+									kind: 'theorem',
+									name: 'decodeBExp_encodeBExp'
+								},
+								{
+									line: 217,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.encodeBExp_decodeBExp'
+								},
+								{
+									line: 217,
+									kind: 'theorem',
+									name: 'encodeBExp_decodeBExp'
+								},
+								{
+									line: 239,
+									kind: 'instance',
+									name: 'Cslib.Languages.Imp.instDenumerableBExp'
+								},
+								{
+									line: 239,
+									kind: 'instance',
+									name: 'instDenumerableBExp'
+								},
+								{
+									line: 248,
+									kind: 'def',
+									name: 'Cslib.Languages.Imp.encodeStmt'
+								},
+								{
+									line: 248,
+									kind: 'def',
+									name: 'encodeStmt'
+								},
+								{
+									line: 256,
+									kind: 'def',
+									name: 'Cslib.Languages.Imp.decodeStmt'
+								},
+								{
+									line: 256,
+									kind: 'def',
+									name: 'decodeStmt'
+								},
+								{
+									line: 275,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.decodeStmt_encodeStmt'
+								},
+								{
+									line: 275,
+									kind: 'theorem',
+									name: 'decodeStmt_encodeStmt'
+								},
+								{
+									line: 293,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.encodeStmt_decodeStmt'
+								},
+								{
+									line: 293,
+									kind: 'theorem',
+									name: 'encodeStmt_decodeStmt'
+								},
+								{
+									line: 312,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.lt_encode_stmt_seq_left'
+								},
+								{
+									line: 312,
+									kind: 'theorem',
+									name: 'lt_encode_stmt_seq_left'
+								},
+								{
+									line: 317,
+									kind: 'instance',
+									name: 'Cslib.Languages.Imp.instDenumerableStmt'
+								},
+								{
+									line: 317,
+									kind: 'instance',
+									name: 'instDenumerableStmt'
+								},
+								{
+									line: 324,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec₂_of_encode'
+								},
+								{
+									line: 324,
+									kind: 'theorem',
+									name: 'primrec₂_of_encode'
+								},
+								{
+									line: 338,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_aexp_var'
+								},
+								{
+									line: 338,
+									kind: 'theorem',
+									name: 'primrec_aexp_var'
+								},
+								{
+									line: 345,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_aexp_add'
+								},
+								{
+									line: 345,
+									kind: 'theorem',
+									name: 'primrec_aexp_add'
+								},
+								{
+									line: 349,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_aexp_sub'
+								},
+								{
+									line: 349,
+									kind: 'theorem',
+									name: 'primrec_aexp_sub'
+								},
+								{
+									line: 353,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_aexp_mul'
+								},
+								{
+									line: 353,
+									kind: 'theorem',
+									name: 'primrec_aexp_mul'
+								},
+								{
+									line: 357,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_aexp_div'
+								},
+								{
+									line: 357,
+									kind: 'theorem',
+									name: 'primrec_aexp_div'
+								},
+								{
+									line: 361,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_bexp_not'
+								},
+								{
+									line: 361,
+									kind: 'theorem',
+									name: 'primrec_bexp_not'
+								},
+								{
+									line: 368,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_bexp_and'
+								},
+								{
+									line: 368,
+									kind: 'theorem',
+									name: 'primrec_bexp_and'
+								},
+								{
+									line: 372,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_bexp_lt'
+								},
+								{
+									line: 372,
+									kind: 'theorem',
+									name: 'primrec_bexp_lt'
+								},
+								{
+									line: 376,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_bexp_eq'
+								},
+								{
+									line: 376,
+									kind: 'theorem',
+									name: 'primrec_bexp_eq'
+								},
+								{
+									line: 380,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_stmt_assign'
+								},
+								{
+									line: 380,
+									kind: 'theorem',
+									name: 'primrec_stmt_assign'
+								},
+								{
+									line: 384,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_stmt_seq'
+								},
+								{
+									line: 384,
+									kind: 'theorem',
+									name: 'primrec_stmt_seq'
+								},
+								{
+									line: 388,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_stmt_ifThen'
+								},
+								{
+									line: 388,
+									kind: 'theorem',
+									name: 'primrec_stmt_ifThen'
+								},
+								{
+									line: 392,
+									kind: 'theorem',
+									name: 'Cslib.Languages.Imp.primrec_stmt_whileDo'
+								},
+								{
+									line: 392,
+									kind: 'theorem',
+									name: 'primrec_stmt_whileDo'
+								}
+							]
+						},
+						{
+							name: 'Expr.lean',
+							relPath: 'CslibFrontier/Languages/SQL/Expr.lean',
+							lineCount: 311,
+							decls: [
+								{
+									line: 69,
+									kind: 'inductive',
+									name: 'Cslib.SQL.Expr'
+								},
+								{
+									line: 69,
+									kind: 'inductive',
+									name: 'Expr'
+								},
+								{
+									line: 92,
+									kind: 'def',
+									name: 'Expr.eval'
+								},
+								{
+									line: 92,
+									kind: 'def',
+									name: 'eval'
+								},
+								{
+									line: 104,
+									kind: 'def',
+									name: 'Expr.evalTruth'
+								},
+								{
+									line: 104,
+									kind: 'def',
+									name: 'evalTruth'
+								},
+								{
+									line: 110,
+									kind: 'theorem',
+									name: 'Expr.eval_lit'
+								},
+								{
+									line: 110,
+									kind: 'theorem',
+									name: 'eval_lit'
+								},
+								{
+									line: 112,
+									kind: 'theorem',
+									name: 'Expr.eval_null'
+								},
+								{
+									line: 112,
+									kind: 'theorem',
+									name: 'eval_null'
+								},
+								{
+									line: 114,
+									kind: 'theorem',
+									name: 'Expr.eval_col'
+								},
+								{
+									line: 114,
+									kind: 'theorem',
+									name: 'eval_col'
+								},
+								{
+									line: 116,
+									kind: 'theorem',
+									name: 'Expr.eval_unary'
+								},
+								{
+									line: 116,
+									kind: 'theorem',
+									name: 'eval_unary'
+								},
+								{
+									line: 119,
+									kind: 'theorem',
+									name: 'Expr.eval_binary'
+								},
+								{
+									line: 119,
+									kind: 'theorem',
+									name: 'eval_binary'
+								},
+								{
+									line: 122,
+									kind: 'theorem',
+									name: 'Expr.eval_inList'
+								},
+								{
+									line: 122,
+									kind: 'theorem',
+									name: 'eval_inList'
+								},
+								{
+									line: 125,
+									kind: 'theorem',
+									name: 'Expr.eval_caseWhen'
+								},
+								{
+									line: 125,
+									kind: 'theorem',
+									name: 'eval_caseWhen'
+								},
+								{
+									line: 130,
+									kind: 'theorem',
+									name: 'Expr.eval_caseWhen_of_true'
+								},
+								{
+									line: 130,
+									kind: 'theorem',
+									name: 'eval_caseWhen_of_true'
+								},
+								{
+									line: 138,
+									kind: 'theorem',
+									name: 'Expr.eval_caseWhen_of_ne_true'
+								},
+								{
+									line: 138,
+									kind: 'theorem',
+									name: 'eval_caseWhen_of_ne_true'
+								},
+								{
+									line: 150,
+									kind: 'def',
+									name: 'asLiteral'
+								},
+								{
+									line: 156,
+									kind: 'def',
+									name: 'ofDatum'
+								},
+								{
+									line: 161,
+									kind: 'theorem',
+									name: 'eval_of_asLiteral_eq_some'
+								},
+								{
+									line: 165,
+									kind: 'theorem',
+									name: 'eval_ofDatum'
+								},
+								{
+									line: 169,
+									kind: 'theorem',
+									name: 'asLiteral_ofDatum'
+								},
+								{
+									line: 176,
+									kind: 'def',
+									name: 'rename'
+								},
+								{
+									line: 186,
+									kind: 'def',
+									name: 'subst'
+								},
+								{
+									line: 196,
+									kind: 'theorem',
+									name: 'rename_eq_subst'
+								},
+								{
+									line: 199,
+									kind: 'theorem',
+									name: 'rename_id'
+								},
+								{
+									line: 202,
+									kind: 'theorem',
+									name: 'rename_rename'
+								},
+								{
+									line: 206,
+									kind: 'theorem',
+									name: 'subst_col'
+								},
+								{
+									line: 209,
+									kind: 'theorem',
+									name: 'subst_subst'
+								},
+								{
+									line: 214,
+									kind: 'theorem',
+									name: 'eval_rename'
+								},
+								{
+									line: 220,
+									kind: 'theorem',
+									name: 'eval_subst'
+								},
+								{
+									line: 225,
+									kind: 'theorem',
+									name: 'eval_rename_castAdd'
+								},
+								{
+									line: 230,
+									kind: 'theorem',
+									name: 'eval_rename_natAdd'
+								},
+								{
+									line: 236,
+									kind: 'theorem',
+									name: 'toOption_eval_subst_congr'
+								},
+								{
+									line: 246,
+									kind: 'def',
+									name: 'lower'
+								},
+								{
+									line: 256,
+									kind: 'theorem',
+									name: 'rename_of_lower_eq_some'
+								},
+								{
+									line: 283,
+									kind: 'def',
+									name: 'lowerLeft'
+								},
+								{
+									line: 289,
+									kind: 'def',
+									name: 'lowerRight'
+								},
+								{
+									line: 292,
+									kind: 'theorem',
+									name: 'rename_castAdd_of_lowerLeft_eq_some'
+								},
+								{
+									line: 299,
+									kind: 'theorem',
+									name: 'rename_natAdd_of_lowerRight_eq_some'
+								}
+							]
+						},
+						{
+							name: 'PartialCombinatoryAlgebra.lean',
+							relPath: 'CslibFrontier/Languages/CombinatoryLogic/PartialCombinatoryAlgebra.lean',
+							lineCount: 251,
+							decls: [
+								{
+									line: 81,
+									kind: 'def',
+									name: 'PartialCombinatoryAlgebra.ap'
+								},
+								{
+									line: 81,
+									kind: 'def',
+									name: 'ap'
+								},
+								{
+									line: 85,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.ap_some_some'
+								},
+								{
+									line: 85,
+									kind: 'theorem',
+									name: 'ap_some_some'
+								},
+								{
+									line: 90,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.app_get_eq_ap'
+								},
+								{
+									line: 90,
+									kind: 'theorem',
+									name: 'app_get_eq_ap'
+								},
+								{
+									line: 100,
+									kind: 'structure',
+									name: 'PartialCombinatoryAlgebra'
+								},
+								{
+									line: 120,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.dom_app_k'
+								},
+								{
+									line: 120,
+									kind: 'theorem',
+									name: 'dom_app_k'
+								},
+								{
+									line: 126,
+									kind: 'def',
+									name: 'PartialCombinatoryAlgebra.i'
+								},
+								{
+									line: 126,
+									kind: 'def',
+									name: 'i'
+								},
+								{
+									line: 131,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.app_i'
+								},
+								{
+									line: 131,
+									kind: 'theorem',
+									name: 'app_i'
+								},
+								{
+									line: 136,
+									kind: 'inductive',
+									name: 'PartialCombinatoryAlgebra.Term'
+								},
+								{
+									line: 136,
+									kind: 'inductive',
+									name: 'Term'
+								},
+								{
+									line: 145,
+									kind: 'def',
+									name: 'PartialCombinatoryAlgebra.eval'
+								},
+								{
+									line: 145,
+									kind: 'def',
+									name: 'eval'
+								},
+								{
+									line: 152,
+									kind: 'def',
+									name: 'PartialCombinatoryAlgebra.abs'
+								},
+								{
+									line: 152,
+									kind: 'def',
+									name: 'abs'
+								},
+								{
+									line: 159,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.eval_abs'
+								},
+								{
+									line: 159,
+									kind: 'theorem',
+									name: 'eval_abs'
+								},
+								{
+									line: 184,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.dom_eval_abs'
+								},
+								{
+									line: 184,
+									kind: 'theorem',
+									name: 'dom_eval_abs'
+								},
+								{
+									line: 191,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.ap_eval_abs'
+								},
+								{
+									line: 191,
+									kind: 'theorem',
+									name: 'ap_eval_abs'
+								},
+								{
+									line: 205,
+									kind: 'def',
+									name: 'PartialCombinatoryAlgebra.subApp'
+								},
+								{
+									line: 205,
+									kind: 'def',
+									name: 'subApp'
+								},
+								{
+									line: 208,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.map_val_subApp'
+								},
+								{
+									line: 208,
+									kind: 'theorem',
+									name: 'map_val_subApp'
+								},
+								{
+									line: 212,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.map_val_injective'
+								},
+								{
+									line: 212,
+									kind: 'theorem',
+									name: 'map_val_injective'
+								},
+								{
+									line: 218,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.map_val_ap'
+								},
+								{
+									line: 218,
+									kind: 'theorem',
+									name: 'map_val_ap'
+								},
+								{
+									line: 225,
+									kind: 'def',
+									name: 'PartialCombinatoryAlgebra.sub'
+								},
+								{
+									line: 225,
+									kind: 'def',
+									name: 'sub'
+								},
+								{
+									line: 242,
+									kind: 'theorem',
+									name: 'PartialCombinatoryAlgebra.map_val_sub_app'
+								},
+								{
+									line: 242,
+									kind: 'theorem',
+									name: 'map_val_sub_app'
+								}
+							]
+						},
+						{
+							name: 'OracleComp.lean',
+							relPath: 'CslibFrontier/Languages/Probabilistic/OracleComp.lean',
+							lineCount: 259,
+							decls: [
+								{
+									line: 72,
+									kind: 'abbrev',
+									name: 'Cslib.OracleSpec'
+								},
+								{
+									line: 72,
+									kind: 'abbrev',
+									name: 'OracleSpec'
+								},
+								{
+									line: 77,
+									kind: 'abbrev',
+									name: 'Cslib.OracleComp'
+								},
+								{
+									line: 77,
+									kind: 'abbrev',
+									name: 'OracleComp'
+								},
+								{
+									line: 85,
+									kind: 'def',
+									name: 'OracleComp.query'
+								},
+								{
+									line: 85,
+									kind: 'def',
+									name: 'query'
+								},
+								{
+									line: 89,
+									kind: 'theorem',
+									name: 'OracleComp.induction'
+								},
+								{
+									line: 89,
+									kind: 'theorem',
+									name: 'induction'
+								},
+								{
+									line: 108,
+									kind: 'def',
+									name: 'OracleComp.interpret'
+								},
+								{
+									line: 108,
+									kind: 'def',
+									name: 'interpret'
+								},
+								{
+									line: 111,
+									kind: 'theorem',
+									name: 'OracleComp.interpret_pure'
+								},
+								{
+									line: 111,
+									kind: 'theorem',
+									name: 'interpret_pure'
+								},
+								{
+									line: 116,
+									kind: 'theorem',
+									name: 'OracleComp.interpret_bind'
+								},
+								{
+									line: 116,
+									kind: 'theorem',
+									name: 'interpret_bind'
+								},
+								{
+									line: 122,
+									kind: 'theorem',
+									name: 'OracleComp.interpret_query'
+								},
+								{
+									line: 122,
+									kind: 'theorem',
+									name: 'interpret_query'
+								},
+								{
+									line: 126,
+									kind: 'theorem',
+									name: 'OracleComp.interpret_map'
+								},
+								{
+									line: 126,
+									kind: 'theorem',
+									name: 'interpret_map'
+								},
+								{
+									line: 132,
+									kind: 'theorem',
+									name: 'OracleComp.interpret_query_eq_self'
+								},
+								{
+									line: 132,
+									kind: 'theorem',
+									name: 'interpret_query_eq_self'
+								},
+								{
+									line: 139,
+									kind: 'theorem',
+									name: 'OracleComp.interpret_interpret'
+								},
+								{
+									line: 139,
+									kind: 'theorem',
+									name: 'interpret_interpret'
+								},
+								{
+									line: 148,
+									kind: 'theorem',
+									name: 'OracleComp.run_interpret_readOnly'
+								},
+								{
+									line: 148,
+									kind: 'theorem',
+									name: 'run_interpret_readOnly'
+								},
+								{
+									line: 162,
+									kind: 'theorem',
+									name: 'OracleComp.run_interpret_stateless'
+								},
+								{
+									line: 162,
+									kind: 'theorem',
+									name: 'run_interpret_stateless'
+								},
+								{
+									line: 178,
+									kind: 'def',
+									name: 'substitute'
+								},
+								{
+									line: 185,
+									kind: 'theorem',
+									name: 'substitute_pure'
+								},
+								{
+									line: 190,
+									kind: 'theorem',
+									name: 'substitute_bind'
+								},
+								{
+									line: 203,
+									kind: 'theorem',
+									name: 'substitute_query'
+								},
+								{
+									line: 210,
+									kind: 'theorem',
+									name: 'substitute_map'
+								},
+								{
+									line: 220,
+									kind: 'theorem',
+									name: 'substitute_query_eq_self'
+								},
+								{
+									line: 231,
+									kind: 'theorem',
+									name: 'substitute_substitute'
+								},
+								{
+									line: 249,
+									kind: 'theorem',
+									name: 'substitute_eq_interpret'
+								}
+							]
+						},
+						{
+							name: 'CriticalPair.lean',
+							relPath: 'CslibFrontier/Foundations/TermRewriting/CriticalPair.lean',
+							lineCount: 909,
+							decls: [
+								{
+									line: 77,
+									kind: 'structure',
+									name: 'Cslib.TermRewriting.Rule'
+								},
+								{
+									line: 77,
+									kind: 'structure',
+									name: 'Rule'
+								},
+								{
+									line: 91,
+									kind: 'def',
+									name: 'Cslib.TermRewriting.Step'
+								},
+								{
+									line: 91,
+									kind: 'def',
+									name: 'Step'
+								},
+								{
+									line: 96,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.step_root'
+								},
+								{
+									line: 96,
+									kind: 'theorem',
+									name: 'step_root'
+								},
+								{
+									line: 101,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.Step.replaceAt'
+								},
+								{
+									line: 101,
+									kind: 'theorem',
+									name: 'Step.replaceAt'
+								},
+								{
+									line: 112,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.Step.context'
+								},
+								{
+									line: 112,
+									kind: 'theorem',
+									name: 'Step.context'
+								},
+								{
+									line: 117,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.step_iff_exists_context'
+								},
+								{
+									line: 117,
+									kind: 'theorem',
+									name: 'step_iff_exists_context'
+								},
+								{
+									line: 130,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.reflTransGen_step_context'
+								},
+								{
+									line: 130,
+									kind: 'theorem',
+									name: 'reflTransGen_step_context'
+								},
+								{
+									line: 135,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.join_reflTransGen_step_context'
+								},
+								{
+									line: 135,
+									kind: 'theorem',
+									name: 'join_reflTransGen_step_context'
+								},
+								{
+									line: 142,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.Step.subst'
+								},
+								{
+									line: 142,
+									kind: 'theorem',
+									name: 'Step.subst'
+								},
+								{
+									line: 152,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.reflTransGen_step_subst'
+								},
+								{
+									line: 152,
+									kind: 'theorem',
+									name: 'reflTransGen_step_subst'
+								},
+								{
+									line: 157,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.join_reflTransGen_step_subst'
+								},
+								{
+									line: 157,
+									kind: 'theorem',
+									name: 'join_reflTransGen_step_subst'
+								},
+								{
+									line: 164,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.Step.relabel'
+								},
+								{
+									line: 164,
+									kind: 'theorem',
+									name: 'Step.relabel'
+								},
+								{
+									line: 169,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.join_reflTransGen_step_relabel'
+								},
+								{
+									line: 169,
+									kind: 'theorem',
+									name: 'join_reflTransGen_step_relabel'
+								},
+								{
+									line: 175,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.eqvGen_step_context'
+								},
+								{
+									line: 175,
+									kind: 'theorem',
+									name: 'eqvGen_step_context'
+								},
+								{
+									line: 195,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.reflTransGen_step_func'
+								},
+								{
+									line: 195,
+									kind: 'theorem',
+									name: 'reflTransGen_step_func'
+								},
+								{
+									line: 238,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.reflTransGen_step_subst_of_forall'
+								},
+								{
+									line: 238,
+									kind: 'theorem',
+									name: 'reflTransGen_step_subst_of_forall'
+								},
+								{
+									line: 245,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.reflTransGen_step_replaceAt'
+								},
+								{
+									line: 245,
+									kind: 'theorem',
+									name: 'reflTransGen_step_replaceAt'
+								},
+								{
+									line: 279,
+									kind: 'def',
+									name: 'Cslib.TermRewriting.IsCriticalPair'
+								},
+								{
+									line: 279,
+									kind: 'def',
+									name: 'IsCriticalPair'
+								},
+								{
+									line: 292,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.IsCriticalPair.exists_peak'
+								},
+								{
+									line: 292,
+									kind: 'theorem',
+									name: 'IsCriticalPair.exists_peak'
+								},
+								{
+									line: 304,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.join_nested_peak'
+								},
+								{
+									line: 304,
+									kind: 'theorem',
+									name: 'join_nested_peak'
+								},
+								{
+									line: 360,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.locallyConfluent_of_criticalPairs_joinable'
+								},
+								{
+									line: 360,
+									kind: 'theorem',
+									name: 'locallyConfluent_of_criticalPairs_joinable'
+								},
+								{
+									line: 377,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.locallyConfluent_sum_iff_criticalPairs_joinable'
+								},
+								{
+									line: 377,
+									kind: 'theorem',
+									name: 'locallyConfluent_sum_iff_criticalPairs_joinable'
+								},
+								{
+									line: 385,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.exists_relabel_leftInv_on_finset'
+								},
+								{
+									line: 385,
+									kind: 'theorem',
+									name: 'exists_relabel_leftInv_on_finset'
+								},
+								{
+									line: 407,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.locallyConfluent_iff_criticalPairs_joinable'
+								},
+								{
+									line: 407,
+									kind: 'theorem',
+									name: 'locallyConfluent_iff_criticalPairs_joinable'
+								},
+								{
+									line: 430,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.termVars_rhs_subset_of_terminating'
+								},
+								{
+									line: 430,
+									kind: 'theorem',
+									name: 'termVars_rhs_subset_of_terminating'
+								},
+								{
+									line: 462,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.confluent_of_terminating_of_criticalPairs_joinable'
+								},
+								{
+									line: 462,
+									kind: 'theorem',
+									name: 'confluent_of_terminating_of_criticalPairs_joinable'
+								},
+								{
+									line: 475,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.confluent_iff_criticalPairs_joinable'
+								},
+								{
+									line: 475,
+									kind: 'theorem',
+									name: 'confluent_iff_criticalPairs_joinable'
+								},
+								{
+									line: 489,
+									kind: 'def',
+									name: 'Cslib.TermRewriting.criticalPairsOfList'
+								},
+								{
+									line: 489,
+									kind: 'def',
+									name: 'criticalPairsOfList'
+								},
+								{
+									line: 509,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.isCriticalPair_of_mem_criticalPairsOfList'
+								},
+								{
+									line: 509,
+									kind: 'theorem',
+									name: 'isCriticalPair_of_mem_criticalPairsOfList'
+								},
+								{
+									line: 530,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.criticalPairs_joinable_of_criticalPairsOfList'
+								},
+								{
+									line: 530,
+									kind: 'theorem',
+									name: 'criticalPairs_joinable_of_criticalPairsOfList'
+								},
+								{
+									line: 554,
+									kind: 'abbrev',
+									name: 'Cslib.TermRewriting.assocLang'
+								},
+								{
+									line: 554,
+									kind: 'abbrev',
+									name: 'assocLang'
+								},
+								{
+									line: 560,
+									kind: 'def',
+									name: 'Cslib.TermRewriting.assocLangDecEq'
+								},
+								{
+									line: 560,
+									kind: 'def',
+									name: 'assocLangDecEq'
+								},
+								{
+									line: 564,
+									kind: 'def',
+									name: 'Cslib.TermRewriting.mulTerm'
+								},
+								{
+									line: 564,
+									kind: 'def',
+									name: 'mulTerm'
+								},
+								{
+									line: 567,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.subst_mulTerm'
+								},
+								{
+									line: 567,
+									kind: 'theorem',
+									name: 'subst_mulTerm'
+								},
+								{
+									line: 576,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.relabel_mulTerm'
+								},
+								{
+									line: 576,
+									kind: 'theorem',
+									name: 'relabel_mulTerm'
+								},
+								{
+									line: 580,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.varFinset_mulTerm'
+								},
+								{
+									line: 580,
+									kind: 'theorem',
+									name: 'varFinset_mulTerm'
+								},
+								{
+									line: 594,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.unifyList_mulTerm'
+								},
+								{
+									line: 594,
+									kind: 'theorem',
+									name: 'unifyList_mulTerm'
+								},
+								{
+									line: 603,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.unifyList_var_mulTerm'
+								},
+								{
+									line: 603,
+									kind: 'theorem',
+									name: 'unifyList_var_mulTerm'
+								},
+								{
+									line: 617,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.atPos'
+								},
+								{
+									line: 617,
+									kind: 'theorem',
+									name: 'atPos'
+								},
+								{
+									line: 620,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.replaceAt'
+								},
+								{
+									line: 620,
+									kind: 'theorem',
+									name: 'replaceAt'
+								},
+								{
+									line: 630,
+									kind: 'def',
+									name: 'Cslib.TermRewriting.assocRule'
+								},
+								{
+									line: 630,
+									kind: 'def',
+									name: 'assocRule'
+								},
+								{
+									line: 634,
+									kind: 'def',
+									name: 'Cslib.TermRewriting.assocWeight'
+								},
+								{
+									line: 634,
+									kind: 'def',
+									name: 'assocWeight'
+								},
+								{
+									line: 641,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.assocWeight_pos'
+								},
+								{
+									line: 641,
+									kind: 'theorem',
+									name: 'assocWeight_pos'
+								},
+								{
+									line: 652,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.assocWeight_fill_lt'
+								},
+								{
+									line: 652,
+									kind: 'theorem',
+									name: 'assocWeight_fill_lt'
+								},
+								{
+									line: 681,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.assoc_terminating'
+								},
+								{
+									line: 681,
+									kind: 'theorem',
+									name: 'assoc_terminating'
+								},
+								{
+									line: 692,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.assoc_step_mul'
+								},
+								{
+									line: 692,
+									kind: 'theorem',
+									name: 'assoc_step_mul'
+								},
+								{
+									line: 701,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.assoc_pentagon_join'
+								},
+								{
+									line: 701,
+									kind: 'theorem',
+									name: 'assoc_pentagon_join'
+								},
+								{
+									line: 719,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.assoc_criticalPairs_joinable'
+								},
+								{
+									line: 719,
+									kind: 'theorem',
+									name: 'assoc_criticalPairs_joinable'
+								},
+								{
+									line: 774,
+									kind: 'abbrev',
+									name: 'Cslib.TermRewriting.testLang'
+								},
+								{
+									line: 774,
+									kind: 'abbrev',
+									name: 'testLang'
+								},
+								{
+									line: 781,
+									kind: 'def',
+									name: 'Cslib.TermRewriting.testLangDecEq'
+								},
+								{
+									line: 781,
+									kind: 'def',
+									name: 'testLangDecEq'
+								},
+								{
+									line: 786,
+									kind: 'def',
+									name: 'Cslib.TermRewriting.constTerm'
+								},
+								{
+									line: 786,
+									kind: 'def',
+									name: 'constTerm'
+								},
+								{
+									line: 789,
+									kind: 'def',
+									name: 'Cslib.TermRewriting.unaryTerm'
+								},
+								{
+									line: 789,
+									kind: 'def',
+									name: 'unaryTerm'
+								},
+								{
+									line: 792,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.subst_constTerm'
+								},
+								{
+									line: 792,
+									kind: 'theorem',
+									name: 'subst_constTerm'
+								},
+								{
+									line: 799,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.subst_unaryTerm'
+								},
+								{
+									line: 799,
+									kind: 'theorem',
+									name: 'subst_unaryTerm'
+								},
+								{
+									line: 807,
+									kind: 'theorem',
+									name: 'Cslib.TermRewriting.atPos'
+								},
+								{
+									line: 807,
+									kind: 'theorem',
+									name: 'atPos'
 								}
 							]
 						}

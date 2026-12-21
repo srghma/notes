@@ -24,6 +24,8 @@ interface RepoSpec {
 	rootPath: string;
 	codeRoot: string;
 	logicTargets: string[];
+	/** Exact files to index without recursively scanning their sibling directories. */
+	logicFiles?: string[];
 }
 
 const FOUNDATION_TARGETS = [
@@ -72,7 +74,16 @@ const REPO_SPECS: RepoSpec[] = [
 		id: 'cslib',
 		rootPath: join(SOURCE_ROOT, 'cslib'),
 		codeRoot: 'Cslib',
-		logicTargets: ['Cslib/Logics', 'Cslib/Foundations/Logic']
+		logicTargets: ['Cslib/Logics', 'Cslib/Foundations/Logic'],
+		logicFiles: [
+			'Cslib/Languages/CCS/Basic.lean',
+			'Cslib/Languages/CombinatoryLogic/Defs.lean',
+			'Cslib/Languages/LambdaCalculus/LocallyNameless/Untyped/Basic.lean',
+			'Cslib/Languages/LambdaCalculus/LocallyNameless/Stlc/Basic.lean',
+			'Cslib/Languages/StatefulProcesses/Basic.lean',
+			'Cslib/Languages/Mech/Choreography/Basic.lean',
+			'Cslib/Foundations/RelationAlgebra/Basic.lean'
+		]
 	},
 	{
 		id: 'cslib-frontier',
@@ -85,6 +96,15 @@ const REPO_SPECS: RepoSpec[] = [
 			'CslibFrontier/DataStructure/StateTransition/CostHoare.lean',
 			'CslibFrontier/DataStructure/StateTransition/WP.lean',
 			'CslibFrontier/Computability/Program/WP.lean'
+		],
+		logicFiles: [
+			'CslibFrontier/Computability/Languages/StarFree.lean',
+			'CslibFrontier/Languages/LambdaCalculus/PureTypeSystem/Syntax.lean',
+			'CslibFrontier/Languages/Imp/Syntax.lean',
+			'CslibFrontier/Languages/SQL/Expr.lean',
+			'CslibFrontier/Languages/CombinatoryLogic/PartialCombinatoryAlgebra.lean',
+			'CslibFrontier/Languages/Probabilistic/OracleComp.lean',
+			'CslibFrontier/Foundations/TermRewriting/CriticalPair.lean'
 		]
 	},
 	{
@@ -252,6 +272,16 @@ function scanRepo(spec: RepoSpec): RepoTree {
 			logicRoots.push(scanDirNode(repoDir, absTarget));
 			const fileSibling = `${absTarget}.lean`;
 			if (existsSync(fileSibling)) standaloneFiles.push(parseLeanFile(repoDir, fileSibling));
+		}
+	}
+
+	for (const target of spec.logicFiles ?? []) {
+		const absTarget = join(repoDir, target);
+		if (!existsSync(absTarget)) {
+			throw new Error(`[scan] ${spec.id}: file missing (${target}) → ${absTarget}`);
+		}
+		if (!standaloneFiles.some((file) => file.relPath === target)) {
+			standaloneFiles.push(parseLeanFile(repoDir, absTarget));
 		}
 	}
 

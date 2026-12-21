@@ -70,7 +70,7 @@ function mapRelationKindToEdgeType(kind: CatalogRelation['kind']): ZooEdgeType {
 }
 
 // Determine the zoo cluster from the node's family
-function nodeCluster(family: string): LogicZooNode['cluster'] {
+export function nodeCluster(family: string): LogicZooNode['cluster'] {
 	switch (family) {
 		case 'program-arithmetic':
 			return 'arithmetic';
@@ -105,7 +105,9 @@ export function buildZooPayloadFromCatalog(cat: LogicCatalog): LogicZooPayload {
 		repos: reposFromImpls(n.implementations),
 		sourceNote: n.notes ?? '',
 		kind: n.kind,
-		noLeanImplementation: n.noLeanImplementation
+		...(n.noLeanImplementation !== undefined
+			? { noLeanImplementation: n.noLeanImplementation }
+			: {})
 	}));
 
 	const nodeIds = new Set(nodes.map((n) => n.id));

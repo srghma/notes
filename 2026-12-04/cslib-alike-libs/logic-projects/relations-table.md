@@ -11,7 +11,7 @@
 | omega1-weaker-isigma0-omega1 | weaker-than | arith:𝝮₁ | arith:𝗜𝚺₀ ∪ 𝝮₁ | partial | Foundation/Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean:54 |
 | real-etr-fragment-real-fo | fragment-of | real-etr | real-fo | partial | cslib-frontier/CslibFrontier/Logics/RealArithmetic/Basic.lean:63 |
 | real-polynomial-fragment-etr | fragment-of | real-polynomial | real-etr | partial | cslib-frontier/CslibFrontier/Logics/RealArithmetic/Basic.lean:45 |
-| vpv-formulated-arith | formulated-in | bounded-arith-vpv | fol-classical | partial | cslib-frontier/CslibFrontier/Logics/BoundedArithmetic/VPV.lean:80 |
+| vpv-formulated-arith | formulated-in | bounded-arith-vpv | fol-classical | partial | cslib-frontier/CslibFrontier/Logics/BoundedArithmetic/VPV.lean:500 |
 | pc-for-cutting-planes | proof-calculus-for | cutting-planes | cpc | partial | cslib-frontier/CslibFrontier/Logics/Propositional/CuttingPlanes.lean:482 |
 | pc-for-nullstellensatz | proof-calculus-for | nullstellensatz | cpc | unverified | — |
 | pc-for-polynomial-calculus | proof-calculus-for | polynomial-calculus | cpc | partial | cslib-frontier/CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/Proof.lean:102 |

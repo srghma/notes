@@ -12,9 +12,37 @@
  */
 import { REPO_IDS } from '../data/types';
 import type { LogicInfoPayload, LogicZooPayload, ScannedProjectsPayload } from '../data/types';
+import { checkGrammarSync } from './links';
 
 /** All repo ids that must be present as keys in every payload that uses repos. */
 const EXPECTED_REPO_IDS = new Set<string>(REPO_IDS);
+
+/**
+ * Matrix rows may be represented by several split graph nodes. These are
+ * accepted representatives for merged rows; unlisted rows use their own id.
+ * Sea Battle is intentionally excluded from the logic zoo (audit T4.1).
+ */
+const MATRIX_ROW_NODE_IDS: Record<string, readonly string[]> = {
+	'prop-proof-complexity': ['resolution'],
+	cll: ['cll-cslib'],
+	mll: ['mll-cslib'],
+	'fo-lfp-tc': ['fo-lfp'],
+	'fo-finite-var': ['fo-k'],
+	sol: ['sol-foundation'],
+	hol: ['hol-cswl-sttt'],
+	modal: ['modal-cube-k'],
+	provability: ['prov:GL'],
+	k3: ['k3-algebra'],
+	'lp-fde': ['fde'],
+	'hoare-wp': ['hoare'],
+	'real-arithmetic': ['real-polynomial'],
+	'arith-r0-q': ['arith:𝗤'],
+	'arith-pa-minus-iopen': ['arith:𝗣𝗔⁻'],
+	'arith-isigma0-ea': ['arith:𝗜𝚺₀'],
+	'arith-isigma1-2': ['arith:𝗜𝚺₁'],
+	'arith-pa-ta': ['arith:𝗣𝗔']
+};
+const MATRIX_ROW_EXCLUSIONS = new Set(['sea-battle']);
 
 /**
  * Check that treeData, infoData, and zooData agree on repo ids.
@@ -64,6 +92,31 @@ export function validateRepoConsistency(
 }
 
 /**
+ * Check that every matrix grammar link resolves to a declaration in the scan.
+ */
+export function validateInfoGrammarLinks(
+	infoData: LogicInfoPayload,
+	treeData: ScannedProjectsPayload
+): void {
+	const failures: string[] = [];
+	for (const logic of infoData.logics) {
+		for (const repo of REPO_IDS) {
+			for (const grammar of logic.repos[repo].grammars) {
+				const result = checkGrammarSync(treeData, repo, grammar);
+				if (!result.ok) {
+					failures.push(
+						`${logic.id}/${repo} ${grammar.label} (${grammar.file}:${grammar.line}, ${grammar.symbol}): ${result.reason}`
+					);
+				}
+			}
+		}
+	}
+	if (failures.length > 0) {
+		throw new Error(`[cross-validation] invalid matrix grammar links:\n${failures.join('\n')}`);
+	}
+}
+
+/**
  * Check that every zoo edge references existing zoo nodes.
  * Throws on dangling endpoints.
  */
@@ -108,6 +161,24 @@ export function validateZooEdgeUniqueness(zooData: LogicZooPayload): void {
 }
 
 /**
+ * Check that every matrix logic row is represented in the graph, either by a
+ * direct node or by one of its explicit split-node representatives.
+ */
+export function validateMatrixCoverage(infoData: LogicInfoPayload, zooData: LogicZooPayload): void {
+	const nodeIds = new Set(zooData.nodes.map((node) => node.id));
+	const uncovered = infoData.logics.filter((logic) => {
+		if (MATRIX_ROW_EXCLUSIONS.has(logic.id)) return false;
+		const candidates = MATRIX_ROW_NODE_IDS[logic.id] ?? [logic.id];
+		return !candidates.some((id) => nodeIds.has(id));
+	});
+	if (uncovered.length > 0) {
+		throw new Error(
+			`[cross-validation] matrix rows have no graph nodes: ${uncovered.map((logic) => logic.id).join(', ')}`
+		);
+	}
+}
+
+/**
  * Full cross-file validation. Call at app startup after schema assertion.
  * Throws on the first inconsistency found.
  */
@@ -117,6 +188,8 @@ export function validateAllCrossFile(
 	zooData: LogicZooPayload
 ): void {
 	validateRepoConsistency(treeData, infoData, zooData);
+	validateInfoGrammarLinks(infoData, treeData);
+	validateMatrixCoverage(infoData, zooData);
 	validateZooEdgeEndpoints(zooData);
 	validateZooNodeUniqueness(zooData);
 	validateZooEdgeUniqueness(zooData);

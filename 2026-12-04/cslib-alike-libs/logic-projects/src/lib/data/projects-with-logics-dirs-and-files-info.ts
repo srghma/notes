@@ -219,7 +219,7 @@ export default {
 						},
 						{
 							label: 'Hilbert Proof',
-							symbol: 'Hilbert.Proof',
+							symbol: 'HilbertProof',
 							kind: 'inductive',
 							file: 'Foundation/Propositional/Hilbert/Basic.lean',
 							line: 35,
@@ -386,10 +386,10 @@ export default {
 						},
 						{
 							label: 'Heyting Model',
-							symbol: 'Heyting.Model',
+							symbol: 'HeytingSemantics',
 							kind: 'structure',
 							file: 'Foundation/Propositional/Heyting/Semantics.lean',
-							line: 43,
+							line: 40,
 							gist: 'Algebraic Heyting semantics & Lindenbaum completeness'
 						},
 						{
@@ -1342,13 +1342,45 @@ export default {
 				'Foundation-pre-855': {
 					present: true,
 					dirs: [
-						'Foundation/FirstOrder/Syntax',
-						'Foundation/FirstOrder/LK',
-						'Foundation/FirstOrder/Tarski',
+						'Foundation/FirstOrder/Basic',
+						'Foundation/FirstOrder/Completeness',
 						'Foundation/FirstOrder/Kripke'
 					],
 					status: 'complete',
-					grammars: []
+					grammars: [
+						{
+							label: 'Semiformula',
+							symbol: 'Semiformula',
+							kind: 'inductive',
+							file: 'Foundation/FirstOrder/Basic/Syntax/Formula.lean',
+							line: 24,
+							gist: 'Classical first-order formula syntax in the pre-855 snapshot'
+						},
+						{
+							label: 'LK.Derivation',
+							symbol: 'Derivation',
+							kind: 'inductive',
+							file: 'Foundation/FirstOrder/Basic/Calculus.lean',
+							line: 55,
+							gist: 'One-sided classical LK derivation in the pre-855 snapshot'
+						},
+						{
+							label: 'Tarski.Model',
+							symbol: 'Model',
+							kind: 'structure',
+							file: 'Foundation/FirstOrder/Basic/Model.lean',
+							line: 12,
+							gist: 'First-order model structure in the pre-855 snapshot'
+						},
+						{
+							label: 'Kripke Forcing',
+							symbol: 'WeaklyForces',
+							kind: 'def',
+							file: 'Foundation/FirstOrder/Kripke/WeakForcing.lean',
+							line: 20,
+							gist: 'Classical weak forcing via double-negation translation'
+						}
+					]
 				},
 				'unity-of-logic': {
 					present: false,
@@ -1382,7 +1414,7 @@ export default {
 					grammars: [
 						{
 							label: 'Int Semiformula',
-							symbol: 'Semiformula',
+							symbol: 'Semiformulaᵢ',
 							kind: 'inductive',
 							file: 'Foundation/FirstOrder/Syntax/Intuitionistic/Formula.lean',
 							line: 20,
@@ -1437,10 +1469,10 @@ export default {
 					grammars: [
 						{
 							label: 'Kripke.Mod',
-							symbol: 'Kripke.Mod',
+							symbol: 'IntKripke',
 							kind: 'structure',
 							file: 'Foundation/FirstOrder/Kripke/Intuitionistic.lean',
-							line: 295,
+							line: 262,
 							gist: 'Intuitionistic first-order Kripke models & monotonicity'
 						}
 					]
@@ -3441,35 +3473,11 @@ export default {
 							gist: 'IΣ₀ in Foundation-pre-855'
 						},
 						{
-							label: 'IBroadSigma (IΣ⁺₀)',
-							symbol: 'IBroadSigma',
-							kind: 'abbrev',
-							file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
-							line: 1,
-							gist: 'IΣ⁺₀ in Foundation-pre-855'
-						},
-						{
-							label: 'BSigma (BΣ₀)',
-							symbol: 'BSigma',
-							kind: 'abbrev',
-							file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
-							line: 1,
-							gist: 'BΣ₀ in Foundation-pre-855'
-						},
-						{
-							label: 'BPi (BΠ₀)',
-							symbol: 'BPi',
-							kind: 'abbrev',
-							file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
-							line: 1,
-							gist: 'BΠ₀ in Foundation-pre-855'
-						},
-						{
 							label: 'Omega1 (Ω₁)',
-							symbol: '_root_.FFL.Omega1',
-							kind: 'abbrev',
+							symbol: '_root_.LO.Omega1',
+							kind: 'inductive',
 							file: 'Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean',
-							line: 1,
+							line: 16,
 							gist: 'Ω₁ in Foundation-pre-855'
 						}
 					]
@@ -3609,46 +3617,6 @@ export default {
 							file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
 							line: 43,
 							gist: 'IΠ₁, IΠ₂ in Foundation-pre-855'
-						},
-						{
-							label: 'IBroadSigma (IΣ⁺₁)',
-							symbol: 'IBroadSigma',
-							kind: 'abbrev',
-							file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
-							line: 1,
-							gist: 'IΣ⁺₁ in Foundation-pre-855'
-						},
-						{
-							label: 'BSigma (BΣ₁, BΣ₂)',
-							symbol: 'BSigma',
-							kind: 'abbrev',
-							file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
-							line: 1,
-							gist: 'BΣ₁, BΣ₂ in Foundation-pre-855'
-						},
-						{
-							label: 'BPi (BΠ₁)',
-							symbol: 'BPi',
-							kind: 'abbrev',
-							file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
-							line: 1,
-							gist: 'BΠ₁ in Foundation-pre-855'
-						},
-						{
-							label: 'LSigma (LΣ₁, LΣ₂)',
-							symbol: 'LSigma',
-							kind: 'abbrev',
-							file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
-							line: 1,
-							gist: 'LΣ₁, LΣ₂ in Foundation-pre-855'
-						},
-						{
-							label: 'LPi (LΠ₁)',
-							symbol: 'LPi',
-							kind: 'abbrev',
-							file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
-							line: 1,
-							gist: 'LΠ₁ in Foundation-pre-855'
 						}
 					]
 				},

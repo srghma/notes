@@ -12,8 +12,7 @@
  * Does NOT modify any files. Exits with code 1 if any errors are found.
  */
 import { existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { LEAN_PROJECTS_ROOT, FOUNDATION_PRE_855_ROOT, UNITY_LOGIC_REPO_ROOT } from '../src/config';
+import { resolve } from 'node:path';
 import {
 	isStrengthRelation,
 	type CatalogNode,
@@ -22,33 +21,29 @@ import {
 	type EvidenceRef,
 	type Implementation,
 	type LogicCatalog,
-	type RepoId,
+	type ScannedProjectsPayload,
 	type ValidationCategory
 } from '../src/lib/data/types';
-import { LEAN_DECL_RE } from '../src/lib/utils/regexps';
-import { UnionFind, findCycles } from '../src/lib/utils/graph';
+import rawTreeData from '../src/lib/data/projects-with-logics-dirs-and-files';
+import rawInfoData from '../src/lib/data/projects-with-logics-dirs-and-files-info';
 import {
-	createFileScanner,
+	catalogEvidenceReferenceProblems,
+	catalogImplementationDeclarationProblems,
+	catalogImplementationProblems,
+	getCatalogFileEntry,
+	infoCatalogRepoProblems
+} from '../src/lib/utils/catalog-consistency';
+import { LEAN_DECL_RE, LEAN_ANON_INSTANCE_RE } from '../src/lib/utils/regexps';
+import { UnionFind, findCycles } from '../src/lib/utils/graph';
+import { nodeCluster } from './catalog-zoo-builder';
+import {
 	createIssueCollector,
 	checkDuplicateIds,
 	checkLineRange,
 	generateReport
 } from '../src/lib/utils/validation';
 
-// Repo roots. Grammar file paths are relative to the repo root and already
-// include the code root prefix (e.g. "Foundation/FirstOrder/...", "CSwL/Logic/...").
-const REPO_ROOTS: Record<RepoId, string> = {
-	CSwL: join(LEAN_PROJECTS_ROOT, 'CSwL'),
-	Foundation: join(LEAN_PROJECTS_ROOT, 'Foundation'),
-	'Foundation-pre-855': FOUNDATION_PRE_855_ROOT,
-	alc: join(LEAN_PROJECTS_ROOT, 'alc'),
-	cslib: join(LEAN_PROJECTS_ROOT, 'cslib'),
-	'cslib-frontier': join(LEAN_PROJECTS_ROOT, 'cslib-frontier'),
-	manyvalued: join(LEAN_PROJECTS_ROOT, 'manyvalued'),
-	'unity-of-logic': UNITY_LOGIC_REPO_ROOT
-};
-
-const { getFileEntry } = createFileScanner(REPO_ROOTS);
+const getFileEntry = getCatalogFileEntry;
 
 // Node kinds that are compatible with strength relations
 const STRENGTH_COMPATIBLE_KINDS = new Set(['logic', 'theory', 'calculus']);
@@ -98,11 +93,6 @@ const DEFINITION_KINDS = new Set<DeclKind>([
 const THEOREM_KINDS = new Set<DeclKind>(['theorem', 'lemma']);
 // `instance` is neutral: instances are frequently definitional (inferInstance),
 // so neither definitionOnly nor theorem-level evidence is assumed from the kind alone.
-// Anonymous instances (`instance : T := ...` or `instance [args] : T := ...`) have no
-// name, so LEAN_DECL_RE misses them.
-const ANON_INSTANCE_RE =
-	/^(?:@\[[^\]]+\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+)*instance(\s*\[[^\]]*\])?\s*:/;
-
 function checkEvidence(
 	ev: EvidenceRef,
 	relationId: string,
@@ -111,10 +101,9 @@ function checkEvidence(
 	const entry = getFileEntry(ev.repo, ev.file);
 	const filePath = `${ev.repo}/${ev.file}`;
 
-	// File existence + line range (catches drift to deleted/out-of-range lines)
-	if (!checkLineRange(filePath, ev.line, entry, collector, 'missing-evidence', { relationId })) {
-		return;
-	}
+	// File and line-range diagnostics are centralized in
+	// catalogEvidenceReferenceProblems, which runs before relation checks.
+	if (!entry.exists || ev.line < 1 || ev.line > entry.lines.length) return;
 
 	const line = entry.lines[ev.line - 1] ?? '';
 	if (line.trim() === '') {
@@ -130,15 +119,10 @@ function checkEvidence(
 	// theorem/lemma/instance line; definitionOnly evidence should cite a declaration.
 	const trimmed = line.trim();
 	const match = LEAN_DECL_RE.exec(trimmed);
-	const isAnonInstance = !match && ANON_INSTANCE_RE.test(trimmed);
-	if (!match && !isAnonInstance) {
-		collector.warning(
-			'evidence-strength',
-			`Evidence ${filePath}:${ev.line} for relation ${relationId} is not a declaration line (proof step or continuation — verify the line still shows the claimed fact)`,
-			{ relationId }
-		);
-		return;
-	}
+	const isAnonInstance = !match && LEAN_ANON_INSTANCE_RE.test(trimmed);
+	// Non-declaration evidence is reported as a warning by
+	// catalogEvidenceReferenceProblems; proof steps remain allowed with review.
+	if (!match && !isAnonInstance) return;
 	const kind: DeclKind = match ? (match[1] as DeclKind) : 'instance';
 	if (ev.definitionOnly && THEOREM_KINDS.has(kind)) {
 		collector.warning(
@@ -386,6 +370,22 @@ function checkCycles(
 	}
 }
 
+function checkClusterConsistency(
+	nodes: CatalogNode[],
+	collector: ReturnType<typeof createIssueCollector>
+): void {
+	for (const node of nodes) {
+		const expected = nodeCluster(node.family);
+		if (node.cluster !== expected) {
+			collector.error(
+				'compatibility',
+				`Node ${node.id}: cluster "${node.cluster}" does not match family "${node.family}" (expected "${expected}")`,
+				{ nodeId: node.id }
+			);
+		}
+	}
+}
+
 function checkDuplicates(
 	nodes: CatalogNode[],
 	relations: CatalogRelation[],
@@ -547,6 +547,26 @@ async function main() {
 	// Run all checks
 	checkDuplicates(catalog.nodes, catalog.relations, collector);
 	checkNonEmptyStrings(catalog, collector);
+	checkClusterConsistency(catalog.nodes, collector);
+	for (const problem of catalogImplementationProblems(
+		catalog,
+		rawTreeData as ScannedProjectsPayload
+	)) {
+		collector.error('repository', problem.message, { nodeId: problem.nodeId });
+	}
+	for (const problem of infoCatalogRepoProblems(rawInfoData, catalog)) {
+		collector.error('repository', problem.message, { nodeId: problem.logicId });
+	}
+	for (const problem of catalogImplementationDeclarationProblems(catalog)) {
+		collector.error('repository', problem.message, { nodeId: problem.nodeId });
+	}
+	for (const problem of catalogEvidenceReferenceProblems(catalog)) {
+		if (problem.severity === 'error') {
+			collector.error('missing-evidence', problem.message, { relationId: problem.relationId });
+		} else {
+			collector.warning('evidence-strength', problem.message, { relationId: problem.relationId });
+		}
+	}
 
 	for (const node of catalog.nodes) {
 		for (const impl of node.implementations) {

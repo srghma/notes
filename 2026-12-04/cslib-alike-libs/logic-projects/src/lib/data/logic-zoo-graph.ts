@@ -2,5653 +2,5287 @@
 import type { LogicZooPayload } from './types';
 
 export default {
-	"schemaVersion": 2,
-	"generatedAt": "2026-12-20T22:22:02.429Z",
-	"nodes": [
-		{
-			"id": "arith:𝗕𝚺0",
-			"label": "BΣ₀",
-			"subtitle": "Bounded Σ₀ collection (≊ BΣ₁)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗕𝚺₁",
-			"label": "BΣ₁",
-			"subtitle": "Σ₁ collection scheme over IΣ₀",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗕𝚺2",
-			"label": "BΣ₂",
-			"subtitle": "Σ₂ collection scheme",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗕𝚷1",
-			"label": "BΠ₁",
-			"subtitle": "Π₁ collection scheme (≊ BΣ₂)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚺2",
-			"label": "IΣ₂",
-			"subtitle": "Σ₂ induction",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗕𝚷0",
-			"label": "BΠ₀",
-			"subtitle": "Bounded Π₀ collection (≊ BΣ₁)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚺₁",
-			"label": "IΣ₁",
-			"subtitle": "Σ₁ induction (base theory for Gödel G2 & Solovay)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗘𝗔",
-			"label": "EA",
-			"subtitle": "Elementary Arithmetic (IΣ₀ + exp totality)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗘𝗤 ℒₒᵣ",
-			"label": "EQ ℒₒᵣ",
-			"subtitle": "Pure equality theory in arithmetic language ℒₒᵣ",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗥₀",
-			"label": "R₀",
-			"subtitle": "Weakest arithmetic theory R₀ (without full bounded-quantifier axiom)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 applies in the literature (consistent r.e. theory interpreting Q; Gödel 1931), but the Lean incomplete theorem additionally needs [T.Δ₁] and [SoundOnHierarchy 𝚺 1] instances not provided for R₀ — beam check found no instance, which is not evidence that G1 does not apply.",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝗢𝗽𝗲𝗻",
-			"label": "IOpen",
-			"subtitle": "Open (quantifier-free) induction over PA⁻",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚺₀",
-			"label": "IΣ₀",
-			"subtitle": "Bounded induction for Σ₀ (Δ₀) formulas",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚫 2",
-			"label": "IΔ₂",
-			"subtitle": "Induction for Δ₂ predicates",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚫₀",
-			"label": "IΔ₀",
-			"subtitle": "Bounded induction for Δ₀ formulas (≊ IΣ₀)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚫₁",
-			"label": "IΔ₁",
-			"subtitle": "Induction for Δ₁-provable predicates",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚷2",
-			"label": "IΠ₂",
-			"subtitle": "Π₂ induction (≊ IΣ₂)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗣𝗔",
-			"label": "PA",
-			"subtitle": "Full First-Order Peano Arithmetic",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "pl-pa-ta",
-			"label": "PL(PA, TA)",
-			"subtitle": "Relative provability logic of TA over PA",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Theory pair for relative provability logic",
-			"kind": "theory"
-		},
-		{
-			"id": "pl-pa-pa-con",
-			"label": "PL(PA, PA+Con)",
-			"subtitle": "Relative provability logic of PA+Con over PA",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Theory pair for relative provability logic",
-			"kind": "theory"
-		},
-		{
-			"id": "pl-pa-pa-incon",
-			"label": "PL(PA, PA+Incon)",
-			"subtitle": "Relative provability logic of PA+Incon over PA",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Theory pair for relative provability logic",
-			"kind": "theory"
-		},
-		{
-			"id": "pl-isigma1-con",
-			"label": "PL(IΣ₁, IΣ₁+Conω)",
-			"subtitle": "Relative provability logic of IΣ₁+Conω over IΣ₁",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Theory pair for relative provability logic",
-			"kind": "theory"
-		},
-		{
-			"id": "pl-isigma1-rfn",
-			"label": "PL(IΣ₁, IΣ₁+RfnΣ₁)",
-			"subtitle": "Relative provability logic of IΣ₁+RfnΣ₁ over IΣ₁",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Theory pair for relative provability logic",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚺⁺₀",
-			"label": "IΣ⁺₀",
-			"subtitle": "Broad Σ₀ induction (≊ IΣ₀)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚺₀ ∪ 𝝮₁",
-			"label": "IΣ₀ + Ω₁",
-			"subtitle": "Bounded arithmetic with smash function ω₁ (polynomial growth)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝝮₁",
-			"label": "Ω₁",
-			"subtitle": "Omega-1 axiom: ∀x ∃y (y = x^(log x)) — smash function",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚷₁",
-			"label": "IΠ₁",
-			"subtitle": "Π₁ induction (≊ IΣ₁)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚺⁺₁",
-			"label": "IΣ⁺₁",
-			"subtitle": "Broad Σ₁ induction (≊ IΣ₁)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁",
-			"label": "IΣ₁ + Con(IΣ₁)",
-			"subtitle": "IΣ₁ extended with its own consistency sentence",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Incon 𝗜𝚺₁",
-			"label": "IΣ₁ + ¬Con(IΣ₁)",
-			"subtitle": "IΣ₁ extended with its own inconsistency sentence (ω-inconsistent)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗧𝗔",
-			"label": "TA",
-			"subtitle": "True Arithmetic Th(ℕ) (complete non-axiomatizable theory)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗟𝚷1",
-			"label": "LΠ₁",
-			"subtitle": "Π₁ least-number principle (≊ IΣ₁)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗟𝚺1",
-			"label": "LΣ₁",
-			"subtitle": "Σ₁ least-number principle (≊ IΣ₁)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗟𝚺2",
-			"label": "LΣ₂",
-			"subtitle": "Σ₂ least-number principle (≊ IΣ₂)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔",
-			"label": "PA + Con(PA)",
-			"subtitle": "PA extended with Con(PA)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔",
-			"label": "PA + ¬Con(PA)",
-			"subtitle": "PA extended with ¬Con(PA) (consistent by Gödel G2)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)",
-			"label": "PA + Con(PA) + ¬Con(PA+Con)",
-			"subtitle": "Iterated consistency + inconsistency extension of PA",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗣𝗔⁻",
-			"label": "PA⁻",
-			"subtitle": "Peano Minus (non-negative discrete ordered semiring)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗤",
-			"label": "Q",
-			"subtitle": "Robinson Arithmetic Q (finitely axiomatized, G1 holds)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "arith:𝗥",
-			"label": "R",
-			"subtitle": "Tarski–Mostowski–Robinson essentially undecidable arithmetic R",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/arithmetic.json",
-			"kind": "theory"
-		},
-		{
-			"id": "mpc",
-			"label": "MPC / ML",
-			"subtitle": "Minimal Propositional Logic (LJᵐ, no ex falso)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "ipc",
-			"label": "IPC / LJ",
-			"subtitle": "Intuitionistic Propositional Logic",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"Foundation",
-				"cslib",
-				"cslib-frontier",
-				"Foundation-pre-855",
-				"unity-of-logic"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "ile",
-			"label": "ILᵉ (INC)",
-			"subtitle": "Extended Intuitionistic Logic (conservative over MPC)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Unity of Logic Diagram",
-			"kind": "logic"
-		},
-		{
-			"id": "cpc",
-			"label": "CPC / LK",
-			"subtitle": "Classical Propositional Logic",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"CSwL",
-				"Foundation",
-				"cslib",
-				"cslib-frontier",
-				"Foundation-pre-855",
-				"unity-of-logic"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "qbf",
-			"label": "QBF",
-			"subtitle": "Quantified Boolean Formulas (PSPACE-complete)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "boolean-clones",
-			"label": "Boolean Clones",
-			"subtitle": "Post's Lattice of Boolean functional clones",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "framework"
-		},
-		{
-			"id": "polymorphism",
-			"label": "Polymorphisms",
-			"subtitle": "Relational polymorphisms & symmetric CSP algebras",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "framework"
-		},
-		{
-			"id": "ill",
-			"label": "ILL / LLJ",
-			"subtitle": "Intuitionistic Linear Logic",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "ille",
-			"label": "ILLᵉ (ρ / ι)",
-			"subtitle": "Extended Intuitionistic Linear Logic (ILC / ILC_ι)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Unity of Logic Diagram",
-			"kind": "logic"
-		},
-		{
-			"id": "il-ljm",
-			"label": "LJᵐ (IL.LJm)",
-			"subtitle": "Minimal logic LJ without right weakening (unity)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from audit — unity minimal logic",
-			"kind": "calculus"
-		},
-		{
-			"id": "inc",
-			"label": "INC",
-			"subtitle": "Intuitionistic Linear Calculus for ILᵉ (unity)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from audit — unity INC calculus",
-			"kind": "calculus"
-		},
-		{
-			"id": "cll-neg",
-			"label": "CLL⁻ (CLC)",
-			"subtitle": "Classical Linear Logic without Polarities",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Unity of Logic Diagram",
-			"kind": "logic"
-		},
-		{
-			"id": "mell",
-			"label": "MELL",
-			"subtitle": "Multiplicative Exponential Linear Logic (+ !, ?)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Only pre-855 has a dedicated MELL fragment. cslib has full CLL syntax only (audit T1.1).",
-			"kind": "logic"
-		},
-		{
-			"id": "hml",
-			"label": "HML",
-			"subtitle": "Hennessy–Milner Logic (action-indexed modalities over LTS)",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "btl",
-			"label": "BTL (Tense)",
-			"subtitle": "Basic Temporal Logic with future & past modalities",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "ltl",
-			"label": "LTL",
-			"subtitle": "Linear Temporal Logic on ω-traces (≡ FO[<] on ω)",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "alc",
-			"label": "ALC",
-			"subtitle": "Description Logic ALC (syntactic variant of K_m)",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"alc"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "prov:GL",
-			"label": "GL",
-			"subtitle": "Gödel–Löb provability logic (≊ PL(PA))",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/provability_logic.typ",
-			"kind": "logic"
-		},
-		{
-			"id": "prov:GLPlusBoxBot1",
-			"label": "GL + □⊥",
-			"subtitle": "GL + inconsistency axiom (≊ PL(PA + ¬Con(PA)))",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/provability_logic.typ",
-			"kind": "logic"
-		},
-		{
-			"id": "prov:GLAlpha0",
-			"label": "GLα {0}",
-			"subtitle": "GL + ¬□⊥ (≊ PL(PA, PA + Con(PA)))",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/provability_logic.typ",
-			"kind": "logic"
-		},
-		{
-			"id": "prov:A",
-			"label": "A (Artemov)",
-			"subtitle": "GL + {¬□ⁿ⊥} (≊ PL(PA, PA + Con_ω(PA)))",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/provability_logic.typ",
-			"kind": "logic"
-		},
-		{
-			"id": "prov:D",
-			"label": "D (provability)",
-			"subtitle": "Dzhaparidze logic (≊ PL(PA, PA + Rfn_Σ₁(PA)))",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/provability_logic.typ",
-			"kind": "logic"
-		},
-		{
-			"id": "prov:S",
-			"label": "S (Solovay)",
-			"subtitle": "GL + □A → A (≊ PL(PA, TA))",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/provability_logic.typ",
-			"kind": "logic"
-		},
-		{
-			"id": "prov:Grz",
-			"label": "Grz",
-			"subtitle": "Grzegorczyk reflexive provability logic (S4 + Grz)",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Foundation/Zoo/provability_logic.typ",
-			"kind": "logic"
-		},
-		{
-			"id": "ifol",
-			"label": "IFOL / LJ",
-			"subtitle": "Intuitionistic First-Order Logic (HA triggers G1/G2)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "fol-classical",
-			"label": "FOL (Classical)",
-			"subtitle": "Classical First-Order Logic (complete; with Q/PA triggers G1/G2)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"CSwL",
-				"Foundation",
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "word-mso",
-			"label": "WordMSO",
-			"subtitle": "Monadic Second-Order Logic on finite words (Büchi–Elgot)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "tree-mso",
-			"label": "TreeMSO",
-			"subtitle": "Monadic Second-Order Logic on finite trees",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "s2s",
-			"label": "S2S",
-			"subtitle": "Monadic SO on infinite binary trees (Rabin's theorem)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "sol-foundation",
-			"label": "SOL (Foundation)",
-			"subtitle": "Second-Order Logic (full semantics)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation",
-				"Foundation-pre-855"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "sol-frontier",
-			"label": "SOL (cslib-frontier)",
-			"subtitle": "Second-Order Logic (cslib-frontier formalization)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "sol-pre855",
-			"label": "SOL (pre-855)",
-			"subtitle": "Second-Order Logic (Foundation pre-855 snapshot)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation-pre-855"
-			],
-			"sourceNote": "",
-			"kind": "logic"
-		},
-		{
-			"id": "cx-p",
-			"label": "P",
-			"subtitle": "Polynomial-time complexity class",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Descriptive complexity class",
-			"kind": "framework"
-		},
-		{
-			"id": "cx-np",
-			"label": "NP",
-			"subtitle": "Nondeterministic polynomial-time complexity class",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Descriptive complexity class",
-			"kind": "framework"
-		},
-		{
-			"id": "cx-pspace",
-			"label": "PSPACE",
-			"subtitle": "Polynomial-space complexity class",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [],
-			"sourceNote": "Descriptive complexity class — FO(PFP) captures PSPACE",
-			"kind": "framework"
-		},
-		{
-			"id": "cx-nl",
-			"label": "NL",
-			"subtitle": "Nondeterministic log-space complexity class",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [],
-			"sourceNote": "Descriptive complexity class — FO(TC) captures NL",
-			"kind": "framework"
-		},
-		{
-			"id": "cx-l",
-			"label": "L",
-			"subtitle": "Log-space complexity class",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [],
-			"sourceNote": "Descriptive complexity class — FO(DTC) captures L",
-			"kind": "framework"
-		},
-		{
-			"id": "cx-ph",
-			"label": "PH",
-			"subtitle": "Polynomial hierarchy",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [],
-			"sourceNote": "Descriptive complexity class — Σ¹ₖ captures level k of PH",
-			"kind": "framework"
-		},
-		{
-			"id": "bounded-arith-vpv",
-			"label": "VPV",
-			"subtitle": "Cook–Nguyen two-sorted bounded arithmetic (P-time reasoning)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "theory"
-		},
-		{
-			"id": "real-polynomial",
-			"label": "Polynomial Terms over ℝ",
-			"subtitle": "Polynomial arithmetic terms over the reals",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "theory"
-		},
-		{
-			"id": "real-etr",
-			"label": "ETR (Existential Theory of Reals)",
-			"subtitle": "Existential first-order theory of (ℝ, +, ·, <)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "theory"
-		},
-		{
-			"id": "real-fo",
-			"label": "Full FO Theory of ℝ",
-			"subtitle": "Full first-order theory of (ℝ, +, ·, <) (decidable)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "",
-			"kind": "theory"
-		},
-		{
-			"id": "prov:GLBeta",
-			"label": "GLβ",
-			"subtitle": "GL with β-rule (cofinite X)",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added in provability/modal batch — audit T1.1",
-			"kind": "logic"
-		},
-		{
-			"id": "fo-lfp",
-			"label": "FO(LFP)",
-			"subtitle": "First-order logic with least fixed point operator",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from fo-lfp-tc — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "fo-ifp",
-			"label": "FO(IFP)",
-			"subtitle": "First-order logic with inflationary fixed point operator",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from fo-lfp-tc — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "fo-pfp",
-			"label": "FO(PFP)",
-			"subtitle": "First-order logic with partial fixed point operator",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from fo-lfp-tc — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "fo-tc",
-			"label": "FO(TC)",
-			"subtitle": "First-order logic with transitive closure operator",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from fo-lfp-tc — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "fo-dtc",
-			"label": "FO(DTC)",
-			"subtitle": "First-order logic with deterministic transitive closure",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from fo-lfp-tc — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "fo-k",
-			"label": "FOᵏ",
-			"subtitle": "First-order logic with k variables",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from fo-finite-var — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "c-k",
-			"label": "Cᵏ",
-			"subtitle": "Counting logic with k variables",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from fo-finite-var — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "eso",
-			"label": "ESO",
-			"subtitle": "Existential second-order logic",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from sol — audit T4.1/T2.8",
-			"kind": "logic"
-		},
-		{
-			"id": "so-lfp",
-			"label": "SO(LFP)",
-			"subtitle": "Second-order logic with least fixed point",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from sol — audit T4.1/T2.8",
-			"kind": "logic"
-		},
-		{
-			"id": "eso-horn",
-			"label": "ESO-Horn",
-			"subtitle": "Horn fragment of existential second-order logic",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from sol — audit T4.1/T2.8",
-			"kind": "logic"
-		},
-		{
-			"id": "eso-krom",
-			"label": "ESO-Krom",
-			"subtitle": "Krom fragment of existential second-order logic",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from sol — audit T4.1/T2.8",
-			"kind": "logic"
-		},
-		{
-			"id": "sigma1-k",
-			"label": "Σ¹ₖ",
-			"subtitle": "Second-order alternation hierarchy",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from sol — audit T4.1/T2.8",
-			"kind": "logic"
-		},
-		{
-			"id": "finite-word-fo",
-			"label": "FO[<]",
-			"subtitle": "First-order logic over finite words with order",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from word-mso — audit T4.1/T2.8",
-			"kind": "logic"
-		},
-		{
-			"id": "star-free",
-			"label": "Star-free",
-			"subtitle": "Star-free regular expressions over finite words",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from word-mso — audit T4.1/T2.8. McNaughton-Papert: FO[<] ↔ star-free",
-			"kind": "logic"
-		},
-		{
-			"id": "s1s",
-			"label": "S1S",
-			"subtitle": "Monadic second-order theory of one successor (ω-words)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from word-mso — audit T4.1/T2.8. S1S ↔ ω-regular",
-			"kind": "logic"
-		},
-		{
-			"id": "cll-cslib",
-			"label": "CLL (cslib)",
-			"subtitle": "Classical linear logic (cslib)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Split from cll — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "cll-phase",
-			"label": "CLL Phase Semantics",
-			"subtitle": "Phase semantics for classical linear logic (cslib)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Split from cll — audit T4.1",
-			"kind": "semantics"
-		},
-		{
-			"id": "cll-pre855",
-			"label": "LL-FO (pre-855)",
-			"subtitle": "First-order linear logic (Foundation-pre-855)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Split from cll — audit T4.1. First-order LL₀/LK¹, distinct from propositional CLL",
-			"kind": "logic"
-		},
-		{
-			"id": "cll-unity-llk",
-			"label": "CLL (unity LLK)",
-			"subtitle": "Classical linear logic with LLK calculus (unity of logic)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Split from cll — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "mll-cslib",
-			"label": "MLL (cslib)",
-			"subtitle": "Multiplicative linear logic fragment of CLL (cslib)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Split from mll — audit T4.1. MLL as fragment of CLL",
-			"kind": "logic"
-		},
-		{
-			"id": "mll-pre855",
-			"label": "MLL (pre-855)",
-			"subtitle": "Multiplicative linear logic (Foundation-pre-855)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Split from mll — audit T4.1. Separate syntax/calculus",
-			"kind": "logic"
-		},
-		{
-			"id": "mll-goi",
-			"label": "MLL GoI",
-			"subtitle": "Geometry of interaction semantics for MLL (pre-855)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Split from mll — audit T4.1. GoI semantics, not a logic",
-			"kind": "semantics"
-		},
-		{
-			"id": "goi",
-			"label": "GoI",
-			"subtitle": "Geometry of Interaction — general construction",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [],
-			"sourceNote": "General GoI construction; mll-goi is the pre-855 MLL instance (audit T4.1 follow-up).",
-			"kind": "semantics",
-			"noLeanImplementation": true
-		},
-		{
-			"id": "k3-algebra",
-			"label": "K3 (algebra)",
-			"subtitle": "Strong Kleene three-valued algebra (cslib)",
-			"family": "many-valued",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Split from k3 — audit T4.1",
-			"kind": "semantics"
-		},
-		{
-			"id": "k3-matrix",
-			"label": "K3 (matrix)",
-			"subtitle": "Strong Kleene truth values / matrices (cslib-frontier)",
-			"family": "many-valued",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from k3 — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "k3-semantics",
-			"label": "K3 (semantics)",
-			"subtitle": "Strong Kleene formula semantics (manyvalued)",
-			"family": "many-valued",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"manyvalued"
-			],
-			"sourceNote": "Split from k3 — audit T4.1. Reuses cslib K3",
-			"kind": "semantics"
-		},
-		{
-			"id": "k3-signed",
-			"label": "K3 (signed)",
-			"subtitle": "Signed formulas for strong Kleene (manyvalued)",
-			"family": "many-valued",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"manyvalued"
-			],
-			"sourceNote": "Split from k3 — audit T4.1",
-			"kind": "semantics"
-		},
-		{
-			"id": "k3-nd",
-			"label": "K3 (ND)",
-			"subtitle": "Natural deduction for strong Kleene (manyvalued)",
-			"family": "many-valued",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"manyvalued"
-			],
-			"sourceNote": "Split from k3 — audit T4.1",
-			"kind": "calculus"
-		},
-		{
-			"id": "k3-sequent",
-			"label": "K3 (sequent)",
-			"subtitle": "Sequent calculus for strong Kleene (manyvalued)",
-			"family": "many-valued",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"manyvalued"
-			],
-			"sourceNote": "Split from k3 — audit T4.1",
-			"kind": "calculus"
-		},
-		{
-			"id": "fde",
-			"label": "FDE",
-			"subtitle": "First-degree entailment / Belnap-Dunn four-valued logic",
-			"family": "many-valued",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from lp-fde — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "infinite-valued",
-			"label": "Infinite-valued",
-			"subtitle": "Infinite-valued paraconsistent logic (cslib-frontier)",
-			"family": "many-valued",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from lp-fde — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "hoare",
-			"label": "Hoare logic",
-			"subtitle": "Hoare triples for state transitions (cslib-frontier)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from hoare-wp — audit T4.1",
-			"kind": "calculus"
-		},
-		{
-			"id": "cost-hoare",
-			"label": "Cost Hoare",
-			"subtitle": "Cost-annotated Hoare logic (cslib-frontier)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from hoare-wp — audit T4.1",
-			"kind": "calculus"
-		},
-		{
-			"id": "wp-state-transition",
-			"label": "WP (state transition)",
-			"subtitle": "Weakest precondition for state transitions (cslib-frontier)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from hoare-wp — audit T4.1",
-			"kind": "calculus"
-		},
-		{
-			"id": "program-wp",
-			"label": "Program WP",
-			"subtitle": "Weakest precondition for imperative programs (cslib-frontier)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Split from hoare-wp — audit T4.1",
-			"kind": "calculus"
-		},
-		{
-			"id": "modal-cube-k",
-			"label": "K",
-			"subtitle": "Minimal normal modal logic",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Split from modal — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-mk",
-			"label": "Kₘ",
-			"subtitle": "Minimal multimodal normal modal logic (indexed modalities)",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [],
-			"sourceNote": "Multimodal K is not formalized in the unimodal cslib cube; ALC/HML/BTL specialize to it (audit T4.1 follow-up).",
-			"kind": "logic",
-			"noLeanImplementation": true
-		},
-		{
-			"id": "modal-cube-k4",
-			"label": "K4",
-			"subtitle": "Modal logic with transitivity (4 axiom: □A → □□A)",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added for GL target — audit safety batch. K4 = K + transitivity",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-k5",
-			"label": "K5",
-			"subtitle": "Modal logic with euclidean relation (5 axiom: ◇A → □◇A)",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from cslib Cube.lean — audit beam check",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-t",
-			"label": "T",
-			"subtitle": "Modal logic with reflexivity (T axiom)",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Split from modal — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-b",
-			"label": "B",
-			"subtitle": "Modal logic with symmetry (B axiom)",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Split from modal — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-d",
-			"label": "D (modal)",
-			"subtitle": "Modal logic with seriality (D axiom)",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Split from modal — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-s4",
-			"label": "S4",
-			"subtitle": "Modal logic with reflexivity and transitivity",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Split from modal — audit T4.1. GMT target for IPC",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-s5",
-			"label": "S5",
-			"subtitle": "Modal logic with equivalence relation",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Split from modal — audit T4.1",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-k45",
-			"label": "K45",
-			"subtitle": "Modal logic with transitivity and euclidean relation",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from cslib Cube.lean — audit beam check",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-d4",
-			"label": "D4",
-			"subtitle": "Modal logic with seriality and transitivity",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from cslib Cube.lean — audit beam check",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-d5",
-			"label": "D5",
-			"subtitle": "Modal logic with seriality and euclidean relation",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from cslib Cube.lean — audit beam check",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-d45",
-			"label": "D45",
-			"subtitle": "Modal logic with seriality, transitivity, and euclidean relation",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from cslib Cube.lean — audit beam check",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-db",
-			"label": "DB",
-			"subtitle": "Modal logic with seriality and symmetry",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from cslib Cube.lean — audit beam check",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-tb",
-			"label": "TB",
-			"subtitle": "Modal logic with reflexivity and symmetry",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from cslib Cube.lean — audit beam check",
-			"kind": "logic"
-		},
-		{
-			"id": "modal-cube-kb5",
-			"label": "KB5",
-			"subtitle": "Modal logic with symmetry and euclidean relation",
-			"family": "modal-provability",
-			"cluster": "modal-provability",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from cslib Cube.lean — audit beam check",
-			"kind": "logic"
-		},
-		{
-			"id": "bst",
-			"label": "BST",
-			"subtitle": "Basic set theory (Foundation)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-bst",
-			"kind": "theory"
-		},
-		{
-			"id": "zermelo",
-			"label": "Z",
-			"subtitle": "Zermelo set theory (Foundation)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-z-zc",
-			"kind": "theory"
-		},
-		{
-			"id": "zf",
-			"label": "ZF",
-			"subtitle": "Zermelo–Fraenkel set theory (Foundation)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-zf-zfc",
-			"kind": "theory"
-		},
-		{
-			"id": "zfc",
-			"label": "ZFC",
-			"subtitle": "Zermelo–Fraenkel with Choice (Foundation)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-zf-zfc",
-			"kind": "theory"
-		},
-		{
-			"id": "zermelo-pre855",
-			"label": "Z (pre-855)",
-			"subtitle": "Zermelo set theory (Foundation-pre-855)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Added from audit T1.2 — pre855-set-theories",
-			"kind": "theory"
-		},
-		{
-			"id": "zf-pre855",
-			"label": "ZF (pre-855)",
-			"subtitle": "Zermelo–Fraenkel set theory (Foundation-pre-855)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Added from audit T1.2 — pre855-set-theories",
-			"kind": "theory"
-		},
-		{
-			"id": "z2",
-			"label": "Z₂",
-			"subtitle": "Second-order arithmetic (Foundation)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-z2-aca0. Notation 𝗭₂",
-			"kind": "theory"
-		},
-		{
-			"id": "aca0",
-			"label": "ACA₀",
-			"subtitle": "Arithmetical comprehension (Foundation)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-z2-aca0. Notation 𝗔𝗖𝗔₀",
-			"kind": "theory"
-		},
-		{
-			"id": "coherence-space",
-			"label": "Coherence Spaces",
-			"subtitle": "Coherence spaces and stable functions (pre-855)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"Foundation-pre-855"
-			],
-			"sourceNote": "Added from audit T1.2 — pre855-coherence-space",
-			"kind": "semantics"
-		},
-		{
-			"id": "girard-quantale",
-			"label": "Girard Quantale",
-			"subtitle": "Girard quantales for linear logic (unity)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from audit T1.2 — unity-girard-quantale",
-			"kind": "semantics"
-		},
-		{
-			"id": "star-autonomous",
-			"label": "*-Autonomous",
-			"subtitle": "*-autonomous categories (unity)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from audit T1.2 — unity-star-autonomous",
-			"kind": "semantics"
-		},
-		{
-			"id": "relevance-r",
-			"label": "R→",
-			"subtitle": "Church's implicational relevance logic (unity)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from audit T1.2 — unity-relevance-r",
-			"kind": "logic"
-		},
-		{
-			"id": "relevance-lr",
-			"label": "LR→",
-			"subtitle": "LR→ sequent calculus for relevance logic (unity)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from audit T1.2 — unity-relevance-lr",
-			"kind": "calculus"
-		},
-		{
-			"id": "sugihara-matrix",
-			"label": "Sugihara Matrix",
-			"subtitle": "Three-element Sugihara matrix semantics (unity)",
-			"family": "many-valued",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from audit T1.2 — unity-sugihara",
-			"kind": "semantics"
-		},
-		{
-			"id": "resolution",
-			"label": "Resolution",
-			"subtitle": "Resolution proof system for propositional logic",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2/T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "extended-frege",
-			"label": "Extended Frege",
-			"subtitle": "Extended Frege proof system",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2/T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "frege",
-			"label": "Frege",
-			"subtitle": "Frege proof system",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "cutting-planes",
-			"label": "Cutting Planes",
-			"subtitle": "Cutting Planes proof system",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "polynomial-calculus",
-			"label": "Polynomial Calculus",
-			"subtitle": "Polynomial Calculus proof system",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "nullstellensatz",
-			"label": "Nullstellensatz",
-			"subtitle": "Nullstellensatz proof system",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "sum-of-squares",
-			"label": "Sum of Squares",
-			"subtitle": "Sum of Squares (SoS) proof system",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "pseudo-boolean",
-			"label": "Pseudo-Boolean",
-			"subtitle": "Pseudo-Boolean proof system",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "ips",
-			"label": "IPS",
-			"subtitle": "Ideal-Based Proof System (IPS)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "ls",
-			"label": "Lovász–Schrijver",
-			"subtitle": "Lovász–Schrijver proof system",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "pcr",
-			"label": "PCR",
-			"subtitle": "Polynomial Calculus with Resolution",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "cdcl",
-			"label": "CDCL",
-			"subtitle": "Conflict-Driven Clause Learning",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "redundancy",
-			"label": "Redundancy",
-			"subtitle": "Redundancy proof system (LRAT/RUP)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "plaisted-greenbaum",
-			"label": "Plaisted–Greenbaum",
-			"subtitle": "Plaisted–Greenbaum CNF transformation",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T4.1 — frontier proof systems",
-			"kind": "proof-system"
-		},
-		{
-			"id": "ccs",
-			"label": "CCS",
-			"subtitle": "Calculus of Communicating Systems (cslib)",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from audit T1.2 — cslib-ccs",
-			"kind": "calculus"
-		},
-		{
-			"id": "ski",
-			"label": "SKI",
-			"subtitle": "SKI combinatory logic (cslib)",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from audit T1.2 — cslib-ski",
-			"kind": "calculus"
-		},
-		{
-			"id": "untyped-lambda",
-			"label": "Untyped λ",
-			"subtitle": "Untyped lambda calculus (cslib)",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from audit T1.2 — cslib-lambda-calculi",
-			"kind": "calculus"
-		},
-		{
-			"id": "stlc",
-			"label": "STLC",
-			"subtitle": "Simply typed lambda calculus (cslib)",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from audit T1.2 — cslib-lambda-calculi",
-			"kind": "calculus"
-		},
-		{
-			"id": "pts",
-			"label": "PTS",
-			"subtitle": "Pure type systems and lambda cube (cslib-frontier)",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier-pts",
-			"kind": "calculus"
-		},
-		{
-			"id": "imp",
-			"label": "IMP",
-			"subtitle": "IMP imperative language semantics (cslib-frontier)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier-imp",
-			"kind": "semantics"
-		},
-		{
-			"id": "sql",
-			"label": "SQL",
-			"subtitle": "SQL expression semantics (cslib-frontier)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier-sql",
-			"kind": "semantics"
-		},
-		{
-			"id": "okada",
-			"label": "Okada Algebras",
-			"subtitle": "Okada closed-set algebras (unity)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from audit T1.2 — unity-okada",
-			"kind": "semantics"
-		},
-		{
-			"id": "thin-polycategory",
-			"label": "Thin Polycategories",
-			"subtitle": "Thin polycategories and coloured operads (unity)",
-			"family": "linear",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from audit T1.2 — unity-thin-polycategory",
-			"kind": "framework"
-		},
-		{
-			"id": "tait",
-			"label": "Tait Calculus",
-			"subtitle": "Tait-style classical propositional calculus (Foundation)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-tait",
-			"kind": "calculus"
-		},
-		{
-			"id": "dialectica",
-			"label": "Dialectica",
-			"subtitle": "Dialectica witnesses/counters (Foundation)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-dialectica",
-			"kind": "semantics"
-		},
-		{
-			"id": "fol-interpretation",
-			"label": "FO Interpretation",
-			"subtitle": "Direct/mutual first-order interpretations (Foundation)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-fol-interpretation",
-			"kind": "framework"
-		},
-		{
-			"id": "zoo-tooling",
-			"label": "Zoo Tooling",
-			"subtitle": "Arithmetic/provability zoo generation (Foundation)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-zoo-tooling",
-			"kind": "tool"
-		},
-		{
-			"id": "partial-combinatory-algebra",
-			"label": "PCA",
-			"subtitle": "Partial combinatory algebras and Kleene first models (cslib-frontier)",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier-combinatory-pca",
-			"kind": "semantics"
-		},
-		{
-			"id": "probabilistic-oracle",
-			"label": "Oracle Comp",
-			"subtitle": "Typed oracle computations and semantics (cslib-frontier)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier-probabilistic-oracle",
-			"kind": "semantics"
-		},
-		{
-			"id": "term-rewriting",
-			"label": "Term Rewriting",
-			"subtitle": "Term rewriting and critical pairs (cslib-frontier)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier-rewriting-model-theory",
-			"kind": "framework"
-		},
-		{
-			"id": "stateful-processes",
-			"label": "Stateful Processes",
-			"subtitle": "Stateful processes and LTS (cslib)",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from audit T1.2 — cslib-stateful-processes",
-			"kind": "semantics"
-		},
-		{
-			"id": "sazonov",
-			"label": "Sazonov",
-			"subtitle": "Sazonov universal theory of finite words (cslib-frontier)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier-sazonov",
-			"kind": "theory"
-		},
-		{
-			"id": "line-proof",
-			"label": "Line Proofs",
-			"subtitle": "Generic line proof framework (cslib-frontier)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier-line-proof",
-			"kind": "proof-system"
-		},
-		{
-			"id": "parity-system",
-			"label": "Parity System",
-			"subtitle": "Parity equations and derivations (cslib-frontier)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier-parity-system",
-			"kind": "proof-system"
-		},
-		{
-			"id": "stabbing-planes",
-			"label": "Stabbing Planes",
-			"subtitle": "Stabbing planes proof system (cslib-frontier)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier-stabbing-planes",
-			"kind": "proof-system"
-		},
-		{
-			"id": "choreography",
-			"label": "Choreography",
-			"subtitle": "Choreography process model (cslib)",
-			"family": "temporal-process",
-			"cluster": "temporal-manyvalued",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from audit T1.2 — cslib-choreography",
-			"kind": "semantics"
-		},
-		{
-			"id": "inference-framework",
-			"label": "Inference Systems",
-			"subtitle": "Generic inference systems framework (cslib)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from audit T1.2 — cslib-inference-framework",
-			"kind": "framework"
-		},
-		{
-			"id": "separation-replacement",
-			"label": "Separation & Replacement",
-			"subtitle": "Set theory axiom schemata (Foundation)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation-sep-repl",
-			"kind": "theory"
-		},
-		{
-			"id": "kripke-semantics",
-			"label": "Kripke Semantics",
-			"subtitle": "Kripke models for intuitionistic and classical logic (Foundation)",
-			"family": "first-second-order",
-			"cluster": "fol-sol-hol",
-			"repos": [
-				"Foundation"
-			],
-			"sourceNote": "Added from audit T1.2 — foundation Kripke semantics",
-			"kind": "semantics"
-		},
-		{
-			"id": "relation-algebra",
-			"label": "Relation Algebra",
-			"subtitle": "Relation algebras and residuals (cslib)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib"
-			],
-			"sourceNote": "Added from audit T1.2 — cslib relation algebra",
-			"kind": "framework"
-		},
-		{
-			"id": "kpt-witnessing",
-			"label": "KPT Witnessing",
-			"subtitle": "KPT witnessing and conditional arithmetic (cslib-frontier)",
-			"family": "program-arithmetic",
-			"cluster": "arithmetic",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier KPT witnessing",
-			"kind": "framework"
-		},
-		{
-			"id": "linear-equational",
-			"label": "Linear Equational",
-			"subtitle": "Linear equational calculus (cslib-frontier)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier linear equational calculus",
-			"kind": "proof-system"
-		},
-		{
-			"id": "sigma-three",
-			"label": "Σ₃ Normal Forms",
-			"subtitle": "Σ₃/Π₃ CNF/DNF normal forms (cslib-frontier)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"cslib-frontier"
-			],
-			"sourceNote": "Added from audit T1.2 — frontier Σ₃ normal forms",
-			"kind": "framework"
-		},
-		{
-			"id": "bicartesian-closed",
-			"label": "Bicartesian Closed",
-			"subtitle": "Bicartesian closed categories (IPC semantics)",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from subagent scan — audit",
-			"kind": "semantics"
-		},
-		{
-			"id": "boolean-semantics",
-			"label": "Boolean Semantics",
-			"subtitle": "Boolean algebra semantics for classical logic",
-			"family": "propositional",
-			"cluster": "propositional-linear",
-			"repos": [
-				"unity-of-logic"
-			],
-			"sourceNote": "Added from subagent scan — audit",
-			"kind": "semantics"
+	schemaVersion: 2,
+	generatedAt: '2026-12-21T08:25:09.542Z',
+	nodes: [
+		{
+			id: 'arith:𝗕𝚺0',
+			label: 'BΣ₀',
+			subtitle: 'Bounded Σ₀ collection (≊ BΣ₁)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗕𝚺₁',
+			label: 'BΣ₁',
+			subtitle: 'Σ₁ collection scheme over IΣ₀',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗕𝚺2',
+			label: 'BΣ₂',
+			subtitle: 'Σ₂ collection scheme',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗕𝚷1',
+			label: 'BΠ₁',
+			subtitle: 'Π₁ collection scheme (≊ BΣ₂)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚺2',
+			label: 'IΣ₂',
+			subtitle: 'Σ₂ induction',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗕𝚷0',
+			label: 'BΠ₀',
+			subtitle: 'Bounded Π₀ collection (≊ BΣ₁)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚺₁',
+			label: 'IΣ₁',
+			subtitle: 'Σ₁ induction (base theory for Gödel G2 & Solovay)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗘𝗔',
+			label: 'EA',
+			subtitle: 'Elementary Arithmetic (IΣ₀ + exp totality)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗘𝗤 ℒₒᵣ',
+			label: 'EQ ℒₒᵣ',
+			subtitle: 'Pure equality theory in arithmetic language ℒₒᵣ',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗥₀',
+			label: 'R₀',
+			subtitle: 'Weakest arithmetic theory R₀ (without full bounded-quantifier axiom)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote:
+				'Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 applies in the literature (consistent r.e. theory interpreting Q; Gödel 1931), but the Lean incomplete theorem additionally needs [T.Δ₁] and [SoundOnHierarchy 𝚺 1] instances not provided for R₀ — beam check found no instance, which is not evidence that G1 does not apply.',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝗢𝗽𝗲𝗻',
+			label: 'IOpen',
+			subtitle: 'Open (quantifier-free) induction over PA⁻',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚺₀',
+			label: 'IΣ₀',
+			subtitle: 'Bounded induction for Σ₀ (Δ₀) formulas',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚫 2',
+			label: 'IΔ₂',
+			subtitle: 'Induction for Δ₂ predicates',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚫₀',
+			label: 'IΔ₀',
+			subtitle: 'Bounded induction for Δ₀ formulas (≊ IΣ₀)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚫₁',
+			label: 'IΔ₁',
+			subtitle: 'Induction for Δ₁-provable predicates',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚷2',
+			label: 'IΠ₂',
+			subtitle: 'Π₂ induction (≊ IΣ₂)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗣𝗔',
+			label: 'PA',
+			subtitle: 'Full First-Order Peano Arithmetic',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'pl-pa-ta',
+			label: 'PL(PA, TA)',
+			subtitle: 'Relative provability logic of TA over PA',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Theory pair for relative provability logic',
+			kind: 'theory'
+		},
+		{
+			id: 'pl-pa-pa-con',
+			label: 'PL(PA, PA+Con)',
+			subtitle: 'Relative provability logic of PA+Con over PA',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Theory pair for relative provability logic',
+			kind: 'theory'
+		},
+		{
+			id: 'pl-pa-pa-incon',
+			label: 'PL(PA, PA+Incon)',
+			subtitle: 'Relative provability logic of PA+Incon over PA',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Theory pair for relative provability logic',
+			kind: 'theory'
+		},
+		{
+			id: 'pl-isigma1-con',
+			label: 'PL(IΣ₁, IΣ₁+Conω)',
+			subtitle: 'Relative provability logic of IΣ₁+Conω over IΣ₁',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Theory pair for relative provability logic',
+			kind: 'theory'
+		},
+		{
+			id: 'pl-isigma1-rfn',
+			label: 'PL(IΣ₁, IΣ₁+RfnΣ₁)',
+			subtitle: 'Relative provability logic of IΣ₁+RfnΣ₁ over IΣ₁',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Theory pair for relative provability logic',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚺⁺₀',
+			label: 'IΣ⁺₀',
+			subtitle: 'Broad Σ₀ induction (≊ IΣ₀)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚺₀ ∪ 𝝮₁',
+			label: 'IΣ₀ + Ω₁',
+			subtitle: 'Bounded arithmetic with smash function ω₁ (polynomial growth)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝝮₁',
+			label: 'Ω₁',
+			subtitle: 'Omega-1 axiom: ∀x ∃y (y = x^(log x)) — smash function',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚷₁',
+			label: 'IΠ₁',
+			subtitle: 'Π₁ induction (≊ IΣ₁)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚺⁺₁',
+			label: 'IΣ⁺₁',
+			subtitle: 'Broad Σ₁ induction (≊ IΣ₁)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁',
+			label: 'IΣ₁ + Con(IΣ₁)',
+			subtitle: 'IΣ₁ extended with its own consistency sentence',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Incon 𝗜𝚺₁',
+			label: 'IΣ₁ + ¬Con(IΣ₁)',
+			subtitle: 'IΣ₁ extended with its own inconsistency sentence (ω-inconsistent)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗧𝗔',
+			label: 'TA',
+			subtitle: 'True Arithmetic Th(ℕ) (complete non-axiomatizable theory)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗟𝚷1',
+			label: 'LΠ₁',
+			subtitle: 'Π₁ least-number principle (≊ IΣ₁)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗟𝚺1',
+			label: 'LΣ₁',
+			subtitle: 'Σ₁ least-number principle (≊ IΣ₁)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗟𝚺2',
+			label: 'LΣ₂',
+			subtitle: 'Σ₂ least-number principle (≊ IΣ₂)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔',
+			label: 'PA + Con(PA)',
+			subtitle: 'PA extended with Con(PA)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔',
+			label: 'PA + ¬Con(PA)',
+			subtitle: 'PA extended with ¬Con(PA) (consistent by Gödel G2)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)',
+			label: 'PA + Con(PA) + ¬Con(PA+Con)',
+			subtitle: 'Iterated consistency + inconsistency extension of PA',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗣𝗔⁻',
+			label: 'PA⁻',
+			subtitle: 'Peano Minus (non-negative discrete ordered semiring)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗤',
+			label: 'Q',
+			subtitle: 'Robinson Arithmetic Q (finitely axiomatized, G1 holds)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'arith:𝗥',
+			label: 'R',
+			subtitle: 'Tarski–Mostowski–Robinson essentially undecidable arithmetic R',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/arithmetic.json',
+			kind: 'theory'
+		},
+		{
+			id: 'mpc',
+			label: 'MPC / ML',
+			subtitle: 'Minimal Propositional Logic (LJᵐ, no ex falso)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'ipc',
+			label: 'IPC / LJ',
+			subtitle: 'Intuitionistic Propositional Logic',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['Foundation', 'cslib', 'cslib-frontier', 'Foundation-pre-855', 'unity-of-logic'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'ile',
+			label: 'ILᵉ (INC)',
+			subtitle: 'Extended Intuitionistic Logic (conservative over MPC)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Unity of Logic Diagram',
+			kind: 'logic'
+		},
+		{
+			id: 'cpc',
+			label: 'CPC / LK',
+			subtitle: 'Classical Propositional Logic',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: [
+				'CSwL',
+				'Foundation',
+				'cslib',
+				'cslib-frontier',
+				'Foundation-pre-855',
+				'unity-of-logic'
+			],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'qbf',
+			label: 'QBF',
+			subtitle: 'Quantified Boolean Formulas (PSPACE-complete)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'boolean-clones',
+			label: 'Boolean Clones',
+			subtitle: "Post's Lattice of Boolean functional clones",
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'framework'
+		},
+		{
+			id: 'polymorphism',
+			label: 'Polymorphisms',
+			subtitle: 'Relational polymorphisms & symmetric CSP algebras',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'framework'
+		},
+		{
+			id: 'ill',
+			label: 'ILL / LLJ',
+			subtitle: 'Intuitionistic Linear Logic',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'ille',
+			label: 'ILLᵉ (ρ / ι)',
+			subtitle: 'Extended Intuitionistic Linear Logic (ILC / ILC_ι)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Unity of Logic Diagram',
+			kind: 'logic'
+		},
+		{
+			id: 'il-ljm',
+			label: 'LJᵐ (IL.LJm)',
+			subtitle: 'Minimal logic LJ without right weakening (unity)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit — unity minimal logic',
+			kind: 'calculus'
+		},
+		{
+			id: 'inc',
+			label: 'INC',
+			subtitle: 'Intuitionistic Linear Calculus for ILᵉ (unity)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit — unity INC calculus',
+			kind: 'calculus'
+		},
+		{
+			id: 'cll-neg',
+			label: 'CLL⁻ (CLC)',
+			subtitle: 'Classical Linear Logic without Polarities',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Unity of Logic Diagram',
+			kind: 'logic'
+		},
+		{
+			id: 'mell',
+			label: 'MELL',
+			subtitle: 'Multiplicative Exponential Linear Logic (+ !, ?)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['Foundation-pre-855'],
+			sourceNote:
+				'Only pre-855 has a dedicated MELL fragment. cslib has full CLL syntax only (audit T1.1).',
+			kind: 'logic'
+		},
+		{
+			id: 'hml',
+			label: 'HML',
+			subtitle: 'Hennessy–Milner Logic (action-indexed modalities over LTS)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'btl',
+			label: 'BTL (Tense)',
+			subtitle: 'Basic Temporal Logic with future & past modalities',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'ltl',
+			label: 'LTL',
+			subtitle: 'Linear Temporal Logic on ω-traces (≡ FO[<] on ω)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'alc',
+			label: 'ALC',
+			subtitle: 'Description Logic ALC (syntactic variant of K_m)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['alc'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'prov:GL',
+			label: 'GL',
+			subtitle: 'Gödel–Löb provability logic (≊ PL(PA))',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/provability_logic.typ',
+			kind: 'logic'
+		},
+		{
+			id: 'prov:GLPlusBoxBot1',
+			label: 'GL + □⊥',
+			subtitle: 'GL + inconsistency axiom (≊ PL(PA + ¬Con(PA)))',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/provability_logic.typ',
+			kind: 'logic'
+		},
+		{
+			id: 'prov:GLAlpha0',
+			label: 'GLα {0}',
+			subtitle: 'GL + ¬□⊥ (≊ PL(PA, PA + Con(PA)))',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/provability_logic.typ',
+			kind: 'logic'
+		},
+		{
+			id: 'prov:A',
+			label: 'A (Artemov)',
+			subtitle: 'GL + {¬□ⁿ⊥} (≊ PL(PA, PA + Con_ω(PA)))',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/provability_logic.typ',
+			kind: 'logic'
+		},
+		{
+			id: 'prov:D',
+			label: 'D (provability)',
+			subtitle: 'Dzhaparidze logic (≊ PL(PA, PA + Rfn_Σ₁(PA)))',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/provability_logic.typ',
+			kind: 'logic'
+		},
+		{
+			id: 'prov:S',
+			label: 'S (Solovay)',
+			subtitle: 'GL + □A → A (≊ PL(PA, TA))',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/provability_logic.typ',
+			kind: 'logic'
+		},
+		{
+			id: 'prov:Grz',
+			label: 'Grz',
+			subtitle: 'Grzegorczyk reflexive provability logic (S4 + Grz)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['Foundation'],
+			sourceNote: 'Foundation/Zoo/provability_logic.typ',
+			kind: 'logic'
+		},
+		{
+			id: 'ifol',
+			label: 'IFOL / LJ',
+			subtitle: 'Intuitionistic First-Order Logic (HA triggers G1/G2)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'fol-classical',
+			label: 'FOL (Classical)',
+			subtitle: 'Classical First-Order Logic (complete; with Q/PA triggers G1/G2)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['CSwL', 'Foundation', 'Foundation-pre-855', 'cslib-frontier'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'word-mso',
+			label: 'WordMSO',
+			subtitle: 'Monadic Second-Order Logic on finite words (Büchi–Elgot)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'tree-mso',
+			label: 'TreeMSO',
+			subtitle: 'Monadic Second-Order Logic on finite trees',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 's2s',
+			label: 'S2S',
+			subtitle: "Monadic SO on infinite binary trees (Rabin's theorem)",
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'sol-foundation',
+			label: 'SOL (Foundation)',
+			subtitle: 'Second-Order Logic (full semantics)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation', 'Foundation-pre-855'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'sol-frontier',
+			label: 'SOL (cslib-frontier)',
+			subtitle: 'Second-Order Logic (cslib-frontier formalization)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'sol-pre855',
+			label: 'SOL (pre-855)',
+			subtitle: 'Second-Order Logic (Foundation pre-855 snapshot)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation-pre-855'],
+			sourceNote: '',
+			kind: 'logic'
+		},
+		{
+			id: 'hol-cswl-sttt',
+			label: 'HOL (CSwL STT)',
+			subtitle: 'Higher-Order Logic / Simple Type Theory (pedagogical)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['CSwL'],
+			sourceNote:
+				'Audit T4.1: pedagogical HOL node; Verso documentation snippet, not a compiled Lean implementation.',
+			kind: 'pedagogical'
+		},
+		{
+			id: 'cx-p',
+			label: 'P',
+			subtitle: 'Polynomial-time complexity class',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Descriptive complexity class',
+			kind: 'framework'
+		},
+		{
+			id: 'cx-np',
+			label: 'NP',
+			subtitle: 'Nondeterministic polynomial-time complexity class',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Descriptive complexity class',
+			kind: 'framework'
+		},
+		{
+			id: 'cx-pspace',
+			label: 'PSPACE',
+			subtitle: 'Polynomial-space complexity class',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: [],
+			sourceNote: 'Descriptive complexity class — FO(PFP) captures PSPACE',
+			kind: 'framework'
+		},
+		{
+			id: 'cx-nl',
+			label: 'NL',
+			subtitle: 'Nondeterministic log-space complexity class',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: [],
+			sourceNote: 'Descriptive complexity class — FO(TC) captures NL',
+			kind: 'framework'
+		},
+		{
+			id: 'cx-l',
+			label: 'L',
+			subtitle: 'Log-space complexity class',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: [],
+			sourceNote: 'Descriptive complexity class — FO(DTC) captures L',
+			kind: 'framework'
+		},
+		{
+			id: 'cx-ph',
+			label: 'PH',
+			subtitle: 'Polynomial hierarchy',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: [],
+			sourceNote: 'Descriptive complexity class — Σ¹ₖ captures level k of PH',
+			kind: 'framework'
+		},
+		{
+			id: 'bounded-arith-vpv',
+			label: 'VPV',
+			subtitle: 'Cook–Nguyen two-sorted bounded arithmetic (P-time reasoning)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'theory'
+		},
+		{
+			id: 'real-polynomial',
+			label: 'Polynomial Terms over ℝ',
+			subtitle: 'Polynomial arithmetic terms over the reals',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'theory'
+		},
+		{
+			id: 'real-etr',
+			label: 'ETR (Existential Theory of Reals)',
+			subtitle: 'Existential first-order theory of (ℝ, +, ·, <)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'theory'
+		},
+		{
+			id: 'real-fo',
+			label: 'Full FO Theory of ℝ',
+			subtitle: 'Full first-order theory of (ℝ, +, ·, <) (decidable)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: '',
+			kind: 'theory'
+		},
+		{
+			id: 'prov:GLBeta',
+			label: 'GLβ',
+			subtitle: 'GL with β-rule (cofinite X)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['Foundation'],
+			sourceNote: 'Added in provability/modal batch — audit T1.1',
+			kind: 'logic'
+		},
+		{
+			id: 'fo-lfp',
+			label: 'FO(LFP)',
+			subtitle: 'First-order logic with least fixed point operator',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-lfp-tc — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'fo-ifp',
+			label: 'FO(IFP)',
+			subtitle: 'First-order logic with inflationary fixed point operator',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-lfp-tc — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'fo-pfp',
+			label: 'FO(PFP)',
+			subtitle: 'First-order logic with partial fixed point operator',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-lfp-tc — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'fo-tc',
+			label: 'FO(TC)',
+			subtitle: 'First-order logic with transitive closure operator',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-lfp-tc — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'fo-dtc',
+			label: 'FO(DTC)',
+			subtitle: 'First-order logic with deterministic transitive closure',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-lfp-tc — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'fo-k',
+			label: 'FOᵏ',
+			subtitle: 'First-order logic with k variables',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-finite-var — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'c-k',
+			label: 'Cᵏ',
+			subtitle: 'Counting logic with k variables',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from fo-finite-var — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'eso',
+			label: 'ESO',
+			subtitle: 'Existential second-order logic',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from sol — audit T4.1/T2.8',
+			kind: 'logic'
+		},
+		{
+			id: 'so-lfp',
+			label: 'SO(LFP)',
+			subtitle: 'Second-order logic with least fixed point',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from sol — audit T4.1/T2.8',
+			kind: 'logic'
+		},
+		{
+			id: 'eso-horn',
+			label: 'ESO-Horn',
+			subtitle: 'Horn fragment of existential second-order logic',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from sol — audit T4.1/T2.8',
+			kind: 'logic'
+		},
+		{
+			id: 'eso-krom',
+			label: 'ESO-Krom',
+			subtitle: 'Krom fragment of existential second-order logic',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from sol — audit T4.1/T2.8',
+			kind: 'logic'
+		},
+		{
+			id: 'sigma1-k',
+			label: 'Σ¹ₖ',
+			subtitle: 'Second-order alternation hierarchy',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from sol — audit T4.1/T2.8',
+			kind: 'logic'
+		},
+		{
+			id: 'finite-word-fo',
+			label: 'FO[<]',
+			subtitle: 'First-order logic over finite words with order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from word-mso — audit T4.1/T2.8',
+			kind: 'logic'
+		},
+		{
+			id: 'star-free',
+			label: 'Star-free',
+			subtitle: 'Star-free regular expressions over finite words',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from word-mso — audit T4.1/T2.8. McNaughton-Papert: FO[<] ↔ star-free',
+			kind: 'logic'
+		},
+		{
+			id: 's1s',
+			label: 'S1S',
+			subtitle: 'Monadic second-order theory of one successor (ω-words)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from word-mso — audit T4.1/T2.8. S1S ↔ ω-regular',
+			kind: 'logic'
+		},
+		{
+			id: 'cll-cslib',
+			label: 'CLL (cslib)',
+			subtitle: 'Classical linear logic (cslib)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['cslib'],
+			sourceNote: 'Split from cll — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'cll-phase',
+			label: 'CLL Phase Semantics',
+			subtitle: 'Phase semantics for classical linear logic (cslib)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['cslib'],
+			sourceNote: 'Split from cll — audit T4.1',
+			kind: 'semantics'
+		},
+		{
+			id: 'cll-pre855',
+			label: 'LL-FO (pre-855)',
+			subtitle: 'First-order linear logic (Foundation-pre-855)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['Foundation-pre-855'],
+			sourceNote:
+				'Split from cll — audit T4.1. First-order LL₀/LK¹, distinct from propositional CLL',
+			kind: 'logic'
+		},
+		{
+			id: 'cll-unity-llk',
+			label: 'CLL (unity LLK)',
+			subtitle: 'Classical linear logic with LLK calculus (unity of logic)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Split from cll — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'mll-cslib',
+			label: 'MLL (cslib)',
+			subtitle: 'Multiplicative linear logic fragment of CLL (cslib)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['cslib'],
+			sourceNote: 'Split from mll — audit T4.1. MLL as fragment of CLL',
+			kind: 'logic'
+		},
+		{
+			id: 'mll-pre855',
+			label: 'MLL (pre-855)',
+			subtitle: 'Multiplicative linear logic (Foundation-pre-855)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['Foundation-pre-855'],
+			sourceNote: 'Split from mll — audit T4.1. Separate syntax/calculus',
+			kind: 'logic'
+		},
+		{
+			id: 'mll-goi',
+			label: 'MLL GoI',
+			subtitle: 'Geometry of interaction semantics for MLL (pre-855)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['Foundation-pre-855'],
+			sourceNote: 'Split from mll — audit T4.1. GoI semantics, not a logic',
+			kind: 'semantics'
+		},
+		{
+			id: 'goi',
+			label: 'GoI',
+			subtitle: 'Geometry of Interaction — general construction',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: [],
+			sourceNote:
+				'General GoI construction; mll-goi is the pre-855 MLL instance (audit T4.1 follow-up).',
+			kind: 'semantics',
+			noLeanImplementation: true
+		},
+		{
+			id: 'k3-algebra',
+			label: 'K3 (algebra)',
+			subtitle: 'Strong Kleene three-valued algebra (cslib)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Split from k3 — audit T4.1',
+			kind: 'semantics'
+		},
+		{
+			id: 'k3-matrix',
+			label: 'K3 (matrix)',
+			subtitle: 'Strong Kleene truth values / matrices (cslib-frontier)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from k3 — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'k3-semantics',
+			label: 'K3 (semantics)',
+			subtitle: 'Strong Kleene formula semantics (manyvalued)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['manyvalued'],
+			sourceNote: 'Split from k3 — audit T4.1. Reuses cslib K3',
+			kind: 'semantics'
+		},
+		{
+			id: 'k3-signed',
+			label: 'K3 (signed)',
+			subtitle: 'Signed formulas for strong Kleene (manyvalued)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['manyvalued'],
+			sourceNote: 'Split from k3 — audit T4.1',
+			kind: 'semantics'
+		},
+		{
+			id: 'k3-nd',
+			label: 'K3 (ND)',
+			subtitle: 'Natural deduction for strong Kleene (manyvalued)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['manyvalued'],
+			sourceNote: 'Split from k3 — audit T4.1',
+			kind: 'calculus'
+		},
+		{
+			id: 'k3-sequent',
+			label: 'K3 (sequent)',
+			subtitle: 'Sequent calculus for strong Kleene (manyvalued)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['manyvalued'],
+			sourceNote: 'Split from k3 — audit T4.1',
+			kind: 'calculus'
+		},
+		{
+			id: 'fde',
+			label: 'FDE',
+			subtitle: 'First-degree entailment / Belnap-Dunn four-valued logic',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from lp-fde — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'infinite-valued',
+			label: 'Infinite-valued',
+			subtitle: 'Infinite-valued paraconsistent logic (cslib-frontier)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from lp-fde — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'hoare',
+			label: 'Hoare logic',
+			subtitle: 'Hoare triples for state transitions (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from hoare-wp — audit T4.1',
+			kind: 'calculus'
+		},
+		{
+			id: 'cost-hoare',
+			label: 'Cost Hoare',
+			subtitle: 'Cost-annotated Hoare logic (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from hoare-wp — audit T4.1',
+			kind: 'calculus'
+		},
+		{
+			id: 'wp-state-transition',
+			label: 'WP (state transition)',
+			subtitle: 'Weakest precondition for state transitions (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from hoare-wp — audit T4.1',
+			kind: 'calculus'
+		},
+		{
+			id: 'program-wp',
+			label: 'Program WP',
+			subtitle: 'Weakest precondition for imperative programs (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Split from hoare-wp — audit T4.1',
+			kind: 'calculus'
+		},
+		{
+			id: 'modal-cube-k',
+			label: 'K',
+			subtitle: 'Minimal normal modal logic',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-mk',
+			label: 'Kₘ',
+			subtitle: 'Minimal multimodal normal modal logic (indexed modalities)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: [],
+			sourceNote:
+				'Multimodal K is not formalized in the unimodal cslib cube; ALC/HML/BTL specialize to it (audit T4.1 follow-up).',
+			kind: 'logic',
+			noLeanImplementation: true
+		},
+		{
+			id: 'modal-cube-k4',
+			label: 'K4',
+			subtitle: 'Modal logic with transitivity (4 axiom: □A → □□A)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Added for GL target — audit safety batch. K4 = K + transitivity',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-k5',
+			label: 'K5',
+			subtitle: 'Modal logic with euclidean relation (5 axiom: ◇A → □◇A)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Added from cslib Cube.lean — audit beam check',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-t',
+			label: 'T',
+			subtitle: 'Modal logic with reflexivity (T axiom)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-b',
+			label: 'B',
+			subtitle: 'Modal logic with symmetry (B axiom)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-d',
+			label: 'D (modal)',
+			subtitle: 'Modal logic with seriality (D axiom)',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-s4',
+			label: 'S4',
+			subtitle: 'Modal logic with reflexivity and transitivity',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1. GMT target for IPC',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-s5',
+			label: 'S5',
+			subtitle: 'Modal logic with equivalence relation',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Split from modal — audit T4.1',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-k45',
+			label: 'K45',
+			subtitle: 'Modal logic with transitivity and euclidean relation',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Added from cslib Cube.lean — audit beam check',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-d4',
+			label: 'D4',
+			subtitle: 'Modal logic with seriality and transitivity',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Added from cslib Cube.lean — audit beam check',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-d5',
+			label: 'D5',
+			subtitle: 'Modal logic with seriality and euclidean relation',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Added from cslib Cube.lean — audit beam check',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-d45',
+			label: 'D45',
+			subtitle: 'Modal logic with seriality, transitivity, and euclidean relation',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Added from cslib Cube.lean — audit beam check',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-db',
+			label: 'DB',
+			subtitle: 'Modal logic with seriality and symmetry',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Added from cslib Cube.lean — audit beam check',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-tb',
+			label: 'TB',
+			subtitle: 'Modal logic with reflexivity and symmetry',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Added from cslib Cube.lean — audit beam check',
+			kind: 'logic'
+		},
+		{
+			id: 'modal-cube-kb5',
+			label: 'KB5',
+			subtitle: 'Modal logic with symmetry and euclidean relation',
+			family: 'modal-provability',
+			cluster: 'modal-provability',
+			repos: ['cslib'],
+			sourceNote: 'Added from cslib Cube.lean — audit beam check',
+			kind: 'logic'
+		},
+		{
+			id: 'bst',
+			label: 'BST',
+			subtitle: 'Basic set theory (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-bst',
+			kind: 'theory'
+		},
+		{
+			id: 'zermelo',
+			label: 'Z',
+			subtitle: 'Zermelo set theory (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-z-zc',
+			kind: 'theory'
+		},
+		{
+			id: 'zf',
+			label: 'ZF',
+			subtitle: 'Zermelo–Fraenkel set theory (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-zf-zfc',
+			kind: 'theory'
+		},
+		{
+			id: 'zfc',
+			label: 'ZFC',
+			subtitle: 'Zermelo–Fraenkel with Choice (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-zf-zfc',
+			kind: 'theory'
+		},
+		{
+			id: 'zermelo-pre855',
+			label: 'Z (pre-855)',
+			subtitle: 'Zermelo set theory (Foundation-pre-855)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation-pre-855'],
+			sourceNote: 'Added from audit T1.2 — pre855-set-theories',
+			kind: 'theory'
+		},
+		{
+			id: 'zf-pre855',
+			label: 'ZF (pre-855)',
+			subtitle: 'Zermelo–Fraenkel set theory (Foundation-pre-855)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation-pre-855'],
+			sourceNote: 'Added from audit T1.2 — pre855-set-theories',
+			kind: 'theory'
+		},
+		{
+			id: 'z2',
+			label: 'Z₂',
+			subtitle: 'Second-order arithmetic (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-z2-aca0. Notation 𝗭₂',
+			kind: 'theory'
+		},
+		{
+			id: 'aca0',
+			label: 'ACA₀',
+			subtitle: 'Arithmetical comprehension (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-z2-aca0. Notation 𝗔𝗖𝗔₀',
+			kind: 'theory'
+		},
+		{
+			id: 'coherence-space',
+			label: 'Coherence Spaces',
+			subtitle: 'Coherence spaces and stable functions (pre-855)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['Foundation-pre-855'],
+			sourceNote: 'Added from audit T1.2 — pre855-coherence-space',
+			kind: 'semantics'
+		},
+		{
+			id: 'girard-quantale',
+			label: 'Girard Quantale',
+			subtitle: 'Girard quantales for linear logic (unity)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-girard-quantale',
+			kind: 'semantics'
+		},
+		{
+			id: 'star-autonomous',
+			label: '*-Autonomous',
+			subtitle: '*-autonomous categories (unity)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-star-autonomous',
+			kind: 'semantics'
+		},
+		{
+			id: 'relevance-r',
+			label: 'R→',
+			subtitle: "Church's implicational relevance logic (unity)",
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-relevance-r',
+			kind: 'logic'
+		},
+		{
+			id: 'relevance-lr',
+			label: 'LR→',
+			subtitle: 'LR→ sequent calculus for relevance logic (unity)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-relevance-lr',
+			kind: 'calculus'
+		},
+		{
+			id: 'sugihara-matrix',
+			label: 'Sugihara Matrix',
+			subtitle: 'Three-element Sugihara matrix semantics (unity)',
+			family: 'many-valued',
+			cluster: 'temporal-manyvalued',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-sugihara',
+			kind: 'semantics'
+		},
+		{
+			id: 'resolution',
+			label: 'Resolution',
+			subtitle: 'Resolution proof system for propositional logic',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2/T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'extended-frege',
+			label: 'Extended Frege',
+			subtitle: 'Extended Frege proof system',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2/T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'frege',
+			label: 'Frege',
+			subtitle: 'Frege proof system',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'cutting-planes',
+			label: 'Cutting Planes',
+			subtitle: 'Cutting Planes proof system',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'polynomial-calculus',
+			label: 'Polynomial Calculus',
+			subtitle: 'Polynomial Calculus proof system',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'nullstellensatz',
+			label: 'Nullstellensatz',
+			subtitle: 'Nullstellensatz proof system',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'sum-of-squares',
+			label: 'Sum of Squares',
+			subtitle: 'Sum of Squares (SoS) proof system',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'pseudo-boolean',
+			label: 'Pseudo-Boolean',
+			subtitle: 'Pseudo-Boolean proof system',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'ips',
+			label: 'IPS',
+			subtitle: 'Ideal-Based Proof System (IPS)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'ls',
+			label: 'Lovász–Schrijver',
+			subtitle: 'Lovász–Schrijver proof system',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'pcr',
+			label: 'PCR',
+			subtitle: 'Polynomial Calculus with Resolution',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'cdcl',
+			label: 'CDCL',
+			subtitle: 'Conflict-Driven Clause Learning',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'redundancy',
+			label: 'Redundancy',
+			subtitle: 'Redundancy proof system (LRAT/RUP)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'plaisted-greenbaum',
+			label: 'Plaisted–Greenbaum',
+			subtitle: 'Plaisted–Greenbaum CNF transformation',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T4.1 — frontier proof systems',
+			kind: 'proof-system'
+		},
+		{
+			id: 'ccs',
+			label: 'CCS',
+			subtitle: 'Calculus of Communicating Systems (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-ccs',
+			kind: 'calculus'
+		},
+		{
+			id: 'ski',
+			label: 'SKI',
+			subtitle: 'SKI combinatory logic (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-ski',
+			kind: 'calculus'
+		},
+		{
+			id: 'untyped-lambda',
+			label: 'Untyped λ',
+			subtitle: 'Untyped lambda calculus (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-lambda-calculi',
+			kind: 'calculus'
+		},
+		{
+			id: 'stlc',
+			label: 'STLC',
+			subtitle: 'Simply typed lambda calculus (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-lambda-calculi',
+			kind: 'calculus'
+		},
+		{
+			id: 'pts',
+			label: 'PTS',
+			subtitle: 'Pure type systems and lambda cube (cslib-frontier)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-pts',
+			kind: 'calculus'
+		},
+		{
+			id: 'imp',
+			label: 'IMP',
+			subtitle: 'IMP imperative language semantics (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-imp',
+			kind: 'semantics'
+		},
+		{
+			id: 'sql',
+			label: 'SQL',
+			subtitle: 'SQL expression semantics (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-sql',
+			kind: 'semantics'
+		},
+		{
+			id: 'okada',
+			label: 'Okada Algebras',
+			subtitle: 'Okada closed-set algebras (unity)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-okada',
+			kind: 'semantics'
+		},
+		{
+			id: 'thin-polycategory',
+			label: 'Thin Polycategories',
+			subtitle: 'Thin polycategories and coloured operads (unity)',
+			family: 'linear',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from audit T1.2 — unity-thin-polycategory',
+			kind: 'framework'
+		},
+		{
+			id: 'tait',
+			label: 'Tait Calculus',
+			subtitle: 'Tait-style classical propositional calculus (Foundation)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-tait',
+			kind: 'calculus'
+		},
+		{
+			id: 'dialectica',
+			label: 'Dialectica',
+			subtitle: 'Dialectica witnesses/counters (Foundation)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-dialectica',
+			kind: 'semantics'
+		},
+		{
+			id: 'fol-interpretation',
+			label: 'FO Interpretation',
+			subtitle: 'Direct/mutual first-order interpretations (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-fol-interpretation',
+			kind: 'framework'
+		},
+		{
+			id: 'zoo-tooling',
+			label: 'Zoo Tooling',
+			subtitle: 'Arithmetic/provability zoo generation (Foundation)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-zoo-tooling',
+			kind: 'tool'
+		},
+		{
+			id: 'partial-combinatory-algebra',
+			label: 'PCA',
+			subtitle: 'Partial combinatory algebras and Kleene first models (cslib-frontier)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-combinatory-pca',
+			kind: 'semantics'
+		},
+		{
+			id: 'probabilistic-oracle',
+			label: 'Oracle Comp',
+			subtitle: 'Typed oracle computations and semantics (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-probabilistic-oracle',
+			kind: 'semantics'
+		},
+		{
+			id: 'term-rewriting',
+			label: 'Term Rewriting',
+			subtitle: 'Term rewriting and critical pairs (cslib-frontier)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-rewriting-model-theory',
+			kind: 'framework'
+		},
+		{
+			id: 'stateful-processes',
+			label: 'Stateful Processes',
+			subtitle: 'Stateful processes and LTS (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-stateful-processes',
+			kind: 'semantics'
+		},
+		{
+			id: 'sazonov',
+			label: 'Sazonov',
+			subtitle: 'Sazonov universal theory of finite words (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-sazonov',
+			kind: 'theory'
+		},
+		{
+			id: 'line-proof',
+			label: 'Line Proofs',
+			subtitle: 'Generic line proof framework (cslib-frontier)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-line-proof',
+			kind: 'proof-system'
+		},
+		{
+			id: 'parity-system',
+			label: 'Parity System',
+			subtitle: 'Parity equations and derivations (cslib-frontier)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-parity-system',
+			kind: 'proof-system'
+		},
+		{
+			id: 'stabbing-planes',
+			label: 'Stabbing Planes',
+			subtitle: 'Stabbing planes proof system (cslib-frontier)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier-stabbing-planes',
+			kind: 'proof-system'
+		},
+		{
+			id: 'choreography',
+			label: 'Choreography',
+			subtitle: 'Choreography process model (cslib)',
+			family: 'temporal-process',
+			cluster: 'temporal-manyvalued',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-choreography',
+			kind: 'semantics'
+		},
+		{
+			id: 'inference-framework',
+			label: 'Inference Systems',
+			subtitle: 'Generic inference systems framework (cslib)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib-inference-framework',
+			kind: 'framework'
+		},
+		{
+			id: 'separation-replacement',
+			label: 'Separation & Replacement',
+			subtitle: 'Set theory axiom schemata (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation-sep-repl',
+			kind: 'theory'
+		},
+		{
+			id: 'kripke-semantics',
+			label: 'Kripke Semantics',
+			subtitle: 'Kripke models for intuitionistic and classical logic (Foundation)',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			repos: ['Foundation'],
+			sourceNote: 'Added from audit T1.2 — foundation Kripke semantics',
+			kind: 'semantics'
+		},
+		{
+			id: 'relation-algebra',
+			label: 'Relation Algebra',
+			subtitle: 'Relation algebras and residuals (cslib)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib'],
+			sourceNote: 'Added from audit T1.2 — cslib relation algebra',
+			kind: 'framework'
+		},
+		{
+			id: 'kpt-witnessing',
+			label: 'KPT Witnessing',
+			subtitle: 'KPT witnessing and conditional arithmetic (cslib-frontier)',
+			family: 'program-arithmetic',
+			cluster: 'arithmetic',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier KPT witnessing',
+			kind: 'framework'
+		},
+		{
+			id: 'linear-equational',
+			label: 'Linear Equational',
+			subtitle: 'Linear equational calculus (cslib-frontier)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier linear equational calculus',
+			kind: 'proof-system'
+		},
+		{
+			id: 'sigma-three',
+			label: 'Σ₃ Normal Forms',
+			subtitle: 'Σ₃/Π₃ CNF/DNF normal forms (cslib-frontier)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['cslib-frontier'],
+			sourceNote: 'Added from audit T1.2 — frontier Σ₃ normal forms',
+			kind: 'framework'
+		},
+		{
+			id: 'bicartesian-closed',
+			label: 'Bicartesian Closed',
+			subtitle: 'Bicartesian closed categories (IPC semantics)',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from subagent scan — audit',
+			kind: 'semantics'
+		},
+		{
+			id: 'boolean-semantics',
+			label: 'Boolean Semantics',
+			subtitle: 'Boolean algebra semantics for classical logic',
+			family: 'propositional',
+			cluster: 'propositional-linear',
+			repos: ['unity-of-logic'],
+			sourceNote: 'Added from subagent scan — audit',
+			kind: 'semantics'
 		}
 	],
-	"edges": [
+	edges: [
 		{
-			"id": "follfp-captures-p",
-			"from": "fo-lfp",
-			"to": "cx-p",
-			"type": "captures",
-			"source": "cross-library",
-			"label": "captures",
-			"note": "FO(LFP) captures P on ordered finite structures.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Immerman, Relational queries computable in polynomial time (1986); Vardi, The complexity of relational query languages (1982)"
+			id: 'follfp-captures-p',
+			from: 'fo-lfp',
+			to: 'cx-p',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'FO(LFP) captures P on ordered finite structures.',
+			status: 'literature-only',
+			evidence: [],
+			reference:
+				'Immerman, Relational queries computable in polynomial time (1986); Vardi, The complexity of relational query languages (1982)'
 		},
 		{
-			"id": "sol-captures-ph",
-			"from": "sol-foundation",
-			"to": "cx-ph",
-			"type": "captures",
-			"source": "cross-library",
-			"label": "captures",
-			"note": "SO = PH on FINITE structures (Fagin/Immerman). Σ¹ₖ captures Σᵖₖ per level, not all of PH. Foundation SOL is not finite-model.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Immerman, Descriptive Complexity (1999) (SO = PH on finite structures)"
+			id: 'sol-captures-ph',
+			from: 'sol-foundation',
+			to: 'cx-ph',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'SO = PH on FINITE structures (Fagin/Immerman). Σ¹ₖ captures Σᵖₖ per level, not all of PH. Foundation SOL is not finite-model.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Immerman, Descriptive Complexity (1999) (SO = PH on finite structures)'
 		},
 		{
-			"id": "eso-captures-np",
-			"from": "eso",
-			"to": "cx-np",
-			"type": "captures",
-			"source": "cross-library",
-			"label": "captures",
-			"note": "Existential second-order logic captures NP.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Fagin, Generalized first-order spectra and polynomial-time recognizable sets (1974)"
+			id: 'eso-captures-np',
+			from: 'eso',
+			to: 'cx-np',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'Existential second-order logic captures NP.',
+			status: 'literature-only',
+			evidence: [],
+			reference:
+				'Fagin, Generalized first-order spectra and polynomial-time recognizable sets (1974)'
 		},
 		{
-			"id": "fotc-captures-nl",
-			"from": "fo-tc",
-			"to": "cx-nl",
-			"type": "captures",
-			"source": "cross-library",
-			"label": "captures",
-			"note": "FO with transitive closure captures NL.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Immerman, Descriptive Complexity (1999)"
+			id: 'fotc-captures-nl',
+			from: 'fo-tc',
+			to: 'cx-nl',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'FO with transitive closure captures NL.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Immerman, Descriptive Complexity (1999)'
 		},
 		{
-			"id": "fodtc-captures-l",
-			"from": "fo-dtc",
-			"to": "cx-l",
-			"type": "captures",
-			"source": "cross-library",
-			"label": "captures",
-			"note": "FO with deterministic transitive closure captures L.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Immerman, Descriptive Complexity (1999)"
+			id: 'fodtc-captures-l',
+			from: 'fo-dtc',
+			to: 'cx-l',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'FO with deterministic transitive closure captures L.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Immerman, Descriptive Complexity (1999)'
 		},
 		{
-			"id": "fopfp-captures-pspace",
-			"from": "fo-pfp",
-			"to": "cx-pspace",
-			"type": "captures",
-			"source": "cross-library",
-			"label": "captures",
-			"note": "FO with partial fixed point captures PSPACE.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Immerman, Descriptive Complexity (1999)"
+			id: 'fopfp-captures-pspace',
+			from: 'fo-pfp',
+			to: 'cx-pspace',
+			type: 'captures',
+			source: 'cross-library',
+			label: 'captures',
+			note: 'FO with partial fixed point captures PSPACE.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Immerman, Descriptive Complexity (1999)'
 		},
 		{
-			"id": "omega1-weaker-isigma0-omega1",
-			"from": "arith:𝝮₁",
-			"to": "arith:𝗜𝚺₀ ∪ 𝝮₁",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Ω₁ ⊆ IΣ₀+Ω₁ holds by definition (the union includes the Ω₁ axioms); Lean: ModelsTheory.of_add_right instance (Omega1/Basic.lean:54), definition-level only — no dedicated ⪯ theorem.",
-			"status": "partial",
-			"evidence": [
+			id: 'omega1-weaker-isigma0-omega1',
+			from: 'arith:𝝮₁',
+			to: 'arith:𝗜𝚺₀ ∪ 𝝮₁',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Ω₁ ⊆ IΣ₀+Ω₁ holds by definition (the union includes the Ω₁ axioms); Lean: ModelsTheory.of_add_right instance (Omega1/Basic.lean:54), definition-level only — no dedicated ⪯ theorem.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean",
-					"line": 54,
-					"definitionOnly": true
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean',
+					line: 54,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "real-etr-fragment-real-fo",
-			"from": "real-etr",
-			"to": "real-fo",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "ETR is the existential fragment of the full FO theory of ℝ.",
-			"status": "partial",
-			"evidence": [
+			id: 'real-etr-fragment-real-fo',
+			from: 'real-etr',
+			to: 'real-fo',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'ETR is the existential fragment of the full FO theory of ℝ.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/RealArithmetic/Basic.lean",
-					"line": 63,
-					"definitionOnly": true
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
+					line: 63,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "real-polynomial-fragment-etr",
-			"from": "real-polynomial",
-			"to": "real-etr",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "Polynomial terms form the basis of ETR formulas.",
-			"status": "partial",
-			"evidence": [
+			id: 'real-polynomial-fragment-etr',
+			from: 'real-polynomial',
+			to: 'real-etr',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'Polynomial terms form the basis of ETR formulas.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/RealArithmetic/Basic.lean",
-					"line": 45,
-					"definitionOnly": true
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/RealArithmetic/Basic.lean',
+					line: 45,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "vpv-formulated-arith",
-			"from": "bounded-arith-vpv",
-			"to": "fol-classical",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "VPV is a two-sorted bounded arithmetic theory formulated in first-order arithmetic.",
-			"status": "partial",
-			"evidence": [
+			id: 'vpv-formulated-arith',
+			from: 'bounded-arith-vpv',
+			to: 'fol-classical',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'VPVModel is the two-sorted universal-theory structure; definition-level only, with no dedicated first-order translation theorem.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/BoundedArithmetic/VPV.lean",
-					"line": 80,
-					"definitionOnly": true
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/BoundedArithmetic/VPV.lean',
+					line: 500,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "pc-for-cutting-planes",
-			"from": "cutting-planes",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Cutting Planes is a proof calculus for propositional unsatisfiability.",
-			"status": "partial",
-			"evidence": [
+			id: 'pc-for-cutting-planes',
+			from: 'cutting-planes',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Cutting Planes is a proof calculus for propositional unsatisfiability.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/CuttingPlanes.lean",
-					"line": 482,
-					"definitionOnly": true
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/CuttingPlanes.lean',
+					line: 482,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "pc-for-nullstellensatz",
-			"from": "nullstellensatz",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "No CPC-related theorem found in Nullstellensatz/ — placeholder evidence removed (audit follow-up)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": ""
+			id: 'pc-for-nullstellensatz',
+			from: 'nullstellensatz',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'No CPC-related theorem found in Nullstellensatz/ — placeholder evidence removed (audit follow-up)',
+			status: 'unverified',
+			evidence: [],
+			reference: ''
 		},
 		{
-			"id": "pc-for-polynomial-calculus",
-			"from": "polynomial-calculus",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Polynomial Calculus is a proof calculus for propositional unsatisfiability.",
-			"status": "partial",
-			"evidence": [
+			id: 'pc-for-polynomial-calculus',
+			from: 'polynomial-calculus',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Polynomial Calculus is a proof calculus for propositional unsatisfiability.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/Proof.lean",
-					"line": 102,
-					"definitionOnly": true
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/Proof.lean',
+					line: 102,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "pc-for-pseudo-boolean",
-			"from": "pseudo-boolean",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Pseudo-Boolean is a proof calculus for propositional unsatisfiability.",
-			"status": "partial",
-			"evidence": [
+			id: 'pc-for-pseudo-boolean',
+			from: 'pseudo-boolean',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Pseudo-Boolean is a proof calculus for propositional unsatisfiability.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/PseudoBoolean.lean",
-					"line": 66,
-					"definitionOnly": true
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/PseudoBoolean.lean',
+					line: 66,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "pc-for-sum-of-squares",
-			"from": "sum-of-squares",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Sum of Squares is a proof calculus for propositional unsatisfiability.",
-			"status": "partial",
-			"evidence": [
+			id: 'pc-for-sum-of-squares',
+			from: 'sum-of-squares',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Sum of Squares is a proof calculus for propositional unsatisfiability.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/Algebraic/SumOfSquares/Basic.lean",
-					"line": 93,
-					"definitionOnly": true
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/SumOfSquares/Basic.lean',
+					line: 93,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "pg-translation-cpc",
-			"from": "cpc",
-			"to": "plaisted-greenbaum",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "Plaisted–Greenbaum CNF transformation from CPC formulas to equisatisfiable CNF — equisatisfiability proved (satisfiable_plaistedGreenbaumCNF_iff, PlaistedGreenbaumCNF.lean:223).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'pg-translation-cpc',
+			from: 'cpc',
+			to: 'plaisted-greenbaum',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Plaisted–Greenbaum CNF transformation from CPC formulas to equisatisfiable CNF — equisatisfiability proved (satisfiable_plaistedGreenbaumCNF_iff, PlaistedGreenbaumCNF.lean:223).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/PlaistedGreenbaumCNF.lean",
-					"line": 223
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/PlaistedGreenbaumCNF.lean',
+					line: 223
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "pc-for-redundancy",
-			"from": "redundancy",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Redundancy (LRAT/RUP) is a proof calculus for propositional unsatisfiability.",
-			"status": "partial",
-			"evidence": [
+			id: 'pc-for-redundancy',
+			from: 'redundancy',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Redundancy (LRAT/RUP) is a proof calculus for propositional unsatisfiability.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/Redundancy/Basic.lean",
-					"line": 87,
-					"definitionOnly": true
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Redundancy/Basic.lean',
+					line: 87,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "psim-cdcl-resolution",
-			"from": "cdcl",
-			"to": "resolution",
-			"type": "p-simulates",
-			"source": "cross-library",
-			"label": "p-simulates",
-			"note": "CDCL p-simulates resolution (CDCLSimulation.lean:506-548).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'psim-cdcl-resolution',
+			from: 'cdcl',
+			to: 'resolution',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'CDCL p-simulates resolution (CDCLSimulation.lean:506-548).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/Resolution/CDCLSimulation.lean",
-					"line": 512
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Resolution/CDCLSimulation.lean',
+					line: 512
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "psim-resolution-cdcl",
-			"from": "resolution",
-			"to": "cdcl",
-			"type": "p-simulates",
-			"source": "cross-library",
-			"label": "p-simulates",
-			"note": "Resolution p-simulates CDCL (CDCL.lean:646-652).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'psim-resolution-cdcl',
+			from: 'resolution',
+			to: 'cdcl',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'Resolution p-simulates CDCL (CDCL.lean:646-652).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/Resolution/CDCL.lean",
-					"line": 650
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Resolution/CDCL.lean',
+					line: 650
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "psim-ef-frege",
-			"from": "extended-frege",
-			"to": "frege",
-			"type": "p-simulates",
-			"source": "cross-library",
-			"label": "p-simulates",
-			"note": "Extended Frege p-simulates Frege (EF.proofSystem.PSimulates Frege.proofSystem).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'psim-ef-frege',
+			from: 'extended-frege',
+			to: 'frege',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'Extended Frege p-simulates Frege (EF.proofSystem.PSimulates Frege.proofSystem).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/ExtendedFrege/CookReckhow.lean",
-					"line": 474
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/ExtendedFrege/CookReckhow.lean',
+					line: 474
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "psim-ls-resolution",
-			"from": "ls",
-			"to": "resolution",
-			"type": "p-simulates",
-			"source": "cross-library",
-			"label": "p-simulates",
-			"note": "Lovász–Schrijver p-simulates resolution (LovaszSchrijver.lean:637-666).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'psim-ls-resolution',
+			from: 'ls',
+			to: 'resolution',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'Lovász–Schrijver p-simulates resolution (LovaszSchrijver.lean:637-666).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/Algebraic/LovaszSchrijver.lean",
-					"line": 641
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/LovaszSchrijver.lean',
+					line: 641
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "psim-pcr-resolution",
-			"from": "pcr",
-			"to": "resolution",
-			"type": "p-simulates",
-			"source": "cross-library",
-			"label": "p-simulates",
-			"note": "PCR p-simulates resolution (PolynomialCalculus/Resolution.lean:259-267).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'psim-pcr-resolution',
+			from: 'pcr',
+			to: 'resolution',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'PCR p-simulates resolution (PolynomialCalculus/Resolution.lean:259-267).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/Resolution.lean",
-					"line": 263
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/PolynomialCalculus/Resolution.lean',
+					line: 263
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "psim-ips-ef",
-			"from": "ips",
-			"to": "extended-frege",
-			"type": "p-simulates",
-			"source": "cross-library",
-			"label": "p-simulates",
-			"note": "IPS p-simulates Extended Frege (IPS/ExtendedFrege.lean:1897-1943).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'psim-ips-ef',
+			from: 'ips',
+			to: 'extended-frege',
+			type: 'p-simulates',
+			source: 'cross-library',
+			label: 'p-simulates',
+			note: 'IPS p-simulates Extended Frege (IPS/ExtendedFrege.lean:1897-1943).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/Algebraic/IPS/ExtendedFrege.lean",
-					"line": 1897
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/Algebraic/IPS/ExtendedFrege.lean',
+					line: 1897
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-0",
-			"from": "arith:𝗕𝚺0",
-			"to": "arith:𝗕𝚺₁",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗕𝚺0 eq 𝗕𝚺₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-0',
+			from: 'arith:𝗕𝚺0',
+			to: 'arith:𝗕𝚺₁',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺0 eq 𝗕𝚺₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 24
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 24
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-1",
-			"from": "arith:𝗕𝚺2",
-			"to": "arith:𝗕𝚷1",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗕𝚺2 eq 𝗕𝚷1)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-1',
+			from: 'arith:𝗕𝚺2',
+			to: 'arith:𝗕𝚷1',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺2 eq 𝗕𝚷1)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 30
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 30
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-2",
-			"from": "arith:𝗕𝚺2",
-			"to": "arith:𝗜𝚺2",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗕𝚺2 sub 𝗜𝚺2)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-2',
+			from: 'arith:𝗕𝚺2',
+			to: 'arith:𝗜𝚺2',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺2 sub 𝗜𝚺2)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 22
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 22
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-3",
-			"from": "arith:𝗕𝚺₁",
-			"to": "arith:𝗕𝚷0",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗕𝚺₁ eq 𝗕𝚷0)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-3',
+			from: 'arith:𝗕𝚺₁',
+			to: 'arith:𝗕𝚷0',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺₁ eq 𝗕𝚷0)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 28
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 28
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-4",
-			"from": "arith:𝗕𝚺₁",
-			"to": "arith:𝗜𝚺₁",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗕𝚺₁ sub 𝗜𝚺₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-4',
+			from: 'arith:𝗕𝚺₁',
+			to: 'arith:𝗜𝚺₁',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗕𝚺₁ sub 𝗜𝚺₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 20
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 20
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-5",
-			"from": "arith:𝗘𝗔",
-			"to": "arith:𝗜𝚺₁",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗘𝗔 sub 𝗜𝚺₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-5',
+			from: 'arith:𝗘𝗔',
+			to: 'arith:𝗜𝚺₁',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗘𝗔 sub 𝗜𝚺₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/EA/Basic.lean",
-					"line": 74
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean',
+					line: 74
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-6",
-			"from": "arith:𝗘𝗤 ℒₒᵣ",
-			"to": "arith:𝗥₀",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗘𝗤 ℒₒᵣ sub 𝗥₀)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-6',
+			from: 'arith:𝗘𝗤 ℒₒᵣ',
+			to: 'arith:𝗥₀',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗘𝗤 ℒₒᵣ sub 𝗥₀)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/R0/Basic.lean",
-					"line": 34
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/R0/Basic.lean',
+					line: 34
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-7",
-			"from": "arith:𝗜𝗢𝗽𝗲𝗻",
-			"to": "arith:𝗜𝚺₀",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝗢𝗽𝗲𝗻 sub 𝗜𝚺₀)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-7',
+			from: 'arith:𝗜𝗢𝗽𝗲𝗻',
+			to: 'arith:𝗜𝚺₀',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝗢𝗽𝗲𝗻 sub 𝗜𝚺₀)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Schemata.lean",
-					"line": 749
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+					line: 749
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-8",
-			"from": "arith:𝗜𝚫 2",
-			"to": "arith:𝗕𝚺2",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚫 2 sub 𝗕𝚺2)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-8',
+			from: 'arith:𝗜𝚫 2',
+			to: 'arith:𝗕𝚺2',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚫 2 sub 𝗕𝚺2)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 58
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 58
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-9",
-			"from": "arith:𝗜𝚫₀",
-			"to": "arith:𝗜𝚺₀",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚫₀ eq 𝗜𝚺₀)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-9',
+			from: 'arith:𝗜𝚫₀',
+			to: 'arith:𝗜𝚺₀',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚫₀ eq 𝗜𝚺₀)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Schema/DeltaInduction.lean",
-					"line": 104
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Schema/DeltaInduction.lean',
+					line: 104
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-10",
-			"from": "arith:𝗜𝚫₁",
-			"to": "arith:𝗕𝚺₁",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚫₁ sub 𝗕𝚺₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-10',
+			from: 'arith:𝗜𝚫₁',
+			to: 'arith:𝗕𝚺₁',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚫₁ sub 𝗕𝚺₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 56
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 56
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-11",
-			"from": "arith:𝗜𝚺2",
-			"to": "arith:𝗜𝚷2",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺2 eq 𝗜𝚷2)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-11',
+			from: 'arith:𝗜𝚺2',
+			to: 'arith:𝗜𝚷2',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺2 eq 𝗜𝚷2)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 38
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 38
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-12",
-			"from": "arith:𝗜𝚺2",
-			"to": "arith:𝗣𝗔",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺2 sub 𝗣𝗔)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-12',
+			from: 'arith:𝗜𝚺2',
+			to: 'arith:𝗣𝗔',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺2 sub 𝗣𝗔)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 60
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 60
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-13",
-			"from": "arith:𝗜𝚺₀",
-			"to": "arith:𝗜𝚫₁",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺₀ sub 𝗜𝚫₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-13',
+			from: 'arith:𝗜𝚺₀',
+			to: 'arith:𝗜𝚫₁',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ sub 𝗜𝚫₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 52
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 52
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-14",
-			"from": "arith:𝗜𝚺₀",
-			"to": "arith:𝗜𝚺⁺₀",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺₀ eq 𝗜𝚺⁺₀)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-14',
+			from: 'arith:𝗜𝚺₀',
+			to: 'arith:𝗜𝚺⁺₀',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ eq 𝗜𝚺⁺₀)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 32
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 32
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-15",
-			"from": "arith:𝗜𝚺₀",
-			"to": "arith:𝗜𝚺₀ ∪ 𝝮₁",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺₀ sub 𝗜𝚺₀ ∪ 𝝮₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-15',
+			from: 'arith:𝗜𝚺₀',
+			to: 'arith:𝗜𝚺₀ ∪ 𝝮₁',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ sub 𝗜𝚺₀ ∪ 𝝮₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean",
-					"line": 153
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean',
+					line: 153
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-16",
-			"from": "arith:𝗜𝚺₀ ∪ 𝝮₁",
-			"to": "arith:𝗘𝗔",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺₀ ∪ 𝝮₁ sub 𝗘𝗔)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-16',
+			from: 'arith:𝗜𝚺₀ ∪ 𝝮₁',
+			to: 'arith:𝗘𝗔',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₀ ∪ 𝝮₁ sub 𝗘𝗔)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/EA/Basic.lean",
-					"line": 71
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/EA/Basic.lean',
+					line: 71
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-17",
-			"from": "arith:𝗜𝚺₁",
-			"to": "arith:𝗜𝚫 2",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺₁ sub 𝗜𝚫 2)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-17',
+			from: 'arith:𝗜𝚺₁',
+			to: 'arith:𝗜𝚫 2',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ sub 𝗜𝚫 2)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 54
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 54
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-18",
-			"from": "arith:𝗜𝚺₁",
-			"to": "arith:𝗜𝚷₁",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺₁ eq 𝗜𝚷₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-18',
+			from: 'arith:𝗜𝚺₁',
+			to: 'arith:𝗜𝚷₁',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ eq 𝗜𝚷₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 34
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 34
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-19",
-			"from": "arith:𝗜𝚺₁",
-			"to": "arith:𝗜𝚺⁺₁",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺₁ eq 𝗜𝚺⁺₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-19',
+			from: 'arith:𝗜𝚺₁',
+			to: 'arith:𝗜𝚺⁺₁',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ eq 𝗜𝚺⁺₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 36
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 36
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-20",
-			"from": "arith:𝗜𝚺₁",
-			"to": "arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ssub 𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-20',
+			from: 'arith:𝗜𝚺₁',
+			to: 'arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ssub 𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Incompleteness/Examples.lean",
-					"line": 15
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					line: 15
 				},
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Incompleteness/Second.lean",
-					"line": 35
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Second.lean',
+					line: 35
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "arith-21",
-			"from": "arith:𝗜𝚺₁",
-			"to": "arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Incon 𝗜𝚺₁",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ssub 𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Incon 𝗜𝚺₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-21',
+			from: 'arith:𝗜𝚺₁',
+			to: 'arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Incon 𝗜𝚺₁',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ssub 𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Incon 𝗜𝚺₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Incompleteness/Examples.lean",
-					"line": 19
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					line: 19
 				},
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Incompleteness/Second.lean",
-					"line": 40
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Second.lean',
+					line: 40
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "arith-22",
-			"from": "arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁",
-			"to": "arith:𝗧𝗔",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁ ssub 𝗧𝗔)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-22',
+			from: 'arith:𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁',
+			to: 'arith:𝗧𝗔',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Foundation/Zoo/arithmetic.json (𝗜𝚺₁ ∪ FFL.FirstOrder.Theory.Con 𝗜𝚺₁ ssub 𝗧𝗔)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Incompleteness/Examples.lean",
-					"line": 17
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					line: 17
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "arith-23",
-			"from": "arith:𝗟𝚷1",
-			"to": "arith:𝗜𝚺₁",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗟𝚷1 eq 𝗜𝚺₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-23',
+			from: 'arith:𝗟𝚷1',
+			to: 'arith:𝗜𝚺₁',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗟𝚷1 eq 𝗜𝚺₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 42
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 42
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-24",
-			"from": "arith:𝗟𝚺1",
-			"to": "arith:𝗜𝚺₁",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗟𝚺1 eq 𝗜𝚺₁)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-24',
+			from: 'arith:𝗟𝚺1',
+			to: 'arith:𝗜𝚺₁',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗟𝚺1 eq 𝗜𝚺₁)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 40
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 40
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-25",
-			"from": "arith:𝗟𝚺2",
-			"to": "arith:𝗜𝚺2",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Foundation/Zoo/arithmetic.json (𝗟𝚺2 eq 𝗜𝚺2)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-25',
+			from: 'arith:𝗟𝚺2',
+			to: 'arith:𝗜𝚺2',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Foundation/Zoo/arithmetic.json (𝗟𝚺2 eq 𝗜𝚺2)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Examples.lean",
-					"line": 44
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Examples.lean',
+					line: 44
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-26",
-			"from": "arith:𝗣𝗔",
-			"to": "arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Foundation/Zoo/arithmetic.json (𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-26',
+			from: 'arith:𝗣𝗔',
+			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Incompleteness/Examples.lean",
-					"line": 21
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					line: 21
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "arith-27",
-			"from": "arith:𝗣𝗔",
-			"to": "arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Foundation/Zoo/arithmetic.json (𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-27',
+			from: 'arith:𝗣𝗔',
+			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon 𝗣𝗔)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Incompleteness/Examples.lean",
-					"line": 25
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					line: 25
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "arith-28",
-			"from": "arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔",
-			"to": "arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Foundation/Zoo/arithmetic.json (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔))",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-28',
+			from: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔',
+			to: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔)',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ssub 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ∪ FFL.FirstOrder.Theory.Incon (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔))',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Incompleteness/Examples.lean",
-					"line": 27
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					line: 27
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "arith-29",
-			"from": "arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔",
-			"to": "arith:𝗧𝗔",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Foundation/Zoo/arithmetic.json (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ssub 𝗧𝗔)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-29',
+			from: 'arith:𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔',
+			to: 'arith:𝗧𝗔',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔 ∪ FFL.FirstOrder.Theory.Con 𝗣𝗔 ssub 𝗧𝗔)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Incompleteness/Examples.lean",
-					"line": 23
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Incompleteness/Examples.lean',
+					line: 23
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "arith-30",
-			"from": "arith:𝗣𝗔⁻",
-			"to": "arith:𝗜𝗢𝗽𝗲𝗻",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "Foundation/Zoo/arithmetic.json (𝗣𝗔⁻ sub 𝗜𝗢𝗽𝗲𝗻)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-30',
+			from: 'arith:𝗣𝗔⁻',
+			to: 'arith:𝗜𝗢𝗽𝗲𝗻',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'Foundation/Zoo/arithmetic.json (𝗣𝗔⁻ sub 𝗜𝗢𝗽𝗲𝗻)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/Schemata.lean",
-					"line": 286
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/Schemata.lean',
+					line: 286
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "arith-31",
-			"from": "arith:𝗤",
-			"to": "arith:𝗣𝗔⁻",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Foundation/Zoo/arithmetic.json (𝗤 ssub 𝗣𝗔⁻)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-31',
+			from: 'arith:𝗤',
+			to: 'arith:𝗣𝗔⁻',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Foundation/Zoo/arithmetic.json (𝗤 ssub 𝗣𝗔⁻)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/PeanoMinus/Basic.lean",
-					"line": 576
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/PeanoMinus/Basic.lean',
+					line: 576
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "arith-32",
-			"from": "arith:𝗥",
-			"to": "arith:𝗤",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Foundation/Zoo/arithmetic.json (𝗥 ssub 𝗤)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-32',
+			from: 'arith:𝗥',
+			to: 'arith:𝗤',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Foundation/Zoo/arithmetic.json (𝗥 ssub 𝗤)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/R/Basic.lean",
-					"line": 111
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean',
+					line: 111
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "arith-33",
-			"from": "arith:𝗥₀",
-			"to": "arith:𝗥",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Foundation/Zoo/arithmetic.json (𝗥₀ ssub 𝗥)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'arith-33',
+			from: 'arith:𝗥₀',
+			to: 'arith:𝗥',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Foundation/Zoo/arithmetic.json (𝗥₀ ssub 𝗥)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/Arithmetic/R/Basic.lean",
-					"line": 117
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/Arithmetic/R/Basic.lean',
+					line: 117
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "zoo-0",
-			"from": "mpc",
-			"to": "ipc",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "IPC extends MPC with ex falso quodlibet (⊥ → A); the inclusion is strict. No Lean proof of the inclusion was found (only generic helper lemmas at Hilbert/Basic.lean:89,124) — textbook: Johansson 1937.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Johansson, Der Minimalkalkül, ein reduzierter intuitionistischer Formalismus (1937)"
+			id: 'zoo-0',
+			from: 'mpc',
+			to: 'ipc',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'IPC extends MPC with ex falso quodlibet (⊥ → A); the inclusion is strict. No Lean proof of the inclusion was found (only generic helper lemmas at Hilbert/Basic.lean:89,124) — textbook: Johansson 1937.',
+			status: 'literature-only',
+			evidence: [],
+			reference:
+				'Johansson, Der Minimalkalkül, ein reduzierter intuitionistischer Formalismus (1937)'
 		},
 		{
-			"id": "zoo-1",
-			"from": "ipc",
-			"to": "cpc",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "CPC extends IPC with Excluded Middle / Double-Negation Elimination; the inclusion is strict. No Lean proof of the inclusion was found — textbook: Troelstra–van Dalen 1988.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Troelstra–van Dalen, Constructivism in Mathematics (1988)"
+			id: 'zoo-1',
+			from: 'ipc',
+			to: 'cpc',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'CPC extends IPC with Excluded Middle / Double-Negation Elimination; the inclusion is strict. No Lean proof of the inclusion was found — textbook: Troelstra–van Dalen 1988.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Troelstra–van Dalen, Constructivism in Mathematics (1988)'
 		},
 		{
-			"id": "zoo-3",
-			"from": "ill",
-			"to": "ille",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "ILLᵉ_ι extends ILL with ?, ⅋, ⊥, 1, 0. Unity naming (Formulas.lean:101-108): ⊤ = tensor unit, ⊥ = par unit, 1 = with-unit, 0 = plus unit; unlike Girard's standard convention (1 = tensor unit, ⊤ = with-unit).",
-			"status": "partial",
-			"evidence": [
+			id: 'zoo-3',
+			from: 'ill',
+			to: 'ille',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: "ILLᵉ_ι extends ILL with ?, ⅋, ⊥, 1, 0. Unity naming (Formulas.lean:101-108): ⊤ = tensor unit, ⊥ = par unit, 1 = with-unit, 0 = plus unit; unlike Girard's standard convention (1 = tensor unit, ⊤ = with-unit).",
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Logics/Translations.lean",
-					"line": 50,
-					"definitionOnly": true
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					line: 50,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-4",
-			"from": "mll-pre855",
-			"to": "mell",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "MELL extends MLL with exponentials (!, ?). Conceptual textbook hierarchy (Girard 1987), not a repository dependency — both nodes happen to live in Foundation-pre-855.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Girard, Linear Logic (1987)"
+			id: 'zoo-4',
+			from: 'mll-pre855',
+			to: 'mell',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'MELL extends MLL with exponentials (!, ?). Conceptual textbook hierarchy (Girard 1987), not a repository dependency — both nodes happen to live in Foundation-pre-855.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Girard, Linear Logic (1987)'
 		},
 		{
-			"id": "zoo-5",
-			"from": "mell",
-			"to": "cll-cslib",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "CLL extends MELL with additives (&, ⊕). Conceptual textbook hierarchy (Girard 1987), not a repository dependency: the chain crosses repos (MELL is pre-855, CLL is cslib) and pre-855 has only first-order LL (cll-pre855), so no per-repo propositional chain exists yet.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Girard, Linear Logic (1987)"
+			id: 'zoo-5',
+			from: 'mell',
+			to: 'cll-cslib',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'CLL extends MELL with additives (&, ⊕). Conceptual textbook hierarchy (Girard 1987), not a repository dependency: the chain crosses repos (MELL is pre-855, CLL is cslib) and pre-855 has only first-order LL (cll-pre855), so no per-repo propositional chain exists yet.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Girard, Linear Logic (1987)'
 		},
 		{
-			"id": "zoo-12",
-			"from": "cpc",
-			"to": "qbf",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "CPC is the quantifier-free fragment of QBF, embedded via ofCNF (QBF.lean:340-344,420-433).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-12',
+			from: 'cpc',
+			to: 'qbf',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'CPC is the quantifier-free fragment of QBF, embedded via ofCNF (QBF.lean:340-344,420-433).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/QBF.lean",
-					"line": 429
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/QBF.lean',
+					line: 429
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-13",
-			"from": "ipc",
-			"to": "ill",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "Girard embedding of ff-free IL formulas into ILL.",
-			"status": "partial",
-			"evidence": [
+			id: 'zoo-13',
+			from: 'ipc',
+			to: 'ill',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Girard embedding of ff-free IL formulas into ILL.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Logics/Translations.lean",
-					"line": 99,
-					"definitionOnly": true
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					line: 99,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-14",
-			"from": "ile",
-			"to": "ille",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "ILe.T embeds ILᵉ (INC) into ILLᵉ_ι (ILC_ι): Δ ⊢ Γ ↦ !𝒯(Δ) ⊢ 𝒯(Γ).",
-			"status": "partial",
-			"evidence": [
+			id: 'zoo-14',
+			from: 'ile',
+			to: 'ille',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'ILe.T embeds ILᵉ (INC) into ILLᵉ_ι (ILC_ι): Δ ⊢ Γ ↦ !𝒯(Δ) ⊢ 𝒯(Γ).',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Logics/Translations.lean",
-					"line": 75,
-					"definitionOnly": true
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					line: 75,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-15",
-			"from": "cll-neg",
-			"to": "ille",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "CLLneg.T embeds CLL⁻ (CLC) into ILLᵉ_ι (ILC_ι): Δ ⊢ Γ ↦ 𝒯(Δ) ⊢ ?𝒯(Γ).",
-			"status": "partial",
-			"evidence": [
+			id: 'zoo-15',
+			from: 'cll-neg',
+			to: 'ille',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'CLLneg.T embeds CLL⁻ (CLC) into ILLᵉ_ι (ILC_ι): Δ ⊢ Γ ↦ 𝒯(Δ) ⊢ ?𝒯(Γ).',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Logics/Translations.lean",
-					"line": 129,
-					"definitionOnly": true
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					line: 129,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-16",
-			"from": "cpc",
-			"to": "ile",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "CL.Twn embeds CPC (LK) into ILᵉ (INC): Δ ⊢ Γ ↦ 𝒯(Δ) ⊢ ?𝒯(Γ).",
-			"status": "partial",
-			"evidence": [
+			id: 'zoo-16',
+			from: 'cpc',
+			to: 'ile',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'CL.Twn embeds CPC (LK) into ILᵉ (INC): Δ ⊢ Γ ↦ 𝒯(Δ) ⊢ ?𝒯(Γ).',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Logics/Translations.lean",
-					"line": 142,
-					"definitionOnly": true
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					line: 142,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-17",
-			"from": "cpc",
-			"to": "cll-neg",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "CL.Tbang embeds CPC (LK) into CLL⁻ (CLC): Δ ⊢ Γ ↦ !𝒯(Δ) ⊢ 𝒯(Γ).",
-			"status": "partial",
-			"evidence": [
+			id: 'zoo-17',
+			from: 'cpc',
+			to: 'cll-neg',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'CL.Tbang embeds CPC (LK) into CLL⁻ (CLC): Δ ⊢ Γ ↦ !𝒯(Δ) ⊢ 𝒯(Γ).',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Logics/Translations.lean",
-					"line": 88,
-					"definitionOnly": true
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					line: 88,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "unity-ljm-inc-conservative",
-			"from": "il-ljm",
-			"to": "inc",
-			"type": "conservative-extension",
-			"source": "cross-library",
-			"label": "conservative-extension",
-			"note": "INC is a conservative extension of minimal logic LJᵐ (incConservativeMin).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'unity-ljm-inc-conservative',
+			from: 'il-ljm',
+			to: 'inc',
+			type: 'conservative-extension',
+			source: 'cross-library',
+			label: 'conservative-extension',
+			note: 'INC is a conservative extension of minimal logic LJᵐ (incConservativeMin).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Logics/INCConservative.lean",
-					"line": 466
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/INCConservative.lean',
+					line: 466
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-18",
-			"from": "ipc",
-			"to": "ifol",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "IFOL extends IPC with first-order terms and quantifiers.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Troelstra–van Dalen, Constructivism in Mathematics (1988)"
+			id: 'zoo-18',
+			from: 'ipc',
+			to: 'ifol',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'IFOL extends IPC with first-order terms and quantifiers.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Troelstra–van Dalen, Constructivism in Mathematics (1988)'
 		},
 		{
-			"id": "zoo-19",
-			"from": "cpc",
-			"to": "fol-classical",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "FOL extends CPC with first-order terms, equality, and quantifiers (Enderton 2001).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Enderton, A Mathematical Introduction to Logic (2001)"
+			id: 'zoo-19',
+			from: 'cpc',
+			to: 'fol-classical',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'FOL extends CPC with first-order terms, equality, and quantifiers (Enderton 2001).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Enderton, A Mathematical Introduction to Logic (2001)'
 		},
 		{
-			"id": "zoo-20",
-			"from": "ifol",
-			"to": "fol-classical",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Classical FOL adds Excluded Middle / DNE to intuitionistic IFOL.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Troelstra–van Dalen, Constructivism in Mathematics (1988)"
+			id: 'zoo-20',
+			from: 'ifol',
+			to: 'fol-classical',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Classical FOL adds Excluded Middle / DNE to intuitionistic IFOL.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Troelstra–van Dalen, Constructivism in Mathematics (1988)'
 		},
 		{
-			"id": "zoo-22a",
-			"from": "fol-classical",
-			"to": "fo-tc",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "FO ⊂ FO(TC): transitive closure is definable in FO(TC) (exists_formula_reflTransGen, :64) and not FO-equivalent on finite structures (exists_formula_not_fo_equivalent, :85) — strictness proved in Lean.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-22a',
+			from: 'fol-classical',
+			to: 'fo-tc',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'FO ⊂ FO(TC): transitive closure is definable in FO(TC) (exists_formula_reflTransGen, :64) and not FO-equivalent on finite structures (exists_formula_not_fo_equivalent, :85) — strictness proved in Lean.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/FirstOrder/Operator/TransitiveClosure/Expressiveness.lean",
-					"line": 64
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/TransitiveClosure/Expressiveness.lean',
+					line: 64
 				},
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/FirstOrder/Operator/TransitiveClosure/Expressiveness.lean",
-					"line": 85
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/TransitiveClosure/Expressiveness.lean',
+					line: 85
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "zoo-22b",
-			"from": "fol-classical",
-			"to": "fo-lfp",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "FO ⊂ FO(LFP). Strict on finite ordered structures because FO = uniform AC⁰ ∌ parity, while FO(LFP) = P ∋ parity.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Immerman, Descriptive Complexity (1999)"
+			id: 'zoo-22b',
+			from: 'fol-classical',
+			to: 'fo-lfp',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'FO ⊂ FO(LFP). Strict on finite ordered structures because FO = uniform AC⁰ ∌ parity, while FO(LFP) = P ∋ parity.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Immerman, Descriptive Complexity (1999)'
 		},
 		{
-			"id": "zoo-23",
-			"from": "fo-lfp",
-			"to": "sol-frontier",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "FO(LFP) ⊆ SOL: LFP is second-order definable (Ebbinghaus–Flum 1995). Over finite structures FO(LFP) = P and SO = PH (Immerman 1999). Over arbitrary structures the inclusion is strict: SO can express finiteness (Dedekind), which FO(LFP) cannot. ESO captures NP, not full SOL.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995); Immerman, Descriptive Complexity (1999) (finite structures)"
+			id: 'zoo-23',
+			from: 'fo-lfp',
+			to: 'sol-frontier',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'FO(LFP) ⊆ SOL: LFP is second-order definable (Ebbinghaus–Flum 1995). Over finite structures FO(LFP) = P and SO = PH (Immerman 1999). Over arbitrary structures the inclusion is strict: SO can express finiteness (Dedekind), which FO(LFP) cannot. ESO captures NP, not full SOL.',
+			status: 'literature-only',
+			evidence: [],
+			reference:
+				'Ebbinghaus–Flum, Finite Model Theory (1995); Immerman, Descriptive Complexity (1999) (finite structures)'
 		},
 		{
-			"id": "zoo-27",
-			"from": "word-mso",
-			"to": "tree-mso",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "Finite words embed into finite trees as unary chains.",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "Finite words embed into finite trees as unary chains — standard construction"
+			id: 'zoo-27',
+			from: 'word-mso',
+			to: 'tree-mso',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Finite words embed into finite trees as unary chains.',
+			status: 'unverified',
+			evidence: [],
+			reference: 'Finite words embed into finite trees as unary chains — standard construction'
 		},
 		{
-			"id": "zoo-28",
-			"from": "tree-mso",
-			"to": "s2s",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "Finite binary trees interpret inside the infinite binary tree of S2S.",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "Finite binary trees interpret inside the infinite binary tree — standard construction"
+			id: 'zoo-28',
+			from: 'tree-mso',
+			to: 's2s',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Finite binary trees interpret inside the infinite binary tree of S2S.',
+			status: 'unverified',
+			evidence: [],
+			reference:
+				'Finite binary trees interpret inside the infinite binary tree — standard construction'
 		},
 		{
-			"id": "zoo-30",
-			"from": "cpc",
-			"to": "modal-cube-k",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Normal modal logic K extends CPC with □ and ◇.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Chellas, Modal Logic: An Introduction (1980)"
+			id: 'zoo-30',
+			from: 'cpc',
+			to: 'modal-cube-k',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Normal modal logic K extends CPC with □ and ◇.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Chellas, Modal Logic: An Introduction (1980)'
 		},
 		{
-			"id": "zoo-31",
-			"from": "alc",
-			"to": "modal-mk",
-			"type": "specialization",
-			"source": "cross-library",
-			"label": "specialization",
-			"note": "ALC is a syntactic variant of multimodal K_m (contained in Modal Cube).",
-			"status": "partial",
-			"evidence": [
+			id: 'zoo-31',
+			from: 'alc',
+			to: 'modal-mk',
+			type: 'specialization',
+			source: 'cross-library',
+			label: 'specialization',
+			note: 'ALC is a syntactic variant of multimodal K_m (contained in Modal Cube).',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "alc",
-					"file": "Alc/Basic.lean",
-					"line": 47,
-					"definitionOnly": true
+					repo: 'alc',
+					file: 'Alc/Basic.lean',
+					line: 47,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-32",
-			"from": "hml",
-			"to": "modal-mk",
-			"type": "specialization",
-			"source": "cross-library",
-			"label": "specialization",
-			"note": "HML is action-indexed multimodal K_m over labelled transition systems.",
-			"status": "partial",
-			"evidence": [
+			id: 'zoo-32',
+			from: 'hml',
+			to: 'modal-mk',
+			type: 'specialization',
+			source: 'cross-library',
+			label: 'specialization',
+			note: 'HML is action-indexed multimodal K_m over labelled transition systems.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib",
-					"file": "Cslib/Logics/HML/Basic.lean",
-					"line": 69,
-					"definitionOnly": true
+					repo: 'cslib',
+					file: 'Cslib/Logics/HML/Basic.lean',
+					line: 69,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-33",
-			"from": "btl",
-			"to": "modal-mk",
-			"type": "specialization",
-			"source": "cross-library",
-			"label": "specialization",
-			"note": "BTL is a specialization of multimodal Kₘ — its proposition type is a type alias of the multimodal modal proposition (BTL/Basic.lean:48: abbrev Proposition Atom := Modal.Proposition τBTL Atom). Definition-level only.",
-			"status": "partial",
-			"evidence": [
+			id: 'zoo-33',
+			from: 'btl',
+			to: 'modal-mk',
+			type: 'specialization',
+			source: 'cross-library',
+			label: 'specialization',
+			note: 'BTL is a specialization of multimodal Kₘ — its proposition type is a type alias of the multimodal modal proposition (BTL/Basic.lean:48: abbrev Proposition Atom := Modal.Proposition τBTL Atom). Definition-level only.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib",
-					"file": "Cslib/Logics/BTL/Basic.lean",
-					"line": 48,
-					"definitionOnly": true
+					repo: 'cslib',
+					file: 'Cslib/Logics/BTL/Basic.lean',
+					line: 48,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-34",
-			"from": "modal-cube-k",
-			"to": "fol-classical",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "Via the Standard Translation, modal logic is the bisimulation-invariant fragment of FOL.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "van Benthem, Modal Correspondence Theory (1976)"
+			id: 'zoo-34',
+			from: 'modal-cube-k',
+			to: 'fol-classical',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Via the Standard Translation, modal logic is the bisimulation-invariant fragment of FOL.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'van Benthem, Modal Correspondence Theory (1976)'
 		},
 		{
-			"id": "zoo-35",
-			"from": "modal-cube-k",
-			"to": "fo-k",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "K_m embeds into 2-variable FOL (FO², i.e. fo-k with k=2).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "van Benthem, Modal Correspondence Theory (1976)"
+			id: 'zoo-35',
+			from: 'modal-cube-k',
+			to: 'fo-k',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'K_m embeds into 2-variable FOL (FO², i.e. fo-k with k=2).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'van Benthem, Modal Correspondence Theory (1976)'
 		},
 		{
-			"id": "zoo-36",
-			"from": "btl",
-			"to": "fol-classical",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "BTL embeds into FOL over a binary accessibility relation via the standard translation (Blackburn–de Rijke–Venema 2001; cf. Gabbay–Hodkinson–Reynolds 1994) — not yet proved in Lean.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001); Gabbay–Hodkinson–Reynolds, Temporal Logic (1994)"
+			id: 'zoo-36',
+			from: 'btl',
+			to: 'fol-classical',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'BTL embeds into FOL over a binary accessibility relation via the standard translation (Blackburn–de Rijke–Venema 2001; cf. Gabbay–Hodkinson–Reynolds 1994) — not yet proved in Lean.',
+			status: 'literature-only',
+			evidence: [],
+			reference:
+				'Blackburn–de Rijke–Venema, Modal Logic (2001); Gabbay–Hodkinson–Reynolds, Temporal Logic (1994)'
 		},
 		{
-			"id": "modal-strict-fol",
-			"from": "modal-cube-k",
-			"to": "fol-classical",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "FO is strictly more expressive than modal logic (bisimulation-invariant fragment).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "van Benthem, Modal Correspondence Theory (1976)"
+			id: 'modal-strict-fol',
+			from: 'modal-cube-k',
+			to: 'fol-classical',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'FO is strictly more expressive than modal logic (bisimulation-invariant fragment).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'van Benthem, Modal Correspondence Theory (1976)'
 		},
 		{
-			"id": "btl-strict-fol",
-			"from": "btl",
-			"to": "fol-classical",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "FO is strictly more expressive than tense logic BTL — BTL is a proper fragment of FO via the standard translation (Blackburn–de Rijke–Venema 2001; cf. Gabbay–Hodkinson–Reynolds 1994), not yet proved in Lean.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001); Gabbay–Hodkinson–Reynolds, Temporal Logic (1994)"
+			id: 'btl-strict-fol',
+			from: 'btl',
+			to: 'fol-classical',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'FO is strictly more expressive than tense logic BTL — BTL is a proper fragment of FO via the standard translation (Blackburn–de Rijke–Venema 2001; cf. Gabbay–Hodkinson–Reynolds 1994), not yet proved in Lean.',
+			status: 'literature-only',
+			evidence: [],
+			reference:
+				'Blackburn–de Rijke–Venema, Modal Logic (2001); Gabbay–Hodkinson–Reynolds, Temporal Logic (1994)'
 		},
 		{
-			"id": "zoo-38",
-			"from": "ltl",
-			"to": "fol-classical",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "Over ω-traces, LTL (future-only) has the expressive power of FO[<]: Kamp 1968 for Since/Until over Dedekind-complete orders, Gabbay–Pnueli–Shelah–Stavi 1980 for future-only LTL over ℕ.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Kamp, Tense Logic and the Theory of Linear Order (1968); Gabbay–Pnueli–Shelah–Stavi, On the temporal analysis of fairness (1980)"
+			id: 'zoo-38',
+			from: 'ltl',
+			to: 'fol-classical',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Over ω-traces, LTL (future-only) has the expressive power of FO[<]: Kamp 1968 for Since/Until over Dedekind-complete orders, Gabbay–Pnueli–Shelah–Stavi 1980 for future-only LTL over ℕ.',
+			status: 'literature-only',
+			evidence: [],
+			reference:
+				'Kamp, Tense Logic and the Theory of Linear Order (1968); Gabbay–Pnueli–Shelah–Stavi, On the temporal analysis of fairness (1980)'
 		},
 		{
-			"id": "zoo-40",
-			"from": "modal-cube-k4",
-			"to": "prov:GL",
-			"type": "axiomatic-extension",
-			"source": "cross-library",
-			"label": "axiomatic-extension",
-			"note": "GL is K4 extended with the Löb axiom □(□A → A) → □A (Boolos 1993).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Boolos, The Logic of Provability (1993)"
+			id: 'zoo-40',
+			from: 'modal-cube-k4',
+			to: 'prov:GL',
+			type: 'axiomatic-extension',
+			source: 'cross-library',
+			label: 'axiomatic-extension',
+			note: 'GL is K4 extended with the Löb axiom □(□A → A) → □A (Boolos 1993).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Boolos, The Logic of Provability (1993)'
 		},
 		{
-			"id": "zoo-41",
-			"from": "modal-cube-s4",
-			"to": "prov:Grz",
-			"type": "axiomatic-extension",
-			"source": "cross-library",
-			"label": "axiomatic-extension",
-			"note": "Grz is S4 extended with the Grzegorczyk axiom □(□(A → □A) → A) → A (Boolos 1993).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Boolos, The Logic of Provability (1993)"
+			id: 'zoo-41',
+			from: 'modal-cube-s4',
+			to: 'prov:Grz',
+			type: 'axiomatic-extension',
+			source: 'cross-library',
+			label: 'axiomatic-extension',
+			note: 'Grz is S4 extended with the Grzegorczyk axiom □(□(A → □A) → A) → A (Boolos 1993).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Boolos, The Logic of Provability (1993)'
 		},
 		{
-			"id": "zoo-42",
-			"from": "prov:GL",
-			"to": "prov:GLPlusBoxBot1",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Proven in Foundation/ProvabilityLogic/Example.lean: GL ⪱ GL + □⊥.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-42',
+			from: 'prov:GL',
+			to: 'prov:GLPlusBoxBot1',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Proven in Foundation/ProvabilityLogic/Example.lean: GL ⪱ GL + □⊥.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/Example.lean",
-					"line": 31
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 31
 				},
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/GLPlusBoxBot/Basic.lean",
-					"line": 54
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/GLPlusBoxBot/Basic.lean',
+					line: 54
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "zoo-43",
-			"from": "prov:GL",
-			"to": "prov:GLAlpha0",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Proven in Foundation/ProvabilityLogic/Example.lean: GL ⪱ GLα {0}.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-43',
+			from: 'prov:GL',
+			to: 'prov:GLAlpha0',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Proven in Foundation/ProvabilityLogic/Example.lean: GL ⪱ GLα {0}.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/Example.lean",
-					"line": 43
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 43
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "zoo-44",
-			"from": "prov:GLAlpha0",
-			"to": "prov:A",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "Proven in Foundation/ProvabilityLogic/Example.lean: GLα {0} ⪱ A.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-44',
+			from: 'prov:GLAlpha0',
+			to: 'prov:A',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'Proven in Foundation/ProvabilityLogic/Example.lean: GLα {0} ⪱ A.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/Example.lean",
-					"line": 51
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 51
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "zoo-45",
-			"from": "prov:A",
-			"to": "prov:D",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "A ⪯ D proved (A/Basic.lean:107); strictness A ⪱ D proved under [Inhabited α] (A/Basic.lean:131-132, of_unprovable_provable).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-45',
+			from: 'prov:A',
+			to: 'prov:D',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'A ⪯ D proved (A/Basic.lean:107); strictness A ⪱ D proved under [Inhabited α] (A/Basic.lean:131-132, of_unprovable_provable).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/A/Basic.lean",
-					"line": 107
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/A/Basic.lean',
+					line: 107
 				},
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/A/Basic.lean",
-					"line": 131
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/A/Basic.lean',
+					line: 131
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "zoo-46",
-			"from": "prov:D",
-			"to": "prov:S",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "D ⪯ S proved (D/Basic.lean:38-40); strictness D ⪱ S proved under [Inhabited α] (D/Basic.lean:70, of_unprovable_provable).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-46',
+			from: 'prov:D',
+			to: 'prov:S',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'D ⪯ S proved (D/Basic.lean:38-40); strictness D ⪱ S proved under [Inhabited α] (D/Basic.lean:70, of_unprovable_provable).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/D/Basic.lean",
-					"line": 38
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/D/Basic.lean',
+					line: 38
 				},
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/D/Basic.lean",
-					"line": 70
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/D/Basic.lean',
+					line: 70
 				}
 			],
-			"reference": "",
-			"strictStatus": "lean-verified"
+			reference: '',
+			strictStatus: 'lean-verified'
 		},
 		{
-			"id": "zoo-48",
-			"from": "arith:𝗘𝗤 ℒₒᵣ",
-			"to": "fol-classical",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "EQ ℒₒᵣ is a first-order theory formulated inside classical FOL (pure equality theory in an arbitrary language, Hodges 1993).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Hodges, Model Theory (1993)"
+			id: 'zoo-48',
+			from: 'arith:𝗘𝗤 ℒₒᵣ',
+			to: 'fol-classical',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'EQ ℒₒᵣ is a first-order theory formulated inside classical FOL (pure equality theory in an arbitrary language, Hodges 1993).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Hodges, Model Theory (1993)'
 		},
 		{
-			"id": "zoo-51",
-			"from": "real-fo",
-			"to": "fol-classical",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "Full FO theory of ℝ is formulated in classical FOL over (ℝ, +, ·, <) — real closed fields as an FOL theory (Marker 2002).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Marker, Model Theory: An Introduction (2002)"
+			id: 'zoo-51',
+			from: 'real-fo',
+			to: 'fol-classical',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'Full FO theory of ℝ is formulated in classical FOL over (ℝ, +, ·, <) — real closed fields as an FOL theory (Marker 2002).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Marker, Model Theory: An Introduction (2002)'
 		},
 		{
-			"id": "zoo-54",
-			"from": "prov:GL",
-			"to": "arith:𝗣𝗔",
-			"type": "provability-logic-of",
-			"source": "cross-library",
-			"label": "provability-logic-of",
-			"note": "Solovay arithmetical completeness: □ interpreted as PA-provability.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-54',
+			from: 'prov:GL',
+			to: 'arith:𝗣𝗔',
+			type: 'provability-logic-of',
+			source: 'cross-library',
+			label: 'provability-logic-of',
+			note: 'Solovay arithmetical completeness: □ interpreted as PA-provability.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/Example.lean",
-					"line": 28
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 28
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-55",
-			"from": "prov:S",
-			"to": "pl-pa-ta",
-			"type": "provability-logic-of",
-			"source": "cross-library",
-			"label": "provability-logic-of",
-			"note": "Relative provability logic: PL(PA, TA) ≊ S.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-55',
+			from: 'prov:S',
+			to: 'pl-pa-ta',
+			type: 'provability-logic-of',
+			source: 'cross-library',
+			label: 'provability-logic-of',
+			note: 'Relative provability logic: PL(PA, TA) ≊ S.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/Example.lean",
-					"line": 59
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 59
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-56",
-			"from": "prov:GLAlpha0",
-			"to": "pl-pa-pa-con",
-			"type": "provability-logic-of",
-			"source": "cross-library",
-			"label": "provability-logic-of",
-			"note": "Relative provability logic: PL(PA, PA+Con) ≊ GLα{0}.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-56',
+			from: 'prov:GLAlpha0',
+			to: 'pl-pa-pa-con',
+			type: 'provability-logic-of',
+			source: 'cross-library',
+			label: 'provability-logic-of',
+			note: 'Relative provability logic: PL(PA, PA+Con) ≊ GLα{0}.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/Example.lean",
-					"line": 56
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 56
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "zoo-57",
-			"from": "prov:GLPlusBoxBot1",
-			"to": "pl-pa-pa-incon",
-			"type": "provability-logic-of",
-			"source": "cross-library",
-			"label": "provability-logic-of",
-			"note": "Relative provability logic: PL(PA∪Incon PA) ≊ GL+□⊥1.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'zoo-57',
+			from: 'prov:GLPlusBoxBot1',
+			to: 'pl-pa-pa-incon',
+			type: 'provability-logic-of',
+			source: 'cross-library',
+			label: 'provability-logic-of',
+			note: 'Relative provability logic: PL(PA∪Incon PA) ≊ GL+□⊥1.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/Example.lean",
-					"line": 34
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 34
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "pl-isigma1-con-edge",
-			"from": "prov:A",
-			"to": "pl-isigma1-con",
-			"type": "provability-logic-of",
-			"source": "cross-library",
-			"label": "provability-logic-of",
-			"note": "Relative provability logic: PL(IΣ₁, IΣ₁+Conω) ≊ A.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'pl-isigma1-con-edge',
+			from: 'prov:A',
+			to: 'pl-isigma1-con',
+			type: 'provability-logic-of',
+			source: 'cross-library',
+			label: 'provability-logic-of',
+			note: 'Relative provability logic: PL(IΣ₁, IΣ₁+Conω) ≊ A.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/Example.lean",
-					"line": 62
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 62
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "pl-isigma1-rfn-edge",
-			"from": "prov:D",
-			"to": "pl-isigma1-rfn",
-			"type": "provability-logic-of",
-			"source": "cross-library",
-			"label": "provability-logic-of",
-			"note": "Relative provability logic: PL(IΣ₁, IΣ₁+RfnΣ₁) ≊ D.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'pl-isigma1-rfn-edge',
+			from: 'prov:D',
+			to: 'pl-isigma1-rfn',
+			type: 'provability-logic-of',
+			source: 'cross-library',
+			label: 'provability-logic-of',
+			note: 'Relative provability logic: PL(IΣ₁, IΣ₁+RfnΣ₁) ≊ D.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/ProvabilityLogic/Example.lean",
-					"line": 68
+					repo: 'Foundation',
+					file: 'Foundation/ProvabilityLogic/Example.lean',
+					line: 68
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "glivenko-cpc-ipc",
-			"from": "cpc",
-			"to": "ipc",
-			"type": "glivenko-translation",
-			"source": "cross-library",
-			"label": "glivenko-translation",
-			"note": "Glivenko translation: A ↦ ¬¬A embeds CPC into IPC (classical theorem A yields intuitionistic ¬¬A)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'glivenko-cpc-ipc',
+			from: 'cpc',
+			to: 'ipc',
+			type: 'glivenko-translation',
+			source: 'cross-library',
+			label: 'glivenko-translation',
+			note: 'Glivenko translation: A ↦ ¬¬A embeds CPC into IPC (classical theorem A yields intuitionistic ¬¬A)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Foundations/Logic/IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean",
-					"line": 1091
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Foundations/Logic/IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean',
+					line: 1091
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "godel-gentzen-fol-ifol",
-			"from": "fol-classical",
-			"to": "ifol",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "Gödel–Gentzen negative translation embeds classical FOL into intuitionistic FOL",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'godel-gentzen-fol-ifol',
+			from: 'fol-classical',
+			to: 'ifol',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Gödel–Gentzen negative translation embeds classical FOL into intuitionistic FOL',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/FirstOrder/LJ/GoedelGentzen.lean",
-					"line": 209
+					repo: 'Foundation',
+					file: 'Foundation/FirstOrder/LJ/GoedelGentzen.lean',
+					line: 209
 				},
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Foundations/Logic/IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean",
-					"line": 1202
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Foundations/Logic/IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean',
+					line: 1202
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "gmt-ipc-s4",
-			"from": "ipc",
-			"to": "modal-cube-s4",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "Gödel–Mozes–de Jongh translation: IPC ↔ S4 via □A ↦ A (audit T3.3)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'gmt-ipc-s4',
+			from: 'ipc',
+			to: 'modal-cube-s4',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Gödel–Mozes–de Jongh translation: IPC ↔ S4 via □A ↦ A (audit T3.3)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Foundations/Logic/IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean",
-					"line": 3035
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Foundations/Logic/IntuitionisticHeytingGlivenkoKripkeAndModalS4.lean',
+					line: 3035
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "modal-k-weaker-d",
-			"from": "modal-cube-k",
-			"to": "modal-cube-d",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "K ⊆ D proved in Lean (Cube.lean:110, k_subset_d). Strictness K ⊊ D is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'modal-k-weaker-d',
+			from: 'modal-cube-k',
+			to: 'modal-cube-d',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'K ⊆ D proved in Lean (Cube.lean:110, k_subset_d). Strictness K ⊊ D is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib",
-					"file": "Cslib/Logics/Modal/Unimodal/Cube.lean",
-					"line": 110
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 110
 				}
 			],
-			"reference": "",
-			"strictStatus": "literature-only",
-			"strictCitation": {
-				"author": "Blackburn–de Rijke–Venema",
-				"work": "Modal Logic",
-				"year": 2001
+			reference: '',
+			strictStatus: 'literature-only',
+			strictCitation: {
+				author: 'Blackburn–de Rijke–Venema',
+				work: 'Modal Logic',
+				year: 2001
 			}
 		},
 		{
-			"id": "modal-k-weaker-b",
-			"from": "modal-cube-k",
-			"to": "modal-cube-b",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "K ⊆ B proved in Lean (Cube.lean:113, k_subset_b). Strictness K ⊊ B is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'modal-k-weaker-b',
+			from: 'modal-cube-k',
+			to: 'modal-cube-b',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'K ⊆ B proved in Lean (Cube.lean:113, k_subset_b). Strictness K ⊊ B is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib",
-					"file": "Cslib/Logics/Modal/Unimodal/Cube.lean",
-					"line": 113
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 113
 				}
 			],
-			"reference": "",
-			"strictStatus": "literature-only",
-			"strictCitation": {
-				"author": "Blackburn–de Rijke–Venema",
-				"work": "Modal Logic",
-				"year": 2001
+			reference: '',
+			strictStatus: 'literature-only',
+			strictCitation: {
+				author: 'Blackburn–de Rijke–Venema',
+				work: 'Modal Logic',
+				year: 2001
 			}
 		},
 		{
-			"id": "modal-k-weaker-t",
-			"from": "modal-cube-k",
-			"to": "modal-cube-t",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "K ⊆ T proved in Lean (Cube.lean:126, k_subset_t). Strictness K ⊊ T is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'modal-k-weaker-t',
+			from: 'modal-cube-k',
+			to: 'modal-cube-t',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'K ⊆ T proved in Lean (Cube.lean:126, k_subset_t). Strictness K ⊊ T is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib",
-					"file": "Cslib/Logics/Modal/Unimodal/Cube.lean",
-					"line": 126
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 126
 				}
 			],
-			"reference": "",
-			"strictStatus": "literature-only",
-			"strictCitation": {
-				"author": "Blackburn–de Rijke–Venema",
-				"work": "Modal Logic",
-				"year": 2001
+			reference: '',
+			strictStatus: 'literature-only',
+			strictCitation: {
+				author: 'Blackburn–de Rijke–Venema',
+				work: 'Modal Logic',
+				year: 2001
 			}
 		},
 		{
-			"id": "modal-d-weaker-t",
-			"from": "modal-cube-d",
-			"to": "modal-cube-t",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "D ⊆ T proved in Lean (Cube.lean:123). Strictness D ⊊ T is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'modal-d-weaker-t',
+			from: 'modal-cube-d',
+			to: 'modal-cube-t',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'D ⊆ T proved in Lean (Cube.lean:123). Strictness D ⊊ T is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib",
-					"file": "Cslib/Logics/Modal/Unimodal/Cube.lean",
-					"line": 123
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 123
 				}
 			],
-			"reference": "",
-			"strictStatus": "literature-only",
-			"strictCitation": {
-				"author": "Blackburn–de Rijke–Venema",
-				"work": "Modal Logic",
-				"year": 2001
+			reference: '',
+			strictStatus: 'literature-only',
+			strictCitation: {
+				author: 'Blackburn–de Rijke–Venema',
+				work: 'Modal Logic',
+				year: 2001
 			}
 		},
 		{
-			"id": "modal-k-weaker-k4",
-			"from": "modal-cube-k",
-			"to": "modal-cube-k4",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "K ⊆ K4 proved in Lean (Cube.lean:116). Strictness K ⊊ K4 is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'modal-k-weaker-k4',
+			from: 'modal-cube-k',
+			to: 'modal-cube-k4',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'K ⊆ K4 proved in Lean (Cube.lean:116). Strictness K ⊊ K4 is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib",
-					"file": "Cslib/Logics/Modal/Unimodal/Cube.lean",
-					"line": 116
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 116
 				}
 			],
-			"reference": "",
-			"strictStatus": "literature-only",
-			"strictCitation": {
-				"author": "Blackburn–de Rijke–Venema",
-				"work": "Modal Logic",
-				"year": 2001
+			reference: '',
+			strictStatus: 'literature-only',
+			strictCitation: {
+				author: 'Blackburn–de Rijke–Venema',
+				work: 'Modal Logic',
+				year: 2001
 			}
 		},
 		{
-			"id": "modal-k-weaker-k5",
-			"from": "modal-cube-k",
-			"to": "modal-cube-k5",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "K ⊆ K5 proved in Lean (Cube.lean:119). Strictness K ⊊ K5 is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'modal-k-weaker-k5',
+			from: 'modal-cube-k',
+			to: 'modal-cube-k5',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'K ⊆ K5 proved in Lean (Cube.lean:119). Strictness K ⊊ K5 is textbook (Blackburn–de Rijke–Venema 2001), not proved in Lean.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib",
-					"file": "Cslib/Logics/Modal/Unimodal/Cube.lean",
-					"line": 119
+					repo: 'cslib',
+					file: 'Cslib/Logics/Modal/Unimodal/Cube.lean',
+					line: 119
 				}
 			],
-			"reference": "",
-			"strictStatus": "literature-only",
-			"strictCitation": {
-				"author": "Blackburn–de Rijke–Venema",
-				"work": "Modal Logic",
-				"year": 2001
+			reference: '',
+			strictStatus: 'literature-only',
+			strictCitation: {
+				author: 'Blackburn–de Rijke–Venema',
+				work: 'Modal Logic',
+				year: 2001
 			}
 		},
 		{
-			"id": "eso-fragment-sol",
-			"from": "eso",
-			"to": "sol-frontier",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "ESO → SO embedding (proved, audit T2.8)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'eso-fragment-sol',
+			from: 'eso',
+			to: 'sol-frontier',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'ESO → SO embedding (proved, audit T2.8)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/SecondOrder/Basic.lean",
-					"line": 188
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/Basic.lean',
+					line: 188
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "fok-fragment-fol",
-			"from": "fo-k",
-			"to": "fol-classical",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "FOᵏ → FO translation — realization preservation proved (realize_toFormula, FiniteVariable/Basic.lean:442).",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'fok-fragment-fol',
+			from: 'fo-k',
+			to: 'fol-classical',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'FOᵏ → FO translation — realization preservation proved (realize_toFormula, FiniteVariable/Basic.lean:442).',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/FirstOrder/FiniteVariable/Basic.lean",
-					"line": 442
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/FiniteVariable/Basic.lean',
+					line: 442
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "fok-fragment-ck",
-			"from": "fo-k",
-			"to": "c-k",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "FOᵏ → Cᵏ translation (proved, audit T2.8)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'fok-fragment-ck',
+			from: 'fo-k',
+			to: 'c-k',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'FOᵏ → Cᵏ translation (proved, audit T2.8)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/FirstOrder/FiniteVariable/Counting.lean",
-					"line": 179
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/FiniteVariable/Counting.lean',
+					line: 179
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "modal-k-weaker-s5",
-			"from": "modal-cube-k",
-			"to": "modal-cube-s5",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "K ⊆ S5 — transitive closure of proved edges, not yet proved in Lean",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-k-weaker-s5',
+			from: 'modal-cube-k',
+			to: 'modal-cube-s5',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'K ⊆ S5 — transitive closure of proved edges, not yet proved in Lean',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-d-weaker-d4",
-			"from": "modal-cube-d",
-			"to": "modal-cube-d4",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "D ⊆ D4 — adding transitivity (4 axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-d-weaker-d4',
+			from: 'modal-cube-d',
+			to: 'modal-cube-d4',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'D ⊆ D4 — adding transitivity (4 axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-d-weaker-d5",
-			"from": "modal-cube-d",
-			"to": "modal-cube-d5",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "D ⊆ D5 — adding euclidean (5 axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-d-weaker-d5',
+			from: 'modal-cube-d',
+			to: 'modal-cube-d5',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'D ⊆ D5 — adding euclidean (5 axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-d-weaker-db",
-			"from": "modal-cube-d",
-			"to": "modal-cube-db",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "D ⊆ DB — adding symmetry (B axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-d-weaker-db',
+			from: 'modal-cube-d',
+			to: 'modal-cube-db',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'D ⊆ DB — adding symmetry (B axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-t-weaker-tb",
-			"from": "modal-cube-t",
-			"to": "modal-cube-tb",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "T ⊆ TB — adding symmetry (B axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-t-weaker-tb',
+			from: 'modal-cube-t',
+			to: 'modal-cube-tb',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'T ⊆ TB — adding symmetry (B axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-k4-weaker-s4",
-			"from": "modal-cube-k4",
-			"to": "modal-cube-s4",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "K4 ⊆ S4 — adding reflexivity (T axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-k4-weaker-s4',
+			from: 'modal-cube-k4',
+			to: 'modal-cube-s4',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'K4 ⊆ S4 — adding reflexivity (T axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-k4-weaker-k45",
-			"from": "modal-cube-k4",
-			"to": "modal-cube-k45",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "K4 ⊆ K45 — adding euclidean (5 axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-k4-weaker-k45',
+			from: 'modal-cube-k4',
+			to: 'modal-cube-k45',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'K4 ⊆ K45 — adding euclidean (5 axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-b-weaker-tb",
-			"from": "modal-cube-b",
-			"to": "modal-cube-tb",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "B ⊆ TB — adding reflexivity (T axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-b-weaker-tb',
+			from: 'modal-cube-b',
+			to: 'modal-cube-tb',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'B ⊆ TB — adding reflexivity (T axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-d4-weaker-d45",
-			"from": "modal-cube-d4",
-			"to": "modal-cube-d45",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "D4 ⊆ D45 — adding euclidean (5 axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-d4-weaker-d45',
+			from: 'modal-cube-d4',
+			to: 'modal-cube-d45',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'D4 ⊆ D45 — adding euclidean (5 axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-d5-weaker-d45",
-			"from": "modal-cube-d5",
-			"to": "modal-cube-d45",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "D5 ⊆ D45 — adding transitivity (4 axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-d5-weaker-d45',
+			from: 'modal-cube-d5',
+			to: 'modal-cube-d45',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'D5 ⊆ D45 — adding transitivity (4 axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-b-weaker-kb5",
-			"from": "modal-cube-b",
-			"to": "modal-cube-kb5",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "B ⊆ KB5 — adding euclidean (5 axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-b-weaker-kb5',
+			from: 'modal-cube-b',
+			to: 'modal-cube-kb5',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'B ⊆ KB5 — adding euclidean (5 axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-k5-weaker-kb5",
-			"from": "modal-cube-k5",
-			"to": "modal-cube-kb5",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "K5 ⊆ KB5 — adding symmetry (B axiom)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-k5-weaker-kb5',
+			from: 'modal-cube-k5',
+			to: 'modal-cube-kb5',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'K5 ⊆ KB5 — adding symmetry (B axiom)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-s4-weaker-grz",
-			"from": "modal-cube-s4",
-			"to": "prov:Grz",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "S4 ⊆ Grz — Grz is S4 plus the Grzegorczyk axiom (Boolos 1993), not yet proved in Lean (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Boolos, The Logic of Provability (1993)"
+			id: 'modal-s4-weaker-grz',
+			from: 'modal-cube-s4',
+			to: 'prov:Grz',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'S4 ⊆ Grz — Grz is S4 plus the Grzegorczyk axiom (Boolos 1993), not yet proved in Lean (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Boolos, The Logic of Provability (1993)'
 		},
 		{
-			"id": "k3-weaker-cpc",
-			"from": "k3-matrix",
-			"to": "cpc",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "K3 consequence ⊂ CPC consequence — CPC proves excluded middle, while K3 does not; textbook: Priest 2008. Not proved in Lean (audit T3.3).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Priest, Introduction to Non-Classical Logic (2008)"
+			id: 'k3-weaker-cpc',
+			from: 'k3-matrix',
+			to: 'cpc',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'K3 consequence ⊂ CPC consequence — CPC proves excluded middle, while K3 does not; textbook: Priest 2008. Not proved in Lean (audit T3.3).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Priest, Introduction to Non-Classical Logic (2008)'
 		},
 		{
-			"id": "fde-weaker-cpc",
-			"from": "fde",
-			"to": "cpc",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "FDE consequence ⊂ CPC consequence — CPC proves excluded middle, while FDE does not; textbook: Priest 2008. Not proved in Lean (audit T3.3).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Priest, Introduction to Non-Classical Logic (2008)"
+			id: 'fde-weaker-cpc',
+			from: 'fde',
+			to: 'cpc',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'FDE consequence ⊂ CPC consequence — CPC proves excluded middle, while FDE does not; textbook: Priest 2008. Not proved in Lean (audit T3.3).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Priest, Introduction to Non-Classical Logic (2008)'
 		},
 		{
-			"id": "fde-weaker-k3",
-			"from": "fde",
-			"to": "k3-matrix",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "FDE consequence ⊂ K3 consequence — K3 validates p ∧ ¬p ⊨ q, while FDE does not (a both-valued p is a countermodel); textbook: Priest 2008. Not proved in Lean (audit T3.3).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Priest, Introduction to Non-Classical Logic (2008)"
+			id: 'fde-weaker-k3',
+			from: 'fde',
+			to: 'k3-matrix',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'FDE consequence ⊂ K3 consequence — K3 validates p ∧ ¬p ⊨ q, while FDE does not (a both-valued p is a countermodel); textbook: Priest 2008. Not proved in Lean (audit T3.3).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Priest, Introduction to Non-Classical Logic (2008)'
 		},
 		{
-			"id": "word-mso-fragment-sol",
-			"from": "word-mso",
-			"to": "sol-frontier",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "WordMSO → SOL — no bridge theorem in Lean, standard result (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 'word-mso-fragment-sol',
+			from: 'word-mso',
+			to: 'sol-frontier',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'WordMSO → SOL — no bridge theorem in Lean, standard result (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "tree-mso-fragment-sol",
-			"from": "tree-mso",
-			"to": "sol-frontier",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "TreeMSO → SOL — no bridge theorem in Lean, standard result (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 'tree-mso-fragment-sol',
+			from: 'tree-mso',
+			to: 'sol-frontier',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'TreeMSO → SOL — no bridge theorem in Lean, standard result (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "s2s-fragment-sol",
-			"from": "s2s",
-			"to": "sol-frontier",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "S2S → SOL — no bridge theorem in Lean, standard result (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 's2s-fragment-sol',
+			from: 's2s',
+			to: 'sol-frontier',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'S2S → SOL — no bridge theorem in Lean, standard result (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "ltl-translation-s1s",
-			"from": "ltl",
-			"to": "s1s",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "LTL → S1S — via ω-regular (both directions proved separately), direct theorem not in Lean (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Kamp, Tense Logic and the Theory of Linear Order (1968)"
+			id: 'ltl-translation-s1s',
+			from: 'ltl',
+			to: 's1s',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'LTL → S1S — via ω-regular (both directions proved separately), direct theorem not in Lean (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Kamp, Tense Logic and the Theory of Linear Order (1968)'
 		},
 		{
-			"id": "bst-formulated-fol",
-			"from": "bst",
-			"to": "fol-classical",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "BST is a first-order theory formulated in classical FOL — standard presentation of set theory as an FOL theory (Enderton 1977). Not proved in Lean (audit T3.3).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Enderton, Elements of Set Theory (1977)"
+			id: 'bst-formulated-fol',
+			from: 'bst',
+			to: 'fol-classical',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'BST is a first-order theory formulated in classical FOL — standard presentation of set theory as an FOL theory (Enderton 1977). Not proved in Lean (audit T3.3).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Enderton, Elements of Set Theory (1977)'
 		},
 		{
-			"id": "zermelo-formulated-fol",
-			"from": "zermelo",
-			"to": "fol-classical",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "Z is a first-order theory — formulated-in FOL (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Jech, Set Theory (2003)"
+			id: 'zermelo-formulated-fol',
+			from: 'zermelo',
+			to: 'fol-classical',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'Z is a first-order theory — formulated-in FOL (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Jech, Set Theory (2003)'
 		},
 		{
-			"id": "zf-formulated-fol",
-			"from": "zf",
-			"to": "fol-classical",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "ZF is a first-order theory — formulated-in FOL (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Jech, Set Theory (2003)"
+			id: 'zf-formulated-fol',
+			from: 'zf',
+			to: 'fol-classical',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'ZF is a first-order theory — formulated-in FOL (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Jech, Set Theory (2003)'
 		},
 		{
-			"id": "zfc-formulated-fol",
-			"from": "zfc",
-			"to": "fol-classical",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "ZFC is a first-order theory — formulated-in FOL (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Jech, Set Theory (2003)"
+			id: 'zfc-formulated-fol',
+			from: 'zfc',
+			to: 'fol-classical',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'ZFC is a first-order theory — formulated-in FOL (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Jech, Set Theory (2003)'
 		},
 		{
-			"id": "z2-formulated-sol",
-			"from": "z2",
-			"to": "sol-foundation",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "Formalized in Foundation’s SecondOrder library. Mathematically a two-sorted first-order theory (Simpson 1999); under full second-order semantics Z₂ would be categorical, a different object.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Simpson, Subsystems of Second Order Arithmetic (1999)"
+			id: 'z2-formulated-sol',
+			from: 'z2',
+			to: 'sol-foundation',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'Formalized in Foundation’s SecondOrder library. Mathematically a two-sorted first-order theory (Simpson 1999); under full second-order semantics Z₂ would be categorical, a different object.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Simpson, Subsystems of Second Order Arithmetic (1999)'
 		},
 		{
-			"id": "aca0-formulated-sol",
-			"from": "aca0",
-			"to": "sol-foundation",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "Formalized in Foundation’s SecondOrder library. Mathematically a two-sorted first-order theory with arithmetical comprehension (Simpson 1999); do not interpret this node as full second-order semantics.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Simpson, Subsystems of Second Order Arithmetic (1999)"
+			id: 'aca0-formulated-sol',
+			from: 'aca0',
+			to: 'sol-foundation',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'Formalized in Foundation’s SecondOrder library. Mathematically a two-sorted first-order theory with arithmetical comprehension (Simpson 1999); do not interpret this node as full second-order semantics.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Simpson, Subsystems of Second Order Arithmetic (1999)'
 		},
 		{
-			"id": "eso-horn-fragment-eso",
-			"from": "eso-horn",
-			"to": "eso",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "Horn → ESO (proved, audit T2.8)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'eso-horn-fragment-eso',
+			from: 'eso-horn',
+			to: 'eso',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'Horn → ESO (proved, audit T2.8)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/SecondOrder/Horn.lean",
-					"line": 307
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/Horn.lean',
+					line: 307
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "eso-krom-fragment-eso",
-			"from": "eso-krom",
-			"to": "eso",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "Krom → ESO (proved, audit T2.8)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'eso-krom-fragment-eso',
+			from: 'eso-krom',
+			to: 'eso',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'Krom → ESO (proved, audit T2.8)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/SecondOrder/Krom.lean",
-					"line": 210
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/Krom.lean',
+					line: 210
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "eso-krom-translation-fotc",
-			"from": "eso-krom",
-			"to": "fo-tc",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "Krom → FO(TC) (proved, audit T2.8)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'eso-krom-translation-fotc',
+			from: 'eso-krom',
+			to: 'fo-tc',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Krom → FO(TC) (proved, audit T2.8)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/SecondOrder/Krom/TransitiveClosure.lean",
-					"line": 336
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/Krom/TransitiveClosure.lean',
+					line: 336
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "so-lfp-fragment-sol",
-			"from": "so-lfp",
-			"to": "sol-frontier",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "SO → SO(LFP) (proved, audit T2.8)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'so-lfp-fragment-sol',
+			from: 'so-lfp',
+			to: 'sol-frontier',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'SO → SO(LFP) (proved, audit T2.8)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/SecondOrder/LeastFixedPoint.lean",
-					"line": 298
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/LeastFixedPoint.lean',
+					line: 298
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "fo-ifp-equivalent-lfp",
-			"from": "fo-ifp",
-			"to": "fo-lfp",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "FO(IFP) = FO(LFP) on finite structures (proved, audit T2.8)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'fo-ifp-equivalent-lfp',
+			from: 'fo-ifp',
+			to: 'fo-lfp',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'FO(IFP) = FO(LFP) on finite structures (proved, audit T2.8)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/FirstOrder/Operator/InflationaryFixedPoint.lean",
-					"line": 1318
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/FirstOrder/Operator/InflationaryFixedPoint.lean',
+					line: 1318
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "star-free-equivalent-fo",
-			"from": "star-free",
-			"to": "finite-word-fo",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "McNaughton–Papert: FO[<] = star-free (proved, audit T2.8)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'star-free-equivalent-fo',
+			from: 'star-free',
+			to: 'finite-word-fo',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'McNaughton–Papert: FO[<] = star-free (proved, audit T2.8)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/SecondOrder/WordMSO/McNaughtonPapert.lean",
-					"line": 254
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/SecondOrder/WordMSO/McNaughtonPapert.lean',
+					line: 254
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "fol-fragment-fotc",
-			"from": "fol-classical",
-			"to": "fo-tc",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "FO ⊆ FO(TC) — standard result, not yet proved as fragment in Lean (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 'fol-fragment-fotc',
+			from: 'fol-classical',
+			to: 'fo-tc',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'FO ⊆ FO(TC) — standard result, not yet proved as fragment in Lean (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "fol-fragment-folfp",
-			"from": "fol-classical",
-			"to": "fo-lfp",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "FO ⊆ FO(LFP) — standard result, not yet proved as fragment in Lean (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 'fol-fragment-folfp',
+			from: 'fol-classical',
+			to: 'fo-lfp',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'FO ⊆ FO(LFP) — standard result, not yet proved as fragment in Lean (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "fol-fragment-fopfp",
-			"from": "fol-classical",
-			"to": "fo-pfp",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "FO ⊆ FO(PFP) — standard result, not yet proved as fragment in Lean (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 'fol-fragment-fopfp',
+			from: 'fol-classical',
+			to: 'fo-pfp',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'FO ⊆ FO(PFP) — standard result, not yet proved as fragment in Lean (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "fol-fragment-fodtc",
-			"from": "fol-classical",
-			"to": "fo-dtc",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "FO ⊆ FO(DTC) — standard result, not yet proved as fragment in Lean (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 'fol-fragment-fodtc',
+			from: 'fol-classical',
+			to: 'fo-dtc',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'FO ⊆ FO(DTC) — standard result, not yet proved as fragment in Lean (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "fodtc-weaker-fotc",
-			"from": "fo-dtc",
-			"to": "fo-tc",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "FO(DTC) ⊆ FO(TC) — standard result, not yet proved in Lean (audit T3.3). Strictness on ordered finite structures is equivalent to an open separation (L ≠ NL).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 'fodtc-weaker-fotc',
+			from: 'fo-dtc',
+			to: 'fo-tc',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'FO(DTC) ⊆ FO(TC) — standard result, not yet proved in Lean (audit T3.3). Strictness on ordered finite structures is equivalent to an open separation (L ≠ NL).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "fotc-weaker-folfp",
-			"from": "fo-tc",
-			"to": "fo-lfp",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "FO(TC) ⊆ FO(LFP) — standard result, not yet proved in Lean (audit T3.3). Strictness on ordered finite structures is equivalent to an open separation (NL ≠ P).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 'fotc-weaker-folfp',
+			from: 'fo-tc',
+			to: 'fo-lfp',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'FO(TC) ⊆ FO(LFP) — standard result, not yet proved in Lean (audit T3.3). Strictness on ordered finite structures is equivalent to an open separation (NL ≠ P).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "folfp-weaker-fopfp",
-			"from": "fo-lfp",
-			"to": "fo-pfp",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "FO(LFP) ⊆ FO(PFP) — standard result, not yet proved in Lean (audit T3.3). Strictness on ordered finite structures is equivalent to an open separation (P ≠ PSPACE).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 'folfp-weaker-fopfp',
+			from: 'fo-lfp',
+			to: 'fo-pfp',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'FO(LFP) ⊆ FO(PFP) — standard result, not yet proved in Lean (audit T3.3). Strictness on ordered finite structures is equivalent to an open separation (P ≠ PSPACE).',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "eso-fragment-sigma1k",
-			"from": "eso",
-			"to": "sigma1-k",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "ESO ⊆ Σ¹ₖ; ESO = Σ¹₁ at level 1 only (Fagin) — not equivalent to the whole hierarchy",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Fagin, Generalized first-order spectra and polynomial-time recognizable sets (1974)"
+			id: 'eso-fragment-sigma1k',
+			from: 'eso',
+			to: 'sigma1-k',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'ESO ⊆ Σ¹ₖ; ESO = Σ¹₁ at level 1 only (Fagin) — not equivalent to the whole hierarchy',
+			status: 'literature-only',
+			evidence: [],
+			reference:
+				'Fagin, Generalized first-order spectra and polynomial-time recognizable sets (1974)'
 		},
 		{
-			"id": "fo-word-fragment-wordmso",
-			"from": "finite-word-fo",
-			"to": "word-mso",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "FO[<] ⊆ WordMSO — standard result, not yet proved in Lean (audit T3.3)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Ebbinghaus–Flum, Finite Model Theory (1995)"
+			id: 'fo-word-fragment-wordmso',
+			from: 'finite-word-fo',
+			to: 'word-mso',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'FO[<] ⊆ WordMSO — standard result, not yet proved in Lean (audit T3.3)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Ebbinghaus–Flum, Finite Model Theory (1995)'
 		},
 		{
-			"id": "sep-repl-fragment-zf",
-			"from": "separation-replacement",
-			"to": "zf",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "Separation & Replacement are ZF axiom schemata (audit T1.2)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Jech, Set Theory (2003)"
+			id: 'sep-repl-fragment-zf',
+			from: 'separation-replacement',
+			to: 'zf',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'Separation & Replacement are ZF axiom schemata (audit T1.2)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Jech, Set Theory (2003)'
 		},
 		{
-			"id": "mll-cslib-fragment-cll",
-			"from": "mll-cslib",
-			"to": "cll-cslib",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "MLL fragment of CLL in cslib (proved, audit T1.1)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'mll-cslib-fragment-cll',
+			from: 'mll-cslib',
+			to: 'cll-cslib',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'MLL fragment of CLL in cslib (proved, audit T1.1)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "cslib",
-					"file": "Cslib/Logics/LinearLogic/CLL/MLL.lean",
-					"line": 191
+					repo: 'cslib',
+					file: 'Cslib/Logics/LinearLogic/CLL/MLL.lean',
+					line: 191
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "tait-proof-calculus-cpc",
-			"from": "tait",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Tait-style calculus for CPC (proved, audit T1.2)",
-			"status": "partial",
-			"evidence": [
+			id: 'tait-proof-calculus-cpc',
+			from: 'tait',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Tait-style calculus for CPC (proved, audit T1.2)',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "Foundation",
-					"file": "Foundation/Propositional/Boolean/Tait.lean",
-					"line": 64,
-					"definitionOnly": true
+					repo: 'Foundation',
+					file: 'Foundation/Propositional/Boolean/Tait.lean',
+					line: 64,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "relevance-lr-translation-ipc",
-			"from": "relevance-lr",
-			"to": "ipc",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "LR→ embeds into LJ (theorem LR.toLJ, Embeddings.lean:64)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'relevance-lr-translation-ipc',
+			from: 'relevance-lr',
+			to: 'ipc',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'LR→ embeds into LJ (theorem LR.toLJ, Embeddings.lean:64)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Relevance/Embeddings.lean",
-					"line": 64
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Relevance/Embeddings.lean',
+					line: 64
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "relevance-lr-translation-cpc",
-			"from": "relevance-lr",
-			"to": "cpc",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "LR→ embeds into LK (theorem LR.toLK, Embeddings.lean:85)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'relevance-lr-translation-cpc',
+			from: 'relevance-lr',
+			to: 'cpc',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'LR→ embeds into LK (theorem LR.toLK, Embeddings.lean:85)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Relevance/Embeddings.lean",
-					"line": 85
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Relevance/Embeddings.lean',
+					line: 85
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "mll-pre855-fragment-cll",
-			"from": "mll-pre855",
-			"to": "cll-pre855",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "MLL ⊆ LL-FO in pre-855 — standard result, separate syntax (audit T1.1)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Girard, Linear Logic (1987)"
+			id: 'mll-pre855-fragment-cll',
+			from: 'mll-pre855',
+			to: 'cll-pre855',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'MLL ⊆ LL-FO in pre-855 — standard result, separate syntax (audit T1.1)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Girard, Linear Logic (1987)'
 		},
 		{
-			"id": "relevance-lr-calculus-r",
-			"from": "relevance-lr",
-			"to": "relevance-r",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "LR→ is the sequent calculus for R→ (audit T1.2)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "Unity repo: Relevance/Sequent.lean"
+			id: 'relevance-lr-calculus-r',
+			from: 'relevance-lr',
+			to: 'relevance-r',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'LR→ is the sequent calculus for R→ (audit T1.2)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'Unity repo: Relevance/Sequent.lean'
 		},
 		{
-			"id": "resolution-proof-calculus-cpc",
-			"from": "resolution",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Resolution is a refutation-complete proof calculus for CPC unsatisfiability (Robinson 1965). Not proved in Lean.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Robinson, A Machine-Oriented Logic based on the Resolution Principle (1965)"
+			id: 'resolution-proof-calculus-cpc',
+			from: 'resolution',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Resolution is a refutation-complete proof calculus for CPC unsatisfiability (Robinson 1965). Not proved in Lean.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Robinson, A Machine-Oriented Logic based on the Resolution Principle (1965)'
 		},
 		{
-			"id": "extended-frege-proof-calculus-cpc",
-			"from": "extended-frege",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Extended Frege is a refutation-complete proof calculus for CPC unsatisfiability (Cook–Reckhow 1979, JSL 44:36–50). Not proved in Lean.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Cook–Reckhow, The relative efficiency of propositional proof systems (1979)"
+			id: 'extended-frege-proof-calculus-cpc',
+			from: 'extended-frege',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Extended Frege is a refutation-complete proof calculus for CPC unsatisfiability (Cook–Reckhow 1979, JSL 44:36–50). Not proved in Lean.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Cook–Reckhow, The relative efficiency of propositional proof systems (1979)'
 		},
 		{
-			"id": "parity-proof-calculus-cpc",
-			"from": "parity-system",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Parity equations form a proof calculus for CPC (audit T1.2)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib-frontier: ParitySystem.lean"
+			id: 'parity-proof-calculus-cpc',
+			from: 'parity-system',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Parity equations form a proof calculus for CPC (audit T1.2)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib-frontier: ParitySystem.lean'
 		},
 		{
-			"id": "stabbing-planes-proof-calculus-cpc",
-			"from": "stabbing-planes",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Stabbing Planes is a proof calculus for CPC unsatisfiability (Beame et al., ITCS 2018). Not proved in Lean.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Beame et al., Stabbing Planes (2018)"
+			id: 'stabbing-planes-proof-calculus-cpc',
+			from: 'stabbing-planes',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Stabbing Planes is a proof calculus for CPC unsatisfiability (Beame et al., ITCS 2018). Not proved in Lean.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Beame et al., Stabbing Planes (2018)'
 		},
 		{
-			"id": "dialectica-interpretation-ipc",
-			"from": "dialectica",
-			"to": "ipc",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Gödel’s Dialectica interpretation (Dialectica 12:280–287) was devised for Heyting arithmetic; the Foundation node formalizes the propositional Dialectica-like version (Propositional/Dialectica). Not proved in Lean as an edge.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Gödel, Über eine bisher noch nicht benützte Erweiterung des finiten Standpunktes (1958)"
+			id: 'dialectica-interpretation-ipc',
+			from: 'dialectica',
+			to: 'ipc',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Gödel’s Dialectica interpretation (Dialectica 12:280–287) was devised for Heyting arithmetic; the Foundation node formalizes the propositional Dialectica-like version (Propositional/Dialectica). Not proved in Lean as an edge.',
+			status: 'literature-only',
+			evidence: [],
+			reference:
+				'Gödel, Über eine bisher noch nicht benützte Erweiterung des finiten Standpunktes (1958)'
 		},
 		{
-			"id": "ill-interpretation-polycategory",
-			"from": "thin-polycategory",
-			"to": "ill",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Thin polycategories underlie unity linear logic semantics (audit T1.2)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "Unity repo: Semantics/Polycategory.lean"
+			id: 'ill-interpretation-polycategory',
+			from: 'thin-polycategory',
+			to: 'ill',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Thin polycategories underlie unity linear logic semantics (audit T1.2)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'Unity repo: Semantics/Polycategory.lean'
 		},
 		{
-			"id": "mll-interpretation-coherence",
-			"from": "coherence-space",
-			"to": "mll-pre855",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Coherence spaces are denotational semantics for MLL (Girard 1987, Linear Logic, TCS 50). Not proved in Lean.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Girard, Linear Logic (1987)"
+			id: 'mll-interpretation-coherence',
+			from: 'coherence-space',
+			to: 'mll-pre855',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Coherence spaces are denotational semantics for MLL (Girard 1987, Linear Logic, TCS 50). Not proved in Lean.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Girard, Linear Logic (1987)'
 		},
 		{
-			"id": "cll-interpretation-phase",
-			"from": "cll-phase",
-			"to": "cll-cslib",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Phase semantics for CLL in cslib (audit T1.1)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib: PhaseSemantics/Basic.lean"
+			id: 'cll-interpretation-phase',
+			from: 'cll-phase',
+			to: 'cll-cslib',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Phase semantics for CLL in cslib (audit T1.1)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib: PhaseSemantics/Basic.lean'
 		},
 		{
-			"id": "k3-nd-calculus-matrix",
-			"from": "k3-nd",
-			"to": "k3-matrix",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "K3 ND soundness+completeness vs matrix semantics (derivableIn_iff_valid, Completeness.lean:278)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'k3-nd-calculus-matrix',
+			from: 'k3-nd',
+			to: 'k3-matrix',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'K3 ND soundness+completeness vs matrix semantics (derivableIn_iff_valid, Completeness.lean:278)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "manyvalued",
-					"file": "Manyvalued/Logics/Kleene/NaturalDeduction/Completeness.lean",
-					"line": 278
+					repo: 'manyvalued',
+					file: 'Manyvalued/Logics/Kleene/NaturalDeduction/Completeness.lean',
+					line: 278
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "k3-sequent-calculus-matrix",
-			"from": "k3-sequent",
-			"to": "k3-matrix",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "K3 sequent calculus soundness+completeness vs matrix semantics (derivableIn_iff_valid, Completeness.lean:234)",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'k3-sequent-calculus-matrix',
+			from: 'k3-sequent',
+			to: 'k3-matrix',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'K3 sequent calculus soundness+completeness vs matrix semantics (derivableIn_iff_valid, Completeness.lean:234)',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "manyvalued",
-					"file": "Manyvalued/Logics/Kleene/SequentCalculus/Completeness.lean",
-					"line": 234
+					repo: 'manyvalued',
+					file: 'Manyvalued/Logics/Kleene/SequentCalculus/Completeness.lean',
+					line: 234
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "k3-signed-interpretation-matrix",
-			"from": "k3-matrix",
-			"to": "k3-signed",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Signed formulas semantics for K3 (audit T1.2)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "manyvalued: SignedFormula.lean"
+			id: 'k3-signed-interpretation-matrix',
+			from: 'k3-matrix',
+			to: 'k3-signed',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Signed formulas semantics for K3 (audit T1.2)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'manyvalued: SignedFormula.lean'
 		},
 		{
-			"id": "k3-algebra-interpretation-matrix",
-			"from": "k3-matrix",
-			"to": "k3-algebra",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "K3 algebraic semantics ↔ matrix semantics (audit T1.1)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib: Kleene/Basic.lean"
+			id: 'k3-algebra-interpretation-matrix',
+			from: 'k3-matrix',
+			to: 'k3-algebra',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'K3 algebraic semantics ↔ matrix semantics (audit T1.1)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib: Kleene/Basic.lean'
 		},
 		{
-			"id": "k3-semantics-equivalent-matrix",
-			"from": "k3-semantics",
-			"to": "k3-matrix",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "K3 semantics = K3 matrix (same logic, different presentation)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib-frontier: Paraconsistent/TruthValue.lean"
+			id: 'k3-semantics-equivalent-matrix',
+			from: 'k3-semantics',
+			to: 'k3-matrix',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'K3 semantics = K3 matrix (same logic, different presentation)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib-frontier: Paraconsistent/TruthValue.lean'
 		},
 		{
-			"id": "infinite-valued-specialization-fde",
-			"from": "infinite-valued",
-			"to": "fde",
-			"type": "specialization",
-			"source": "cross-library",
-			"label": "specialization",
-			"note": "Infinite-valued logic generalizes FDE (audit T1.1)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib-frontier: InfiniteValued.lean"
+			id: 'infinite-valued-specialization-fde',
+			from: 'infinite-valued',
+			to: 'fde',
+			type: 'specialization',
+			source: 'cross-library',
+			label: 'specialization',
+			note: 'Infinite-valued logic generalizes FDE (audit T1.1)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib-frontier: InfiniteValued.lean'
 		},
 		{
-			"id": "ccs-interpretation-hml",
-			"from": "ccs",
-			"to": "hml",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "HML is the logic for CCS labelled transition systems (audit T1.2)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib: Languages/CCS + Logics/HML"
+			id: 'ccs-interpretation-hml',
+			from: 'ccs',
+			to: 'hml',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'HML is the logic for CCS labelled transition systems (audit T1.2)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib: Languages/CCS + Logics/HML'
 		},
 		{
-			"id": "stateful-processes-interpretation-hml",
-			"from": "stateful-processes",
-			"to": "hml",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "HML for stateful process LTS (audit T1.2)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib: Languages/StatefulProcesses"
+			id: 'stateful-processes-interpretation-hml',
+			from: 'stateful-processes',
+			to: 'hml',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'HML for stateful process LTS (audit T1.2)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib: Languages/StatefulProcesses'
 		},
 		{
-			"id": "ski-translation-lambda",
-			"from": "ski",
-			"to": "untyped-lambda",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "SKI ↔ untyped lambda calculus equivalence is textbook, but no SKI→λ translation was found in cslib; previous evidence line pointed inside a proof (drift, audit follow-up).",
-			"status": "unverified",
-			"evidence": [],
-			"reference": ""
+			id: 'ski-translation-lambda',
+			from: 'ski',
+			to: 'untyped-lambda',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'SKI ↔ untyped lambda calculus equivalence is textbook, but no SKI→λ translation was found in cslib; previous evidence line pointed inside a proof (drift, audit follow-up).',
+			status: 'unverified',
+			evidence: [],
+			reference: ''
 		},
 		{
-			"id": "stlc-fragment-pts",
-			"from": "stlc",
-			"to": "pts",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "STLC (λ→) is a fragment of PTS / lambda cube (audit T1.2)",
-			"status": "partial",
-			"evidence": [
+			id: 'stlc-fragment-pts',
+			from: 'stlc',
+			to: 'pts',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'STLC (λ→) is a fragment of PTS / lambda cube (audit T1.2)',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Languages/LambdaCalculus/PureTypeSystem/LambdaCube.lean",
-					"line": 53,
-					"definitionOnly": true
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Languages/LambdaCalculus/PureTypeSystem/LambdaCube.lean',
+					line: 53,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "pca-interpretation-ski",
-			"from": "partial-combinatory-algebra",
-			"to": "ski",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "PCA semantics for combinatory logic (audit T1.2)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib-frontier: PartialCombinatoryAlgebra.lean"
+			id: 'pca-interpretation-ski',
+			from: 'partial-combinatory-algebra',
+			to: 'ski',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'PCA semantics for combinatory logic (audit T1.2)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib-frontier: PartialCombinatoryAlgebra.lean'
 		},
 		{
-			"id": "sql-interpretation-k3",
-			"from": "k3-matrix",
-			"to": "sql",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "SQL NULL semantics uses strong Kleene three-valued logic (audit T1.2)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "Wikipedia: SQL (three-valued logic, UNKNOWN)"
+			id: 'sql-interpretation-k3',
+			from: 'k3-matrix',
+			to: 'sql',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'SQL NULL semantics uses strong Kleene three-valued logic (audit T1.2)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'Wikipedia: SQL (three-valued logic, UNKNOWN)'
 		},
 		{
-			"id": "cost-hoare-specialization-hoare",
-			"from": "cost-hoare",
-			"to": "hoare",
-			"type": "specialization",
-			"source": "cross-library",
-			"label": "specialization",
-			"note": "Cost Hoare extends Hoare logic with cost annotations (audit T1.1)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib-frontier: CostHoare.lean"
+			id: 'cost-hoare-specialization-hoare',
+			from: 'cost-hoare',
+			to: 'hoare',
+			type: 'specialization',
+			source: 'cross-library',
+			label: 'specialization',
+			note: 'Cost Hoare extends Hoare logic with cost annotations (audit T1.1)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib-frontier: CostHoare.lean'
 		},
 		{
-			"id": "program-wp-equivalent-wp",
-			"from": "program-wp",
-			"to": "wp-state-transition",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "Program WP = state-transition WP (same weakest preconditions, audit T1.1)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib-frontier: Program/WP.lean + DataStructure/StateTransition"
+			id: 'program-wp-equivalent-wp',
+			from: 'program-wp',
+			to: 'wp-state-transition',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'Program WP = state-transition WP (same weakest preconditions, audit T1.1)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib-frontier: Program/WP.lean + DataStructure/StateTransition'
 		},
 		{
-			"id": "wp-interpretation-hoare",
-			"from": "wp-state-transition",
-			"to": "hoare",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Hoare logic and WP calculus are equivalent formulations (audit T1.1)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "Wikipedia: Weakest preconditions (Dijkstra)"
+			id: 'wp-interpretation-hoare',
+			from: 'wp-state-transition',
+			to: 'hoare',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Hoare logic and WP calculus are equivalent formulations (audit T1.1)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'Wikipedia: Weakest preconditions (Dijkstra)'
 		},
 		{
-			"id": "imp-formulated-hoare",
-			"from": "hoare",
-			"to": "imp",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "Hoare logic is formulated for IMP; cslib-frontier Hoare is over generic state transitions, not IMP specifically",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib-frontier: Languages/Imp + DataStructure/StateTransition/Hoare"
+			id: 'imp-formulated-hoare',
+			from: 'hoare',
+			to: 'imp',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'Hoare logic is formulated for IMP; cslib-frontier Hoare is over generic state transitions, not IMP specifically',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib-frontier: Languages/Imp + DataStructure/StateTransition/Hoare'
 		},
 		{
-			"id": "imp-formulated-wp",
-			"from": "wp-state-transition",
-			"to": "imp",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "WP calculus is formulated for IMP-like programs; no specific theorem linked (audit follow-up)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib-frontier: Languages/Imp + Computability/Program/WP"
+			id: 'imp-formulated-wp',
+			from: 'wp-state-transition',
+			to: 'imp',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'WP calculus is formulated for IMP-like programs; no specific theorem linked (audit follow-up)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib-frontier: Languages/Imp + Computability/Program/WP'
 		},
 		{
-			"id": "sazonov-formulated-fol",
-			"from": "sazonov",
-			"to": "fol-classical",
-			"type": "formulated-in",
-			"source": "cross-library",
-			"label": "formulated-in",
-			"note": "Sazonov is a first-order theory of finite words (audit T1.2)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib-frontier: Sazonov.lean"
+			id: 'sazonov-formulated-fol',
+			from: 'sazonov',
+			to: 'fol-classical',
+			type: 'formulated-in',
+			source: 'cross-library',
+			label: 'formulated-in',
+			note: 'Sazonov is a first-order theory of finite words (audit T1.2)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib-frontier: Sazonov.lean'
 		},
 		{
-			"id": "gl-weaker-glbeta",
-			"from": "prov:GL",
-			"to": "prov:GLBeta",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "GL ⊆ GLβ via GL ⊆ GLα{0} ⊆ GLβ — transitive, not directly proved (audit T2.7)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "Foundation: GLBeta/Trace.lean (GLα X ⪯ GLβ X for cofinite X)"
+			id: 'gl-weaker-glbeta',
+			from: 'prov:GL',
+			to: 'prov:GLBeta',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'GL ⊆ GLβ via GL ⊆ GLα{0} ⊆ GLβ — transitive, not directly proved (audit T2.7)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'Foundation: GLBeta/Trace.lean (GLα X ⪯ GLβ X for cofinite X)'
 		},
 		{
-			"id": "cll-unity-llk-translation-ill",
-			"from": "cll-unity-llk",
-			"to": "ill",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "LLK formulas embed into ILL — identity on formula type (audit T1.1)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "Unity repo: Logics/Calculi.lean (LLK and ILL)"
+			id: 'cll-unity-llk-translation-ill',
+			from: 'cll-unity-llk',
+			to: 'ill',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'LLK formulas embed into ILL — identity on formula type (audit T1.1)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'Unity repo: Logics/Calculi.lean (LLK and ILL)'
 		},
 		{
-			"id": "mll-pre855-interpretation-goi",
-			"from": "mll-goi",
-			"to": "mll-pre855",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Geometry of Interaction semantics for MLL (pre-855, audit T1.2)",
-			"status": "partial",
-			"evidence": [
+			id: 'mll-pre855-interpretation-goi',
+			from: 'mll-goi',
+			to: 'mll-pre855',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Geometry of Interaction semantics for MLL (pre-855, audit T1.2)',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "Foundation-pre-855",
-					"file": "Foundation/LinearLogic/MLL/GoI.lean",
-					"line": 24,
-					"definitionOnly": true
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/LinearLogic/MLL/GoI.lean',
+					line: 24,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "relevance-r-interpretation-sugihara",
-			"from": "sugihara-matrix",
-			"to": "relevance-r",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Lean proves soundness of Church’s R→ for the three-element Sugihara matrix (Thm.sugihara_sound, Sugihara.lean:49). This is soundness only for R→; the matrix is complete for RM (R-mingle), not R→. No R→ completeness theorem is claimed.",
-			"status": "lean-verified",
-			"evidence": [
+			id: 'relevance-r-interpretation-sugihara',
+			from: 'sugihara-matrix',
+			to: 'relevance-r',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Lean proves soundness of Church’s R→ for the three-element Sugihara matrix (Thm.sugihara_sound, Sugihara.lean:49). This is soundness only for R→; the matrix is complete for RM (R-mingle), not R→. No R→ completeness theorem is claimed.',
+			status: 'lean-verified',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Relevance/Sugihara.lean",
-					"line": 49
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Relevance/Sugihara.lean',
+					line: 49
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "choreography-interpretation-ccs",
-			"from": "ccs",
-			"to": "choreography",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Choreography and CCS are related process calculi (audit T1.2)",
-			"status": "unverified",
-			"evidence": [],
-			"reference": "cslib: Languages/Mech/Choreography + Languages/CCS"
+			id: 'choreography-interpretation-ccs',
+			from: 'ccs',
+			to: 'choreography',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Choreography and CCS are related process calculi (audit T1.2)',
+			status: 'unverified',
+			evidence: [],
+			reference: 'cslib: Languages/Mech/Choreography + Languages/CCS'
 		},
 		{
-			"id": "girardE-translation",
-			"from": "ipc",
-			"to": "ille",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "Total Girard translation: IL → ILLᵉ, ff ↦ 0 (audit T2.4)",
-			"status": "partial",
-			"evidence": [
+			id: 'girardE-translation',
+			from: 'ipc',
+			to: 'ille',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'Total Girard translation: IL → ILLᵉ, ff ↦ 0 (audit T2.4)',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Logics/Translations.lean",
-					"line": 111,
-					"definitionOnly": true
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					line: 111,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "tbangwn-translation",
-			"from": "cpc",
-			"to": "ille",
-			"type": "translation",
-			"source": "cross-library",
-			"label": "translation",
-			"note": "CL → ILLᵉ via ILe.T ∘ CL.Twn (route through ILᵉ) (audit T2.4)",
-			"status": "partial",
-			"evidence": [
+			id: 'tbangwn-translation',
+			from: 'cpc',
+			to: 'ille',
+			type: 'translation',
+			source: 'cross-library',
+			label: 'translation',
+			note: 'CL → ILLᵉ via ILe.T ∘ CL.Twn (route through ILᵉ) (audit T2.4)',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "unity-of-logic",
-					"file": "RequestProject/Logics/Translations.lean",
-					"line": 154,
-					"definitionOnly": true
+					repo: 'unity-of-logic',
+					file: 'RequestProject/Logics/Translations.lean',
+					line: 154,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		},
 		{
-			"id": "k3-algebra-matrix-eq",
-			"from": "k3-algebra",
-			"to": "k3-matrix",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "K3 algebra (cslib) and K3 matrix semantics (cslib-frontier) define the same logic — cross-formalization equivalence not proved in Lean and no single literature source pinned; needs a bridge theorem or verified citation (audit follow-up).",
-			"status": "unverified",
-			"evidence": [],
-			"reference": ""
+			id: 'k3-algebra-matrix-eq',
+			from: 'k3-algebra',
+			to: 'k3-matrix',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'K3 algebra (cslib) and K3 matrix semantics (cslib-frontier) define the same logic — cross-formalization equivalence not proved in Lean and no single literature source pinned; needs a bridge theorem or verified citation (audit follow-up).',
+			status: 'unverified',
+			evidence: [],
+			reference: ''
 		},
 		{
-			"id": "k3-algebra-nd-eq",
-			"from": "k3-algebra",
-			"to": "k3-nd",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "K3 algebra (cslib) and K3 natural deduction (manyvalued) define the same logic — cross-formalization equivalence not proved in Lean; needs a bridge theorem or verified citation (audit follow-up).",
-			"status": "unverified",
-			"evidence": [],
-			"reference": ""
+			id: 'k3-algebra-nd-eq',
+			from: 'k3-algebra',
+			to: 'k3-nd',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'K3 algebra (cslib) and K3 natural deduction (manyvalued) define the same logic — cross-formalization equivalence not proved in Lean; needs a bridge theorem or verified citation (audit follow-up).',
+			status: 'unverified',
+			evidence: [],
+			reference: ''
 		},
 		{
-			"id": "k3-algebra-sequent-eq",
-			"from": "k3-algebra",
-			"to": "k3-sequent",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "K3 algebra (cslib) and K3 sequent calculus (manyvalued) define the same logic — cross-formalization equivalence not proved in Lean; needs a bridge theorem or verified citation (audit follow-up).",
-			"status": "unverified",
-			"evidence": [],
-			"reference": ""
+			id: 'k3-algebra-sequent-eq',
+			from: 'k3-algebra',
+			to: 'k3-sequent',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'K3 algebra (cslib) and K3 sequent calculus (manyvalued) define the same logic — cross-formalization equivalence not proved in Lean; needs a bridge theorem or verified citation (audit follow-up).',
+			status: 'unverified',
+			evidence: [],
+			reference: ''
 		},
 		{
-			"id": "k3-semantics-signed-eq",
-			"from": "k3-semantics",
-			"to": "k3-signed",
-			"type": "eq",
-			"source": "cross-library",
-			"label": "equivalent",
-			"note": "K3 formula semantics and K3 signed calculus (manyvalued) define the same logic — cross-formalization equivalence not proved in Lean; needs a bridge theorem or verified citation (audit follow-up).",
-			"status": "unverified",
-			"evidence": [],
-			"reference": ""
+			id: 'k3-semantics-signed-eq',
+			from: 'k3-semantics',
+			to: 'k3-signed',
+			type: 'eq',
+			source: 'cross-library',
+			label: 'equivalent',
+			note: 'K3 formula semantics and K3 signed calculus (manyvalued) define the same logic — cross-formalization equivalence not proved in Lean; needs a bridge theorem or verified citation (audit follow-up).',
+			status: 'unverified',
+			evidence: [],
+			reference: ''
 		},
 		{
-			"id": "modal-t-s4",
-			"from": "modal-cube-t",
-			"to": "modal-cube-s4",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "T ⊂ S4: S4 = T + □A → □□A",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-t-s4',
+			from: 'modal-cube-t',
+			to: 'modal-cube-s4',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'T ⊂ S4: S4 = T + □A → □□A',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-s4-s5",
-			"from": "modal-cube-s4",
-			"to": "modal-cube-s5",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "S4 ⊂ S5: S5 = S4 + ◇A → □◇A",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-s4-s5',
+			from: 'modal-cube-s4',
+			to: 'modal-cube-s5',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'S4 ⊂ S5: S5 = S4 + ◇A → □◇A',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-d-s4",
-			"from": "modal-cube-d",
-			"to": "modal-cube-s4",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "D ⊂ S4: S4 = K + T + 4, and T implies D",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-d-s4',
+			from: 'modal-cube-d',
+			to: 'modal-cube-s4',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'D ⊂ S4: S4 = K + T + 4, and T implies D',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "modal-b-s5",
-			"from": "modal-cube-b",
-			"to": "modal-cube-s5",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "B ⊂ S5: S5 = B + 4 (equivalently T + 5)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Blackburn–de Rijke–Venema, Modal Logic (2001)"
+			id: 'modal-b-s5',
+			from: 'modal-cube-b',
+			to: 'modal-cube-s5',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'B ⊂ S5: S5 = B + 4 (equivalently T + 5)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Blackburn–de Rijke–Venema, Modal Logic (2001)'
 		},
 		{
-			"id": "bst-zf",
-			"from": "bst",
-			"to": "zf",
-			"type": "sub",
-			"source": "cross-library",
-			"label": "weaker-than",
-			"note": "BST is a subtheory of ZF — its axioms are ZF axioms (Enderton 1977 presents set theory as a first-order theory). Not proved in Lean.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Enderton, Elements of Set Theory (1977)"
+			id: 'bst-zf',
+			from: 'bst',
+			to: 'zf',
+			type: 'sub',
+			source: 'cross-library',
+			label: 'weaker-than',
+			note: 'BST is a subtheory of ZF — its axioms are ZF axioms (Enderton 1977 presents set theory as a first-order theory). Not proved in Lean.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Enderton, Elements of Set Theory (1977)'
 		},
 		{
-			"id": "zf-zfc",
-			"from": "zf",
-			"to": "zfc",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "ZF ⊂ ZFC: ZFC = ZF + AC",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Jech, Set Theory (2003)"
+			id: 'zf-zfc',
+			from: 'zf',
+			to: 'zfc',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'ZF ⊂ ZFC: ZFC = ZF + AC',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Jech, Set Theory (2003)'
 		},
 		{
-			"id": "aca0-z2",
-			"from": "aca0",
-			"to": "z2",
-			"type": "ssub",
-			"source": "cross-library",
-			"label": "weaker-than (strict)",
-			"note": "ACA₀ ⊂ Z₂: Z₂ has full comprehension",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Simpson, Subsystems of Second Order Arithmetic (1999)"
+			id: 'aca0-z2',
+			from: 'aca0',
+			to: 'z2',
+			type: 'ssub',
+			source: 'cross-library',
+			label: 'weaker-than (strict)',
+			note: 'ACA₀ ⊂ Z₂: Z₂ has full comprehension',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Simpson, Subsystems of Second Order Arithmetic (1999)'
 		},
 		{
-			"id": "star-autonomous-cll",
-			"from": "star-autonomous",
-			"to": "cll-cslib",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "*-autonomous categories provide semantics for CLL (Barr 1979)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Barr, *-autonomous categories (1979)"
+			id: 'star-autonomous-cll',
+			from: 'star-autonomous',
+			to: 'cll-cslib',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: '*-autonomous categories provide semantics for CLL (Barr 1979)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Barr, *-autonomous categories (1979)'
 		},
 		{
-			"id": "girard-quantale-cll",
-			"from": "girard-quantale",
-			"to": "cll-cslib",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Girard quantales provide semantics for CLL (not ILL)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Girard, Linear Logic (1987)"
+			id: 'girard-quantale-cll',
+			from: 'girard-quantale',
+			to: 'cll-cslib',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Girard quantales provide semantics for CLL (not ILL)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Girard, Linear Logic (1987)'
 		},
 		{
-			"id": "coherence-space-cll",
-			"from": "coherence-space",
-			"to": "cll-cslib",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Coherence spaces are *-autonomous, hence model CLL (not ILL)",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Girard, Linear Logic (1987)"
+			id: 'coherence-space-cll',
+			from: 'coherence-space',
+			to: 'cll-cslib',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Coherence spaces are *-autonomous, hence model CLL (not ILL)',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Girard, Linear Logic (1987)'
 		},
 		{
-			"id": "okada-ill",
-			"from": "okada",
-			"to": "ill",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Okada closed-set (phase) algebras provide residuated semantics for ILL — the algebraic core of Okada’s semantic cut-elimination proof (Okada 1999, TCS 227:333-396).",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Okada, Phase semantic cut-elimination and normalization proofs of first- and higher-order linear logic (1999)"
+			id: 'okada-ill',
+			from: 'okada',
+			to: 'ill',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Okada closed-set (phase) algebras provide residuated semantics for ILL — the algebraic core of Okada’s semantic cut-elimination proof (Okada 1999, TCS 227:333-396).',
+			status: 'literature-only',
+			evidence: [],
+			reference:
+				'Okada, Phase semantic cut-elimination and normalization proofs of first- and higher-order linear logic (1999)'
 		},
 		{
-			"id": "boolean-sem-cpc",
-			"from": "boolean-semantics",
-			"to": "cpc",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Boolean algebra semantics models classical propositional logic (Halmos 1963). Not proved in Lean.",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Halmos, Lectures on Boolean Algebras (1963)"
+			id: 'boolean-sem-cpc',
+			from: 'boolean-semantics',
+			to: 'cpc',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Boolean algebra semantics models classical propositional logic (Halmos 1963). Not proved in Lean.',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Halmos, Lectures on Boolean Algebras (1963)'
 		},
 		{
-			"id": "bicartesian-closed-ipc",
-			"from": "bicartesian-closed",
-			"to": "ipc",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Bicartesian closed categories provide semantics for IPC",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Lambek–Scott, Introduction to Higher Order Categorical Logic (1986)"
+			id: 'bicartesian-closed-ipc',
+			from: 'bicartesian-closed',
+			to: 'ipc',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Bicartesian closed categories provide semantics for IPC',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Lambek–Scott, Introduction to Higher Order Categorical Logic (1986)'
 		},
 		{
-			"id": "kripke-sem-ipc",
-			"from": "kripke-semantics",
-			"to": "ipc",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Kripke models provide semantics for intuitionistic logic",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Kripke, Semantical analysis of intuitionistic logic (1965)"
+			id: 'kripke-sem-ipc',
+			from: 'kripke-semantics',
+			to: 'ipc',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Kripke models provide semantics for intuitionistic logic',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Kripke, Semantical analysis of intuitionistic logic (1965)'
 		},
 		{
-			"id": "relation-algebra-modal",
-			"from": "relation-algebra",
-			"to": "modal-cube-k",
-			"type": "interpretation",
-			"source": "cross-library",
-			"label": "interpretation",
-			"note": "Relation algebras provide algebraic semantics for modal logic",
-			"status": "literature-only",
-			"evidence": [],
-			"reference": "Jónsson–Tarski, Boolean Algebras with Operators, Part I (1951)"
+			id: 'relation-algebra-modal',
+			from: 'relation-algebra',
+			to: 'modal-cube-k',
+			type: 'interpretation',
+			source: 'cross-library',
+			label: 'interpretation',
+			note: 'Relation algebras provide algebraic semantics for modal logic',
+			status: 'literature-only',
+			evidence: [],
+			reference: 'Jónsson–Tarski, Boolean Algebras with Operators, Part I (1951)'
 		},
 		{
-			"id": "sigma-three-qbf",
-			"from": "sigma-three",
-			"to": "qbf",
-			"type": "fragment-of",
-			"source": "cross-library",
-			"label": "fragment-of",
-			"note": "Σ₃/Π₃ code is a normal-form measure, not a QBF fragment — this edge asserts a relation the audit disputes. Kept unverified pending removal or correction (audit follow-up).",
-			"status": "unverified",
-			"evidence": [],
-			"reference": ""
+			id: 'sigma-three-qbf',
+			from: 'sigma-three',
+			to: 'qbf',
+			type: 'fragment-of',
+			source: 'cross-library',
+			label: 'fragment-of',
+			note: 'Σ₃/Π₃ code is a normal-form measure, not a QBF fragment — this edge asserts a relation the audit disputes. Kept unverified pending removal or correction (audit follow-up).',
+			status: 'unverified',
+			evidence: [],
+			reference: ''
 		},
 		{
-			"id": "linear-equational-proof-calculus",
-			"from": "linear-equational",
-			"to": "cpc",
-			"type": "proof-calculus-for",
-			"source": "cross-library",
-			"label": "proof-calculus-for",
-			"note": "Linear equational calculus rules (LinearEquationalCalculus.lean:150) form a proof calculus for linear equations over semirings; CPC-unsat refutation not proved in Lean — definition-level only.",
-			"status": "partial",
-			"evidence": [
+			id: 'linear-equational-proof-calculus',
+			from: 'linear-equational',
+			to: 'cpc',
+			type: 'proof-calculus-for',
+			source: 'cross-library',
+			label: 'proof-calculus-for',
+			note: 'Linear equational calculus rules (LinearEquationalCalculus.lean:150) form a proof calculus for linear equations over semirings; CPC-unsat refutation not proved in Lean — definition-level only.',
+			status: 'partial',
+			evidence: [
 				{
-					"repo": "cslib-frontier",
-					"file": "CslibFrontier/Logics/Propositional/LinearEquationalCalculus.lean",
-					"line": 150,
-					"definitionOnly": true
+					repo: 'cslib-frontier',
+					file: 'CslibFrontier/Logics/Propositional/LinearEquationalCalculus.lean',
+					line: 150,
+					definitionOnly: true
 				}
 			],
-			"reference": ""
+			reference: ''
 		}
 	]
 } satisfies LogicZooPayload;

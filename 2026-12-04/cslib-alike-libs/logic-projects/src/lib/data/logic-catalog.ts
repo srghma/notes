@@ -190,7 +190,7 @@ export const catalog: LogicCatalog = {
 				{
 					repo: 'Foundation',
 					file: 'Foundation/FirstOrder/Syntax/Classical/Eq.lean',
-					line: 59,
+					line: 60,
 					status: 'verified'
 				},
 				{
@@ -520,7 +520,7 @@ export const catalog: LogicCatalog = {
 				{
 					repo: 'Foundation',
 					file: 'Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean',
-					line: 24,
+					line: 42,
 					status: 'verified'
 				},
 				{
@@ -546,7 +546,7 @@ export const catalog: LogicCatalog = {
 				{
 					repo: 'Foundation',
 					file: 'Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean',
-					line: 16,
+					line: 24,
 					status: 'verified'
 				},
 				{
@@ -1646,6 +1646,30 @@ export const catalog: LogicCatalog = {
 					status: 'verified'
 				},
 				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/FirstOrder/Basic/Syntax/Formula.lean',
+					line: 24,
+					status: 'verified'
+				},
+				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/FirstOrder/Basic/Calculus.lean',
+					line: 55,
+					status: 'verified'
+				},
+				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/FirstOrder/Basic/Model.lean',
+					line: 12,
+					status: 'verified'
+				},
+				{
+					repo: 'Foundation-pre-855',
+					file: 'Foundation/FirstOrder/Kripke/WeakForcing.lean',
+					line: 20,
+					status: 'verified'
+				},
+				{
 					repo: 'cslib-frontier',
 					file: 'CslibFrontier/Logics/FirstOrder/Basic.lean',
 					line: 93,
@@ -1797,6 +1821,26 @@ export const catalog: LogicCatalog = {
 			]
 		},
 		{
+			id: 'hol-cswl-sttt',
+			label: 'HOL (CSwL STT)',
+			subtitle: 'Higher-Order Logic / Simple Type Theory (pedagogical)',
+			kind: 'pedagogical',
+			language: 'higher-order',
+			family: 'first-second-order',
+			cluster: 'fol-sol-hol',
+			implementations: [
+				{
+					repo: 'CSwL',
+					file: 'CSwL/Logic/HOL.lean',
+					line: 118,
+					status: 'pedagogical',
+					note: 'Verso pedagogical STT snippet; not a compiled cross-library HOL bridge'
+				}
+			],
+			notes:
+				'Audit T4.1: pedagogical HOL node; Verso documentation snippet, not a compiled Lean implementation.'
+		},
+		{
 			id: 'cx-p',
 			label: 'P',
 			subtitle: 'Polynomial-time complexity class',
@@ -1890,9 +1934,9 @@ export const catalog: LogicCatalog = {
 				{
 					repo: 'cslib-frontier',
 					file: 'CslibFrontier/Logics/BoundedArithmetic/VPV.lean',
-					line: 15,
+					line: 500,
 					status: 'verified',
-					note: 'Cook–Nguyen two-sorted bounded arithmetic'
+					note: 'VPVModel encodes Cook–Nguyen’s two-sorted universal bounded arithmetic theory'
 				}
 			],
 			essentiallyUndecidable: true,
@@ -1905,7 +1949,7 @@ export const catalog: LogicCatalog = {
 			kind: 'theory',
 			language: 'arithmetic',
 			family: 'program-arithmetic',
-			cluster: 'fol-sol-hol',
+			cluster: 'arithmetic',
 			implementations: [
 				{
 					repo: 'cslib-frontier',
@@ -1923,7 +1967,7 @@ export const catalog: LogicCatalog = {
 			kind: 'theory',
 			language: 'arithmetic',
 			family: 'program-arithmetic',
-			cluster: 'fol-sol-hol',
+			cluster: 'arithmetic',
 			implementations: [
 				{
 					repo: 'cslib-frontier',
@@ -1941,7 +1985,7 @@ export const catalog: LogicCatalog = {
 			kind: 'theory',
 			language: 'arithmetic',
 			family: 'program-arithmetic',
-			cluster: 'fol-sol-hol',
+			cluster: 'arithmetic',
 			implementations: [
 				{
 					repo: 'cslib-frontier',
@@ -2560,7 +2604,7 @@ export const catalog: LogicCatalog = {
 			kind: 'calculus',
 			language: 'program',
 			family: 'program-arithmetic',
-			cluster: 'temporal-manyvalued',
+			cluster: 'arithmetic',
 			implementations: [
 				{
 					repo: 'cslib-frontier',
@@ -2578,7 +2622,7 @@ export const catalog: LogicCatalog = {
 			kind: 'calculus',
 			language: 'program',
 			family: 'program-arithmetic',
-			cluster: 'temporal-manyvalued',
+			cluster: 'arithmetic',
 			implementations: [
 				{
 					repo: 'cslib-frontier',
@@ -2596,7 +2640,7 @@ export const catalog: LogicCatalog = {
 			kind: 'calculus',
 			language: 'program',
 			family: 'program-arithmetic',
-			cluster: 'temporal-manyvalued',
+			cluster: 'arithmetic',
 			implementations: [
 				{
 					repo: 'cslib-frontier',
@@ -2614,7 +2658,7 @@ export const catalog: LogicCatalog = {
 			kind: 'calculus',
 			language: 'program',
 			family: 'program-arithmetic',
-			cluster: 'temporal-manyvalued',
+			cluster: 'arithmetic',
 			implementations: [
 				{
 					repo: 'cslib-frontier',
@@ -3262,7 +3306,7 @@ export const catalog: LogicCatalog = {
 				{
 					repo: 'cslib-frontier',
 					file: 'CslibFrontier/Logics/Propositional/Algebraic/Nullstellensatz/Proof.lean',
-					line: 1,
+					line: 200,
 					status: 'verified'
 				}
 			],
@@ -3352,7 +3396,7 @@ export const catalog: LogicCatalog = {
 				{
 					repo: 'cslib-frontier',
 					file: 'CslibFrontier/Logics/Propositional/Algebraic/CNF/PCR.lean',
-					line: 1,
+					line: 169,
 					status: 'verified'
 				}
 			],
@@ -3509,7 +3553,7 @@ export const catalog: LogicCatalog = {
 			kind: 'semantics',
 			language: 'program',
 			family: 'program-arithmetic',
-			cluster: 'temporal-manyvalued',
+			cluster: 'arithmetic',
 			implementations: [
 				{
 					repo: 'cslib-frontier',
@@ -3527,7 +3571,7 @@ export const catalog: LogicCatalog = {
 			kind: 'semantics',
 			language: 'other',
 			family: 'program-arithmetic',
-			cluster: 'temporal-manyvalued',
+			cluster: 'arithmetic',
 			implementations: [
 				{
 					repo: 'cslib-frontier',
@@ -3671,7 +3715,7 @@ export const catalog: LogicCatalog = {
 			kind: 'semantics',
 			language: 'program',
 			family: 'program-arithmetic',
-			cluster: 'temporal-manyvalued',
+			cluster: 'arithmetic',
 			implementations: [
 				{
 					repo: 'cslib-frontier',
@@ -4109,13 +4153,13 @@ export const catalog: LogicCatalog = {
 				{
 					repo: 'cslib-frontier',
 					file: 'CslibFrontier/Logics/BoundedArithmetic/VPV.lean',
-					line: 80,
+					line: 500,
 					definitionOnly: true
 				}
 			],
 			status: 'partial',
 			reference: '',
-			note: 'VPV is a two-sorted bounded arithmetic theory formulated in first-order arithmetic.',
+			note: 'VPVModel is the two-sorted universal-theory structure; definition-level only, with no dedicated first-order translation theorem.',
 			from: 'bounded-arith-vpv',
 			to: 'fol-classical'
 		},

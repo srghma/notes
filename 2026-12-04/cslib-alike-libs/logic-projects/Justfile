@@ -7,6 +7,7 @@ dev:
     bun scripts/validate-logic-catalog.ts
     bunx vitest run
     bun run check
+    bun run format --fix
     bun scripts/relations-table.ts
     bun run dev
 

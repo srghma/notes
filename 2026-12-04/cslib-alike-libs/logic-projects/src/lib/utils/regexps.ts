@@ -14,6 +14,13 @@
 export const LEAN_DECL_RE =
 	/^(?:@\[[^\]]+\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+)*(inductive|structure|class|abbrev|def|theorem|lemma|instance|opaque|axiom)\s+([A-Za-z0-9_.'\u2070-\u209F\u1D62-\u1D7F]+)/;
 
+/** Matches anonymous instances such as `instance [C] : T` and `instance : T`.
+ * The typeclass bracket may contain nested brackets (for example `V↓[ℒ]`), so
+ * consume through the final colon on the declaration line rather than stopping
+ * at the first `]`. */
+export const LEAN_ANON_INSTANCE_RE =
+	/^(?:@\[[^\]]+\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+)*instance(?=\s*(?:\[|:)).*:/;
+
 /** Matches namespace declarations: namespace Foo.Bar */
 export const LEAN_NAMESPACE_RE = /^namespace\s+([A-Za-z0-9_.]+)/;
 
