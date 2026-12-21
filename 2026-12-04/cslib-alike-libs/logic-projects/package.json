@@ -8,17 +8,19 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"preview": "vite preview",
+		"predev": "just catalogue",
+		"dev": "bun --bun node_modules/.bin/vite dev",
+		"prebuild": "just catalogue",
+		"build": "bun --bun node_modules/.bin/vite build",
+		"prepreview": "just catalogue",
+		"preview": "bun --bun node_modules/.bin/vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
-		"catalog:validate": "bun scripts/validate-logic-catalog.ts",
-		"catalog:zoo": "bun scripts/catalog-zoo-builder.ts",
-		"audit": "bun scripts/validate-logic-catalog.ts",
+		"catalog:validate": "just check",
+		"audit": "just check",
 		"test": "vitest run"
 	},
 	"devDependencies": {

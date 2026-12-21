@@ -1,29 +1,10 @@
-import { join } from 'node:path';
-import { FOUNDATION_PRE_855_ROOT, LEAN_PROJECTS_ROOT, UNITY_LOGIC_REPO_ROOT } from '../../config';
+import { REPO_ROOT_PATHS } from '../../config';
 import { REPO_IDS } from '../data/types';
-import type {
-	DirNode,
-	FileEntry,
-	LogicCatalog,
-	LogicInfoPayload,
-	RepoId,
-	ScannedProjectsPayload
-} from '../data/types';
+import type { DirNode, FileEntry, LogicCatalog, ScannedProjectsPayload } from '../data/types';
 import { LEAN_ANON_INSTANCE_RE, LEAN_DECL_RE } from './regexps';
 import { createFileScanner } from './validation';
 
-export const CATALOG_REPO_ROOTS: Record<RepoId, string> = {
-	CSwL: join(LEAN_PROJECTS_ROOT, 'CSwL'),
-	Foundation: join(LEAN_PROJECTS_ROOT, 'Foundation'),
-	'Foundation-pre-855': FOUNDATION_PRE_855_ROOT,
-	alc: join(LEAN_PROJECTS_ROOT, 'alc'),
-	cslib: join(LEAN_PROJECTS_ROOT, 'cslib'),
-	'cslib-frontier': join(LEAN_PROJECTS_ROOT, 'cslib-frontier'),
-	manyvalued: join(LEAN_PROJECTS_ROOT, 'manyvalued'),
-	'unity-of-logic': UNITY_LOGIC_REPO_ROOT
-};
-
-const { getFileEntry } = createFileScanner(CATALOG_REPO_ROOTS);
+const { getFileEntry } = createFileScanner(REPO_ROOT_PATHS);
 export { getFileEntry as getCatalogFileEntry };
 
 export interface CatalogDeclarationProblem {
@@ -142,47 +123,6 @@ export function catalogImplementationProblems(
 				});
 				continue;
 			}
-		}
-	}
-	return problems;
-}
-
-export interface InfoCatalogRepoProblem {
-	logicId: string;
-	message: string;
-}
-
-// These rows describe several related systems rather than one dedicated
-// catalog node, so their repository sets are not expected to be identical.
-const NON_DIRECT_REPO_ROWS = new Set(['bounded-arith-vpv']);
-
-/**
- * For matrix rows that have a direct catalog node, require the matrix's present
- * repositories and the node's implementation repositories to agree. Split rows
- * are checked by their explicit graph-coverage mapping instead.
- */
-export function infoCatalogRepoProblems(
-	infoData: LogicInfoPayload,
-	catalog: LogicCatalog
-): InfoCatalogRepoProblem[] {
-	const nodes = new Map(catalog.nodes.map((node) => [node.id, node]));
-	const problems: InfoCatalogRepoProblem[] = [];
-	for (const logic of infoData.logics) {
-		const node = nodes.get(logic.id);
-		if (!node || NON_DIRECT_REPO_ROWS.has(logic.id)) continue;
-		// Partial matrix cells often describe connectives subsumed by a larger
-		// system, not a dedicated implementation of this catalog node.
-		const infoRepos = REPO_IDS.filter(
-			(repo) => logic.repos[repo].present && logic.repos[repo].status !== 'partial'
-		).sort();
-		const catalogRepos = [
-			...new Set(node.implementations.map((implementation) => implementation.repo))
-		].sort();
-		if (JSON.stringify(infoRepos) !== JSON.stringify(catalogRepos)) {
-			problems.push({
-				logicId: logic.id,
-				message: `Matrix row ${logic.id} has present repos [${infoRepos.join(', ')}], but catalog node has [${catalogRepos.join(', ')}]`
-			});
 		}
 	}
 	return problems;

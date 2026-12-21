@@ -9,9 +9,7 @@
 		ExternalLink,
 		RefreshCw
 	} from '@lucide/svelte';
-	import rawTreeData from '#lib/data/projects-with-logics-dirs-and-files';
-	import rawInfoData from '#lib/data/projects-with-logics-dirs-and-files-info';
-	import rawZooData from '#lib/data/logic-zoo-graph';
+	import type { PageProps } from './$types';
 	import { schemaModule } from '#lib/utils/schemas';
 	import { validateAllCrossFile } from '#lib/utils/cross-validation';
 	import type { LinkMode, LogicFamilyInfo, RepoId } from '#lib/data/types';
@@ -21,14 +19,21 @@
 	import RepoTreeExplorer from '#lib/components/RepoTreeExplorer.svelte';
 	import LogicZooGraphVis from '#lib/components/LogicZooGraphVis.svelte';
 
-	// Runtime validation of data payloads using arktype
-	// Use the exported module to help the build plugin understand the types
-	const treeData = schemaModule.ScannedProjectsPayload.assert(rawTreeData);
-	const infoData = schemaModule.LogicInfoPayload.assert(rawInfoData);
-	const zooData = schemaModule.LogicZooPayload.assert(rawZooData);
+	let { data }: PageProps = $props();
 
-	// Cross-file consistency: fail fast if payloads disagree on repos, edges, or ids
-	validateAllCrossFile(treeData, infoData, zooData);
+	// Runtime validation of SQLite-backed payloads using arktype. Invalid grammar
+	// references remain visible as warnings in the detail drawer.
+	const payload = $derived.by(() => {
+		const treeData = schemaModule.ScannedProjectsPayload.assert(data.treeData);
+		const infoData = schemaModule.LogicInfoPayload.assert(data.infoData);
+		const zooData = schemaModule.LogicZooPayload.assert(data.zooData);
+		validateAllCrossFile(treeData, infoData, zooData, data.matrixCoverage, true);
+		return { treeData, infoData, zooData, catalog: data.catalog };
+	});
+	const treeData = $derived(payload.treeData);
+	const infoData = $derived(payload.infoData);
+	const zooData = $derived(payload.zooData);
+	const catalog = $derived(payload.catalog);
 
 	// Catalog statistics derived from the zoo graph (which is catalog-driven)
 	const catalogStats = $derived({
@@ -162,9 +167,7 @@
 				<div class="flex items-center gap-2 text-[11px] text-zinc-500">
 					<RefreshCw class="h-3 w-3" />
 					<span>Sync via</span>
-					<code class="rounded bg-zinc-900 px-1.5 py-0.5 text-zinc-300">
-						bun run scripts/scan-trees.ts
-					</code>
+					<code class="rounded bg-zinc-900 px-1.5 py-0.5 text-zinc-300"> just catalogue </code>
 					<span>· {format(new Date(treeData.generatedAt), 'yyyy-MM-dd')}</span>
 				</div>
 			</div>
@@ -215,7 +218,7 @@
 		{:else if activeTab === 'tree'}
 			<RepoTreeExplorer {treeData} {infoData} {linkMode} />
 		{:else}
-			<LogicZooGraphVis {zooData} {treeData} {linkMode} />
+			<LogicZooGraphVis {zooData} {treeData} {linkMode} {catalog} />
 		{/if}
 	</main>
 

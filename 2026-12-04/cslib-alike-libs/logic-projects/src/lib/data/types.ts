@@ -321,7 +321,9 @@ export interface CatalogNode {
 	/** Theory is essentially undecidable (interprets Q / has undecidable theoremhood). Verified. */
 	essentiallyUndecidable?: boolean;
 	/**
-	 * Gödel's first incompleteness theorem applies (theory is r.e., consistent, interprets Q).
+	 * Gödel's first incompleteness theorem applies. Standard sufficient condition:
+	 * theory is r.e., consistent, and interprets Q. Also applies via essential
+	 * undecidability for theories too weak to interpret Q (e.g. R₀).
 	 * `true`/`false` = Lean-verified; 'literature-only'/'unverified' = no Lean instance decision.
 	 * A failed instance search is NOT evidence of `false`.
 	 */

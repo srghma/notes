@@ -1,39 +1,23 @@
 # Justfile for logic-projects
 
-# Full pipeline from clean repo: scan repos, rebuild zoo graph, validate, test, type-check, generate relations table, then dev server
-dev:
-    bun scripts/scan-trees.ts
-    bun scripts/catalog-zoo-builder.ts
-    bun scripts/validate-logic-catalog.ts
+# Build the SQLite catalogue, run checks, then start the SQLite-backed web app
+dev: catalogue
     bunx vitest run
     bun run check
-    bun run format --fix
-    bun scripts/relations-table.ts
     bun run dev
 
 # Run tests only
 test:
     bunx vitest run
 
-# Validate the logic catalog
-validate:
-    bun scripts/validate-logic-catalog.ts
-
-# Rebuild the zoo graph from catalog
-zoo:
-    bun scripts/catalog-zoo-builder.ts
-
-# Generate the relations table (relations-table.md)
-relations:
-    bun scripts/relations-table.ts
-
 # Type check
 check-types:
     bun run check
 
-# Run all checks: scan + zoo + validate + test + type-check
-check: scan zoo validate test check-types
+# Run all checks against the SQLite catalogue
+check: catalogue test check-types
 
-# Scan Lean repos (generates projects-with-logics-dirs-and-files.ts)
-scan:
-    bun scripts/scan-trees.ts
+# Full Lean pipeline: generate SQL, build SQLite DB, export JSON, validate
+catalogue:
+    lake build
+    lake exe catalogue-creator

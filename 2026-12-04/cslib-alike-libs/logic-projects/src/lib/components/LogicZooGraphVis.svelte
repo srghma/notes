@@ -5,9 +5,9 @@
 	import dagre from 'dagre';
 	import { drag } from 'd3-drag';
 	import { select } from 'd3-selection';
-	import catalog from '#lib/data/logic-catalog';
 	import type {
 		Implementation,
+		LogicCatalog,
 		LogicZooEdge,
 		LogicZooNode,
 		LogicZooPayload,
@@ -22,9 +22,10 @@
 		zooData: LogicZooPayload;
 		treeData: ScannedProjectsPayload;
 		linkMode: LinkMode;
+		catalog: LogicCatalog;
 	}
 
-	let { zooData, treeData, linkMode }: Props = $props();
+	let { zooData, treeData, linkMode, catalog }: Props = $props();
 
 	let graphContainer: HTMLDivElement;
 	let repoMenuContainer: HTMLDivElement;

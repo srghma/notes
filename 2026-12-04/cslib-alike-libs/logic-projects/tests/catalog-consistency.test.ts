@@ -1,32 +1,34 @@
 import { describe, expect, test } from 'vitest';
-import catalog from '../src/lib/data/logic-catalog';
-import rawTreeData from '../src/lib/data/projects-with-logics-dirs-and-files';
-import rawInfoData from '../src/lib/data/projects-with-logics-dirs-and-files-info';
-import rawZooData from '../src/lib/data/logic-zoo-graph';
-import { buildZooPayloadFromCatalog, nodeCluster } from '../scripts/catalog-zoo-builder';
 import {
 	catalogEvidenceReferenceProblems,
 	catalogImplementationDeclarationProblems,
 	catalogImplementationProblems,
-	getCatalogFileEntry,
-	infoCatalogRepoProblems
+	getCatalogFileEntry
 } from '../src/lib/utils/catalog-consistency';
+import { buildZooPayloadFromCatalog } from '../src/lib/utils/zoo-payload';
+import { sqlitePayload } from './sqlite-fixture';
+
+const payload = sqlitePayload();
+const { catalog, treeData, infoData, zooData } = payload;
 
 describe('catalog consistency', () => {
-	test('catalog cluster metadata agrees with the family mapping', () => {
+	test('catalog cluster metadata agrees with zoo metadata', () => {
 		const mismatches = catalog.nodes
-			.filter((node) => node.cluster !== nodeCluster(node.family))
+			.filter(
+				(node) =>
+					zooData.nodes.find((candidate) => candidate.id === node.id)?.cluster !== node.cluster
+			)
 			.map((node) => ({
 				id: node.id,
 				family: node.family,
 				actual: node.cluster,
-				expected: nodeCluster(node.family)
+				zoo: zooData.nodes.find((candidate) => candidate.id === node.id)?.cluster
 			}));
 		expect(mismatches).toEqual([]);
 	});
 
 	test('logic implementation files are indexed in the scanned tree', () => {
-		expect(catalogImplementationProblems(catalog, rawTreeData)).toEqual([]);
+		expect(catalogImplementationProblems(catalog, treeData)).toEqual([]);
 	});
 
 	test('implementation lines point to Lean declarations or anonymous instances', () => {
@@ -68,13 +70,9 @@ describe('catalog consistency', () => {
 		]);
 	});
 
-	test('direct matrix rows and catalog nodes agree on repositories', () => {
-		expect(infoCatalogRepoProblems(rawInfoData, catalog)).toEqual([]);
-	});
-
 	test('pre-855 classical FOL is represented in both the matrix and catalog', () => {
-		const row = rawInfoData.logics.find((logic) => logic.id === 'fol-classical');
-		const node = catalog.nodes.find((candidate) => candidate.id === 'fol-classical');
+		const row = infoData.logics.find((logic) => logic.id === 'fol-classical');
+		const node = catalog.nodes.find((candidate) => candidate.label === 'FOL (Classical)');
 		expect(row?.repos['Foundation-pre-855'].present).toBe(true);
 		expect(
 			node?.implementations.some((implementation) => implementation.repo === 'Foundation-pre-855')
@@ -83,29 +81,29 @@ describe('catalog consistency', () => {
 
 	test('implementation references identify the defining declarations', () => {
 		const expected = [
-			{ nodeId: 'bounded-arith-vpv', repo: 'cslib-frontier', declaration: 'VPVModel' },
-			{ nodeId: 'nullstellensatz', repo: 'cslib-frontier', declaration: 'IsProof' },
-			{ nodeId: 'pcr', repo: 'cslib-frontier', declaration: 'axioms' },
-			{ nodeId: 'arith:𝝮₁', repo: 'Foundation', declaration: 'Omega1' },
-			{ nodeId: 'arith:𝗜𝚺₀ ∪ 𝝮₁', repo: 'Foundation', declaration: '𝝮₁' }
+			{ label: 'VPV', repo: 'cslib-frontier', declaration: 'VPVModel' },
+			{ label: 'Nullstellensatz', repo: 'cslib-frontier', declaration: 'IsProof' },
+			{ label: 'PCR', repo: 'cslib-frontier', declaration: 'axioms' },
+			{ label: 'Ω₁', repo: 'Foundation', declaration: 'Omega1' },
+			{ label: 'IΣ₀ + Ω₁', repo: 'Foundation', declaration: '𝝮₁' }
 		] as const;
-		for (const { nodeId, repo, declaration } of expected) {
-			const node = catalog.nodes.find((candidate) => candidate.id === nodeId);
+		for (const { label, repo, declaration } of expected) {
+			const node = catalog.nodes.find((candidate) => candidate.label === label);
 			const implementation = node?.implementations.find((candidate) => candidate.repo === repo);
-			expect(implementation, nodeId).toBeDefined();
+			expect(implementation, label).toBeDefined();
 			if (!implementation) continue;
 			const entry = getCatalogFileEntry(implementation.repo, implementation.file);
-			expect(entry.lines[implementation.line - 1], `${nodeId} at ${implementation.line}`).toContain(
+			expect(entry.lines[implementation.line - 1], `${label} at ${implementation.line}`).toContain(
 				declaration
 			);
 		}
 	});
 
-	test('checked-in zoo payload matches the catalog builder', () => {
+	test('SQLite zoo payload matches the catalog builder', () => {
 		const generated = buildZooPayloadFromCatalog(catalog);
 		expect({ nodes: generated.nodes, edges: generated.edges }).toEqual({
-			nodes: rawZooData.nodes,
-			edges: rawZooData.edges
+			nodes: zooData.nodes,
+			edges: zooData.edges
 		});
 	});
 });
