@@ -101,7 +101,7 @@ Since we proved earlier that no box contains itself, *every* box passes that que
 > 
 > `def selfContaining : PSet (PSet α) := fun s => s s`
 >
-> I expected lean was based on axioms that allow "the set of all sets that contain themselves" and doesn't allow "the set of all sets that don't contain themselves". 
+> I expected lean was based on axioms that allow "the set of all sets that contain themselves" and dont allow "the set of all sets that don't contain themselves". 
 >
 > The Aczel's encoding allows both. Thus it is not what I am looking for
 >
