@@ -95,14 +95,15 @@ Since we proved earlier that no box contains itself, *every* box passes that que
 
 > Is it true that lean doesn't allow to express the set of all sets that contain themselves because it would also open doors to Russell paradox? so it means that lean have disallowed too much ? it means that axioms of Lean are two restrictive?
 
+....ai tells "no, lean allows" : No. Lean can express "the set of all sets that contain themselves". We did it with S, and in our universe of boxes it's simply empty
 
-> No. Lean can express "the set of all sets that contain themselves". We did it with S, and in our universe of boxes it's simply empty
+> No, it doesn't
+> def selfContaining : PSet (PSet α) := fun s => s s
+>
+> I expected lean was based on axioms that allow "the set of all sets that contain themselves" and doesn't allow "the set of all sets that don't contain themselves". 
+>
+> The Aczel's encoding allows both. Thus it is not what I am looking for
+>
+> Is there a variant of coc or CiC or HoTT with such property?
 
-No, it doesn't
-def selfContaining : PSet (PSet α) := fun s => s s
-
-I expected lean was based on axioms that allow "the set of all sets that contain themselves" and doesn't allow "the set of all sets that don't contain themselves". 
-
-The Aczel's encoding allows both. Thus it is not what I am looking for
-
-Is there a variant of coc or CiC or HoTT with such property?
+... ai tells "no, I don't know such variants" 
