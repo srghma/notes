@@ -97,8 +97,9 @@ Since we proved earlier that no box contains itself, *every* box passes that que
 
 ....ai tells "no, lean allows" : No. Lean can express "the set of all sets that contain themselves". We did it with S, and in our universe of boxes it's simply empty
 
-> No, it doesn't
-> def selfContaining : PSet (PSet α) := fun s => s s
+> No, it doesn't allow
+> 
+> `def selfContaining : PSet (PSet α) := fun s => s s`
 >
 > I expected lean was based on axioms that allow "the set of all sets that contain themselves" and doesn't allow "the set of all sets that don't contain themselves". 
 >
