@@ -16,6 +16,8 @@ variable (α : Prop)
 end
 ```
 
+Aczel's encoding
+
 ```lean
 inductive V : Sort 1 where
   | sup (A : Sort 0) (f : A → V)
@@ -88,3 +90,19 @@ The tags must be a *small* type (`Type`), but "all boxes that aren't inside them
 So the encoding avoids the paradox: `fun x => ¬ V.Mem x x` is a fine **question** to ask about boxes, but it can't be packed into a **box**.
 
 Since we proved earlier that no box contains itself, *every* box passes that question. Russell's box would therefore be the "box of all boxes", and that can't exist either.
+
+========
+
+> Is it true that lean doesn't allow to express the set of all sets that contain themselves because it would also open doors to Russell paradox? so it means that lean have disallowed too much ? it means that axioms of Lean are two restrictive?
+
+
+> No. Lean can express "the set of all sets that contain themselves". We did it with S, and in our universe of boxes it's simply empty
+
+No, it doesn't
+def selfContaining : PSet (PSet α) := fun s => s s
+
+I expected lean was based on axioms that allow "the set of all sets that contain themselves" and doesn't allow "the set of all sets that don't contain themselves". 
+
+The Aczel's encoding allows both. Thus it is not what I am looking for
+
+Is there a variant of coc or CiC or HoTT with such property?
