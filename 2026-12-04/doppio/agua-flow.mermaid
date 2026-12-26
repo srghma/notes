@@ -1,0 +1,81 @@
+flowchart TD
+    %% ──────────────────────────────────────────────────────────────
+    %%  con-agua — from L source to binary, with the proof chain
+    %% ──────────────────────────────────────────────────────────────
+
+    subgraph Source["L source  (ConAgua/*.lean)"]
+        direction TB
+        L_def["ConAgua/L/   (Syntax, Semantics, Logic, ...)"]
+        Scan["ConAgua/Scan/   NDJSON scanner"]
+        Front["ConAgua/Front/   frontend, id tables"]
+        Arena["ConAgua/Arena/   stores, whnf, defeq, infer, levels, nat, env, ind"]
+        Checker["ConAgua/Checker/   FoldL, DeclStep, CmpSeq*, Prog.lean (generated)"]
+        Rom["ConAgua/Rom/   pin data"]
+    end
+
+    subgraph Compiler["Verified compiler  (ConAgua/Compiler/)"]
+        direction TB
+        Inline[Inliner + proof]
+        Bounds[Bounds-check analysis + proof]
+        Layout[Layout / Tab.pos64]
+        Entry[Entry stub]
+        Sim["Simulation proof  compile_correct"]
+        Inline --> Bounds --> Layout --> Entry
+    end
+
+    subgraph AsmOut["Committed assembly"]
+        direction TB
+        CheckerS["checker.s   (~1800 functions, generated)"]
+        PinsBin["pins.bin   (embedded pin data)"]
+        ReasonsH["reasons.h   (abort messages)"]
+        MainC["main.c   (trusted C harness)"]
+    end
+
+    subgraph Binary["./checker   (the binary the theorem is about)"]
+        direction TB
+        Harness[main.c harness]
+        Harness -->|reads NDJSON| Parser[verified parser  (Scan/)]
+        Parser --> Intern[verified frontend  (Front/)]
+        Intern --> Fold[verified fold  (Checker/FoldL)]
+        Fold --> Kernel["verified kernel core  (Arena/whnf, defeq, infer, ...)"]
+        Kernel --> Verdict{verdict}
+    end
+
+    subgraph Proof["Lean proof chain  (not executed)"]
+        direction LR
+        L_Sem[L/Semantics.lean  L semantics]
+        Comp_Correct["Compiler/compile_correct  assembly simulates L"]
+        Twin["Arena/*  L simulates con-ron's Lean twin"]
+        ConRon[con-ron Theorem 1  twin simulates con-leche]
+        ConLeche[con-leche  reference checker]
+        Kraken[Kraken  x86 semantics]
+        E2E["Final/EndToEnd.lean  top theorem"]
+
+        L_Sem --> Comp_Correct
+        Comp_Correct --> Twin
+        Twin --> ConRon
+        ConRon --> ConLeche
+        Kraken -.-> Comp_Correct
+        E2E --> Comp_Correct
+        E2E --> Twin
+        E2E --> ConRon
+    end
+
+    Source -->|scripts/checker_prog.py generates| Checker
+    Source --> Compiler
+    Compiler -->|emits| CheckerS
+    CheckerS --> Binary
+    PinsBin --> Binary
+    MainC --> Binary
+    ReasonsH --> Binary
+
+    Binary -.->|bytes are the theorem's subject| E2E
+
+    classDef src fill:#1e5f7a,stroke:#fff,color:#fff
+    classDef comp fill:#7a4f1e,stroke:#fff,color:#fff
+    classDef asm fill:#2b3e50,stroke:#fff,color:#fff
+    classDef proof fill:#4a235a,stroke:#fff,color:#fff
+    class Source,L_def,Scan,Front,Arena,Checker,Rom src
+    class Compiler,Inline,Bounds,Layout,Entry,Sim comp
+    class Binary,Harness,Parser,Intern,Fold,Kernel,AsmOut,CheckerS,PinsBin,ReasonsH,MainC asm
+    class Proof,L_Sem,Comp_Correct,Twin,ConRon,ConLeche,Kraken,E2E proof

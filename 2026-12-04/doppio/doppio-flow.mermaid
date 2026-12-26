@@ -1,0 +1,83 @@
+flowchart TD
+    %% ──────────────────────────────────────────────────────────────
+    %%  Doppio — from Lean export to verdict, with the proof boundary
+    %% ──────────────────────────────────────────────────────────────
+
+    subgraph Input
+        A[lean4export NDJSON file]
+    end
+
+    subgraph Binary["checker/bin/doppio  (SHA-256 named in Doppio.sound)"]
+        direction TB
+        S[start/] --> P[cl_parse]
+        P --> F[cl_fold]
+        F --> V{verdict}
+
+        subgraph Parse["Parsing  (checker/asm/pa_*.s)"]
+            P --> pa_decl
+            pa_decl --> pa_app & pa_lam & pa_pi & pa_let
+            pa_decl --> pa_const & pa_bvar & pa_sort
+            pa_decl --> pa_natval & pa_strval & pa_byteval
+            pa_decl --> pa_proj & pa_ind
+        end
+
+        subgraph Arena["Arena allocators  (checker/asm/st_mk_*.s)"]
+            pa_app --> st_mk_app
+            pa_lam --> st_mk_lam
+            pa_const --> st_mk_const
+            pa_sort --> st_mk_sort
+        end
+
+        subgraph Fold["Declaration fold  (checker/asm/drv_*.s, cl_mark.s)"]
+            F --> drv_fold
+            drv_fold --> decl_step["per-declaration step"]
+        end
+
+        subgraph Kernel["Kernel core  (checker/asm/whnf*.s, wm_*.s, defeq*.s, infer*.s)"]
+            decl_step --> whnf
+            whnf --> whnf_core
+            whnf --> wm_run
+            wm_run --> wm_head & wm_iota
+            decl_step --> defeq
+            decl_step --> infer
+        end
+
+        subgraph Levels["Levels  (checker/asm/lvl_*.s)"]
+            decl_step --> lvl_equiv & lvl_leq & lvl_normalize
+        end
+
+        subgraph Nat["Bignum  (checker/asm/nat_*.s)"]
+            Kernel --> nat_binop & nat_mul & nat_divmod
+        end
+
+        subgraph Env["Environment / classes  (env_*.s, ovl_*.s, class_*.s)"]
+            decl_step --> env_push & ovl_pop_to & unres_class
+        end
+    end
+
+    subgraph Exits
+        V -->|ACCEPT, exit 0| OK[verdict 0]
+        V -->|reject| REJ[verdict 2]
+        V -->|exhausted → cl_again → retry| RETRY[second try]
+        RETRY --> V
+        V -->|decline| DEC[verdict 3]
+    end
+
+    subgraph Proof["Lean proof  (not executed, trusted only for the theorem)"]
+        direction LR
+        AsmRead[AsmRead/] -->|reads .s files| Text[ConLecheX86Text/]
+        Text --> X86WP[X86WP/  instruction rules]
+        X86WP --> ConLecheX86[ConLecheX86/  contracts]
+        ConLecheX86 --> F2[F2/Compose/  whole-program contract]
+        F2 --> Headline[Doppio/Headline.lean  Doppio.sound]
+        Headline -->|pins| ConLeche[con-leche  reference checker]
+        Headline -->|pins| Kraken[Kraken  x86 semantics]
+    end
+
+    Binary -.->|bytes are the theorem's subject| Headline
+    A -->|read by| P
+
+    classDef bin fill:#2b3e50,stroke:#fff,color:#fff
+    classDef proof fill:#4a235a,stroke:#fff,color:#fff
+    class Binary,Parse,Arena,Fold,Kernel,Levels,Nat,Env bin
+    class Proof,AsmRead,Text,X86WP,ConLecheX86,F2,Headline proof
