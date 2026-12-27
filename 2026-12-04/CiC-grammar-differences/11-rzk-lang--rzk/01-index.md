@@ -1,3 +1,5 @@
+# TODO: analyze https://github.com/higher-category-formalization/rzk-lean-core/blob/main/RzkCore/Syntax.lean
+
 Based on the analysis of `/home/srghma/projects/rzk`, this repository is a highly specialized, experimental proof assistant written in **Haskell**. It is designed specifically for **synthetic ∞-category theory**, implementing a variant of Riehl and Shulman's "Type Theory with Shapes" (2017).
 
 Unlike the previous projects which focus on general-purpose dependent type theories (like Lean, Rocq, or standard Cubical TT), `rzk` introduces geometric constructs (cubes, topes, shapes) directly into the type theory to reason about higher-dimensional categories.
