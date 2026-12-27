@@ -151,6 +151,8 @@ graph TD
 - **Erasure arm**: For inductives where recursive positions can be erased
 - **Tight arm**: For single-constructor inductives (direct pair encoding)
 
+The current `Simple/` directory also contains `ArmTree`, `ArmTuple`, `ArmCarve`, `ArmRecovery`, `ArmRelationalCarve`, and `ArmEmpty`, along with supporting `Direct`, `Chain`, `Box`, and `Site` modules. Thus the four bullets above are representative, not a complete list of the current encoding routes; see [02-proved-theorems.md](02-proved-theorems.md) for the verification boundary.
+
 ---
 
 ## 5. The "Arms": Multiple Encoding Strategies
@@ -270,7 +272,7 @@ graph LR
 | **`con-leche`** | Verify a custom, hardened kernel | **Custom `ConLeche.Expr`**: Type-safe `fvar`, packed hash, no elaborator artifacts | Self-contained, verification-optimized kernel syntax |
 | **`lean4lean`** | Reimplement Lean 4 kernel + metatheory | **Dual**: Official `Lean.Expr` (kernel) + minimal `VExpr` (metatheory) | Faithful to the real kernel, but proves theorems on a stripped-down model |
 | **`metarocq`** | Certified plugin/tactic development | **Reified `Template.term` / `PCUIC.term`**: Exact mirror of Rocq's kernel AST inside Rocq | Allows writing and proving correct AST manipulations *inside* the prover |
-| **`domain-semantics-lean`** | Prove deep metatheorems (injectivity, no-confusion) | **Minimal `Term` + Syntax-Labeled `Shape`**: Untyped AST glued to a denotational domain | **Labels in the domain**: Syntactic consequences are read directly from semantic soundness |
+| **`domain-semantics-lean`** | Prove deep metatheorems (injectivity, no-confusion) | **Minimal `Term` + Syntax-labeled tokens/observations**: Untyped AST glued to a denotational domain | **Labels in the domain**: Syntactic consequences are read directly from semantic soundness |
 | **`lean-inductive-models`** | Translation validation of inductives to a fixed basis | **Official `Lean.Expr` everywhere**: No custom AST, but DAG-safe traversal | **DAG memoization**: Linear-time traversal of exponentially-large trees; reduction to a 4-primitive basis |
 
 ---
@@ -283,4 +285,24 @@ graph LR
 - It does not define a custom AST to make verification easier.
 - Instead, it **uses Lean's native syntax** and focuses on **efficient, correct transformation** of that syntax.
 
-Its core contribution is the **DAG-safe traversal discipline** (`ExprDag.lean`) and the **multi-layer reduction pipeline** that translates arbitrary inductives into a small, trusted basis. The generated models are ordinary Lean code that Lean's kernel checks, providing translation validation without requiring a verified generator.
+Its core contribution is the **DAG-safe traversal discipline** (`ExprDag.lean`) and the **multi-layer reduction pipeline** that translates arbitrary inductives into a small, trusted basis. The generated models are ordinary Lean code that the tool is configured to kernel-check, providing operational translation validation—not a formally verified generator or structural checker. No generated island was built during this analysis.
+
+---
+
+## Proved theorems and verification status
+
+**Commit analyzed:** `86caadd` ("Run the W core at the tree-arm owner's own sort") · **Method:** source inspection, no builds run · **Details:** [02-proved-theorems.md](02-proved-theorems.md)
+
+Key findings on generated model theorems vs. proofs about the generator:
+
+1. **Generated model theorems are emitted, not independently built here.** The tool emits `iota_j`, `proj_j.iota`, `unitlike`, `eta`, and `ruleK` theorems as ordinary Lean declarations and normally kernel-checks each generated island by default (`--type-check-generated`). These are theorems *about the generated model*, not about the generator; this audit did not generate or compile an island.
+
+2. **No translation-correctness/refinement theorems exist (ABSENT).** A exhaustive search of `src/` found zero theorems stating "the generator produces a correct translation" or "the model refines the source." The source has 704 `def` declarations but only 5 `theorem`/`lemma` declarations (mostly in comments).
+
+3. **No `sorry` in source (ABSENT).** `grep -rn "sorry" src/` returns nothing. The only `sorry` occurrences are in unrelated `con-leche` test fixtures.
+
+4. **Checker independence has a mechanical check, but it was not run.** `test/scripts/check-checker-imports.sh` is intended to ensure the structural checker (`Check/`) never imports generator modules (`Gen`, `Simple`, `Mutual`, etc.). It is a shell script, not a kernel-checked theorem, and was not executed in this audit.
+
+5. **Axioms in generated output are ASSUMED.** Generated models may use `Classical.choice`, `propext`, and `Quot.sound` (for deriving `funext`). These are standard Lean axioms, explicitly spliced into the output.
+
+6. **Kernel checking is a partial but not full substitute for a verified generator.** When run, the kernel ensures generated code is well-typed and emitted theorems are true. However, the **correctness of the translation itself** relies on the structural checker — which is ordinary, unverified Lean code. The README acknowledges: *"The checker and the constructions themselves are still ordinary, unverified Lean code; a future verified checker could reduce that remaining trust."*

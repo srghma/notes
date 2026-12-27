@@ -97,7 +97,7 @@ A critical feature of `Lean0` is that its axioms are not just assumed; they are 
 | **`con-leche`** | Verify a custom, hardened kernel | **Custom `ConLeche.Expr`**: Type-safe `fvar`, packed hash, no elaborator artifacts. | Self-contained, verification-optimized kernel syntax. |
 | **`lean4lean`** | Reimplement Lean 4 kernel + metatheory | **Dual**: Official `Lean.Expr` (kernel) + minimal `VExpr` (metatheory). | Faithful to the real kernel, but proves theorems on a stripped-down model. |
 | **`metarocq`** | Certified plugin/tactic development | **Reified `Template.term` / `PCUIC.term`**: Exact mirror of Rocq's kernel AST inside Rocq. | Allows writing and proving correct AST manipulations *inside* the prover. |
-| **`domain-semantics-lean`** | Prove deep metatheorems (injectivity, no-confusion) | **Minimal `Term` + Syntax-Labeled `Shape`**: Untyped AST glued to a denotational domain. | **Labels in the domain**: Syntactic consequences are read directly from semantic soundness. |
+| **`domain-semantics-lean`** | Prove deep metatheorems (injectivity, no-confusion) | **Minimal `Term` + Syntax-labeled tokens/observations**: Untyped AST glued to a denotational domain. | **Labels in the domain**: Syntactic consequences are read directly from semantic soundness. |
 | **`lean-inductive-models`** | Translation validation of inductives to a fixed basis | **Official `Lean.Expr` everywhere**: No custom AST, but strict DAG-safe traversal. | **DAG memoization**: Linear-time traversal of exponentially-large trees; reduction to a 4-primitive basis. |
 | **`con-panqueque`** | Verified compilation of a kernel checker to low-level code | **Inherited `ConLeche.Expr` + Separation Logic `ExprAt`**: Pure syntax mapped to memory blocks. | **Verified memory layout**: Proves that low-level Pancake pointer manipulation correctly implements pure syntax. |
 | **`lean-mini-kernel`** | Educational, minimal implementation of the Lean 4 kernel | **Custom, naive `Expr`**: Pure de Bruijn, no `fvar`/`mvar`, no optimizations. | Radical simplicity: strips away all performance and elaboration features to expose bare-bones CIC. |
@@ -111,6 +111,18 @@ A critical feature of `Lean0` is that its axioms are not just assumed; they are 
 
 `Lean0` represents the **ultimate reduction of trust** in the Lean ecosystem.
 
-While other projects focus on verifying the kernel *within* Lean (which requires trusting Lean's own compiler and kernel to some degree), `Lean0` exports the entire verification burden to **Metamath Zero**, a logic so simple that its verifier (`mm0-c`) can be audited by a human in a few hours.
+While other projects focus on verifying the kernel *within* Lean (which requires trusting Lean's own compiler and kernel to some degree), `Lean0` exports much of the certificate-verification burden to **Metamath Zero**, a logic so simple that its verifier (`mm0-c`) can be audited by a human in a few hours. The frontend and implementation trust boundaries remain explicit.
 
-By translating `nanoda`'s execution traces into MM0 derivations, `Lean0` ensures that even if `nanoda` has a catastrophic bug in its caching, unification, or large-number arithmetic, the resulting proof will simply fail to verify in MM0. Combined with a full set-theoretic model of the axioms *also* verified in MM0, `Lean0` provides a level of foundational security that is currently unmatched in the Lean 4 ecosystem.
+By translating `nanoda`'s execution traces into MM0 derivations, `Lean0` can make an invalid certificate fail MM0 verification. This end-to-end guarantee is conditional: the Rust/nanoda generator and statement checker are unverified, spec-to-Lean correspondence is argued rather than proved, and some `--statements-only` certificate parts introduce unproved statements as axioms. The TG model is verified relative to TG set theory, choice, and the syntax-encoding axioms.
+
+---
+
+## Proved theorems and verification status
+
+Analyzed at HEAD `c56eaa8` (2026-12-04); the MM0 developments were **actually verified** in this analysis with `abc`/`mm0-zig`/`mm0-c` built from the repo's flake. Full details, status table, and file:line references: [02-proved-theorems.md](02-proved-theorems.md).
+
+1. **The TG model development is proved and machine-checked**: `scripts/tg-check.sh spec/tg/results.mm0` verified **5,598 theorems, 130 axioms, 0 admitted with `sorry!`, 0 warnings** under both `mm0-zig` and `mm0-c`. The 130 axioms are exactly the 77 of `tg.mm0` (Tarski–Grothendieck set theory + choice operator) and the 53 `enc_*` freeness axioms of the syntax encoding.
+2. **Consistency of the Lean0 spec relative to TG set theory is proved**: `lean_consistent` (`spec/tg/model/model-ci.mm0:638`) — no closed term has type `Π (p : Prop). p`. Every rule of the 367-axiom spec (`spec/lean*.mm0`) is restated as a same-named **theorem** about the model (e.g. `beta` at `model/model-top.mm0:343`), including Lean's three standard axioms (`propext_inh`, `quot_sound_inh`, `choice_mem`).
+3. **Readback/reflection results are proved**: the model's pre-sets are the sets of the first universe (`pset_truth`, `pset_readback` in `spec/tg/readback/model-fo.mm0`), and CH independence for the ambient theory reflects to the Lean0 axioms (`ch_readback`/`nch_readback`).
+4. **The Rust/nanoda implementation is unverified executable code** (~14,400 LoC; README: *"not verified in any meaningful sense"*). It was not built or run in this analysis; no implementation correctness is attributed to the MM0 development. The spec-to-Lean correspondence is likewise argued (audit tables), not proved.
+5. **Known gaps**: no `sorry!` in `spec/tg/`, but the trusted base is TG + choice + 53 encoding axioms; multi-part certificates with `--statements-only` parts restate unproved statements as axioms (audit §7, one such part in Std); no completeness/subject-reduction/normalization metatheorems — only semantic soundness in the model.

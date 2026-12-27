@@ -148,9 +148,21 @@ graph TD
 | **ConLeche** | Lean 4 | Verify Lean kernel | Custom `Conleche.Expr` | Type-safe, verification-optimized syntax |
 | **lean4lean** | Lean 4 | Reimplement Lean 4 | `Lean.Expr` + `VExpr` | Faithful kernel + minimal metatheory |
 | **MetaRocq** | Rocq | Certified plugins | Reified `Template.term` | Reflective programming in Rocq |
-| **domain-semantics-lean**| Lean 4 | Metatheory via semantics | `Term` + syntax-labeled `Shape` | Labels in domain for easy injectivity |
+| **domain-semantics-lean**| Lean 4 | Metatheory via semantics | `Term` + syntax-labeled tokens/observations | Labels in domain for easy injectivity |
 | **ConZF** | Lean 4 | Consistency of ZF | `PSet` + `Fml` + `Prf` | Sets-as-trees, no choice for Replacement |
 | **cic-model** | Coq | Consistency & SN of CC/ECC | CC/ECC terms + ZF in Coq | Full ZF development inside Coq |
 | **qdt** | **Lean 4** | **Incremental IDE Elaborator** | **Core `Tm`/`Ty` + NbE `VTm`** | **Salsa-like incremental query engine + computed hashes** |
 
-**QDT** is essentially a blueprint for the next generation of proof assistant frontends: it proves that you can build a highly responsive, incremental, bidirectional elaborator for a complex dependent type theory entirely within Lean 4, using modern features like computed fields and monadic query caching.
+**QDT** is an implementation blueprint for a highly responsive, incremental, bidirectional elaborator for a complex dependent type theory in Lean 4. Generic syntax-algebra and incremental-engine components have proofs, but the concrete query instantiation contains sorries and the hash interface includes an inconsistent axiom, so end-to-end correctness is not established.
+
+---
+
+### Proved theorems and verification status
+
+Analysis of commit `3d8546a` (source inspection only; no builds run). Full details in [02-proved-theorems.md](./02-proved-theorems.md).
+
+- **QDT does have repository-owned formal proofs** — ~185 theorems total, all sorries-free: ~142 in `Qdt/Theory/` + `Qdt/Tele.lean` (de Bruijn substitution/renaming algebra, universe NF denotation/≤/dominator lemmas, alpha-equivalence equivalence) and ~43 in `Incremental/` (generic Salsa/Shake engine specs: `fetch_spec`, `reExec_spec`, `verifyDeps_spec`, cache-miss and reverse-dependency invariants).
+- **But there is no metatheory of the type theory itself**: `Qdt/Theory/Declarative.lean` *defines* the typing judgments but proves **zero theorems** about them — no subject reduction, normalization, conversion correctness, elaboration correctness, consistency, or model. The elaborator/NbE/conversion code (~1,949 lines in `Qdt/Bidirectional.lean`, `Qdt/Elab.lean`, `Qdt/Conversion.lean`, `Qdt/Nbe.lean`, `Qdt/Semantics.lean`) contains **zero theorems** — it is executable implementation only.
+- **One inconsistent axiom**: `Incremental/IdealHash.lean:12` (`axiom Hashable.ideal` — injectivity of hashes into `UInt64`); the same file proves `False` from it (`Hashable.ideal_false`:18). The pure-Lean engine proofs don't mention it, but the executable runners use `Hashable.toEmbedding` which requires it.
+- **The concrete QDT query engine is sorried out**: `Qdt/Incremental/Query.lean:166-167` has `rel := sorry`, `wf := sorry` — the actual dependency relation and its well-foundedness for QDT's `Key` type are assumed, not proved. The generic engine theorems are proved; the QDT instantiation is not.
+- **Sorries in executable code only** (not in theorem statements): C-FFI wrappers (`Incremental/SalsaC.lean:67`, `Incremental/Shake/C.lean:38`, `Incremental/Shake/Rdeps.lean:120,122`) and ~40 `Task.fetch ... sorry` witness arguments in `Qdt/Incremental/Rules.lean`/`Qdt/Control.lean`. The `axiom`/`sorry` keywords in `Qdt/Test/*.lean` are QDT *source-language* test strings (`#pass`/`#fail` blocks), not Lean declarations.

@@ -1,4 +1,4 @@
-Based on the analysis of `/home/srghma/projects/ConZF`, this repository is fundamentally different from the previous ones. It is **not** about type theory verification or kernel implementation. Instead, it is a **formal proof of the consistency of Zermelo-Fraenkel (ZF) set theory**, implemented in Lean 4 by digama0 and ported to Rocq by barras.
+Based on the analysis of `/home/srghma/projects/ConZF`, this repository is fundamentally different from the previous ones. It is **not** about type theory verification or kernel implementation. Instead, it is a **formal proof of the consistency of Zermelo-Fraenkel (ZF) set theory**, implemented in Lean 4 by digama0. The current Rocq port by barras is still work in progress and does not yet reproduce that proof.
 
 ---
 
@@ -137,27 +137,24 @@ def repl (ψ : Fml) : Fml :=
 
 ---
 
-## The "Flow" (Architecture)
+## The "Flow" (conceptual architecture, not the import graph)
 
 ```mermaid
 graph TD
-    A[PSet.lean: Sets as Trees] --> B[Fml.lean: First-Order Formulas]
-    B --> C[Proof.lean: Hilbert Proof System]
-    C --> D[ZF.lean: ZF Axioms]
-    D --> E[Mat.lean: Materialization]
-    E --> F[Ord.lean: Ordinals]
-    F --> G[VLevel.lean: Cumulative Hierarchy V_η]
-    G --> H[Worldly.lean: Definability & Dichotomy]
-    H --> I[Repl.lean: Replacement]
-    I --> J[FirstOrder.lean: Main Consistency Proof]
-
-    J --> K[Con ZF]
+    A[PSet.lean: sets as trees] --> B[Fml.lean: first-order formulas]
+    A --> C[Proof.lean: Hilbert proof system]
+    B --> C
+    C --> D[ZF.lean: ZF axioms]
+    D --> E[Mat/Repl/Rule: replacement and materialization]
+    E --> F[Worldly/VLevel: definability and cumulative hierarchy]
+    F --> G[FirstOrder.lean: model construction]
+    G --> H[Con ZF]
 
     style A fill:#e1f5fe,stroke:#01579b
     style B fill:#fff3e0,stroke:#e65100
     style C fill:#e8f5e9,stroke:#2e7d32
-    style J fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
-    style K fill:#ffebee,stroke:#c62828,stroke-width:3px
+    style G fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
+    style H fill:#ffebee,stroke:#c62828,stroke-width:3px
 ```
 
 ### Step-by-Step Flow:
@@ -170,11 +167,11 @@ graph TD
 
 4. **Define ZF (`ZF`)**: Encode the 8 axiom schemas as formulas.
 
-5. **Build the Cumulative Hierarchy**: Define `Vl η` (the set of all sets of rank < η), prove it satisfies closure conditions.
+5. **Build the Cumulative Hierarchy**: Define `Vl η` (the sets of rank below `η`) and prove the required closure properties.
 
-6. **Prove the Dichotomy**: For any formula `φ` and parameters, either `V_η ⊨ φ` or there's a larger `V_ρ` that is a model of ZF.
+6. **Prove the Dichotomy**: either Replacement holds for every functional relation on `PSet`, yielding the full sets-as-trees model, or an ordinal `ρ` with the required non-reachability properties yields a level `V_ρ` modeling ZF.
 
-7. **Prove Consistency**: If ZF were inconsistent, it would prove `⊥`, which would be true in all models, but we can construct a model where `⊥` is false.
+7. **Prove Consistency**: soundness of the Hilbert calculus transfers the model's non-derivability of `⊥` to `Con ZF`.
 
 ---
 
@@ -205,7 +202,7 @@ Uses only `PSet.{0} : Type 1`, avoiding impredicative universes or large cardina
 | **ConLeche** | Verify Lean kernel | Custom `ConLeche.Expr` | Type-safe, verification-optimized syntax |
 | **lean4lean** | Reimplement Lean 4 | `Lean.Expr` + `VExpr` | Faithful kernel + minimal metatheory |
 | **MetaRocq** | Certified plugins | Reified `Template.term` | Reflective programming in Rocq |
-| **domain-semantics-lean** | Metatheory via semantics | `Term` + syntax-labeled `Shape` | Labels in domain for easy injectivity |
+| **domain-semantics-lean** | Metatheory via semantics | `Term` + syntax-labeled tokens/observations | Labels in domain for easy injectivity |
 | **ConZF** | **Consistency of ZF** | **`PSet` + `Fml` + `Prf`** | **Sets-as-trees, no choice for Replacement** |
 
 ConZF is unique because it is **not** about type theory at all. It is a **model-theoretic consistency proof** for set theory, using:
@@ -219,7 +216,18 @@ The "flow" is: **build a model → prove it satisfies ZF → conclude consistenc
 
 ## The Rocq Port
 
-The `Rocq-ConZF/` directory contains a port of the Lean development to Rocq (Coq), with files like:
-- `PSet.v`, `Fml.v`, `Proof.v`, `ZF.v`, `FirstOrder.v`, etc.
+The `Rocq-ConZF/` directory contains a **work-in-progress** port of the Lean development to Rocq (Coq), including `PSet.v`, `Fml.v`, `ZF.v`, and `FirstOrder.v`. It does **not** currently contain `Proof.v` or a ported Hilbert proof system. At HEAD `4221547` it has 72 `Admitted` proofs and an uninterpreted `Parameter Con`, so it is not yet a verified consistency proof or a cross-verification of the Lean result. See the status section below.
 
-This demonstrates the portability of the approach and provides a cross-verification between Lean 4 and Rocq.
+---
+
+## Proved theorems and verification status (update 2026-12-27, HEAD `4221547`)
+
+Full details, status tables and file:line references: **[02-proved-theorems.md](02-proved-theorems.md)**. Method: source inspection of the current clone at HEAD `4221547`; **builds were not run** (Lean toolchain download timed out; no `rocq`/`coqc` installed).
+
+Key findings:
+
+1. **Lean port: `PSet.con_ZF` is PROVED** (`ConZF/FirstOrder.lean:257`) with **zero `sorry`/`admit`/axiom declarations** in all 18 Lean files. Excluded middle is an explicit theorem parameter, not an axiom; `Classical.choice`/`propext`/`Quot.sound` are absent, enforced at build time by `#guard_msgs in #print axioms con_ZF` (`FirstOrder.lean:263`) and CI.
+2. **Hilbert soundness is PROVED** (`PSet.soundness`, `ConZF/Proof.lean:44`; `PSet.Con.of_model`, `:67`); **completeness is ABSENT** in both ports (not needed for the consistency result). Also proved: `con_ZF'` (`Uniform.lean:126`), `con_ZF_of_not_not_em` and `con_ZF_of_dns` (`Stable.lean:13,26`) — `Con ZF` from ¬¬EM / double-negation shift, still axiom-free.
+3. **Semantic model exists:** `PSet` sets-as-trees in `Type 1` with bisimulation, extensionality and ∈-induction proved; the ZF model is the full universe or `V_ρ`/`HG`. Subject reduction/normalization: N/A (no reduction semantics in this development).
+4. **Rocq port is WIP, not a verified result:** 72 `Admitted.` across 11 files, **`Parameter Con`** (`Rocq-ConZF/ZF.v:3`), and **no `Proof.v`/`Prf`/soundness** — the Hilbert proof system was not ported. Its `con_ZF` (`FirstOrder.v:346`) is a `Qed` proof skeleton over admitted lemmas, so it is ASSUMED in effect.
+5. **Correction to the section above:** the Rocq port does **not** contain `Proof.v`; `Rocq-ConZF/` has no proof-system file, and `_CoqProject` excludes `Uniform.v`, `HoZF.v`, `FmlSet.v`. The "does not depend on any axioms" comments in the Rocq files are copied from Lean and cannot hold there.

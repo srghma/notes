@@ -136,10 +136,55 @@ graph LR
 | **ConLeche** | Lean 4 | Verify Lean kernel | Custom `Conleche.Expr` | Type-safe, verification-optimized syntax |
 | **lean4lean** | Lean 4 | Reimplement Lean 4 | `Lean.Expr` + `VExpr` | Faithful kernel + minimal metatheory |
 | **MetaRocq** | Rocq | Certified plugins | Reified `Template.term` | Reflective programming in Rocq |
-| **domain-semantics-lean**| Lean 4 | Metatheory via semantics | `Term` + syntax-labeled `Shape` | Labels in domain for easy injectivity |
+| **domain-semantics-lean**| Lean 4 | Metatheory via semantics | `Term` + syntax-labeled tokens/observations | Labels in domain for easy injectivity |
 | **ConZF** | Lean 4 | Consistency of ZF | `PSet` + `Fml` + `Prf` | Sets-as-trees, no choice for Replacement |
 | **cic-model** | Coq | Consistency & SN of CC/ECC | CC/ECC terms + ZF in Coq | Full ZF development inside Coq |
 | **qdt** | Lean 4 | Incremental IDE Elaborator | Core `Tm`/`Ty` + NbE `VTm` | Salsa-like incremental query engine |
 | **anders** | **OCaml** | **Standalone Cubical/MoTT Proof Assistant** | **Syntax `exp` + Semantic `value` + Closures** | **Native CCHM Kan operations, cohesive modalities, HIT primitives** |
 
 **Anders** is a powerhouse of advanced type theory research. It is not a formalization *of* a theory, but an **implementation of** a highly cutting-edge theory (Cubical + Cohesive + HTS) designed to be small, efficient, and directly executable, serving as both a practical proof assistant and a reference implementation for researchers in Homotopy Type Theory.
+
+---
+
+## Proved theorems and verification status
+
+**Commit:** `e13757829` ("pi calculus")
+
+Anders is a standalone OCaml proof assistant — **not** a formalization inside another proof assistant. The OCaml kernel itself is **not formally verified** within the repository; it is an executable implementation. However, the `.anders` files contain extensive repository-owned formal developments (16,143 `def` declarations across 562 tracked files: 15,915 in `library/` and the remainder in `experiments/`) with actual proof terms. These are lexical declaration counts, not a claim that every `def` is a theorem statement.
+
+### Interval/Face Structure
+
+Anders has **two distinct interval types**:
+
+| Interval | Structure | Negation | Used for |
+|----------|-----------|----------|----------|
+| `I` (CCHM) | **de Morgan algebra** | Yes (`ENeg`, `-i`) | `PathP`, `transp`, `hcomp`, `Glue` |
+| `Δ¹` (directed) | **Monotone distributive lattice** (cartesian-like, no de Morgan) | No | `HomP` (extension types), simplicial type theory |
+
+The CCHM interval `I` supports full de Morgan laws (`¬-of-∧`, `¬-of-∨`, distributivity), proved in `library/foundations/univalent/path.anders`. The directed interval `Δ¹` has only `∧d`/`∨d` with lattice laws proved via strict equality `Id` (definitional) in `library/foundations/modal/directed.anders`.
+
+### Formal Proof Status
+
+| Status | Count | Notes |
+|--------|-------|-------|
+| **CHECKED** (complete bodies via `def`) | 16,143 total (15,915 in `library/`) | Lexical `def` count across foundations, mathematics, stacks, spheres, and experiments; only propositional declarations are theorems |
+| **ASSUMED** (`postulate`/`axiom`) | 27 | All in `library/foundations/logic/mahlo.anders` (Aczel–Setzer Mahlo universe) |
+| **INTENDED** (README claims, interfaces) | Several | e.g., Blakers-Massey, Freudenthal stated as interfaces |
+| **ABSENT** | — | No `sorry`/`admit`/`EHole` found in library files |
+
+### Headline Proved Results (non-exhaustive)
+
+- **Univalence**: `univ-intro`, `univ-elim`, `univ-computation` (`library/foundations/univalent/equiv.anders`)
+- **Dependent Yoneda Lemma** (unconditional, 0 axioms): `depYonedaEquiv` (`library/mathematics/topoi/yoneda.anders`)
+- **Yoneda Embedding full faithfulness**: `repYonedaEquiv` (`library/mathematics/topoi/yoneda.anders`)
+- **Formal exponential series**: `fpsExp-zero`, `fpsExp-diff`, `fpsExp-unique` (`library/mathematics/analysis/cexp.anders`)
+- **H-space sphere classification** (S⁰, S¹, S³, S⁷, Adams-Atiyah): `library/mathematics/homotopy/hspace.anders`
+- **Natural numbers** with full induction, β/η rules: `library/foundations/mltt/nat.anders`
+
+### Assumptions/Gaps
+
+- **`mahlo.anders`**: 27 `postulate` declarations axiomatize the Aczel–Setzer Mahlo universe (induction-recursion). These become opaque `Var` constants in the kernel via `Assume`.
+- The OCaml kernel is **not** formally verified — it is an implementation, not a proof.
+- Several major theorems (Blakers-Massey, Freudenthal) are stated as **interfaces** (types of the form `A → B → C`) rather than fully proved terms.
+
+See [02-proved-theorems.md](02-proved-theorems.md) for details.

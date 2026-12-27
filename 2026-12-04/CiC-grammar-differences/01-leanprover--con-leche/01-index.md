@@ -135,3 +135,26 @@ ConLeche's `Expr` is a **simplified, type-safe, verification-friendly** version 
 - nanoda-style de Bruijn levels for better substitution
 
 The result is a representation optimized for kernel checking and formal verification, not for interactive development or error reporting.
+
+---
+
+## Proved theorems and verification status
+
+**Repository:** `leanprover/con-leche` at commit `ee811aeff` (toolchain `leanprover/lean4:v4.37.0`)
+
+ConLeche is an external Lean kernel checker with a substantial **consistency development relative to its `SetTheory` interface and IO model assumptions**. The main result: any input the checker accepts has a model in every such set theory, hence contains no proof of `False`. The `SetTheory` class itself is an axiomatic interface, not a proved model; a concrete instance is obtained from Mathlib under `OmegaInaccessibles`. See [02-proved-theorems.md](./02-proved-theorems.md) for the detailed analysis.
+
+**Headline findings:**
+
+1. **Main theorem (PROVED, relative to its assumptions):** `ConLeche.main_json_model` / `ConLeche.main_no_False` (`ConLeche/MainTheorem.lean`) — under the stated `ModelIO` and `[SetTheory V]` assumptions, every accepted JSON input has a model in every such set theory; no accepted file declares a theorem of type `False`. The listed capstones are pinned to `propext`, `Classical.choice`, and `Quot.sound` in `tests/ConLecheTests/Axioms.lean`.
+
+2. **Set-theoretic model (INTERFACE + RELATIVE INSTANCE):** `ConLeche.SetTheory` class (`ConLeche/SetTheory/Core.lean`) postulates ZF⁻-style operations and an ω-chain of Grothendieck universes; its fields are assumptions, while derived sets are constructed from them. A concrete instance on Mathlib's `ZFSet` is proved from Carneiro's `OmegaInaccessibles` hypothesis (`bridge/lean4lean-model/ConLecheBridge/Carneiro.lean`).
+
+3. **Pure checker soundness (PROVED):** `ConLeche.model_exists` (`ConLeche/Model/PureChecker.lean`) — every stream `checkDecls` accepts in verified mode has a model. The cached core is proven equivalent to the pure specification (`ConLeche/Verify/Cached/KnotC.lean`: `ssimC`, `ssimC_complete`).
+
+4. **Capstone proofs have no `sorry` gaps:** the intentional holes are in `Challenge.lean`; the capstone proofs are in `MainTheorem.lean`. The axiom-pin test covers the listed capstones and reports only the three standard Lean axioms. This does not erase the assumptions in the `SetTheory` interface or the documented IO model assumptions.
+
+5. **Frontend conversion (PROVED, separate from kernel):** The `.olean` parser (`decodeModuleSpec`) and JSON parser are verified against naive specifications (`ConLeche/Verify/Scan/`, `ConLeche/Verify/Frontend/`). These are distinct from the `ConLeche.Expr` kernel proofs — the frontend conversion correctness is about parsing, not type-checking.
+
+6. **Certification tax (INTENDED):** The checker does extra type comparisons beyond strict soundness needs (e.g., comparing lambda bodies' types) to make the model proof easier. This is a deliberate design tradeoff, documented in the README.
+7. **Runtime trust surface remains:** the axiom pin does not cover `@[implemented_by]`/`@[computed_field]` compiler escapes or accelerated `Nat` runtime bugs; `tests/trust-surface.sh` is the companion check. The consistency result is relative to the `SetTheory` and `ModelIO` assumptions, not an unconditional claim about every compiled execution.

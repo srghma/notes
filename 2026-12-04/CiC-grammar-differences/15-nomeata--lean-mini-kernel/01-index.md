@@ -106,7 +106,7 @@ graph LR
 | **`con-leche`** | Verify a custom, hardened kernel | **Custom `ConLeche.Expr`**: Type-safe `fvar`, packed hash, no elaborator artifacts. | Self-contained, verification-optimized kernel syntax. |
 | **`lean4lean`** | Reimplement Lean 4 kernel + metatheory | **Dual**: Official `Lean.Expr` (kernel) + minimal `VExpr` (metatheory). | Faithful to the real kernel, but proves theorems on a stripped-down model. |
 | **`metarocq`** | Certified plugin/tactic development | **Reified `Template.term` / `PCUIC.term`**: Exact mirror of Rocq's kernel AST inside Rocq. | Allows writing and proving correct AST manipulations *inside* the prover. |
-| **`domain-semantics-lean`** | Prove deep metatheorems (injectivity, no-confusion) | **Minimal `Term` + Syntax-Labeled `Shape`**: Untyped AST glued to a denotational domain. | **Labels in the domain**: Syntactic consequences are read directly from semantic soundness. |
+| **`domain-semantics-lean`** | Prove deep metatheorems (injectivity, no-confusion) | **Minimal `Term` + Syntax-labeled tokens/observations**: Untyped AST glued to a denotational domain. | **Labels in the domain**: Syntactic consequences are read directly from semantic soundness. |
 | **`lean-inductive-models`** | Translation validation of inductives to a fixed basis | **Official `Lean.Expr` everywhere**: No custom AST, but strict DAG-safe traversal. | **DAG memoization**: Linear-time traversal of exponentially-large trees; reduction to a 4-primitive basis. |
 | **`con-panqueque`** | Verified compilation of a kernel checker to low-level code | **Inherited `ConLeche.Expr` + Separation Logic `ExprAt`**: Pure syntax mapped to memory blocks. | **Verified memory layout**: Proves that low-level Pancake pointer manipulation correctly implements pure `ConLeche.Expr` semantics. |
 | **`lean-mini-kernel`** | Educational, minimal implementation of the Lean 4 kernel | **Custom, naive `Expr`**: Pure de Bruijn, no `fvar`/`mvar`, no optimizations, no metadata. | **Radical simplicity**: Strips away all performance and elaboration features to expose the bare bones of CIC type checking in a single file. |
@@ -117,6 +117,22 @@ graph LR
 
 `lean-mini-kernel` represents the **pedagogical extreme** of the Lean kernel ecosystem.
 
-While `con-leche` and `con-panqueque` are about *verifying* a kernel, and `lean-inductive-models` is about *validating translations*, `lean-mini-kernel` is about *understanding* the kernel. It achieves this by ruthlessly cutting out everything that isn't strictly necessary for a basic, sound (on its restricted fragment) type checker: no sharing, no metavariables, no complex inductive features, and no performance tricks.
+While `con-leche` and `con-panqueque` are about *verifying* a kernel, and `lean-inductive-models` is about *validating translations*, `lean-mini-kernel` is about *understanding* the kernel. It achieves this by ruthlessly cutting out everything that isn't strictly necessary for a basic type checker: no sharing, no metavariables, no complex inductive features, and no performance tricks. Its soundness on even a restricted fragment is not proved, and the omitted checks are explicit risks.
 
 It is a "toy" kernel in the best sense of the word: small enough to read and comprehend in an afternoon, yet faithful to the core mechanics of Lean's Calculus of Inductive Constructions.
+
+---
+
+## Proved theorems and verification status
+
+**Commit analyzed:** `3a88e8c` ("Reject undeclared universe level parameters"). Source inspection only; no builds were run.
+
+**Headline finding:** `lean-mini-kernel` contains **no formal proofs about the type checker itself** — no soundness, type safety, subject reduction, normalization, or completeness theorems. The kernel logic in `MiniKernel/Kernel.lean` (850 lines) is entirely `partial def` executable code with zero accompanying theorems. The **only formal proofs** in the repository are in `MiniKernel/LevelProofs.lean`, and they concern **universe level inequality only**:
+
+1. **`Level.le_correct`** (LevelProofs.lean:173) — **PROVED**: soundness of the level comparison procedure: if `l1.le l2 balance = true` then `l1.eval ctx ≤ l2.eval ctx + balance`.
+2. **`Level.le_incompleteness`** (LevelProofs.lean:246) — **PROVED (negative)**: an explicit counterexample showing `Level.le` is **incomplete**.
+3. **`Level.eval_mono`** (LevelProofs.lean:148), **`Level.simplify_correct`** (line 158), **`Level.mkIMax_correct`** (line 152), **`Level.elimIMax_correct`** (line 155) — **PROVED**: semantic correctness of level evaluation helpers.
+4. **`Level.le_complete`** (LevelProofs.lean:433-474) — **ASSUMED/abandoned**: the attempted completeness proof is entirely commented out and contains 5 `sorry` placeholders. No `sorry`/`axiom` exists in active code.
+5. **README caveats verified**: Both "deliberately omitted checks" (proof irrelevance without `Prop` verification; projection type-checking without full major-premise verification) and "intentionally missing" features (mutual/nested inductives, string literals, large `Nat` literals, lazy unfolding) are **accurate** per source inspection. These omitted checks represent genuine, un-analyzed soundness risks.
+
+There is **no repository-owned formal theorem development** about kernel soundness, type safety, or completeness. The README's claim that the kernel "should be sound" is an intended property, not a proved one. See [02-proved-theorems.md](./02-proved-theorems.md) for the full status table and analysis.

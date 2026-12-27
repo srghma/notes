@@ -51,7 +51,7 @@ inductive VExpr where
 - **No `letE`**: Let-bindings are typically expanded or translated into applications of lambdas in the metatheory.
 - **No `lit`, `mdata`, or `proj`**: These are considered elaboration or optimization artifacts. Literals are treated as their constructor expansions, and projections are handled via recursor rules.
 
-**Purpose:** `VExpr` provides a clean, minimal syntax for proving foundational theorems (like subject reduction, uniqueness of typing, and strong normalization) without being bogged down by the complexity of the full `Lean.Expr`.
+**Purpose:** `VExpr` provides a clean, minimal syntax for foundational metatheory. Subject reduction and uniqueness results are present but depend on remaining sorried inversion lemmas; strong normalization and a semantic consistency model are not proved.
 
 ---
 
@@ -79,6 +79,26 @@ inductive Expr where
 | **Kernel `Expr`** | **Custom** (`ConLeche.Expr`). Simplified, type-safe `fvar`, packed hash, no `mvar`/`mdata`. | **Official** (`Lean.Expr`). Uses the standard library's full expression type directly. |
 | **Metatheory `Expr`** | Uses the same `ConLeche.Expr`, interpreted via `Expr.eval` into a set-theoretic model (`V`). | **Custom** (`VExpr`). A minimal, closed-term-only subset used exclusively for formal proofs. |
 | **Free Variables** | Explicitly typed (`fvar (idx : Nat) (type : Expr)`), following the `nanoda` style. | Relies on standard `FVarId` + `LocalContext` in the kernel; metatheory uses explicit `List VExpr` contexts. |
-| **Design Philosophy** | **Self-contained verification**: Own the syntax to guarantee a clean, predictable verification boundary. | **Faithful reproduction + Metatheoretic abstraction**: Verify the real thing, but prove theorems about a simplified model. |
+| **Design Philosophy** | **Self-contained verification**: Own the syntax to guarantee a clean, predictable verification boundary. | **Faithful reproduction + partial metatheoretic abstraction**: Keep the kernel syntax faithful, but prove results about a simplified model with remaining gaps. |
 
 In short, `ConLeche` simplifies the syntax *at the kernel level* to make verification easier, while `lean4lean` keeps the kernel syntax complex (to match Lean) but simplifies it *at the proof/metatheory level* (`VExpr`) to make theorems tractable.
+
+---
+
+## Proved Theorems and Verification Status
+
+**Commit analyzed:** `d0d21c1` (Lean v4.36.0). Source inspection only; no builds run.
+
+Key findings from the `Lean4Lean/Theory/` metatheory (full details in [02-proved-theorems.md](./02-proved-theorems.md)):
+
+1. **Subject reduction is proved (modulo sorries).** `ParRed.hasType` (ChurchRosser.lean:572), `ParRedS.hasType` (:925), `WHRed.hasType` (HeadReduction.lean:119) all have complete proof terms — but they depend on the sorried `IsDefEqU.forallE_inv_stratified` (Injectivity.lean:21).
+
+2. **Church-Rosser is proved (modulo sorries).** `ParRed.church_rosser` (ChurchRosser.lean:913) and `ParRedS.church_rosser` (:1299) have complete proofs — but `ParRedS.church_rosser` uses `NormalEq.parRed` which has 2 sorries (lines 1190, 1209, `extra`/user-rewrite cases).
+
+3. **Uniqueness of typing is proved but depends on sorried lemmas.** `IsDefEq.uniq` (UniqueTyping.lean:13) has a complete proof, but it directly calls `IsDefEqU.sort_inv` and `IsDefEqU.forallE_inv_stratified`, both `sorry` in Injectivity.lean. The file header even says "A bunch of important structural theorems which we can't prove :(".
+
+4. **No strong normalization, no semantic model, no consistency proof.** There is no termination argument (only `CParRed.exists`: every well-typed term can take one parallel step). No set-theoretic/domain model exists in `Theory/` — the `Experimental/Thierry*.lean` files are axiomatized sandbox attempts at Coquand–Huber adequacy. The sorried `sort_inv` is exactly the kind of lemma needed for consistency.
+
+5. **Kernel verification is partial.** The `Verify/` layer relates the executable `Lean.Expr` kernel to the `VExpr` metatheory via ~900 theorems, but has ~15 sorries (mostly `TrProj`/projections and inductive declarations) and ~35 intentional axioms bridging C++ and Lean implementations (e.g., `instantiateN_eq`, `abstractN_eq` in `Verify/Axioms.lean`).
+
+6. **VExpr metatheory is largely complete.** ~500 theorems across `Theory/` with zero sorries in the core files (`VExpr.lean`: 111, `VLevel.lean`: 37, `Typing/Lemmas.lean`: 118, `Typing/Strong.lean`: 47, `Typing/HeadReduction.lean`: 63). The gaps are concentrated in inversion/uniqueness lemmas and inductive types.

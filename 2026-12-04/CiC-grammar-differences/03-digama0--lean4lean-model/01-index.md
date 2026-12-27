@@ -48,7 +48,7 @@ The repository has a single file: `Lean4LeanModel/Consistency.lean`, which:
 | :--- | :--- | :--- |
 | **`con-leche`** | Verified kernel with custom syntax | **`ConLeche.Expr`**: Custom, simplified, type-safe `fvar`, packed hash, no `mvar`/`mdata` |
 | **`lean4lean`** | Lean 4 kernel reimplementation + metatheory | **`Lean.Expr`** (kernel) + **`VExpr`** (metatheory): Reuses official syntax for kernel, defines minimal syntax for proofs |
-| **`lean4lean-model`** | Consistency proof for Lean's type theory | **`VExpr`** (imported): No new grammar; builds model on top of `lean4lean`'s metatheory |
+| **`lean4lean-model`** | Consistency-proof target for Lean's formalized type theory | **`VExpr`** (imported): No new grammar; intended to build a model on top of `lean4lean`'s metatheory |
 
 ---
 
@@ -72,7 +72,17 @@ graph TB
 ```
 
 - **`lean4lean`** provides the foundational metatheory (`VExpr`, `VEnv`, `HasType`)
-- **`lean4lean-model`** uses that metatheory to prove consistency (assuming large cardinals)
+- **`lean4lean-model`** states a consistency target over that metatheory, assuming large cardinals, but its proof is still `sorry`
 - **`con-leche`** takes a different approach: it defines its own kernel syntax and verifies it against a set-theoretic model
 
-The `lean4lean-model` repository is essentially a **proof-of-concept** showing that the metatheory from `lean4lean` can be used to establish foundational results about Lean's type theory, without needing to define new term grammars.
+The `lean4lean-model` repository is a **proof-of-concept scaffold** for using the metatheory from `lean4lean` without defining new term grammars; the model construction and foundational proof remain to be completed.
+
+---
+
+## Proved theorems and verification status
+
+At commit `27fb3b6`, **`lean4lean-model` proves no theorem**: its only theorem, `Lean4LeanModel.consistency`, is explicitly `sorry` (`Lean4LeanModel/Consistency.lean:47-49`). `OmegaInaccessibles` is a hypothesis, not a proved large-cardinal result.
+
+There is no semantic model construction yet, no separate model-based soundness theorem, and no completeness theorem. The target concerns the `VExpr`/`VEnv` type theory in `Lean4Lean.Theory`; it should not automatically be read as a consistency proof for the full Lean 4 kernel.
+
+See [02-proved-theorems.md](02-proved-theorems.md) for the declaration-by-declaration status and dependency-revision note. Analysis is by source inspection; no build was run.

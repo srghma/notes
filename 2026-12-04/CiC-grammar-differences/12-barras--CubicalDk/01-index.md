@@ -133,7 +133,7 @@ graph TD
 | **ConLeche** | Lean 4 | Verify Lean kernel | Custom `Conleche.Expr` | Type-safe, verification-optimized syntax |
 | **lean4lean** | Lean 4 | Reimplement Lean 4 | `Lean.Expr` + `VExpr` | Faithful kernel + minimal metatheory |
 | **MetaRocq** | Rocq | Certified plugins | Reified `Template.term` | Reflective programming in Rocq |
-| **domain-semantics-lean**| Lean 4 | Metatheory via semantics | `Term` + syntax-labeled `Shape` | Labels in domain for easy injectivity |
+| **domain-semantics-lean**| Lean 4 | Metatheory via semantics | `Term` + syntax-labeled tokens/observations | Labels in domain for easy injectivity |
 | **ConZF** | Lean 4 | Consistency of ZF | `PSet` + `Fml` + `Prf` | Sets-as-trees, no choice for Replacement |
 | **cic-model** | Coq | Consistency & SN of CC/ECC | CC/ECC terms + ZF in Coq | Full ZF development inside Coq |
 | **qdt** | Lean 4 | Incremental IDE Elaborator | Core `Tm`/`Ty` + NbE `VTm` | Salsa-like incremental query engine |
@@ -142,4 +142,24 @@ graph TD
 | **rzk** | Haskell | Synthetic ∞-Categories (Shapes) | BNFC Surface → `free-foil` HOAS → Glued NbE | Second-order abstract syntax, native cubes/topes |
 | **CubicalDk** | **Rocq + Lambdapi** | **Verify CTT Encoding in Dedukti** | **Source Derivations → Target 2LTT Terms** | **Two-Level Type Theory split, derivation-as-term translation via higher-order rewriting** |
 
-**`CubicalDk`** is a highly specialized, foundational project. It doesn't build a new tool for users to write proofs in; rather, it provides the **mathematical guarantee** that Cubical Type Theory can be safely and soundly represented within the Dedukti logical framework, paving the way for interoperability between cubical proof assistants and the broader Dedukti ecosystem.
+**`CubicalDk`** is a highly specialized, partially axiomatic encoding project. It defines a derivation-as-term translation into Dedukti, but the source judgments and key uniqueness principles are `Parameter`s and two conversion lemmas are `Admitted`. Lambdapi checking can establish target-side well-typedness, not the claimed end-to-end soundness or completeness of the CTT encoding.
+
+---
+
+## Proved theorems and verification status
+
+*Analyzed at commit `407a55a` ("added type uniqeness lemma; done arrow and application"). Source inspection only — no builds were run (no `.vo`/`.lpo` artifacts present). Full details in [02-proved-theorems.md](02-proved-theorems.md).*
+
+### Key findings
+
+1. **The source judgments are entirely axiomatic.** `mltt-rocq/syntax.v` declares all five judgments (`der_context`, `der_type`, `der_eqT`, `der`, `der_eq`) as `Parameter` — there is no inductive definition with constructors and **zero proved theorems** in the source specification. All structural rules and inversion lemmas are also Parameters (37 Parameters in `syntax.v`).
+
+2. **The recent type-uniqueness lemma `τ_unique_type` is a Parameter, not proved.** Added in HEAD commit `407a55a`, this lemma states that if a term has two types `T` and `T'`, their translations are convertible. It is the **cornerstone of the translation's correctness** but is assumed as an axiom. Downstream "proved" lemmas (`τ_unique_conv_left_def`, `τ_unique_conv_right_def`, `τ_irrel_App_def`) depend on it and inherit this assumption.
+
+3. **Two lemmas are Admitted:** `convTxelim` and `convTxelim_refl` in `conv.v` — the elimination principles for type conversion. Several "proved" lemmas (`f_convT`, `f_convT2`, `transport_trans`, `hconv_app`, etc.) depend on these Admitted lemmas.
+
+4. **UIP is assumed** as a Parameter in `ctt.v` — proof-irrelevance for the external equality type is an axiom, not a theorem.
+
+5. **The Lambdapi target has no `admit`/`sorry`** in non-`Old/` files. If `lambdapi check` succeeds, it proves only that the **rewrite rules are well-typed** (internal consistency of the target encoding). It does **not** prove soundness of the source theory, completeness of the encoding, or consistency of the source Parameters.
+
+6. **No builds were run.** Neither the Rocq side (no `.vo` files) nor the Lambdapi side (no `.lpo` files) has been verified to compile at this commit.

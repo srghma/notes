@@ -9,7 +9,7 @@ Here is the breakdown of the Term/Expr ASTs they use and the typical workflow ("
 MetaRocq maintains three distinct but related term representations, each serving a different purpose in the pipeline.
 
 #### A. PCUIC AST (`theories/PCUIC/PCUICAst.v`)
-**Purpose:** The foundational, mathematically clean metatheory. PCUIC (Polymorphic Cumulative Calculus of Inductive Constructions) is a simplified, formalized version of Rocq's core calculus used for proving meta-theorems (subject reduction, normalization, etc.).
+**Purpose:** The foundational, mathematically clean metatheory. PCUIC (Polymorphic Cumulative Calculus of Inductive Constructions) is a simplified, formalized version of Rocq's core calculus used for proving meta-theorems. Subject reduction is proved; normalization and consistency results are conditional on additional assumptions described below.
 
 ```coq
 Inductive term :=
@@ -98,3 +98,16 @@ If the goal is to extract the Rocq code to a functional language like OCaml, the
 | **lean4lean** | **Dual**: `Lean.Expr` (kernel) + `VExpr` (metatheory) | Keep the kernel faithful to the official implementation, but prove theorems about a stripped-down, closed-term model. |
 
 MetaRocq is essentially the "MetaCoq" project reborn for Rocq: it is a framework for **reflective programming**, where the language's syntax is available as a data type for certified meta-programming.
+
+---
+
+## Proved theorems and verification status
+
+Analysis of the current clone at commit `23018834` (source inspection only; no build run). Full details, status table, and file:line references in [02-proved-theorems.md](02-proved-theorems.md). Headline findings:
+
+1. **Subject reduction is proved unconditionally** (modulo `wf Σ`): `PCUICSR.subject_reduction` (`theories/PCUIC/PCUICSR.v:3135`), plus validity, inversion/generation/principality, and confluence via parallel reduction — the core metatheory is solid.
+2. **Strong normalization is assumed, never proved in the core**: `NormalizationIn` (`theories/PCUIC/PCUICSN.v:44`) has no instance in the PCUIC/SafeChecker core; the Erasure plugins register an axiomatic `fake_normalization` instance. Therefore the normalization theorems, canonicity (`pcuic_canonicity`), and even **consistency (`pcuic_consistent`)** are conditional on this unproved assumption.
+3. **The SafeChecker is verified sound and complete relative to PCUIC typing** (`isconv_sound`/`isconv_complete`, `reduce_stack_sound`, `hnf_sound`/`hnf_complete`, `check_wf_env_bool_spec`, `typecheck_program`) — but every correctness proof depends on the same `NormalizationIn` hypothesis, and the eta-conversion cases rest on the `with_eta_cheat` axiom (`PCUICSafeConversion.v:5891`), which makes eta-enabled flag configurations inconsistent.
+4. **Template ↔ PCUIC translation correctness is proved** (`template_to_pcuic`, `pcuic_to_template`), but fixpoint cases use axiomatized guard preservation (`fix_guard_trans`/`cofix_guard_trans`); typed erasure additionally rests on `Axiom fake_normalization` and `Axiom fake_guard_correct` (`theories/Erasure/Typed/Erasure.v:1400,1408`).
+5. **Erasure correctness (`erases_correct`, `theories/Erasure/ErasureCorrectness.v:105`) is proved** — erasure preserves call-by-value evaluation.
+6. **No semantic model of PCUIC exists** in the repo (`Translations/standard_model.v` is WIP with unsafe termination); the step-indexed logical relation (`Erasure/StepIndex/LogicalRelation.v`) contains many `admit`s as a WIP side development.

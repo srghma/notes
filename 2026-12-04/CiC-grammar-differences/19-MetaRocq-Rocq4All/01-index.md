@@ -306,3 +306,25 @@ The project should therefore be classified as **unindexed syntax with nat-valued
   - `close_at` conversion to `Ast.tRel` (lines 147–163).
 - `common/theories/BasicAst.v`
   - `name`, `aname`, `context_decl` definitions.
+
+---
+
+## Proved theorems and verification status
+
+**Commit inspected:** `e63fe9e33`. Source inspection only; no build or kernel check was run. The theorem list in [02-proved-theorems.md](02-proved-theorems.md) is **non-exhaustive** (~30,839 Theorem/Lemma declarations across 1,409 `.v` files).
+
+Key findings:
+
+1. **Set-model consistency is proved relative to an IZFU model, not from postulated axioms.** `Module Consistency (Z : IZFU) : ConsistencySig` (`setmodel/theories/Consistency.v:76`) implements the consistency interface for every model of intuitionistic ZF with universes. The `Parameter`/`Axiom` declarations in `SetTheory.v` and `ConsistencySpec.v` are inside `Module Type` blocks — interface specifications, not global axioms. Headline results: `model_sound_rec` (ModelSound.v:4635), `consistency_no_inductives` (ModelNoInductives.v:597), `env_model_wf` (ModelBlocks.v:1272).
+
+2. **Safe-checker soundness and completeness are proved but conditional on three assumed metatheory properties.** Every checker correctness theorem takes a certificate bundling `direct_kernel_assumptions` (TemplateDirectInductiveCorrectness.v:279-283): `DeepTypeCtorInjStatement` (type-constructor injectivity), `DeepNormalizationIn` (normalization), and `DeclarativeComparisonInjectivity` (neutral injectivity). **None of these three is proved in the repository** — they are definitions/classes used as hypotheses. Key theorems: `infer_template_direct_sound` (TemplateDirectCheck.v:1447), `infer_template_direct_guarded_complete` (TemplateDirectCheckCompleteness.v:1812), `check_template_kernel_environment_sound`/`_complete` (TemplateDirectKernelEnvironment.v:298, TemplateDirectKernelCompleteness.v:402), `run_unified_main_sound` (TemplateNestedExportPipeline.v:72).
+
+3. **The untyped one-context converter's soundness needs no normalization/injectivity.** `untyped_checker_sound` (UntypedRecursiveSoundness.v:241) proves soundness of the almost-untyped conversion from `wf Σ` alone; its completeness (`untyped_complete`, UntypedRecursiveCompleteness.v:437) uses the section hypotheses.
+
+4. **Zero `sorry`/`admit`/`Conjecture` in the entire repo.** One global placeholder axiom exists: `Axiom todo : string -> forall {A}, A.` at `utils/theories/MRUtils.v:189`, used only in a single test fixture (`setmodel/tests/Legacy/ModelNestedBornChecksTests.v:51-52`), not in any headline proof.
+
+5. **Conversion = normal-form comparison is proved under the assumptions.** `certified_normal_comparison_iff_from_injectivity` (PCUICNormalComparisonEquivalence.v:122) proves convertibility coincides with equality of deep normal forms — but its premises (`DeepNormalizationIn`, `DeepTypeCtorInjStatement`, `DeclarativeComparisonInjectivity`) are all assumed. The README and PLAN.md explicitly list these as open (logical-relations proof planned).
+
+6. **Verified import/export round-trips are proved unconditionally.** `parse_print_env_canon` (ExportJsonEnv.v:883), `print_env_injective` (ExportJsonEnv.v:997), `dialects_disjoint` (ImportUnified.v:102) — the parser/printer inversion does not depend on the metatheory assumptions.
+
+Full status table, file:line references, and model/soundness/completeness assessment: [02-proved-theorems.md](02-proved-theorems.md).

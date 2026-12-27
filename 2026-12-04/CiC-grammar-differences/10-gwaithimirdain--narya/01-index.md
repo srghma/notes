@@ -244,7 +244,7 @@ lib/
 | **ConLeche** | Lean 4 | Verify Lean kernel | Custom `Conleche.Expr` | Type-safe, verification-optimized syntax |
 | **lean4lean** | Lean 4 | Reimplement Lean 4 | `Lean.Expr` + `VExpr` | Faithful kernel + minimal metatheory |
 | **MetaRocq** | Rocq | Certified plugins | Reified `Template.term` | Reflective programming in Rocq |
-| **domain-semantics-lean** | Lean 4 | Metatheory via semantics | `Term` + syntax-labeled `Shape` | Labels in domain for easy injectivity |
+| **domain-semantics-lean** | Lean 4 | Metatheory via semantics | `Term` + syntax-labeled tokens/observations | Labels in domain for easy injectivity |
 | **ConZF** | Lean 4 | Consistency of ZF | `PSet` + `Fml` + `Prf` | Sets-as-trees, no choice for Replacement |
 | **cic-model** | Coq | Consistency & SN of CC/ECC | CC/ECC terms + ZF in Coq | Full ZF development inside Coq |
 | **qdt** | Lean 4 | Incremental IDE Elaborator | Core `Tm`/`Ty` + NbE `VTm` | Salsa-like incremental query engine |
@@ -264,3 +264,21 @@ lib/
 Its architecture is remarkably sophisticated, using advanced OCaml features (GADTs, phantom types, recursive modules) to encode the complex structure of the type theory directly in the host language's type system. The three-layer AST (Raw → Term → Value) provides a clean separation between user-facing syntax, internal representation, and semantic evaluation, while supporting features like user-definable notations, case trees, and separate compilation.
 
 Narya is very much a work in progress, but it represents an ambitious attempt to build a unified foundation for modern type theory that can handle modalities, cubical paths, and observational equality in a single coherent system.
+
+---
+
+## Proved theorems and verification status
+
+**Commit analyzed**: `88b315b2`. Full details in [02-proved-theorems.md](./02-proved-theorems.md).
+
+Key findings from source inspection (no builds run):
+
+1. **OCaml kernel is NOT formally verified.** The typechecker, NBE, and dimension theory are all OCaml implementation relying on GADTs/phantom types for compile-time guarantees. No formal proof of soundness, consistency, subject reduction, or normalization exists.
+
+2. **Repository-owned formal developments exist** in `lib/hott/*.ny` (3 files, 310 lines): `isFibrant` (codata), `glue` (univalence), and 17 definitions in `fibrancy.ny` including `is11_Id` ("the real work of univalence"), `fib_any`, `pre_univalence`, and `fib_glue`. All are PROVED (checked by the Narya typechecker itself, no holes/axioms).
+
+3. **Interval/face structure is semicartesian, NOT de Morgan.** Per `lib/dim/README.md`, the category is the "n-ary semicartesian cube category" — faces are order-preserving (strict faces + permutations), with variable arity per direction (HOTT direction has arity 2). No interval reversal/negation operator exists. The "symmetry" in the code refers to permuting dimensions, not reversing the interval.
+
+4. **Test files contain assumptions**: 160 test `.ny` files use `axiom` (e.g., `cnatfunext` for Church-nat funext), and holes (`?`) are treated as axioms until solved. These are tests, not library developments.
+
+5. **Bootstrap trust chain**: The `.ny` developments are checked by the Narya typechecker, which is itself OCaml code compiled into `.nyb` blobs at installation time (`lib/hott/bootstrap.ml`). Correctness is relative to the unverified OCaml implementation.

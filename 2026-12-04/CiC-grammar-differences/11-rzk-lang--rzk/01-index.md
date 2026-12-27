@@ -1,4 +1,4 @@
-# TODO: analyze https://github.com/higher-category-formalization/rzk-lean-core/blob/main/RzkCore/Syntax.lean
+# Rzk (Haskell) — see also [rzk-lean-core](../20-higher-category-formalization--rzk-lean-core/01-index.md)
 
 Based on the analysis of `/home/srghma/projects/rzk`, this repository is a highly specialized, experimental proof assistant written in **Haskell**. It is designed specifically for **synthetic ∞-category theory**, implementing a variant of Riehl and Shulman's "Type Theory with Shapes" (2017).
 
@@ -147,7 +147,7 @@ graph TD
 | **ConLeche** | Lean 4 | Verify Lean kernel | Custom `Conleche.Expr` | Type-safe, verification-optimized syntax |
 | **lean4lean** | Lean 4 | Reimplement Lean 4 | `Lean.Expr` + `VExpr` | Faithful kernel + minimal metatheory |
 | **MetaRocq** | Rocq | Certified plugins | Reified `Template.term` | Reflective programming in Rocq |
-| **domain-semantics-lean** | Lean 4 | Metatheory via semantics | `Term` + syntax-labeled `Shape` | Labels in domain for easy injectivity |
+| **domain-semantics-lean** | Lean 4 | Metatheory via semantics | `Term` + syntax-labeled tokens/observations | Labels in domain for easy injectivity |
 | **ConZF** | Lean 4 | Consistency of ZF | `PSet` + `Fml` + `Prf` | Sets-as-trees, no choice for Replacement |
 | **cic-model** | Coq | Consistency & SN of CC/ECC | CC/ECC terms + ZF in Coq | Full ZF development inside Coq |
 | **qdt** | Lean 4 | Incremental IDE Elaborator | Core `Tm`/`Ty` + NbE `VTm` | Salsa-like incremental query engine |
@@ -156,3 +156,18 @@ graph TD
 | **rzk** | **Haskell** | **Synthetic ∞-Categories (Shapes)** | **BNFC Surface → `free-foil` HOAS → Glued NbE** | **Second-order abstract syntax, native cubes/topes, graceful NbE degradation** |
 
 **`rzk`** is a fascinating, highly specialized tool. By leaning heavily on Haskell's advanced features (GADTs, higher-rank types, laziness) and the `free-foil` library, it achieves a remarkably clean and concise implementation of a very complex type theory, specifically tailored for the cutting edge of higher category theory research.
+
+---
+
+## Proved theorems and verification status
+
+**Analyzed at commit `64030b9d`.** See [02-proved-theorems.md](02-proved-theorems.md) for full details.
+
+Key findings:
+
+1. **No repository-owned formal theorems.** All 430 `.rzk` files are test cases, benchmarks, or documentation examples — zero formal developments with proofs.
+2. **The Haskell implementation has no formally verified correctness.** NbE converter, tope solver, and RSTT fragment checks are executable Haskell, not machine-checked proofs.
+3. **Interval structure: bounded distributive lattices.** The directed interval `2` has a total order (`≤`); the Dedekind cubical interval `𝕀` has no total order. Both have `sup`/`inf` lattice operations. **Not de Morgan, not purely cartesian.**
+4. **Known inconsistency:** Type-in-type (`U : U`) admits Hurkens's paradox. The `--rstt-safe=error` mode rejects it via schematic kind checks, but this is a heuristic, not a proof.
+5. **Large formalizations live elsewhere:** sHoTT (https://github.com/rzk-lang/sHoTT) and yoneda (https://github.com/emilyriehl/yoneda) are separate repositories.
+6. **`#postulate`/`#assume`** introduce axioms; used only in test files and docs, not in any repository-owned formal development.

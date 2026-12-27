@@ -8,7 +8,7 @@ Based on my analysis of the `Canonical-min` repository, here is the comprehensiv
 
 `Canonical-min` is fundamentally different from all previous projects. It is **not** a kernel checker, a metatheory formalization, or a compiler port.
 
-It is a **sound and complete solver for type inhabitation and unification in dependent type theory**, written in just 185 lines of Lean. It serves as a simplified reference implementation for the algorithm behind [Canonical](https://github.com/chasenorman/Canonical), using a novel **continuation monad** to convert a standard type checker into a constraint solver that can search for missing terms (metavariables).
+It **claims to be a sound and complete solver for type inhabitation and unification in dependent type theory**, but the current repository contains no formal correctness proofs and its README's 185-line description does not match the current code. It serves as a simplified reference implementation for the algorithm behind [Canonical](https://github.com/chasenorman/Canonical), using a **continuation monad** to convert a standard type checker into a constraint solver that searches for missing terms (metavariables).
 
 **Key insight**: It does not use a traditional inductive `Expr` tree. Instead, it uses a **mutable, block-based representation** centered around **Metavariables (`MVar`)** and an **Explicit Substitution (ES)** bank, allowing for efficient higher-order unification and backtracking search.
 
@@ -137,4 +137,17 @@ graph TD
 
 `Canonical-min` represents the **automated reasoning end** of the spectrum.
 
-While `con-leche` and `lean-mini-kernel` are about *checking* given terms, `Canonical-min` is about *finding* them. It achieves this by abandoning the traditional immutable AST in favor of a **mutable, constraint-driven architecture** where terms are built incrementally through unification. Its use of the continuation monad to handle "stuck" computations is a elegant functional programming technique that allows a simple type checker to double as a powerful theorem prover for small fragments of dependent type theory.
+While `con-leche` and `lean-mini-kernel` are about *checking* given terms, `Canonical-min` is about *finding* them. It achieves this by abandoning the traditional immutable AST in favor of a **mutable, constraint-driven architecture** where terms are built incrementally through unification. Its use of the continuation monad to handle "stuck" computations is an elegant functional programming technique that turns a simple type checker into a search implementation for small fragments of dependent type theory. This is an implementation technique, not a verified sound-and-complete theorem prover.
+
+---
+
+## Proved theorems and verification status
+
+Analysis of clone at HEAD `f893c75` (source inspection only; **no build or kernel check was run**). Full details: [02-proved-theorems.md](./02-proved-theorems.md).
+
+1. **No formal correctness proofs of the solver exist.** The repository contains **zero `theorem`/`lemma` declarations** and no declaration-level `sorry`/`axiom`. The README's "sound and complete solver" claim (README.md:3) is unsupported by any formalization; additionally, the tactic's debug branch explicitly admits goals (`CanonicalMin.lean:132`).
+2. **The solver is largely `partial def`/`unsafe`.** Thirteen definitions are explicitly `partial def` (including `Term.apply`, `Term.eq`, `check`, and `dfs`), and the `canonical_min` tactic at `CanonicalMin.lean:119` is `unsafe`; these carry no termination proof. `iddfs` is a plain `def` at `Search.lean:162`, not one of the 13. The tactic's debug branch also calls `Elab.admitGoal goal` (`CanonicalMin.lean:132`).
+3. **Only implementation + examples.** The proof-shaped artifacts are `Test.lean:3` (`example : A → A := by canonical_min`) and 31 benchmark `def`s in `DTTBench-lean/` with `by canonical_min` bodies — solver *outputs*, not theorems about the solver; `DTTBench-lean/` is not even a declared lake library, so it is outside the default build.
+4. **Explicit unverified assumptions in comments:** equal arity of compared terms (`CanonicalMin/Checker.lean:66,121`), array-index bounds safety (`Checker.lean:85`), no termination proof (`Checker.lean:65`), and an informal completeness condition on the `next` heuristic (`CanonicalMin/Search.lean:92-94`).
+5. **Metatheory absent:** no formal object-language semantics, no soundness/completeness/normalization/subject-reduction statements, and no semantic model — solver correctness is not even statable within the repo.
+6. **Minor discrepancy:** README's "185 lines of Lean" does not match HEAD (759 lines across `CanonicalMin/` + `CanonicalMin.lean`).

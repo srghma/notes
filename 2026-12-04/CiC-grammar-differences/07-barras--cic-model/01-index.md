@@ -205,7 +205,7 @@ graph TD
 | **ConLeche** | Lean 4 | Verify Lean kernel | Custom `ConLeche.Expr` | Type-safe, verification-optimized syntax |
 | **lean4lean** | Lean 4 | Reimplement Lean 4 | `Lean.Expr` + `VExpr` | Faithful kernel + minimal metatheory |
 | **MetaRocq** | Rocq | Certified plugins | Reified `Template.term` | Reflective programming in Rocq |
-| **domain-semantics-lean** | Lean 4 | Metatheory via semantics | `Term` + syntax-labeled `Shape` | Labels in domain for easy injectivity |
+| **domain-semantics-lean** | Lean 4 | Metatheory via semantics | `Term` + syntax-labeled tokens/observations | Labels in domain for easy injectivity |
 | **ConZF** | Lean 4 | Consistency of ZF | `PSet` + `Fml` + `Prf` | Sets-as-trees, no choice for Replacement |
 | **cic-model** | **Coq** | **Consistency & SN of CC/ECC** | **CC/ECC terms + ZF in Coq** | **Full ZF development inside Coq, set-theoretic models** |
 
@@ -233,6 +233,40 @@ Unlike modern Lean developments (which favor computational content and minimal a
 - Defines the syntax of CC and ECC (with universe levels)
 - Develops a full ZF set theory inside Coq
 - Builds set-theoretic models of the type theories
-- Proves strong normalization and consistency
+- Proves strong normalization and consistency for CC/ECC relative to its ZF, classical, and (for ECC) large-cardinal assumptions; the CIC development remains WIP
 
 It represents the "old school" approach to metatheory: heavy use of set theory, classical logic, and large cardinal assumptions, all formalized in a proof assistant. It's the Coq equivalent of what `domain-semantics-lean` does for Lean, but on a much larger scale — it's essentially a full formalization of the metatheory of the Calculus of Constructions, from syntax to semantics to normalization.
+
+---
+
+## Proved Theorems and Verification Status
+
+*Analyzed at commit `26bc9e0` via source inspection (no build run — no Rocq/Coq compiler available). Full details in [02-proved-theorems.md](02-proved-theorems.md).*
+
+### Headline findings
+
+1. **CC strong normalization — PROVED.** `SN_CC.v:612` (`strong_normalization`) and `SN_CC_Real_syntax.v:261` prove `Ty.eq_typ e M M' T -> Tm.sn (Ty.unmark_app M)` via set-theoretic realizability. Source comments state assumptions = "the axioms of ZF."
+
+2. **CC consistency — PROVED (three routes).** `SN_CC.v:633` (`consistency`), `SN_CC_Real.v:461` (`consistency`), and `ModelCC.v:41` (`cc_consistency`) all prove no closed proof of `False` (`Prod prop (Ref 0)`), reducing to the generic `model_consistency` (`GenModelSN.v:214`).
+
+3. **ECC strong normalization — PROVED.** `SN_ECC.v:666` and `SN_ECC_Real_syntax.v` prove SN for the Extended CC with universe hierarchy. Source comments state assumptions = "the axioms of ZF, and the existence of Grothendieck universes" (`ZFecc.v:83` `Axiom infinite_seq_of_grot_univ`, `Zecc.v:16` `Axiom infinite_seq_of_Zuniv`).
+
+4. **CIC — INCOMPLETE.** The CIC model files (`broken/ModelCIC.v`, `broken/ModelCIC2.v`) are work-in-progress with `Admitted` proofs. `ModelZ_CIC0.v` has proved W-type typing lemmas (`typ_WI`, `typ_Wc`, `W_rect_typ`, `W_rect_iota`) but no full CIC SN theorem.
+
+5. **36 `Admitted` proofs** exist but none affect the headline CC/ECC SN/consistency theorems. They are in peripheral code: `NonUniform.v` (7), `tests/ZFcard.v` (7), `broken/` (12), `GEns.v` (2), `sketches/` (3), `fotheory/` (1), `tests/test.v` (3), `sketches/ModelCC_choice.v` (1).
+
+6. **42 top-level `Axiom` declarations**, including: axiom of choice (`Ens.v:21`), excluded middle (`ZFordcl.v:154`), replacement/collection (`EnsEm.v:1527,1546`), Grothendieck universes (`ZFecc.v:83`, `Zecc.v:16`), functional extensionality (`NonUniform.v:29`, `hEns.v:11`), and prop-truncation elimination (`hott.v:478`).
+
+### Variant status summary
+
+| Variant | SN | Consistency | Key gap |
+|---------|-----|-------------|---------|
+| **CC** | ✅ Proved | ✅ Proved | ZF axioms + choice |
+| **ECC** | ✅ Proved | ✅ (via SN) | ZF + Grothendieck universes |
+| **CIC** | ⚠️ WIP (`broken/`) | ❌ Absent | Admitted proofs in `broken/ModelCIC*.v` |
+| **Nat** | ✅ Typing rules proved | — | Sized/partial nat parameters |
+| **W-types** | ✅ Typing rules proved | — | ZF + Grothendieck + W-params |
+
+**Model/soundness/completeness:** Soundness proved via `int_sound`/`interp_sound`. Consistency and SN proved for CC/ECC relative to Coq's consistency + formalized ZF + classical axioms + (for ECC) large cardinals. No completeness proof found. Subject reduction not stated as a standalone theorem.
+
+→ See [02-proved-theorems.md](02-proved-theorems.md) for the full status table, all theorem names with file:line references, and the complete assumptions inventory.
