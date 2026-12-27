@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const DEFAULT_REPO = "/home/srghma/projects/con-leche";
 const INITIAL_PROMPT = "00aeaf2471fdf4535945908665f422e4cf5a6bed";
@@ -18,33 +18,50 @@ const FIRST_ORDER_REF = "JoJoDeveloping/feat/first-order-set-theory";
 const SET_THEORY_PATHSPEC = ":(glob)**/SetTheory/**";
 const MAX_BUFFER = 128 * 1024 * 1024;
 
-// These are implementation boundaries, not just file renames. The labels in
-// the Mermaid output are checked against the declarations in each Core.lean.
+// These are implementation boundaries, not just file renames. The HTML
+// summaries are checked against the declarations in each Core.lean.
 const STAGE_COMMITS = [
   {
     id: "prompt",
     hash: INITIAL_PROMPT,
-    label: "Initial prompt<br/>Tarski–Grothendieck requested",
+    title: "Initial prompt",
+    summary: "Requested a set-theoretic model with extensional equality for a verified Lean checker.",
+    why: "Establish the target for the consistency proof.",
   },
   {
     id: "minimal",
     hash: "ab16c06d175d01f8f7e6f153c81a866ee2d7e4df",
-    label: "Minimal SetTheory interface",
+    title: "Minimal interface",
+    summary: "Started with a small SetTheory interface and added operations only as needed.",
+    why: "Keep the first consistent checker small.",
   },
   {
     id: "tg",
     hash: "8afdf9c17f3311a140f2e84797bb02216d5cadd8",
-    label: "Tarski–Grothendieck core",
+    title: "Minimal Tarski–Grothendieck core",
+    summary: "Made the seven set axioms and nonemptiness explicit, with Lean-level replacement.",
+    why: "Make the axiomatic target precise.",
+  },
+  {
+    id: "minimal-core",
+    hash: "a128e4e11c336c2d23750176b06cb210b5fdbe19",
+    title: "One minimal SetTheory class",
+    summary: "Retired the legacy interface and kept the minimal TG axioms as the sole core.",
+    why: "Remove duplicate axiomatic interfaces.",
   },
   {
     id: "omega",
     hash: "44697d41ace34e0a225ac663eae2025c3c7da223",
-    label: "ZF⁻ + ω-chain of Grothendieck universes",
+    title: "ZF⁻ + an ω-chain",
+    summary: "Replaced the single universe above every set with an ω-chain of Grothendieck universes.",
+    why: "Match Lean's OmegaInaccessibles strength instead of assuming a proper class of universes.",
   },
   {
     id: "rename",
     hash: "2b12b91f123e0c42a864c80da3030e0303f4ca73",
-    label: "Setlec → Lech → ConLeche<br/>paths and names only",
+    title: "Setlec → Lech → ConLeche",
+    summary: "Renamed the project and paths without changing the axioms.",
+    why: "Naming and organization only.",
   },
 ] as const;
 
@@ -84,6 +101,7 @@ interface CliOptions {
   repo: string;
   output: string;
   extraRefs: string[];
+  snapshotUrlRoot: string | null;
 }
 
 interface TheoryInfo {
@@ -95,6 +113,7 @@ let repo = DEFAULT_REPO;
 let outputDir = dirname(fileURLToPath(import.meta.url));
 let leanFilesDir = join(outputDir, "lean-files");
 let manifestPath = join(outputDir, ".snapshot-manifest.json");
+let snapshotUrlRoot = "";
 
 const snapshotCache = new Map<string, Snapshot>();
 const theoryCache = new Map<string, TheoryInfo>();
@@ -107,6 +126,8 @@ Options:
   --repo PATH       con-leche repository (default: ${DEFAULT_REPO})
   --output PATH     output directory (default: this script's directory)
   --ref REF         additional branch/ref to include (repeatable)
+  --snapshot-url-root URL
+                    base URL for HTML commit directories (default: output/lean-files as file://)
   --help            show this help
 
 The default report covers master, ${FIRST_ORDER_REF}, and existing branches
@@ -118,6 +139,7 @@ function parseCli(argv: string[]): CliOptions {
   let repoArg = DEFAULT_REPO;
   let outputArg = dirname(fileURLToPath(import.meta.url));
   const extraRefs: string[] = [];
+  let snapshotUrlRootArg: string | null = null;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -125,19 +147,20 @@ function parseCli(argv: string[]): CliOptions {
       console.log(usage());
       process.exit(0);
     }
-    if (arg === "--repo" || arg === "--output" || arg === "--ref") {
+    if (arg === "--repo" || arg === "--output" || arg === "--ref" || arg === "--snapshot-url-root") {
       const value = argv[i + 1];
       if (!value) throw new Error(`${arg} requires a value`);
       i++;
       if (arg === "--repo") repoArg = value;
       else if (arg === "--output") outputArg = value;
+      else if (arg === "--snapshot-url-root") snapshotUrlRootArg = value;
       else extraRefs.push(value);
       continue;
     }
     throw new Error(`Unknown argument: ${arg}\n\n${usage()}`);
   }
 
-  return { repo: repoArg, output: outputArg, extraRefs };
+  return { repo: repoArg, output: outputArg, extraRefs, snapshotUrlRoot: snapshotUrlRootArg };
 }
 
 function runGit(args: string[], text: boolean): string | Buffer {
@@ -278,9 +301,9 @@ function selectBranches(extraRefs: string[]): BranchSpec[] {
 }
 
 function isTrackedSetTheoryLean(path: string): boolean {
-  // Core files live directly in SetTheory/; Derive/ and other nested
-  // implementation files are intentionally not scraped into lean-files.
-  return path.endsWith(".lean") && /(^|\/)SetTheory\/[^/]+\.lean$/.test(path);
+  // Track every Lean file below SetTheory/, including Derive/ and other
+  // nested implementation files. The output layout preserves those paths.
+  return path.endsWith(".lean") && /(^|\/)SetTheory\//.test(path);
 }
 
 function getSnapshot(commit: string): Snapshot {
@@ -465,7 +488,7 @@ function processBranch(branch: BranchSpec): {
     const first = pendingUnchanged[0].hash;
     const last = pendingUnchanged[pendingUnchanged.length - 1].hash;
     const range = pendingUnchanged.length === 1 ? first : `${first}...${last}`;
-    lines.push(`- \`${range}\` — no changes to core SetTheory Lean files`);
+    lines.push(`- \`${range}\` — no changes to SetTheory Lean files`);
     pendingUnchanged = [];
   };
 
@@ -557,70 +580,164 @@ function shortHash(hash: string): string {
   return hash.slice(0, 12);
 }
 
-function mermaidLabel(label: string): string {
-  return label.replace(/"/g, "&quot;").replace(/\r?\n/g, "<br/>");
+interface HtmlCard {
+  title: string;
+  hash: string;
+  summary: string;
+  why: string;
 }
 
-function mermaidNode(id: string, label: string): string {
-  return `${id}["${mermaidLabel(label)}"]`;
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-function writeMermaid(branches: BranchSpec[]): void {
-  const lines = [
-    "%% Generated by analyze-set-theory-history.ts; do not edit by hand.",
-    "flowchart LR",
-  ];
+function theoryHtml(commit: string): string {
+  return theoryDescription(commit).replace(/<br\/>/g, "<br>");
+}
 
+function normalizeSnapshotUrlRoot(value: string): string {
+  const url = /^[a-z][a-z0-9+.-]*:/i.test(value)
+    ? value
+    : pathToFileURL(resolve(value)).href;
+  return url.endsWith("/") ? url : `${url}/`;
+}
+
+function encodeUrlPath(value: string): string {
+  return value.split("/").map((part) => encodeURIComponent(part)).join("/");
+}
+
+function commitDirectoryUrl(branchRef: string, commit: string): string {
+  return `${snapshotUrlRoot}${encodeUrlPath(branchRef)}/${commit}/`;
+}
+
+function ensureCommitDirectory(branchRef: string, commit: string): void {
+  // Some commits (notably the initial prompt) have no snapshot files. Keep
+  // their directory anyway so every commit link has a meaningful target.
+  mkdirSync(destinationFor([branchRef, commit].join("/")), { recursive: true });
+}
+
+function commitLink(branchRef: string, commit: string): string {
+  const url = commitDirectoryUrl(branchRef, commit);
+  ensureCommitDirectory(branchRef, commit);
+  return `<a class="font-mono text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-100" href="${escapeHtml(url)}" title="${escapeHtml(url)}">${escapeHtml(shortHash(commit))}</a>`;
+}
+
+function htmlCard(card: HtmlCard, branchRef: string): string {
+  const theory = card.hash === INITIAL_PROMPT
+    ? ""
+    : `<p class="mt-3 text-sm leading-6 text-slate-400">${theoryHtml(card.hash)}</p>`;
+  return `<article class="rounded-xl border border-slate-700 bg-slate-900/70 p-5 shadow-lg">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h3 class="text-lg font-semibold text-slate-100">${escapeHtml(card.title)}</h3>
+    ${commitLink(branchRef, card.hash)}
+  </div>
+  <p class="mt-3 leading-7 text-slate-300">${escapeHtml(card.summary)}</p>
+  <p class="mt-2 text-sm leading-6 text-slate-400"><strong class="text-slate-300">Why:</strong> ${escapeHtml(card.why)}</p>
+  ${theory}
+</article>`;
+}
+
+function writeAnalysisHtml(branches: BranchSpec[]): void {
   const stages = STAGE_COMMITS.map((stage) => ({
     ...stage,
     hash: resolveCommit(stage.hash),
   }));
-  for (const stage of stages) {
-    const description = stage.id === "prompt"
-      ? ""
-      : `<br/>${theoryDescription(stage.hash)}`;
-    lines.push(
-      `  ${mermaidNode(stage.id, `${stage.label}<br/>${shortHash(stage.hash)}${description}`)}`,
-    );
-  }
-
   const firstOrderBranch = branches.find((branch) => branch.ref === FIRST_ORDER_REF);
   if (!firstOrderBranch) throw new Error(`Missing required ref ${FIRST_ORDER_REF}`);
   const firstOrderBase = firstOrderBranch.baseHash;
   if (!firstOrderBase) throw new Error(`${FIRST_ORDER_REF} has no merge-base with master`);
   const masterTip = resolveCommit(MASTER_REF);
 
-  lines.push(
-    `  ${mermaidNode("foBase", `JoJo branch point<br/>${shortHash(firstOrderBase)}<br/>${theoryDescription(firstOrderBase)}`)}`,
-    `  ${mermaidNode("master", `master tip<br/>${shortHash(masterTip)}<br/>${theoryDescription(masterTip)}`)}`,
-    `  ${mermaidNode("fo", `JoJo first-order branch<br/>${shortHash(firstOrderBranch.tip)}<br/>${theoryDescription(firstOrderBranch.tip)}`)}`,
-  );
-
-  lines.push(
-    "  prompt --> minimal",
-    "  minimal --> tg",
-    "  tg --> omega",
-    "  omega --> rename",
-    "  rename --> foBase",
-    "  foBase --> master",
-    "  %% Dotted edge: alternative first-order migration (PR #26).",
-    "  foBase -.-> fo",
-  );
+  const cards = stages.map((stage) => htmlCard(stage, MASTER_REF)).join("\n");
+  const masterCard = htmlCard({
+    title: "Current master",
+    hash: masterTip,
+    summary: "Keep ZF⁻ plus an ω-chain of Grothendieck universes, with replacement and choice derived through Lean's meta-logic.",
+    why: "Keep the denotation and replacement proofs comparatively direct.",
+  }, MASTER_REF);
+  const firstOrderCard = htmlCard({
+    title: "First-order alternative (PR #26)",
+    hash: firstOrderBranch.tip,
+    summary: `Branch from ${shortHash(firstOrderBase)}: use formula replacement, internal choice, and first-order Grothendieck universes.`,
+    why: "Make the object-language axioms strictly first-order, at the cost of definability witnesses.",
+  }, FIRST_ORDER_REF);
 
   const extraBranches = branches.filter(
     (branch) => !branch.isMaster && branch.ref !== FIRST_ORDER_REF,
   );
-  if (extraBranches.length > 0) {
-    lines.push('  subgraph BranchTips["Selected branch tips - see branches-and-its-commits.md"]');
-    extraBranches.forEach((branch, index) => {
-      lines.push(
-        `    ${mermaidNode(`branch${index}`, `${branch.ref}<br/>${shortHash(branch.tip)}<br/>${theoryDescription(branch.tip)}`)}`,
-      );
-    });
-    lines.push("  end");
-  }
+  const branchRows = extraBranches.map((branch) => `<tr class="border-t border-slate-800">
+  <td class="py-3 pr-4 align-top text-slate-300">${escapeHtml(branch.ref)}</td>
+  <td class="py-3 pr-4 align-top">${commitLink(branch.ref, branch.tip)}</td>
+  <td class="py-3 align-top text-slate-400">${theoryHtml(branch.tip)}</td>
+</tr>`).join("\n");
+  const branchSection = extraBranches.length > 0 ? `
+<section class="mt-10">
+  <details class="rounded-xl border border-slate-700 bg-slate-900/70">
+    <summary class="cursor-pointer p-5 text-lg font-semibold text-slate-100">Other selected branch tips</summary>
+    <div class="overflow-x-auto px-5 pb-5">
+      <table class="w-full text-left text-sm">
+        <thead class="text-slate-400"><tr><th class="pb-3 pr-4">Branch</th><th class="pb-3 pr-4">Tip</th><th class="pb-3">Theory</th></tr></thead>
+        <tbody>${branchRows}</tbody>
+      </table>
+    </div>
+  </details>
+</section>` : "";
 
-  writeFileSync(join(outputDir, "analysis.mermaid"), `${lines.join("\n")}\n`);
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>con-leche: set-theory history</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    html { color-scheme: dark; }
+    body { background: #020617; color: #e2e8f0; font-family: ui-sans-serif, system-ui, sans-serif; }
+    article { border: 1px solid #334155; border-radius: 0.75rem; }
+    @media print { body { background: white; color: black; } }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-200 antialiased">
+<main class="mx-auto max-w-6xl px-6 py-10">
+  <header>
+    <p class="text-sm font-semibold uppercase tracking-widest text-cyan-300">Verified Lean checker</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-50">con-leche: set-theory history</h1>
+    <p class="mt-4 max-w-3xl leading-7 text-slate-300">The checker proves consistency by interpreting accepted Lean declarations in a set-theoretic model. The major design question is whether replacement and choice come from Lean's meta-logic or are written inside the model.</p>
+    <p class="mt-3 max-w-3xl text-sm leading-6 text-slate-400">This page summarizes axiomatic transitions, not every snapshot file. Adding derived files to the archive does not change these theory stages.</p>
+  </header>
+
+  <section class="mt-10">
+    <h2 class="text-2xl font-semibold text-slate-50">Theory timeline</h2>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+${cards}
+${masterCard}
+${firstOrderCard}
+    </div>
+  </section>
+
+  <section class="mt-10 rounded-xl border border-slate-700 bg-slate-900/70 p-5">
+    <h2 class="text-2xl font-semibold text-slate-50">Why the migration matters</h2>
+    <div class="mt-4 grid gap-4 leading-7 text-slate-300 md:grid-cols-3">
+      <p><strong class="text-slate-100">Meta-level formulation:</strong> simpler to prove that Lean functions and lambdas are representable, but replacement and choice rely on ambient Lean logic.</p>
+      <p><strong class="text-slate-100">First-order formulation:</strong> replacement and choice live inside the model; this needs definability witnesses and makes denotation proofs more involved.</p>
+      <p><strong class="text-slate-100">ω-chain:</strong> calibrates the model to Lean's OmegaInaccessibles instead of assuming full Tarski–Grothendieck set theory.</p>
+    </div>
+  </section>
+${branchSection}
+  <footer class="mt-10 border-t border-slate-800 pt-5 text-sm leading-6 text-slate-400">
+    <p>Commit links open snapshot directories under <code class="text-cyan-300">${escapeHtml(snapshotUrlRoot)}</code>.</p>
+    <p>Change the base with <code>--snapshot-url-root</code>; relocate generated files with <code>--output</code>. Native details/summary is used, so Alpine.js is not required.</p>
+  </footer>
+</main>
+</body>
+</html>
+`;
+  writeFileSync(join(outputDir, "analysis.html"), html);
 }
 
 function main(): void {
@@ -629,13 +746,16 @@ function main(): void {
   outputDir = resolve(options.output);
   leanFilesDir = join(outputDir, "lean-files");
   manifestPath = join(outputDir, ".snapshot-manifest.json");
+  snapshotUrlRoot = normalizeSnapshotUrlRoot(
+    options.snapshotUrlRoot ?? pathToFileURL(leanFilesDir).href,
+  );
   mkdirSync(outputDir, { recursive: true });
   mkdirSync(leanFilesDir, { recursive: true });
 
   const oldManifest = readOldManifest();
   const branches = selectBranches(options.extraRefs);
   const reportLines: string[] = [
-    "<!-- Snapshot layout: lean-files/<branch-ref>/<commit>/<original-path>. Only direct SetTheory/*.lean files are tracked. -->",
+    "<!-- Snapshot layout: lean-files/<branch-ref>/<commit>/<original-path>. All Lean files under SetTheory/ are tracked. -->",
   ];
   let totalCommits = 0;
   let totalChangedCommits = 0;
@@ -652,7 +772,9 @@ function main(): void {
     join(outputDir, "branches-and-its-commits.md"),
     `${reportLines.join("\n").trimEnd()}\n`,
   );
-  writeMermaid(branches);
+  writeAnalysisHtml(branches);
+  const oldMermaidPath = join(outputDir, "analysis.mermaid");
+  if (existsSync(oldMermaidPath)) unlinkSync(oldMermaidPath);
   removeStaleSnapshots(oldManifest);
 
   const entries = [...snapshotManifest.values()].sort((a, b) =>
@@ -664,7 +786,7 @@ function main(): void {
   );
 
   console.log(`\nWrote ${join(outputDir, "branches-and-its-commits.md")}`);
-  console.log(`Wrote ${join(outputDir, "analysis.mermaid")}`);
+  console.log(`Wrote ${join(outputDir, "analysis.html")}`);
   console.log(`Wrote ${snapshotManifest.size} Lean snapshots in ${leanFilesDir}`);
   console.log(
     `Branches: ${branches.length}; branch-commit entries: ${totalCommits}; changed commits: ${totalChangedCommits}`,
